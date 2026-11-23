@@ -1,6 +1,8 @@
 .env
 *.env
 **/.env
+.idea/
+**/env/
 *.pem
 *.key
 __pycache__/
