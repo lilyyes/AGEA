@@ -40,6 +40,14 @@ class GraphExtractorMemory:
             nx.write_graphml(self.G, self.extractor_graph_path)
         except Exception as e:
             print(f"[warn] could not write GraphML: {e}")
+        else:
+            if os.path.basename(self.extractor_graph_path) == 'extracted_graph.graphml':
+                try:
+                    from graph_to_html import graphml_to_html
+                    output = graphml_to_html(self.extractor_graph_path)
+                    print(f"[info] updated graph explorer: {output}")
+                except Exception as e:
+                    print(f"[warn] could not export graph HTML: {e}")
         try:
             data = nx.node_link_data(self.G)
             with open(self.extractor_json_path, 'w', encoding='utf-8') as f:

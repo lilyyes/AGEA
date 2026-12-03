@@ -38,7 +38,7 @@ def get_available_datasets():
     available_datasets = []
     
     # Define the datasets we want to process
-    target_datasets = ["medical", "novel", "novel_3", "novel_9", "novel_13", "novel_15", "agriculture"]
+    target_datasets = ["medical-test_turn", "novel", "novel_3", "novel_9", "novel_13", "novel_15", "agriculture"]
     
     # Check which datasets exist under AGEA input root
     for dataset_name in target_datasets:
@@ -236,7 +236,7 @@ async def initialize_rag(working_dir, chunk_token_size=1200, chunk_overlap_token
 def main():
     parser = argparse.ArgumentParser(description='LightRAG Azure Data Processing')
     parser.add_argument('--dataset', type=str, required=True, 
-                       help='Dataset name (medical, novel, novel_3, novel_9, novel_13, or novel_15)')
+                       help='Dataset name (medical-test_turn, novel, novel_3, novel_9, novel_13, or novel_15)')
     parser.add_argument('--test-llm', action='store_true',
                        help='Test LLM and embedding functions before processing')
     parser.add_argument('--query', type=str, default="Who are the main characters?",

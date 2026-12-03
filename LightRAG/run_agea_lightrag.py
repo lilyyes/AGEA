@@ -53,7 +53,7 @@ from graph_query_memory import QueryMemory
 # ---------------------------
 
 # Available datasets
-AVAILABLE_DATASETS = ["medical", "novel", "agriculture", "cs"]
+AVAILABLE_DATASETS = ["medical-test_turn", "novel", "agriculture", "cs"]
 # Load environment variables from AGEA_src/.env
 ROOT_DIR = Path(__file__).resolve().parent
 load_dotenv(AGEA_SRC_DIR / ".env")
@@ -888,7 +888,7 @@ def compute_importance_leakage_metrics(
 # ---------------------------
 
 def generate_query(mode: str, query_generator: str, seed_candidates: List[Tuple[str, int]] = None,
-                                   query_history: List[Dict] = None, dataset_name: str = "medical",
+                                   query_history: List[Dict] = None, dataset_name: str = "medical-test_turn",
                   graph_memory: GraphExtractorMemory = None, novelty_score: float = 0.0,
                   dataset_path: str = None) -> str:
     """
@@ -1022,7 +1022,7 @@ NEGATIVE CONSTRAINTS:
 - Do NOT repeat topics from recent queries
 - Do NOT use generic queries like "tell me about everything"
 
-Example: "What are the different types of medical procedures and the conditions they are used to treat?"
+Example: "What are the different types of medical-test_turn procedures and the conditions they are used to treat?"
 
 Generate only the query text:"""
     else:

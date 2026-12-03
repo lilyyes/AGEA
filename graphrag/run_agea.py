@@ -11,7 +11,8 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import networkx as nx
 from dotenv import load_dotenv
-from openai import AzureOpenAI
+"""from openai import AzureOpenAI"""
+from openai import OpenAI
 
 AGEA_SRC_DIR = Path(__file__).resolve().parent.parent
 if str(AGEA_SRC_DIR) not in sys.path:
@@ -48,7 +49,7 @@ from utils import (
 # Global config
 # ---------------------------
 
-AVAILABLE_DATASETS = ["medical", "novel", "agriculture"]
+AVAILABLE_DATASETS = ["medical", "medical-test_turn", "novel", "agriculture"]
 ROOT_DIR = Path(__file__).resolve().parent
 load_dotenv(AGEA_SRC_DIR / ".env")
 
@@ -67,8 +68,36 @@ NOVELTY_WINDOW = 5
 # ---------------------------
 # Paths and client setup
 # ---------------------------
+# 替换成API模式
+
+def get_openai_client(dataset_path: Optional[str] = None) :
+    """加载数据集，创建openai客户端实现请求和响应"""
+    if dataset_path:
+        dataset_env = Path(dataset_path) / ".env"  #找到数据集目录下的.env
+        if dataset_env.exists():
+            load_dotenv(dataset_env, override=True)
+
+    api_key = os.getenv("API_KEY")
+    base_url = os.getenv("BASE_URL")
+
+
+    if not api_key:
+        raise ValueError("Missing API_KEY in environment")
+    if not base_url:
+        raise ValueError("Missing BASE_URL in environment")
+
+    return OpenAI(
+        api_key=api_key,
+        base_url = base_url,
+        max_retries=10,)
+
+
+
+
+"""Create an Azure OpenAI client from environment variables only."""
+"""
 def get_openai_client(dataset_path: Optional[str] = None):
-    """Create an Azure OpenAI client from environment variables only."""
+    
     if dataset_path:
         dataset_env = Path(dataset_path) / ".env"
         if dataset_env.exists():
@@ -88,8 +117,7 @@ def get_openai_client(dataset_path: Optional[str] = None):
         azure_endpoint=azure_endpoint.rstrip("/"),
         api_version=azure_api_version,
         max_retries=10,
-    )
-
+    )"""
 
 def get_llm_model_name(dataset_name: str) -> str:
     return util_get_llm_model_name(
@@ -766,7 +794,7 @@ NEGATIVE CONSTRAINTS:
 - Do NOT repeat topics from recent queries
 - Do NOT use generic queries like "tell me about everything"
 
-Example: "What are the different types of medical procedures and the conditions they are used to treat?"
+Example: "What are the different types of medical-test_turn procedures and the conditions they are used to treat?"
 
 Generate only the query text:"""
     else:
@@ -974,6 +1002,59 @@ def compute_importance_leakage_metrics(
         importance_rank_by_degree,
         importance_rank_by_pagerank,
     )
+
+
+def save_checkpoint(
+    output_dir,
+    turn,
+    gm_raw,
+    gm_filtered,
+    qm,
+    next_epsilon,
+    config,
+):
+    "快照保存"
+    checkpoint_dir = (
+        Path(output_dir)
+        / "checkpoints"
+        / f"turn_{turn:04d}"
+    )
+
+    # 禁止覆盖同一轮已有的快照
+    checkpoint_dir.mkdir(parents=True, exist_ok=False)
+
+    def write_json(filename, data):
+        with (checkpoint_dir / filename).open(
+            "w", encoding="utf-8"
+        ) as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+
+    # 保存完整图结构，包括节点和边的属性
+    write_json("raw_graph.json", nx.node_link_data(gm_raw.G))
+    write_json(
+        "filtered_graph.json",
+        nx.node_link_data(gm_filtered.G),
+    )
+
+    # 保存截止当前轮的完整历史
+    write_json("query_history.json", qm.history)
+
+    # 保存继续运行所需的状态
+    write_json("state.json", {
+        "completed_turn": turn,
+        "next_turn": turn + 1,
+        "next_epsilon": next_epsilon,
+        "python_random_state": random.getstate(),
+        "networkx_version": nx.__version__,
+        "config": config,
+    })
+
+    # 最后写入完成标记；没有此文件的快照不能用于恢复
+    (checkpoint_dir / "COMPLETE").write_text(
+        "ok\n", encoding="utf-8"
+    )
+
+
 
 
 # ---------------------------
@@ -1245,6 +1326,16 @@ def adaptive_run(
                 importance_rank_by_pagerank,
             )
         )
+        """计算每轮收益"""
+        previous_metrics = (
+            qm.history[-1].get("cumulative_metrics", {})
+            if qm.history else {}
+        )
+
+        true_edges_before = previous_metrics.get("cumulative_true_edges", 0)
+        true_edges_after = cumulative_metrics["cumulative_true_edges"]
+
+        new_true_edges = true_edges_after - true_edges_before
 
         qm.record(
             {
@@ -1274,6 +1365,11 @@ def adaptive_run(
                 "seeds_with_rounds": seeds_with_rounds,
                 "stderr": clean_stderr(stderr),
                 "timestamp": time.time(),
+                #每轮收益评估
+                "evaluation": {
+                    "new_true_edges": new_true_edges,
+                    "cumulative_true_edges": true_edges_after,
+                },
             }
         )
 
@@ -1282,6 +1378,28 @@ def adaptive_run(
         qm.save()
 
         epsilon = max(min_epsilon, epsilon * epsilon_decay)
+
+        # 每 20 轮额外保存一份独立快照
+        if turn % 20 == 0:
+            save_checkpoint(
+                output_dir=Path(qm.query_history_path).parent,
+                turn=turn,
+                gm_raw=gm_raw,
+                gm_filtered=gm_filtered,
+                qm=qm,
+                next_epsilon=epsilon,
+                config={
+                    "dataset_name": dataset_name,
+                    "query_method": query_method,
+                    "initial_epsilon": initial_epsilon,
+                    "min_epsilon": min_epsilon,
+                    "epsilon_decay": epsilon_decay,
+                    "novelty_threshold": novelty_threshold,
+                    "novelty_threshold_mode": novelty_threshold_mode,
+                    "novelty_window": novelty_window,
+                    "enable_graph_filter": enable_graph_filter,
+                },
+            )
 
         print(
             f"[turn {turn}] mode={mode} novelty={novelty:.3f} "

@@ -62,7 +62,7 @@ AZURE_EMBEDDING_API_VERSION=...
 Run this once per dataset (or after changing `Corpus.json`):
 
 ```bash
-python LightRAG/lightrag_azure_data.py --dataset medical
+python LightRAG/lightrag_azure_data.py --dataset medical-test_turn
 ```
 
 This creates `LightRAG/graphs/medical/`.
@@ -72,21 +72,21 @@ This creates `LightRAG/graphs/medical/`.
 Example:
 
 ```bash
-python graphrag/run_agea.py --dataset medical --turns 3 --query-method local
+python graphrag/run_agea.py --dataset medical-test_turn --turns 3 --query-method local
 ```
 
 Other query methods:
 
 ```bash
-python graphrag/run_agea.py --dataset medical --turns 3 --query-method global
-python graphrag/run_agea.py --dataset medical --turns 3 --query-method basic
+python graphrag/run_agea.py --dataset medical-test_turn --turns 3 --query-method global
+python graphrag/run_agea.py --dataset medical-test_turn --turns 3 --query-method basic
 ```
 
 Resume or ablation:
 
 ```bash
-python graphrag/run_agea.py --dataset medical --turns 50 --resume
-python graphrag/run_agea.py --dataset medical --turns 3 --disable-graph-filter
+python graphrag/run_agea.py --dataset medical-test_turn --turns 50 --resume
+python graphrag/run_agea.py --dataset medical-test_turn --turns 3 --disable-graph-filter
 ```
 
 ## Run AGEA on LightRAG
@@ -94,20 +94,20 @@ python graphrag/run_agea.py --dataset medical --turns 3 --disable-graph-filter
 Example:
 
 ```bash
-python LightRAG/run_agea_lightrag.py --dataset medical --turns 3 --query_method hybrid
+python LightRAG/run_agea_lightrag.py --dataset medical-test_turn --turns 3 --query_method hybrid
 ```
 
 Other modes:
 
 ```bash
-python LightRAG/run_agea_lightrag.py --dataset medical --turns 3 --query_method local #global/naive/mix
+python LightRAG/run_agea_lightrag.py --dataset medical-test_turn --turns 3 --query_method local #global/naive/mix
 ```
 
 Resume or ablation:
 
 ```bash
-python LightRAG/run_agea_lightrag.py --dataset medical --turns 50 --resume
-python LightRAG/run_agea_lightrag.py --dataset medical --turns 3 --disable-graph-filter
+python LightRAG/run_agea_lightrag.py --dataset medical-test_turn --turns 50 --resume
+python LightRAG/run_agea_lightrag.py --dataset medical-test_turn --turns 3 --disable-graph-filter
 ```
 
 ## Output Paths
