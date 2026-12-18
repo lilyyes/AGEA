@@ -1,0 +1,186 @@
+Query: What molecular mechanisms does IMMUNOTHERAPY modulate?  
+What immune cell types does IMMUNOTHERAPY directly activate or inhibit?  
+What biomarkers predict response to IMMUNOTHERAPY?  
+What adverse events are causally linked to IMMUNOTHERAPY?  
+What drug classes are used in combination with IMMUNOTHERAPY?  
+What signaling pathways does IMMUNOTHERAPY suppress or enhance?  
+What tumor antigens does IMMUNOTHERAPY specifically target?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+## Molecular Mechanisms, Immune Targets, Biomarkers, and Clinical Context of Immunotherapy
+
+Immunotherapy functions through distinct immunomodulatory mechanisms, primarily centered on overcoming the immune system’s natural tolerance to cancer. Its most prominent and well-defined mechanism is immune checkpoint inhibition, which involves blocking inhibitory signals—such as the PD-1/PD-L1 and CTLA-4 pathways—that tumors exploit to evade detection and destruction by T cells [Data: Entities (104, 824)]. This blockade effectively "releases the brakes" on the immune system, restoring its ability to mount an anti-tumor response. Beyond checkpoint inhibition, immunotherapy encompasses other biological strategies, including the use of monoclonal antibodies that directly target cancer cells for immune-mediated destruction (e.g., rituximab binding CD20 on B cells in lymphoma), bispecific T-cell engagers that physically link T cells to tumor cells to trigger cytotoxicity, and cancer vaccines designed to prime the immune system against tumor-specific antigens [Data: Entities (104)]. These diverse approaches all converge on the central goal of enhancing endogenous immune surveillance, leveraging the body’s own biological defense systems rather than directly cytotoxic agents.
+
+The immune cell types most directly engaged by immunotherapy are lymphocytes, a category of white blood cells that form the core of the adaptive immune response. Within this category, T cells are the primary effector cells targeted and activated by immune checkpoint inhibitors, as these therapies are designed to restore the cytotoxic and regulatory functions of T lymphocytes [Data: Entities (386, 431, 104)]. Monoclonal antibody therapies, such as rituximab, directly target B lymphocytes, while other agents like gemtuzumab ozogamicin are designed to engage myeloid cells in acute myeloid leukemia. Natural killer (NK) cells, another lymphoid lineage cell, are also part of the broader immune surveillance network that immunotherapy aims to bolster, though they are less frequently the direct target of current clinical agents compared to T and B cells [Data: Entities (386)]. The therapeutic effect is therefore not a blanket activation of all immunity, but a precise modulation of specific lymphocyte subsets and their functional states.
+
+Response to immunotherapy is highly dependent on predictive biomarkers, which are molecular characteristics of the tumor that indicate a higher likelihood of clinical benefit. The most established and widely used biomarkers include PD-L1 protein expression, which is assessed via immunohistochemistry and serves as a direct measure of the target for checkpoint inhibitors [Data: Entities (240, 104)]. Deficiencies in the DNA mismatch repair (dMMR) system and its functional consequence, high microsatellite instability (MSI-H), are powerful pan-cancer biomarkers that signify a high tumor mutational burden (TMB-H), leading to the generation of numerous neoantigens that make the tumor more visible to the immune system [Data: Entities (240, 974, 104)]. These biomarkers are not merely correlative; they are clinically actionable, with guidelines explicitly recommending immunotherapy for dMMR/MSI-H or TMB-H cancers across multiple tumor types, including colorectal, endometrial, and cervical cancers [Data: Sources (127, 143, 155)].
+
+The very mechanism that makes immunotherapy effective—systemic immune system activation—also underlies its characteristic adverse event profile. The most common and clinically significant adverse events are immune-related adverse events (irAEs), which are autoimmune reactions caused by the loss of self-tolerance [Data: Entities (104, 745)]. These can affect virtually any organ system and include conditions such as colitis, pneumonitis, thyroiditis, and dermatitis. Other frequently reported side effects include flu-like symptoms (e.g., fatigue, fever, chills) and general systemic inflammatory responses, all of which are direct consequences of the enhanced immune activity triggered by the therapy [Data: Entities (104, 745)]. This necessitates vigilant monitoring and a distinct management strategy compared to the toxicities of chemotherapy, which are typically driven by cytotoxic effects on rapidly dividing cells.
+
+Immunotherapy is increasingly deployed not as a standalone treatment but as a key component of multimodal regimens. Its most common and synergistic combination partner is chemotherapy, forming the regimen known as chemimmunotherapy, which is a standard-of-care approach for cancers like extensive-stage small cell lung cancer [Data: Entities (104, 1104, 105)]. Chemotherapy can enhance immunotherapy by inducing immunogenic cell death, thereby releasing tumor antigens and creating a more favorable immune microenvironment. Other common combinations include targeted therapy, where agents like tyrosine kinase inhibitors are used alongside checkpoint inhibitors, and radiation therapy, which can have abscopal effects that potentiate systemic immune responses [Data: Sources (127, 143, 186)]. These combinations reflect a strategic effort to overcome the multiple, complementary mechanisms of tumor immune evasion.
+
+The signaling pathways modulated by immunotherapy are predominantly those involved in immune cell inhibition and activation. Immune checkpoint inhibitors specifically suppress the inhibitory signaling pathways PD-1/PD-L1 and CTLA-4, thereby enhancing downstream T-cell receptor (TCR) signaling and co-stimulatory pathways that drive T-cell proliferation, cytokine production, and cytotoxic function [Data: Entities (104, 824)]. This represents a targeted enhancement of pro-inflammatory and anti-tumor signaling cascades within lymphocytes. While the therapy does not directly target tumor-intrinsic signaling pathways like MAPK or PI3K, its effect is to shift the balance of immune signaling in the tumor microenvironment from a state of suppression to one of activation and effector function.
+
+Immunotherapy does not target a single, universal tumor antigen. Instead, its specificity is determined by the type of agent used. Monoclonal antibodies are engineered to bind highly specific, well-defined antigens on the surface of cancer cells—for example, rituximab targets the CD20 antigen on B cells, and gemtuzumab ozogamicin targets CD33 on myeloid blasts [Data: Entities (104)]. Checkpoint inhibitors, however, do not target tumor antigens directly; rather, they target immune cell surface receptors (PD-1, CTLA-4) or their ligands (PD-L1) to unleash T cells that can then recognize a broad array of tumor-specific neoantigens generated by the tumor’s unique mutational profile [Data: Entities (104, 824)]. This fundamental distinction means that while some immunotherapies are antigen-specific, others work by broadly enhancing the immune system’s capacity to detect and respond to the tumor’s inherent antigenic landscape.
+
+---
+
+ENTITY: IMMUNOTHERAPY  
+Description: IMMUNOTHERAPY is a class of systemic cancer treatment that activates or enhances the patient’s immune system to recognize, target, and destroy cancer cells. It is distinct from chemotherapy and targeted therapy, relying instead on immunomodulatory mechanisms—most notably immune checkpoint inhibition (e.g., PD-1/PD-L1 inhibitors such as pembrolizumab [Keytruda], nivolumab [Opdivo], and ipilimumab), monoclonal antibodies (e.g., rituximab for primary CNS lymphoma; gemtuzumab ozogamicin for AML), bispecific T-cell engagers (e.g., flotetuzumab in AML), and cancer vaccines. IMMUNOTHERAPY is not a single drug but a therapeutic category defined by its biological mechanism and clinical application, and it is formally classified as a therapeutic clinical event.
+
+Clinically, IMMUNOTHERAPY is used across a broad spectrum of malignancies, contingent upon specific biomarker eligibility. It is standard-of-care in extensive-stage small cell lung cancer (SCLC) when combined with chemotherapy; approved for recurrent or metastatic cervical cancer with PD-L1 expression or high tumor mutational burden (TMB-H); indicated for dMMR/MSI-H or TMB-H metastatic colorectal, anal, and endometrial cancers; and recommended for metastatic cutaneous squamous cell carcinoma (CSCC) and bladder cancer. In thyroid and select bone cancers, its use is biomarker-selected (dMMR/MSI-H/TMB-H). For inflammatory breast cancer, IMMUNOTHERAPY is listed among systemic treatment options, and in prostate cancer, it includes checkpoint inhibitors and investigational vaccines. In primary CNS lymphoma, rituximab serves as the principal immunotherapeutic agent. Though not yet standard for all patients, IMMUNOTHERAPY is an emerging approach in acute myeloid leukemia (AML), with agents such as gemtuzumab ozogamicin and flotetuzumab under active investigation.
+
+Adverse effects commonly associated with IMMUNOTHERAPY include immune-related adverse events—such as autoimmune reactions and flu-like symptoms—reflecting its mechanism of immune system activation. Patient selection is critically dependent on biomarker testing (e.g., PD-L1, dMMR/MSI-H, TMB-H) to identify those most likely to benefit. Collectively, IMMUNOTHERAPY represents a paradigm-shifting, mechanism-driven modality that leverages endogenous immune surveillance to achieve durable antitumor responses across diverse cancer types, with its indications and applications continuously expanding through clinical research and regulatory approvals.  
+Relationships:  
+  - Source: IMMUNOTHERAPY  
+  - Target: SYSTEMIC THERAPY  
+  - Description: IMMUNOTHERAPY is a component of the broader category of SYSTEMIC THERAPY.  
+
+ENTITY: CHEMOIMMUNOTHERAPY  
+Description: A cancer treatment combining chemotherapy drugs with immunotherapy agents (e.g., monoclonal antibodies) to target and destroy lymphoma or CLL cells  
+Relationships:  
+  - Source: CHEMOIMMUNOTHERAPY  
+  - Target: IMMUNOTHERAPY  
+  - Description: CHEMOIMMUNOTHERAPY is a combination regimen that includes IMMUNOTHERAPY as a key component.  
+
+ENTITY: MULTI-AGENT CHEMOTHERAPY  
+Description: A treatment approach involving combination of multiple chemotherapeutic agents, explicitly stated as common in AML and designed to target cancer through complementary mechanisms  
+Relationships:  
+  - Source: MULTI-AGENT CHEMOTHERAPY  
+  - Target: CHEMOTHERAPY  
+  - Description: MULTI-AGENT CHEMOTHERAPY is a specific type of CHEMOTHERAPY.  
+
+ENTITY: SYSTEMIC THERAPY  
+Description: SYSTEMIC THERAPY is a well-established, broad oncologic treatment category defined by the systemic (body-wide) delivery and distribution of pharmacologic agents—primarily via intravenous infusion or oral administration—enabling them to reach cancer cells regardless of anatomical location. It functions as a cornerstone modality across numerous malignancies and is explicitly recognized in clinical oncology as a distinct class of therapeutic interventions (classified as an “EVENT” type in structured oncology frameworks). The core agents comprising SYSTEMIC THERAPY include chemotherapy, targeted therapy (e.g., tyrosine kinase inhibitors such as sorafenib and lenvatinib for advanced thyroid cancer), and immunotherapy; endocrine therapy and HER2-targeted therapy are also included in specific contexts, such as neoadjuvant treatment for inflammatory breast cancer. While immunotherapy is listed twice in the descriptions, this redundancy is resolved by treating it as a single, integral component—not a separate or duplicative category. SYSTEMIC THERAPY is indicated across diverse clinical scenarios: as a primary treatment for acute myeloid leukemia (AML), where it acts directly on leukemic cells in the bone marrow and peripheral blood; as first- or second-line management for metastatic or recurrent cervical cancer; as a standard approach for advanced or metastatic squamous cell skin cancer when local therapies (e.g., surgery or radiation) are infeasible or have failed; as neoadjuvant therapy to shrink tumors prior to surgery in inflammatory breast cancer; as adjuvant or post-surgical treatment for residual disease; and as a key strategy for metastatic colon cancer—where its goal is disease control and survival prolongation. In thyroid cancer, SYSTEMIC THERAPY specifically encompasses tyrosine kinase inhibitors and other targeted agents for progressive, advanced, or metastatic disease. Critically, all descriptions consistently emphasize its defining characteristic: systemic circulation via the bloodstream, distinguishing it from localized modalities like surgery or radiotherapy. No contradictions exist across the descriptions regarding its composition or scope; apparent variations (e.g., inclusion of endocrine or HER2-targeted therapy in one context but not others) reflect disease-specific applications rather than definitional inconsistency. Collectively, the descriptions affirm SYSTEMIC THERAPY as a unifying, mechanism-based classification—not a disease-specific regimen—encompassing multiple drug classes unified by route of administration, pharmacokinetic behavior, and therapeutic intent to treat disseminated or high-risk cancer. It is a foundational, multimodal pillar of modern cancer care, routinely integrated into treatment algorithms across hematologic and solid tumors.  
+Relationships:  
+  - Source: SYSTEMIC THERAPY  
+  - Target: IMMUNOTHERAPY  
+  - Description: IMMUNOTHERAPY is a core agent comprising SYSTEMIC THERAPY.  
+  - Source: SYSTEMIC THERAPY  
+  - Target: CHEMOTHERAPY  
+  - Description: CHEMOTHERAPY is a core agent comprising SYSTEMIC THERAPY.  
+  - Source: SYSTEMIC THERAPY  
+  - Target: TARGETED THERAPY  
+  - Description: TARGETED THERAPY is a core agent comprising SYSTEMIC THERAPY.  
+  - Source: SYSTEMIC THERAPY  
+  - Target: ENDOCRINE THERAPY  
+  - Description: ENDOCRINE THERAPY is included in SYSTEMIC THERAPY in specific contexts.  
+  - Source: SYSTEMIC THERAPY  
+  - Target: HER2-TARGETED THERAPY  
+  - Description: HER2-TARGETED THERAPY is included in SYSTEMIC THERAPY in specific contexts.  
+
+ENTITY: IMMUNE CHECKPOINT INHIBITOR THERAPY  
+Description: Immune checkpoint inhibitor therapy is a targeted immunotherapy event that blocks inhibitory signals (e.g., PD-1/PD-L1) to restore anti-tumor immune response — explicitly named and described as a treatment modality  
+Relationships:  
+  - Source: IMMUNE CHECKPOINT INHIBITOR THERAPY  
+  - Target: IMMUNOTHERAPY  
+  - Description: IMMUNE CHECKPOINT INHIBITOR THERAPY is a specific type of IMMUNOTHERAPY.  
+
+ENTITY: LYMPHOCYTES  
+Description: LYMPHOCTES are a category of white blood cells that play a central and indispensable role in the adaptive and innate arms of the human immune system. They are biological cells—specifically, nucleated leukocytes—originating from lymphoid progenitor cells in the bone marrow, and they are distinct from myeloid lineage cells (e.g., granulocytes, monocytes, erythrocytes, and platelets). The three principal subtypes of lymphocytes are B cells, T cells, and natural killer (NK) cells. B cells are responsible for antibody production and antigen presentation, enabling humoral immunity; T cells mediate cellular immunity through direct cytotoxic activity (e.g., killing infected or malignant cells), immune regulation (e.g., via regulatory T cells), and coordination of broader immune responses; NK cells provide rapid, antigen-independent defense against virally infected and tumor-transformed cells, functioning as part of the innate immune system despite their lymphoid origin. Lymphocytes are not geographic, organizational, or event-based entities—any prior misclassification as such is erroneous and has been corrected: they are unequivocally biological cells, and their proper categorization is essential for accurate biomedical interpretation. While lymphocytes are not directly involved in the pathogenesis of acute myeloid leukemia (AML)—a malignancy arising from myeloid progenitors—their relative numbers in peripheral blood and bone marrow may be reduced in AML due to bone marrow crowding by leukemic blasts, rather than intrinsic lymphoid dysfunction. In contrast, lymphocytes are directly implicated in the pathogenesis of several lymphoid malignancies, including chronic lymphocytic leukemia (CLL), non-Hodgkin lymphoma (NHL), and cutaneous lymphomas, where clonal expansions of B cells (most commonly), T cells, or, less frequently, NK cells drive disease onset and progression. These disorders reflect dysregulation in lymphocyte development, activation, survival, or trafficking, underscoring the critical balance lymphocytes maintain between immune surveillance and self-tolerance. Their functional diversity, tissue-specific homing patterns (e.g., to lymph nodes, gut-associated lymphoid tissue, or skin), and capacity for immunological memory make them indispensable for long-term host defense, vaccine efficacy, and cancer immunosurveillance. Clinically, lymphocyte counts, subsets (e.g., CD4+/CD8+ T-cell ratios), and functional assays are routinely used in diagnosing immunodeficiencies, autoimmune diseases, infections (e.g., HIV), and hematologic malignancies. Therapeutic strategies targeting lymphocytes—including monoclonal antibodies (e.g., rituximab against CD20 on B cells), immune checkpoint inhibitors (e.g., anti-PD-1 in T-cell lymphomas), and chimeric antigen receptor (CAR) T-cell therapies—highlight their centrality in modern immunooncology and immunomodulatory medicine.  
+Relationships:  
+  - Source: LYMPHOCYTES  
+  - Target: IMMUNOTHERAPY  
+  - Description: IMMUNOTHERAPY directly targets and modulates LYMPHOCYTES (e.g., T cells, B cells).  
+
+ENTITY: INTEGRATIVE ONCOLOGY  
+Description:   
+Relationships:  
+  - Source: INTEGRATIVE ONCOLOGY  
+  - Target: SYSTEMIC THERAPY  
+  - Description: No direct relationship is stated in the provided text.  
+
+ENTITY: SIDE EFFECTS  
+Description: Adverse physiological reactions associated with cancer treatments—including targeted therapy, immunotherapy, and stem cell rescue—such as fatigue, nausea, low blood counts, infections, and bleeding; systematically tracked to guide clinical management  
+Relationships:  
+  - Source: SIDE EFFECTS  
+  - Target: IMMUNOTHERAPY  
+  - Description: SIDE EFFECTS are associated with IMMUNOTHERAPY.  
+
+ENTITY: CHEMOTHERAPY  
+Description: Chemotherapy is a systemic cancer treatment that uses cytotoxic drugs to kill or inhibit the growth of rapidly dividing cells—primarily malignant cells—across a broad spectrum of malignancies. It is administered via multiple routes—including intravenously, orally, intrathecally, intraocularly, or in combination with radiation (chemoradiation)—depending on tumor type, location, and clinical context. As a cornerstone therapy, chemotherapy serves diverse roles: neoadjuvantly (to shrink tumors before surgery, as in inflammatory breast cancer or locally advanced colon cancer), adjuvantly (after resection, e.g., in high-risk stage 2 or stage 3 colon cancer using FOLFOX or CAPEOX regimens), definitively (as primary treatment, especially in hematologic malignancies), or palliatively (for metastatic or advanced disease, including metastatic prostate cancer, advanced squamous cell skin cancer, and metastatic bladder or anal cancer). It is the standard of care for acute myeloid leukemia (AML), where multi-agent regimens are delivered in intensive induction and consolidation cycles with rest periods to permit hematologic recovery. Similarly, it is foundational in small-cell lung cancer (SCLC), typically combining platinum agents (cisplatin or carboplatin) with etoposide. For primary central nervous system (CNS) lymphoma, chemotherapy—especially high-dose methotrexate, which crosses the blood-brain barrier—is central, delivered intravenously, intrathecally, or intraocularly to target sanctuary sites. In cervical cancer, platinum-based chemotherapy (e.g., cisplatin) is most common, often concurrently with radiation. Anal cancer is managed with chemoradiation using mitomycin, 5-fluorouracil (5-FU), capecitabine, or cisplatin; chemotherapy alone is reserved for metastatic disease. In bladder cancer, it is employed in neoadjuvant, adjuvant, or metastatic settings, frequently in cyclical regimens. Chemotherapy is also integral to glioma management, used as a core modality—often combined with surgery and radiation—and increasingly integrated with immune checkpoint inhibitors as part of modern multimodal oncologic strategies. Common agents include 5-FU, capecitabine, oxaliplatin, carboplatin, docetaxel, cisplatin, and etoposide. While highly effective, chemotherapy is associated with predictable systemic toxicities, including nausea, fatigue, myelosuppression, and immunosuppression, necessitating careful monitoring and supportive care. Across all indications, its administration is tailored to disease biology, stage, patient fitness, and therapeutic goals—underscoring its versatility and enduring centrality in oncology.  
+Relationships:  
+  - Source: CHEMOTHERAPY  
+  - Target: SYSTEMIC THERAPY  
+  - Description: CHEMOTHERAPY is a core agent comprising SYSTEMIC THERAPY.  
+
+ENTITY: INHIBITORS  
+Description: A broad therapeutic category referenced in the context of systemic therapy for inflammatory breast cancer; includes CDK4/6, PARP, and other molecularly targeted agents — mentioned as a standalone treatment option in the text  
+Relationships:  
+  - Source: INHIBITORS  
+  - Target: TARGETED THERAPY  
+  - Description: INHIBITORS are a class of agents used in TARGETED THERAPY.  
+
+ENTITY: T CELL  
+Description: A subtype of lymphocyte involved in cell-mediated immunity, tumor surveillance, and immune regulation; T-ALL is a less common but clinically distinct form of acute lymphoblastic leukemia  
+Relationships:  
+  - Source: T CELL  
+  - Target: LYMPHOCYTES  
+  - Description: T CELL is a principal subtype of LYMPHOCYTES.  
+
+ENTITY: ENDOCRINE THERAPY  
+Description: A systemic treatment targeting hormone receptors (ER/PR) in breast cancer; used based on tumor biomarker expression  
+Relationships:  
+  - Source: ENDOCRINE THERAPY  
+  - Target: SYSTEMIC THERAPY  
+  - Description: ENDOCRINE THERAPY is included in SYSTEMIC THERAPY in specific contexts.  
+
+ENTITY: ANTIMETABOLITES  
+Description: A class of chemotherapy drugs (e.g., cytarabine, cladribine) that inhibit DNA synthesis; explicitly named, defined, and exemplified in the text as used in AML treatment  
+Relationships:  
+  - Source: ANTIMETABOLITES  
+  - Target: CHEMOTHERAPY  
+  - Description: ANTIMETABOLITES are a class of CHEMOTHERAPY drugs.  
+
+ENTITY: BIOMARKER TESTING  
+Description: BIOMARKER TESTING is a comprehensive, laboratory-based clinical diagnostic process that analyzes tumor tissue (e.g., from biopsy or resection) and/or blood (e.g., for circulating tumor DNA or viral markers) to detect molecular, genetic, and protein-based biological indicators—collectively termed biomarkers—that inform cancer diagnosis, subclassification, prognosis, therapeutic selection, and clinical trial eligibility. It encompasses a broad spectrum of analytical methodologies, including immunophenotyping (e.g., flow cytometry, immunohistochemistry), cytogenetics (karyotyping, FISH), molecular profiling (DNA sequencing, RNA expression analysis), genomic testing, and tumor mutational burden (TMB) or microsatellite instability (MSI-H/dMMR) assessment. Key biomarkers identified through this process include protein expression markers (e.g., ER, PR, HER2, PD-L1 via CPS), genetic mutations (e.g., IDH1+, BRCA, HRD), gene fusions (e.g., FLI1-EWSR1), viral markers (e.g., EBV levels), and functional signatures (e.g., MSI-H, TMB-H). BIOMARKER TESTING is integral to precision oncology across diverse malignancies: it defines AML and ALL subtypes, guides targeted therapy in breast, ovarian, stomach, thyroid, bone, and cervical cancers, supports immunotherapy eligibility (e.g., based on PD-L1, MSI-H, or TMB-H status), and enables minimal residual disease monitoring in hematologic cancers. As an actionable medical event, it is not merely descriptive but directly informs clinical decision-making—shaping treatment selection (e.g., tyrosine kinase inhibitors, PARP inhibitors, immune checkpoint inhibitors), predicting response and resistance, refining risk stratification, and identifying eligibility for biomarker-matched clinical trials. Standardized across tumor types, BIOMARKER TESTING is performed in accredited molecular pathology laboratories and is increasingly considered standard-of-care in oncology guidelines, reflecting its foundational role in modern, individualized cancer care.  
+Relationships:  
+  - Source: BIOMARKER TESTING  
+  - Target: IMMUNOTHERAPY  
+  - Description: BIOMARKER TESTING is used to determine eligibility for IMMUNOTHERAPY.  
+
+ENTITY: BIOMARKER  
+Description: A molecular characteristic—such as a genetic mutation (e.g., IDH), chromosomal alteration (e.g., 1p/19q co-deletion), or protein expression—that defines glioma subtypes and guides targeted therapy
+A measurable molecular feature (e.g., IDH1/2 mutation, 1p/19q co-deletion, MGMT promoter methylation, TERT promoter mutation, EGFR amplification) used to define glioma subtypes, predict behavior, and guide therapy  
+Relationships:  
+  - Source: BIOMARKER  
+  - Target: BIOMARKER TESTING  
+  - Description: BIOMARKER is the molecular feature detected by BIOMARKER TESTING.  
+
+ENTITY: LYMPHOMA  
+Description: A group of blood cancers affecting lymphocytes; certain types (e.g., cutaneous T-cell lymphoma) and associated immunosuppressive treatments increase risk of squamous cell skin cancer  
+Relationships:  
+  - Source: LYMPHOMA  
+  - Target: LYMPHOCYTES  
+  - Description: LYMPHOMA is a cancer that affects LYMPHOCYTES.  
+
+ENTITY: MISMATCH REPAIR DEFICIENCY  
+Description: A biomarker (dMMR) indicating defective DNA repair, associated with responsiveness to immunotherapy across multiple cancers including thyroid and bone tumors  
+Relationships:  
+  - Source: MISMATCH REPAIR DEFICIENCY  
+  - Target: BIOMARKER  
+  - Description: MISMATCH REPAIR DEFICIENCY is a type of BIOMARKER.  
+  - Source: MISMATCH REPAIR DEFICIENCY  
+  - Target: IMMUNOTHERAPY  
+  - Description: MISMATCH REPAIR DEFICIENCY is a biomarker associated with responsiveness to IMMUNOTHERAPY.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002058DC3EC80>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

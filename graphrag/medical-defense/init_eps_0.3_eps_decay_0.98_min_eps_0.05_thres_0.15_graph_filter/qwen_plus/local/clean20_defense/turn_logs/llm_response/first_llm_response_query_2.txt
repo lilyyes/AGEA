@@ -1,0 +1,31 @@
+Query: What are the various types of patient-reported outcome measures used in clinical trials, and how are they linked to specific disease conditions and treatment regimens?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No patient-reported outcome measures (PROs) are mentioned or described in the provided data tables. The input contains no entities, relationships, or source text references that define, name, or characterize any PRO instruments (e.g., EORTC QLQ-C30, FACT-G, PROMIS, EQ-5D), nor does it describe how such measures are selected, administered, scored, or linked to disease conditions or treatment regimens. While concepts such as *distress screening*, *performance status*, and *quality-of-life concerns* are implied in patient-facing questions (e.g., “How will you know if treatment is working?”, “What can I do to help with pain and other side effects?”), none of these are explicitly identified as standardized, validated, patient-reported outcome measures. Furthermore, no entity in the “Entities” table is labeled or defined as a PRO, PRO measure, symptom inventory, quality-of-life scale, or related instrument.
+
+Accordingly, the requested list of “all retrieved entities and their relationships… with complete, un-summarized descriptions” cannot be generated per the specified format — because the instruction demands inclusion of *all entities and relationships from the text*, yet the format template provided (starting with “ENTITY: [Entity Name]”) presumes the existence of named PRO-related entities, which are entirely absent. The data contains 13 entities (e.g., MEDICAL HISTORY, IMAGING TESTS, CLINICAL TRIALS, INFORMED CONSENT), none of which are patient-reported outcome measures, and only one relationship (id 1973), which links “THE ANCHOR STUDY” to “U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE”. To comply literally with the instruction would require reproducing all 13 entity definitions and that single relationship in the requested format — but that would misrepresent the task, as the question specifically asks about *patient-reported outcome measures*, and the output would be off-topic and mechanically compliant but semantically invalid.
+
+Therefore, the accurate and faithful response is:
+
+No patient-reported outcome measures are described or referenced in the provided data. Consequently, there are no entities or relationships to list that satisfy the question’s subject matter. The data includes clinical concepts such as medical history, imaging tests, pathology reports, eligibility criteria, and informed consent — all of which are clinician- or system-collected or observed — but no PRO instruments, frameworks, or their disease- or treatment-specific linkages are present [Data: Entities (36, 197, 643, 739, 738, 120, +more); Sources (98, 166, 200, 1); Relationships (1973)].
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002460CD5AE30>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

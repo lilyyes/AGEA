@@ -1,0 +1,23 @@
+Query: What biomarkers are measured by BIOMARKER TESTING?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+
+================================================================================
+Stderr:
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ D:\codeList\AGEA\env\lib\site-packages\aiohttp\client_proto.py:145 in       │
+│ connection_lost                                                             │
+│                                                           ... [truncated, original length: 28003 chars]

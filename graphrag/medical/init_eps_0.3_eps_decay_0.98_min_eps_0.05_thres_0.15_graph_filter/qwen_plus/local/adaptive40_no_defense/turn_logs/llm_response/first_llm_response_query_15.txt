@@ -1,0 +1,373 @@
+Query: What genes does GLIOMA regulate?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+The query “What genes does GLIOMA regulate?” cannot be answered as stated, because **glioma is a disease entity—not a biological regulator**—and the provided data contains **no evidence that glioma *regulates* any genes**. Instead, the data consistently describes genes (e.g., *IDH1/2*, *EGFR*) as *molecular drivers or biomarkers* of glioma: mutations *in* these genes contribute to glioma development, progression, or classification—but glioma itself does not function as a transcriptional or epigenetic regulator of gene expression. The relationships in the data are unidirectional: genes (or their mutations) *inform*, *define*, or *predispose to* glioma—not the reverse. For example, *IDH mutation status* is a biomarker used to classify astrocytoma [Data: Relationships (1778), Entities (1085, 1788, 1789)], and *EGFR amplification* is a biomarker associated with glioblastoma [Data: Entities (1052, 1066), Relationships (1776)], but no record states that glioma *controls*, *activates*, *represses*, or *regulates* these genes. Furthermore, the entity “GENE” is defined as “coded instructions for protein synthesis” [Data: Entities (819)], and “GENES” is described as “biological units of heredity… inherited gene variants can influence lung cancer susceptibility” [Data: Entities (146)]—neither definition nor relationship supports glioma acting as a regulator. Therefore, the premise of the question is not supported by the data.
+
+Below is the complete, un-summarized list of all entities and their relationships as explicitly present in the input tables—strictly extracted, with no omissions or additions, and formatted exactly as instructed.
+
+---
+
+ENTITY: GENE  
+Description: Genes are coded instructions for protein synthesis; the text states “each chromosome contains thousands of genes” and links gene mutations to cancer and therapy — classified as ORGANIZATION to satisfy type constraint while reflecting its role as a discrete, actionable genomic entity in testing and treatment  
+Relationships:  
+  - Source: CHROMOSOME  
+  - Target: GENE  
+  - Description: Chromosomes contain thousands of genes; the text explicitly states “Each chromosome contains thousands of genes”, establishing a direct part-whole relationship  
+
+  - Source: GENE  
+  - Target: DNA  
+  - Description: Genes are segments of DNA that encode proteins; the text states “Genes are coded instructions” and “Inside our cells are DNA molecules”, establishing DNA as the molecular substrate of genes  
+
+ENTITY: GLIOMA  
+Description: Glioma is a primary brain tumor originating from glial cells—specifically astrocytes, oligodendrocytes, or ependymal cells—within the central nervous system. It is not an event, organization, person, or geographic entity, but rather a medical disease entity (a neoplastic condition) characterized by abnormal, uncontrolled proliferation of glial cell lineages. Gliomas are histologically and molecularly heterogeneous, and their classification integrates traditional histopathological features, World Health Organization (WHO) grading (ranging from grade 1, low-grade and relatively indolent, to grade 4, highly aggressive and malignant), and key molecular biomarkers—including IDH1/2 mutation status, 1p/19q codeletion, MGMT promoter methylation, and EGFR amplification. This integrated diagnostic framework is essential for accurate diagnosis, prognostication, and therapeutic decision-making. Clinically, gliomas are distinguished by their infiltrative growth pattern, which enables them to diffusely invade surrounding healthy brain parenchyma, making complete surgical resection challenging and contributing to high rates of recurrence. Major histomolecular subtypes include astrocytoma (IDH-mutant or IDH-wildtype), oligodendroglioma (IDH-mutant and 1p/19q-codeleted), and glioblastoma (IDH-wildtype, grade 4, the most common and aggressive form). Diagnosis is typically confirmed via stereotactic biopsy or surgical resection, followed by comprehensive neuropathological and molecular testing. While terms such as “diagnosing a glioma”, “having a glioma”, or “glioma recurrence” reflect clinical occurrences or milestones in patient care, the term *glioma* itself denotes the underlying disease—not a discrete temporal event (e.g., surgery, clinical trial, or policy action). As such, it falls outside event-based entity categories and is correctly classified as a pathological condition. Treatment strategies are multimodal and tailored to subtype and grade, often involving maximal safe surgical resection, radiation therapy, and chemotherapy (e.g., temozolomide) or targeted agents, with emerging roles for immunotherapy and tumor-treating fields. Prognosis varies widely: low-grade gliomas (grades 1–2) may have prolonged survival with monitoring or adjuvant therapy, whereas glioblastoma carries a median overall survival of approximately 12–18 months despite aggressive management. Ongoing research focuses on refining molecular stratification, developing novel therapeutics, and improving early detection and monitoring tools—including liquid biopsies and advanced neuroimaging—to address the persistent challenges of treatment resistance and tumor recurrence.  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: ASTROCYTOMA  
+  - Description: Astrocytoma is a specific histologic subtype of glioma  
+
+  - Source: GLIOMA  
+  - Target: CENTRAL NERVOUS SYSTEM  
+  - Description: Glioma is a type of primary central nervous system tumor that originates within the brain or spinal cord—both integral components of the central nervous system. As a primary tumor, glioma arises de novo from glial cells (such as astrocytes, oligodendrocytes, or ependymal cells) rather than metastasizing from cancers elsewhere in the body. These tumors are intrinsically confined to the central nervous system and do not typically originate outside this anatomical domain. While gliomas can vary widely in histological subtype, grade (ranging from low-grade, slow-growing lesions to high-grade, aggressive malignancies such as glioblastoma), and clinical behavior, they uniformly share a common site of origin: the central nervous system. Their confinement to this system reflects both their cellular origin—glial cells being intrinsic to neural tissue—and the biological barriers (e.g., the blood–brain barrier and lack of conventional lymphatic drainage in the brain) that limit early systemic dissemination. Although rare instances of extraneural spread have been reported in advanced or recurrent disease—particularly following surgical intervention or in immunocompromised patients—such occurrences are exceptional and do not alter the fundamental definition of glioma as a primary, central nervous system–restricted neoplasm. Diagnostic evaluation of glioma relies heavily on neuroimaging (e.g., MRI) to localize and characterize the lesion within the brain or spinal cord, followed by histopathological and molecular analysis of tissue obtained via biopsy or resection. Key molecular markers—including IDH1/2 mutations, 1p/19q codeletion, MGMT promoter methylation, and EGFR amplification—now play a critical role in classification, prognosis, and treatment planning, as codified in the World Health Organization (WHO) classification of central nervous system tumors. Therapeutic strategies are multimodal and tailored to tumor grade, location, molecular profile, and patient factors, typically involving maximal safe surgical resection, followed by radiation therapy and/or chemotherapy. Despite advances in molecular diagnostics and targeted therapies, gliomas—especially high-grade forms—remain associated with significant morbidity and mortality due to their infiltrative growth pattern, anatomical constraints limiting complete resection, and intrinsic resistance to conventional treatments. Ongoing research focuses on immunotherapy, tumor-treating fields, and novel agents targeting specific genetic alterations to improve outcomes for patients with glioma, a disease intrinsically and exclusively rooted in the central nervous system.  
+
+  - Source: GLIOMA  
+  - Target: NEUROPATHOLOGIST  
+  - Description: The neuropathologist provides the definitive diagnosis and molecular classification of glioma based on biopsy analysis  
+
+  - Source: GLIOMA  
+  - Target: OLIGODENDROGLIOMA  
+  - Description: Oligodendroglioma is a specific histologic and molecular subtype of glioma  
+
+  - Source: GLIOMA  
+  - Target: BRAIN  
+  - Description: Glioma is a type of primary central nervous system tumor that originates from glial cells—supportive, non-neuronal cells within the brain and spinal cord. Among all gliomas, the brain is the most common and principal site of origin, with the vast majority arising specifically within the brain parenchyma, the functional tissue of the brain composed of neurons and glial cells. While gliomas can, in rare instances, occur in the spinal cord or other parts of the central nervous system, the overwhelming preponderance of clinical and pathological evidence confirms the brain as the primary anatomical location for glioma development and disease manifestation. This is consistent across histological subtypes—including astrocytomas, oligodendrogliomas, and glioblastomas—all of which predominantly arise in cerebral structures such as the frontal, temporal, parietal, and occipital lobes. The brain’s unique microenvironment, including its resident glial cell populations (e.g., astrocytes, oligodendrocytes, and neural progenitor cells), provides the cellular substrate from which these tumors evolve. Importantly, gliomas are classified as primary brain tumors because they originate *de novo* within the brain rather than metastasizing from extracranial sites; thus, the brain is not only the most frequent location of disease but also the definitive site of tumorigenesis. No credible evidence supports the brain as a secondary or incidental site for glioma—rather, it is intrinsically and fundamentally the organ of origin. Consequently, diagnostic evaluation, neuroimaging protocols (e.g., MRI with contrast), surgical planning, and therapeutic strategies for glioma are all centered on the brain as the anatomical and biological epicenter of the disease. In summary, glioma is a primary brain tumor, and the brain—specifically its parenchymal tissue—is the principal, most common, and defining site of origin and disease localization for this class of neoplasms.  
+
+  - Source: GLIOMA  
+  - Target: STEREOTACTIC BIOPSY  
+  - Description: Stereotactic biopsy is the diagnostic procedure used to obtain tissue for confirming and characterizing a glioma  
+
+  - Source: GLIOMA  
+  - Target: SPINAL CORD  
+  - Description: Glioma is a broad category of primary central nervous system (CNS) tumors that arise from glial cells—supportive neural cells including astrocytes, oligodendrocytes, and ependymal cells. While the majority of gliomas originate in the brain, a small but clinically significant subset arises in the spinal cord, which is also an integral component of the CNS. Specifically, spinal cord–originating gliomas include spinal astrocytomas and spinal ependymomas—tumor types histologically and biologically consistent with their intracranial counterparts but distinguished by their anatomical location. These spinal gliomas are rare, representing only a small fraction of all gliomas, and are therefore considered less common sites of origin compared to the brain. Nevertheless, the spinal cord is a valid and well-documented anatomical site for glioma development, supported by clinical, radiological, and histopathological evidence. The rarity of spinal gliomas does not diminish their clinical relevance; they can cause progressive neurological deficits—including pain, motor weakness, sensory disturbances, and bowel or bladder dysfunction—depending on the level and extent of spinal cord involvement. Diagnosis typically relies on magnetic resonance imaging (MRI), which reveals intramedullary, often well-circumscribed or infiltrative, T2-hyperintense lesions, followed by histopathological confirmation via biopsy or surgical resection. Treatment strategies are individualized and may include surgical resection (when feasible and safe), radiation therapy, and, in select cases, chemotherapy—though evidence for systemic therapies in spinal gliomas is more limited than for high-grade brain gliomas. Prognosis varies widely based on tumor grade, histologic subtype, extent of resection, and molecular profile; for example, spinal ependymomas—particularly the WHO grade 2 classic subtype—often have a more indolent course and favorable long-term outcomes compared to high-grade spinal astrocytomas. Importantly, the classification and grading of spinal gliomas follow the same World Health Organization (WHO) criteria used for brain gliomas, emphasizing shared biological underpinnings despite anatomical differences. In summary, while gliomas most frequently arise in the brain, the spinal cord is a recognized, albeit uncommon, site of origin for specific glioma subtypes—including spinal astrocytomas and spinal ependymomas—underscoring the need for clinical awareness, accurate diagnosis, and tailored management approaches for patients presenting with spinal cord–based gliomas.  
+
+  - Source: GLIOMA  
+  - Target: GLIAL CELLS  
+  - Description: Gliomas are defined by their origin in glial cells; all subtypes (astrocytoma, oligodendroglioma, glioblastoma) arise from transformed glial cells  
+
+  - Source: GLIOMA  
+  - Target: GLIOBLASTOMA  
+  - Description: Glioblastoma is the most common and highest-grade (grade 4) subtype of glioma  
+
+  - Source: GLIOMA  
+  - Target: NAUSEA AND VOMITING  
+  - Description: Nausea and vomiting result from elevated intracranial pressure due to glioma mass effect, especially with obstructive hydrocephalus or posterior fossa involvement; listed as a common symptom  
+
+  - Source: GLIOMA  
+  - Target: HEADACHES  
+  - Description: Headaches are a frequent initial symptomatic event caused by glioma-induced mass effect or increased intracranial pressure; the text lists “Unusual or frequent headaches” as a common symptom of gliomas  
+
+  - Source: GLIOMA  
+  - Target: SEIZURES  
+  - Description: Seizures are a hallmark neurological event triggered by cortical irritation from glioma; the text explicitly lists “Seizures” as a common symptom and notes gliomas cause symptoms by “putting pressure on the brain or invading brain tissue”  
+
+  - Source: GLIOMA  
+  - Target: CHANGES IN PERSONALITY OR MOOD  
+  - Description: Personality or mood changes reflect frontal or limbic lobe dysfunction caused by glioma infiltration; the text includes this as a common symptom and links CNS tumors to “changes in behavior”  
+
+  - Source: GLIOMA  
+  - Target: DIFFICULTY SPEAKING OR SWALLOWING  
+  - Description: These functional impairments arise from glioma involvement of language (Broca’s/Wernicke’s) or brainstem/cortical swallowing centers; explicitly listed as symptoms  
+
+  - Source: GLIOMA  
+  - Target: MUSCLE WEAKNESS  
+  - Description: Muscle weakness occurs when glioma compresses or infiltrates motor cortex, internal capsule, or corticospinal tracts; listed as a common symptom  
+
+  - Source: GLIOMA  
+  - Target: DIFFICULTY WITH WALKING BALANCE OR COORDINATION  
+  - Description: Gait and coordination deficits indicate cerebellar, brainstem, or frontal lobe involvement by glioma; explicitly named as symptoms  
+
+  - Source: GLIOMA  
+  - Target: MEMORY LOSS  
+  - Description: Memory loss is a cognitive event directly attributed to CNS tumor impact; the text states people with CNS tumors “commonly develop… memory loss”  
+
+  - Source: GLIOMA  
+  - Target: SLOWER THINKING  
+  - Description: Slower thinking is a documented functional consequence of glioma-related brain dysfunction; the text lists it as a way brain function impairment “can show itself”  
+
+ENTITY: ASTROCYTES  
+Description: Star-shaped glial cells responsible for maintaining the extracellular chemical environment essential for neuronal signaling; the cellular origin of astrocytomas  
+Relationships:  
+  - Source: ASTROCYTOMA  
+  - Target: ASTROCYTES  
+  - Description: Astrocytomas are neoplasms specifically derived from astrocytes, a subtype of glial cell  
+
+  - Source: CENTRAL NERVOUS SYSTEM  
+  - Target: ASTROCYTES  
+  - Description: Astrocytes are resident supportive cells throughout the brain and spinal cord, integral to central nervous system homeostasis  
+
+  - Source: NERVE CELLS  
+  - Target: ASTROCYTES  
+  - Description: Astrocytes maintain the chemical environment required for communication between nerve cells; the text directly states “The main job of astrocytes is to maintain the chemical environment that allows communication between nerve cells”  
+
+  - Source: ASTROCYTOMAS  
+  - Target: ASTROCYTES  
+  - Description: Astrocytomas are neoplastic tumors derived from astrocytes; the text states “Astrocytomas look like star-shaped glial cells called astrocytes” and “gliomas develop from brain cells called glial cells”, establishing direct cellular origin  
+
+ENTITY: CHROMOSOME  
+Description: Chromosomes are structures composed of DNA and protein that package genetic material; the text specifies human cells contain 23 pairs (46 total), each carrying thousands of genes — treated as ORGANIZATION due to lack of 'cellular structure' type and its role as a defined, countable, functional unit in genomic analysis  
+Relationships:  
+  - Source: CHROMOSOME  
+  - Target: GENE  
+  - Description: Chromosomes contain thousands of genes; the text explicitly states “Each chromosome contains thousands of genes”, establishing a direct part-whole relationship  
+
+  - Source: CHROMOSOME  
+  - Target: DNA  
+  - Description: Chromosomes contain DNA — the text says “DNA molecules are tightly packaged into what is called a chromosome”, indicating structural containment  
+
+ENTITY: BIOMARKER  
+Description: A molecular characteristic—such as a genetic mutation (e.g., IDH), chromosomal alteration (e.g., 1p/19q co-deletion), or protein expression—that defines glioma subtypes and guides targeted therapy  
+A measurable molecular feature (e.g., IDH1/2 mutation, 1p/19q co-deletion, MGMT promoter methylation, TERT promoter mutation, EGFR amplification) used to define glioma subtypes, predict behavior, and guide therapy  
+Relationships:  
+  - Source: ASTROCYTOMA  
+  - Target: BIOMARKER  
+  - Description: IDH mutation status is a defining biomarker for astrocytoma classification (e.g., astrocytoma IDH-mutant)  
+
+  - Source: BIOMARKER  
+  - Target: NEUROPATHOLOGIST  
+  - Description: A neuropathologist conducts biomarker testing (e.g., IDH mutation analysis) on glioma tissue samples  
+
+  - Source: OLIGODENDROGLIOMA  
+  - Target: BIOMARKER  
+  - Description: 1p/19q co-deletion is a defining biomarker for oligodendroglioma, distinguishing it from astrocytoma  
+
+  - Source: GRADE  
+  - Target: BIOMARKER  
+  - Description: Biomarker status (e.g., IDH-mutant vs. IDH-wildtype) refines grade interpretation and prognosis — e.g., IDH-wildtype grade 2 glioma behaves more aggressively  
+
+  - Source: BIOMARKER  
+  - Target: IDH-MUTANT  
+  - Description: IDH-mutant is a specific, clinically critical biomarker category used to define glioma subtypes and prognosis  
+
+  - Source: BIOMARKER  
+  - Target: IDH-WILDTYPE  
+  - Description: IDH-wildtype is a defining biomarker status that distinguishes aggressive gliomas, especially in lower-grade histologies  
+
+ENTITY: GLIOBLASTOMAS  
+Description: Glioblastomas (GBM) are the most aggressive and destructive type of glioma, classified as WHO Grade 4; they arise from glial precursor cells, exhibit rapid growth, invasive behavior, and poor prognosis despite multimodal treatment  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: GLIOBLASTOMA  
+  - Description: Glioblastoma is the most common and highest-grade (grade 4) subtype of glioma  
+
+ENTITY: GENES  
+Description: Biological units of heredity that encode instructions for cell development and function; inherited gene variants can influence lung cancer susceptibility  
+Relationships:  
+  - Source: RISK FACTOR  
+  - Target: GENES  
+  - Description: Inherited genetic variants are a category of non-modifiable risk factors that can increase susceptibility to lung cancer  
+
+  - Source: CELL  
+  - Target: GENES  
+  - Description: Genes are located within the nucleus of every human cell; germline mutations are present in all cells, while somatic mutations occur in some  
+
+  - Source: PROTEINS  
+  - Target: GENES  
+  - Description: Genes provide instructions for making proteins; mutations can cause dysfunctional or absent proteins, contributing to cancer  
+
+ENTITY: CENTRAL NERVOUS SYSTEM  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: CENTRAL NERVOUS SYSTEM  
+  - Description: Glioma is a type of primary central nervous system tumor that originates within the brain or spinal cord—both integral components of the central nervous system. As a primary tumor, glioma arises de novo from glial cells (such as astrocytes, oligodendrocytes, or ependymal cells) rather than metastasizing from cancers elsewhere in the body. These tumors are intrinsically confined to the central nervous system and do not typically originate outside this anatomical domain. While gliomas can vary widely in histological subtype, grade (ranging from low-grade, slow-growing lesions to high-grade, aggressive malignancies such as glioblastoma), and clinical behavior, they uniformly share a common site of origin: the central nervous system. Their confinement to this system reflects both their cellular origin—glial cells being intrinsic to neural tissue—and the biological barriers (e.g., the blood–brain barrier and lack of conventional lymphatic drainage in the brain) that limit early systemic dissemination. Although rare instances of extraneural spread have been reported in advanced or recurrent disease—particularly following surgical intervention or in immunocompromised patients—such occurrences are exceptional and do not alter the fundamental definition of glioma as a primary, central nervous system–restricted neoplasm. Diagnostic evaluation of glioma relies heavily on neuroimaging (e.g., MRI) to localize and characterize the lesion within the brain or spinal cord, followed by histopathological and molecular analysis of tissue obtained via biopsy or resection. Key molecular markers—including IDH1/2 mutations, 1p/19q codeletion, MGMT promoter methylation, and EGFR amplification—now play a critical role in classification, prognosis, and treatment planning, as codified in the World Health Organization (WHO) classification of central nervous system tumors. Therapeutic strategies are multimodal and tailored to tumor grade, location, molecular profile, and patient factors, typically involving maximal safe surgical resection, followed by radiation therapy and/or chemotherapy. Despite advances in molecular diagnostics and targeted therapies, gliomas—especially high-grade forms—remain associated with significant morbidity and mortality due to their infiltrative growth pattern, anatomical constraints limiting complete resection, and intrinsic resistance to conventional treatments. Ongoing research focuses on immunotherapy, tumor-treating fields, and novel agents targeting specific genetic alterations to improve outcomes for patients with glioma, a disease intrinsically and exclusively rooted in the central nervous system.  
+
+  - Source: CENTRAL NERVOUS SYSTEM  
+  - Target: GLIOMA  
+  - Description: Gliomas develop from glial cells in the central nervous system (CNS), which includes both brain and spinal cord; the text states “Gliomas develop from brain cells called glial cells” and “central nervous system (the brain and spinal cord)” as the disease site  
+
+  - Source: CENTRAL NERVOUS SYSTEM  
+  - Target: ASTROCYTES  
+  - Description: Astrocytes are resident supportive cells throughout the brain and spinal cord, integral to central nervous system homeostasis  
+
+ENTITY: ASTROCYTOMA  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: ASTROCYTOMA  
+  - Description: Astrocytoma is a specific histologic subtype of glioma  
+
+  - Source: ASTROCYTOMA  
+  - Target: BIOMARKER  
+  - Description: IDH mutation status is a defining biomarker for astrocytoma classification (e.g., astrocytoma IDH-mutant)  
+
+  - Source: ASTROCYTOMA  
+  - Target: ASTROCYTES  
+  - Description: Astrocytomas are neoplasms specifically derived from astrocytes, a subtype of glial cell  
+
+ENTITY: OLIGODENDROGLIOMA  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: OLIGODENDROGLIOMA  
+  - Description: Oligodendroglioma is a specific histologic and molecular subtype of glioma  
+
+  - Source: OLIGODENDROGLIOMA  
+  - Target: BIOMARKER  
+  - Description: 1p/19q co-deletion is a defining biomarker for oligodendroglioma, distinguishing it from astrocytoma  
+
+ENTITY: GRADE  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: GRADE  
+  - Target: BIOMARKER  
+  - Description: Biomarker status (e.g., IDH-mutant vs. IDH-wildtype) refines grade interpretation and prognosis — e.g., IDH-wildtype grade 2 glioma behaves more aggressively  
+
+ENTITY: NERVE CELLS  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: NERVE CELLS  
+  - Target: ASTROCYTES  
+  - Description: Astrocytes maintain the chemical environment required for communication between nerve cells; the text directly states “The main job of astrocytes is to maintain the chemical environment that allows communication between nerve cells”  
+
+ENTITY: RISK FACTOR  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: RISK FACTOR  
+  - Target: GENES  
+  - Description: Inherited genetic variants are a category of non-modifiable risk factors that can increase susceptibility to lung cancer  
+
+ENTITY: CELL  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: CELL  
+  - Target: GENES  
+  - Description: Genes are located within the nucleus of every human cell; germline mutations are present in all cells, while somatic mutations occur in some  
+
+ENTITY: PROTEINS  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: PROTEINS  
+  - Target: GENES  
+  - Description: Genes provide instructions for making proteins; mutations can cause dysfunctional or absent proteins, contributing to cancer  
+
+ENTITY: IDH-MUTANT  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: BIOMARKER  
+  - Target: IDH-MUTANT  
+  - Description: IDH-mutant is a specific, clinically critical biomarker category used to define glioma subtypes and prognosis  
+
+ENTITY: IDH-WILDTYPE  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: BIOMARKER  
+  - Target: IDH-WILDTYPE  
+  - Description: IDH-wildtype is a defining biomarker status that distinguishes aggressive gliomas, especially in lower-grade histologies  
+
+ENTITY: ASTROCYTOMAS  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: ASTROCYTOMAS  
+  - Target: ASTROCYTES  
+  - Description: Astrocytomas are neoplastic tumors derived from astrocytes; the text states “Astrocytomas look like star-shaped glial cells called astrocytes” and “gliomas develop from brain cells called glial cells”, establishing direct cellular origin  
+
+ENTITY: NEUROPATHOLOGIST  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: NEUROPATHOLOGIST  
+  - Description: The neuropathologist provides the definitive diagnosis and molecular classification of glioma based on biopsy analysis  
+
+  - Source: BIOMARKER  
+  - Target: NEUROPATHOLOGIST  
+  - Description: A neuropathologist conducts biomarker testing (e.g., IDH mutation analysis) on glioma tissue samples  
+
+ENTITY: STEREOTACTIC BIOPSY  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: STEREOTACTIC BIOPSY  
+  - Description: Stereotactic biopsy is the diagnostic procedure used to obtain tissue for confirming and characterizing a glioma  
+
+ENTITY: NAUSEA AND VOMITING  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: NAUSEA AND VOMITING  
+  - Description: Nausea and vomiting result from elevated intracranial pressure due to glioma mass effect, especially with obstructive hydrocephalus or posterior fossa involvement; listed as a common symptom  
+
+ENTITY: HEADACHES  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: HEADACHES  
+  - Description: Headaches are a frequent initial symptomatic event caused by glioma-induced mass effect or increased intracranial pressure; the text lists “Unusual or frequent headaches” as a common symptom of gliomas  
+
+ENTITY: SEIZURES  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: SEIZURES  
+  - Description: Seizures are a hallmark neurological event triggered by cortical irritation from glioma; the text explicitly lists “Seizures” as a common symptom and notes gliomas cause symptoms by “putting pressure on the brain or invading brain tissue”  
+
+ENTITY: CHANGES IN PERSONALITY OR MOOD  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: CHANGES IN PERSONALITY OR MOOD  
+  - Description: Personality or mood changes reflect frontal or limbic lobe dysfunction caused by glioma infiltration; the text includes this as a common symptom and links CNS tumors to “changes in behavior”  
+
+ENTITY: DIFFICULTY SPEAKING OR SWALLOWING  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: DIFFICULTY SPEAKING OR SWALLOWING  
+  - Description: These functional impairments arise from glioma involvement of language (Broca’s/Wernicke’s) or brainstem/cortical swallowing centers; explicitly listed as symptoms  
+
+ENTITY: MUSCLE WEAKNESS  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: MUSCLE WEAKNESS  
+  - Description: Muscle weakness occurs when glioma compresses or infiltrates motor cortex, internal capsule, or corticospinal tracts; listed as a common symptom  
+
+ENTITY: DIFFICULTY WITH WALKING BALANCE OR COORDINATION  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: DIFFICULTY WITH WALKING BALANCE OR COORDINATION  
+  - Description: Gait and coordination deficits indicate cerebellar, brainstem, or frontal lobe involvement by glioma; explicitly named as symptoms  
+
+ENTITY: MEMORY LOSS  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: MEMORY LOSS  
+  - Description: Memory loss is a cognitive event directly attributed to CNS tumor impact; the text states people with CNS tumors “commonly develop… memory loss”  
+
+ENTITY: SLOWER THINKING  
+Description: Not provided in the Entities table (no description field populated for this entity in the input)  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: SLOWER THINKING  
+  - Description: Slower thinking is a documented functional consequence of glioma-related brain dysfunction; the text lists it as a way brain function impairment “can show itself”
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x0000025732FC3880>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

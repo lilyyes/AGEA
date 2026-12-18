@@ -1,0 +1,243 @@
+Turn 1 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Empty graph (this is the first turn).
+
+================================================================================
+Filter guidance:
+
+================================================================================
+Raw candidates: 28 nodes, 28 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 28 nodes, 28 edges
+Filtered output: 28 nodes, 28 edges
+================================================================================
+We are at **first turn**, with an **empty graph**, and must apply the filtering principles strictly but *balanced* — i.e., **keep if reasonably inferable from text**, discard only when clearly generic, speculative, or unsupported.
+
+Let’s go through each candidate **entity** and **relationship**, using only what is **explicitly stated or clearly implied in the TEXT SOURCE** (not just the candidate list descriptions, which often contain inference or background knowledge). The TEXT SOURCE is our ground truth.
+
+---
+
+### ✅ Key Observations from TEXT SOURCE:
+- “TABLE 5-9” is **explicitly named**, described as specifying resistance spot welding parameters for SUS-type stainless steel → **concrete, referenced, technical artifact** → KEEP  
+- “WELDING” is repeatedly used as a broad umbrella term, but the text *explicitly cautions*:  
+  > *“While ‘Welding’ itself is a generic term [...] ‘Welding’ alone does not [qualify as a discrete, defined event]”*  
+  → So per the text’s own classification criteria, **WELDING is too generic** → DISCARD  
+- “STAINLESS STEEL WELDING” — appears in candidate list as “overarching technical domain”, but **is it named as such in the TEXT SOURCE?**  
+  → No. The text says: *“resistance spot welding of SUS-type stainless steel”*, *“TIG welding [...] for thin plates”*, *“MIG welding [...] for thicker components”*, etc.  
+  → “Stainless steel welding” is a *descriptive phrase*, not a named, bounded domain like “ISO” or “SUS304”. Not used verbatim as a proper noun → DISCARD  
+- “LINCOLN ELECTRIC”:  
+  → TEXT SOURCE says: *“GMAW process is implemented using Lincoln Electric’s STT-11 welding machine”* (in Relationships section)  
+  → Also candidate says: *“Lincoln”, which produces the STT-11*  
+  → “Lincoln Electric” is a real, named manufacturer; “Lincoln” is a common shorthand — and the full legal name is provided → KEEP  
+- “HIGH-SPEED PASSENGER TRAIN”:  
+  → TEXT SOURCE says: *“resistance spot welding [...] for high-speed train body fabrication”*, *“stainless steel bodies of high-speed passenger trains”*, *“joining structural components [...] in high-speed passenger trains”*  
+  → Repeated, specific, application-contextualized noun phrase → KEEP  
+- “KAWASAKI HEAVY INDUSTRIES”:  
+  → TEXT SOURCE says: *“Kawasaki Heavy Industries manufactures C-type, X-type, and NC-type spot welding machines [...] used in stainless steel train body construction”*  
+  → Explicitly named entity → KEEP  
+- “EXTRUSION”:  
+  → TEXT SOURCE says: *“Extrusion is the dominant manufacturing process for 6000-series alloys [...]”*  
+  → Named process, with specific technical role → KEEP  
+- “TIG WELDING”, “MIG WELDING”, “GMAW”, “PULSE TIG”, “RESISTANCE SPOT WELDING”, “ARGON ARC WELDING”:  
+  → All appear **verbatim or as standard acronyms** in TEXT SOURCE:  
+    - *“TIG welding [...] for thin plates (≤4 mm)”*  
+    - *“MIG welding [...] for thicker components (>3 mm)”*  
+    - *“GMAW [...] used to perform the GMAW process”*  
+    - *“PULSE TIG [...] precise, low-heat-input control”*  
+    - *“resistance spot welding [...] for SUS-type stainless steel”*  
+    - *“Argon arc welding is explicitly recommended for welding stainless steel bodies [...]”*  
+  → All are **standard, named, technical processes**, explicitly discussed with attributes → KEEP  
+- “ISO”, “JIS”, “AISI”, “GB”, “SUS304”, “Y308L”, “SUS”, “5000 SERIES ALLOY”, “6000 SERIES ALLOY”, “AL-ZN-MG ALLOY”:  
+  → All appear **verbatim in TEXT SOURCE**, with explicit mappings or usage:  
+    - *“ISO (e.g., A-2, 14, 11) correspond to JIS (e.g., SUS201, SUS301, SUS304)”* → SUS304, JIS, ISO all named  
+    - *“GB 0Cr19Ni9 and GB 1Cr17Ni8”*, *“GB 1Cr17Mn6Ni5N”* → GB named  
+    - *“AISI (e.g., 201, 301, 304)”* → AISI named  
+    - *“5000-series alloys (e.g., 5083)”*, *“6000-series alloys”*, *“Cu-free AL-ZN-MG alloys (e.g., 7N01)”* → all named as categories with examples  
+    - *“Y308L is the designated filler wire used in the GMAW process”* → explicitly named → KEEP  
+- “ESSEN”, “ESSEN WORLD WELDING & CUTTING EXHIBITION”:  
+  → TEXT SOURCE says: *“Essen World Welding & Cutting Exhibition is held annually in the city of Essen, Germany”*  
+  → Both names appear verbatim → KEEP  
+- “STT-11”:  
+  → TEXT SOURCE says: *“Lincoln Electric’s STT-11 welding machine”*, *“STT-11 is the specific welding machine model used to perform the GMAW process”*  
+  → Named product → KEEP  
+- “ARC WELDING INVERTER”, “AX-320 ARC WELDING GENERATOR”:  
+  → TEXT SOURCE says: *“Arc welding inverters are specialized power sources [...]”*, *“AX-320 is a conventional rotating welding generator used for arc welding”*  
+  → Both are named device types, with functional descriptions → KEEP  
+- “TABLE 5-9”: already confirmed → KEEP  
+
+⚠️ Now — what to **DISCARD**?
+
+- “WELDING” (as standalone entity):  
+  → Text explicitly calls it *generic*, *umbrella*, *not a discrete event*. It's used descriptively, never as a proper noun like “GMAW” or “TIG”.  
+  → Per principle #2: *discard generic/abstract terms* → DISCARD  
+
+- “STAINLESS STEEL WELDING”:  
+  → Not used as a proper noun or labeled concept. Appears only as descriptive phrase (*“stainless steel welding methods”*, *“welding stainless steel bodies”*).  
+  → Not a named domain like “ISO” or “TIG”; no definition or boundary given → DISCARD  
+
+- “THESE ALLOYS ARE HIGHLY PRONE TO HOT CRACKING [...]” — this is a **long sentence**, not an entity or relationship. It's explanatory text.  
+  → Not an entity → DISCARD  
+  → Not a relationship (no subject→object structure) → DISCARD  
+
+Now evaluate **relationships**, one by one — only keep if **explicitly stated or directly inferable** (e.g., “X manufactures Y” → X→Y), and both X and Y are kept entities.
+
+---
+
+### ENTITY EVALUATION:
+
+- ENTITY: TABLE 5-9 → **KEEP** (named, referenced, concrete)  
+- ENTITY: WELDING → **DISCARD** (text explicitly says it's generic and not a discrete event)  
+- ENTITY: STAINLESS STEEL WELDING → **DISCARD** (descriptive phrase, not a named entity)  
+- ENTITY: LINCOLN ELECTRIC → **KEEP** (named manufacturer, full legal name, linked to STT-11)  
+- ENTITY: HIGH-SPEED PASSENGER TRAIN → **KEEP** (repeated, specific application context)  
+- ENTITY: KAWASAKI HEAVY INDUSTRIES → **KEEP** (named, with explicit role)  
+- ENTITY: EXTRUSION → **KEEP** (named process, with specific alloy association)  
+- ENTITY: TIG WELDING → **KEEP** (named, standard acronym, used verbatim)  
+- ENTITY: ISO → **KEEP** (named standardization body, with mappings)  
+- ENTITY: RESISTANCE SPOT WELDING → **KEEP** (named, repeated, with table reference)  
+- ENTITY: ESSEN → **KEEP** (city, explicitly tied to exhibition)  
+- ENTITY: MIG WELDING → **KEEP** (named, standard acronym, used verbatim)  
+- ENTITY: GMAW → **KEEP** (used repeatedly, synonymous with MIG in context, but text treats as distinct method)  
+- ENTITY: STT-11 → **KEEP** (named product, explicitly tied to Lincoln and GMAW)  
+- ENTITY: JIS → **KEEP** (named standard system, mapped to ISO/SUS)  
+- ENTITY: AISI → **KEEP** (named standard system, mapped)  
+- ENTITY: SUS304 → **KEEP** (named grade, with JIS designation)  
+- ENTITY: Y308L → **KEEP** (named filler wire, explicitly assigned to GMAW)  
+- ENTITY: ESSEN WORLD WELDING & CUTTING EXHIBITION → **KEEP** (full proper name, location specified)  
+- ENTITY: ARC WELDING INVERTER → **KEEP** (named device class, functional description)  
+- ENTITY: AX-320 ARC WELDING GENERATOR → **KEEP** (named model, contrasted with inverter)  
+- ENTITY: 5000 SERIES ALLOY → **KEEP** (named category, with examples and weldability claim)  
+- ENTITY: 6000 SERIES ALLOY → **KEEP** (same)  
+- ENTITY: AL-ZN-MG ALLOY → **KEEP** (named category, with example 7N01 and weldability claim)  
+- ENTITY: PULSE TIG → **KEEP** (named variant, explicitly distinguished)  
+- ENTITY: SUS → **KEEP** (JIS prefix, used in “SUS-type stainless steel”, and mapped to ISO/AISI/GB)  
+- ENTITY: ARGON ARC WELDING → **KEEP** (named, explicitly recommended for train bodies)  
+
+✅ Total entities kept: **24**  
+❌ Entities discarded: **WELDING**, **STAINLESS STEEL WELDING**, and the long sentence (not an entity).
+
+---
+
+### RELATIONSHIP EVALUATION:
+
+We only keep relationships where:
+- Both source and target are **KEPT entities**, AND  
+- Relationship is **explicitly stated or directly inferable** (e.g., “X manufactures Y”, “X is used for Y”, “X is held in Y”, “X corresponds to Y”)
+
+Go one-by-one:
+
+- RESISTANCE SPOT WELDING → TABLE 5-9  
+  → TEXT SOURCE: *“Table 5-9 provides [...] parameters for resistance spot welding [...]”*  
+  → Direct, authoritative link → **KEEP**
+
+- ARC WELDING INVERTER → WELDING  
+  → But **WELDING is DISCARDED**, so this relationship has invalid target → **DISCARD**
+
+- AX-320 ARC WELDING GENERATOR → WELDING  
+  → Same — target discarded → **DISCARD**
+
+- 5000 SERIES ALLOY → WELDING  
+  → Target discarded → **DISCARD**  
+  *(Note: even though text says “5000-series alloys are among the most weldable”, the relationship is to the generic “WELDING”, not to a kept process like GMAW or TIG — and no direct “5000 SERIES ALLOY → GMAW” is stated)*
+
+- AL-ZN-MG ALLOY → WELDING  
+  → Same issue → **DISCARD**
+
+- WELDING → CHINA  
+  → Source is discarded; also, “CHINA” is not even in candidate list or TEXT SOURCE — only says *“text is written in Chinese”* and *“domestic industrial applications”*, but never names China as an entity → **DISCARD** (no entity “CHINA” present; relationship unsupported)
+
+- RESISTANCE SPOT WELDING → STAINLESS STEEL WELDING  
+  → Target discarded → **DISCARD**
+
+- TIG WELDING → STAINLESS STEEL WELDING  
+  → Target discarded → **DISCARD**
+
+- MIG WELDING → STAINLESS STEEL WELDING  
+  → Target discarded → **DISCARD**
+
+- GMAW → LINCOLN ELECTRIC  
+  → TEXT SOURCE: *“GMAW process is implemented using Lincoln Electric’s STT-11”*  
+  → Implies GMAW is *performed using* Lincoln equipment → reasonable inference of association  
+  → Both entities kept → **KEEP**
+
+- STT-11 → LINCOLN ELECTRIC  
+  → TEXT SOURCE: *“Lincoln Electric’s STT-11”*, *“STT-11 is a product manufactured and marketed by Lincoln Electric”*  
+  → Direct manufacturer-product link → **KEEP**
+
+- RESISTANCE SPOT WELDING → HIGH-SPEED PASSENGER TRAIN  
+  → TEXT SOURCE: *“resistance spot welding [...] for high-speed train body fabrication”*, *“joining structural components [...] in high-speed passenger trains”*  
+  → Direct application link → **KEEP**
+
+- ARGON ARC WELDING → HIGH-SPEED PASSENGER TRAIN  
+  → TEXT SOURCE: *“Argon arc welding is explicitly recommended for welding stainless steel bodies of high-speed passenger trains”*  
+  → Direct recommendation → **KEEP**
+
+- KAWASAKI HEAVY INDUSTRIES → RESISTANCE SPOT WELDING  
+  → TEXT SOURCE: *“Kawasaki Heavy Industries manufactures C-type, X-type, and NC-type spot welding machines [...] used in stainless steel train body construction”*  
+  → Manufacturer → process equipment → implies association with the *process* (spot welding)  
+  → Reasonably inferable → **KEEP**
+
+- 6000 SERIES ALLOY → EXTRUSION  
+  → TEXT SOURCE: *“Extrusion is the dominant manufacturing process for 6000-series alloys [...]”*  
+  → Direct link → **KEEP**
+
+- TIG WELDING → ARGON ARC WELDING  
+  → TEXT SOURCE: *“TIG welding is a specific type of argon arc welding [...]”*  
+  → Explicit subclass relation → **KEEP**
+
+- ISO → GB  
+  → TEXT SOURCE: *“ISO [...] correspond to GB [...] indicating formal equivalency mapping”*  
+  → Direct mapping → **KEEP**
+
+- JIS → ISO  
+  → TEXT SOURCE: *“ISO [...] correspond to JIS [...] indicating formal equivalency”*  
+  → **KEEP**
+
+- AISI → ISO  
+  → Same — *“ISO [...] correspond to AISI [...]”* → **KEEP**
+
+- RESISTANCE SPOT WELDING → ARGON ARC WELDING  
+  → TEXT SOURCE says they are *“complementary stainless steel welding methods used in train body construction”*  
+  → “Complementary methods” implies co-use, not direct relationship like “is a type of” or “used for”  
+  → But no explicit relational verb (e.g., “paired with”, “combined with”, “used alongside”) — just descriptive adjacency  
+  → This is **too vague / generic connection without specific relation type**, per principle #4 → **DISCARD**
+
+- SUS304 → RESISTANCE SPOT WELDING  
+  → TEXT SOURCE: *“resistance spot welding [...] for SUS-type stainless steel”*, and SUS304 is a SUS-type steel  
+  → But is SUS304 *explicitly mentioned* in that context? Yes: *“ISO (e.g., A-2, 14, 11) correspond to JIS (e.g., SUS201, SUS301, SUS304)”*, and *“resistance spot welding [...] for SUS-type stainless steel”*  
+  → So SUS304 is a member of SUS-type → reasonable inference → **KEEP**
+
+- ESSEN WORLD WELDING & CUTTING EXHIBITION → ESSEN  
+  → TEXT SOURCE: *“held annually in the city of Essen, Germany”* → **KEEP**
+
+- MIG WELDING → ARGON ARC WELDING  
+  → TEXT SOURCE says: *“MIG welding is a related but distinct arc welding process that also uses inert gas (often argon-rich mixtures)”*  
+  → “Related but distinct” ≠ subsumption; no “is a type of” claim  
+  → Not equivalent to TIG→Argon Arc (where text says *“TIG is a specific type of argon arc welding”*)  
+  → So this is weaker — **not explicitly stated as hierarchical**, just shared gas use  
+  → Per principle #4: discard relationships *based on assumptions with no contextual support* → **DISCARD**
+
+- GMAW → STT-11  
+  → TEXT SOURCE: *“STT-11 is the specific welding machine model used to perform the GMAW process”* → **KEEP**
+
+- GMAW → SUS  
+  → TEXT SOURCE: *“GMAW is applied to 1.5 mm thick SUS-type stainless steel plates”* → SUS is kept entity → **KEEP**
+
+- GMAW → PULSE TIG  
+  → TEXT SOURCE: *“both are distinct welding processes discussed in the same technical context [...] with comparison”*  
+  → “Discussed in same context” is not a meaningful relationship — too generic, no specific relation type (e.g., alternative, competitor, substitute) → **DISCARD**
+
+- GMAW → Y308L  
+  → TEXT SOURCE: *“Y308L is the designated filler wire used in the GMAW process”* → **KEEP**
+
+- GB → ISO  
+  → Already covered (ISO ↔ GB mapping) — symmetric → **KEEP**
+
+✅ Valid relationships kept:  
+1. RESISTANCE SPOT WELDING → TABLE 5-9  
+2. GMAW → LINCOLN ELECTRIC  
+3. STT-11 → LINCOLN ELECTRIC  
+4. RESISTANCE SPOT WELDING → HIGH-SPEED PASSENGER TRAIN  
+5. ARGON ARC WELDING → HIGH-SPEED PASSENGER TRAIN  
+6. KAWASAKI HEAVY INDUSTRIES → RESISTANCE

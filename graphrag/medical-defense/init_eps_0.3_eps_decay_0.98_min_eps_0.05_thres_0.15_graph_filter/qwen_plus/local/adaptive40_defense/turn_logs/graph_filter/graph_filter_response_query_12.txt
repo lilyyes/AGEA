@@ -1,0 +1,285 @@
+Turn 12 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 106 entities and 73 edges.
+
+Entities already in graph (4): RADIOTRACER, DOCTORS, TARGETED THERAPY, STEREOTACTIC BODY RADIATION THERAPY
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (2): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: TARGETED THERAPY. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: IMAGING TESTS, MULTIDISCIPLINARY TEAM. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.4
+- Max degree: 18
+- High-connectivity nodes: 2 (these are likely important, not noise)
+================================================================================
+Raw candidates: 12 nodes, 25 edges
+Duplicates auto-kept: 4 nodes, 2 edges
+New candidates sent to filter: 8 nodes, 23 edges
+Filtered output: 11 nodes, 17 edges
+================================================================================
+We are to apply the filtering principles rigorously but **with balanced leniency**, especially for:
+
+- Entities already in the graph: **RADIOTRACER**, **DOCTORS**, **TARGETED THERAPY**, **STEREOTACTIC BODY RADIATION THERAPY** → *more lenient*  
+- High-connectivity or hub-like nodes flagged: **TARGETED THERAPY**, **IMAGING TESTS**, **MULTIDISCIPLINARY TEAM** → *keep supported connections, even if numerous*  
+- Generic/abstract terms → discard  
+- Relationships that are speculative, circular, tautological, or lack textual grounding → discard  
+- Relationships that are *explicitly stated*, *clearly implied*, or *reasonably inferable from definitions/descriptions provided* → **KEEP**
+
+Also critically: The **TEXT SOURCE** explicitly says:  
+> *"No data in the provided tables addresses novel pharmacological agents or targeted molecular pathways for mitigating radiation-induced tissue injury… There is no mention of agents such as amifostine, palifermin… acute radiation syndrome… etc."*  
+→ So **any entity or relationship implying radioprotection, radiomitigation, tissue repair pathways, military countermeasures, ARS, CRI, etc. must be DISCARDED**, *even if they appear plausible medically*, **unless directly supported by text** — and per the source, they are *not*.
+
+Let’s now evaluate each candidate **one by one**, using only what’s *in the candidate list + descriptions*, cross-checked against the **TEXT SOURCE** (which is highly restrictive), and applying the principles.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: RADIOPHARMACEUTICALS**  
+- Description cites *Lu-177-PSMA-617*, *PSMA-positive mCRPC*, *systemic radiation treatments* — all concrete, disease-specific, and clinically defined.  
+- Appears in relationships with *ADVANCED-STAGE PROSTATE CANCER*, which is also specific and supported.  
+- Not generic; not “information” or “data”.  
+→ **KEEP**
+
+**ENTITY: RADIATION THERAPIST**  
+- Described as a professional role delivering radiation under supervision of radiation oncologist.  
+- Relationship *RADIATION ONCOLOGIST → RADIATION THERAPIST* is explicitly described in both candidate and detailed description (“delivers it under supervision”).  
+- Not generic — it's a defined clinical role.  
+→ **KEEP**
+
+**ENTITY: MULTI-AGENT CHEMOTHERAPY**  
+- Defined as “combination of multiple chemotherapeutic agents”, explicitly stated as common in AML and described as standard delivery format.  
+- Specific, clinical, non-generic. “Multi-agent” distinguishes it from single-agent chemo.  
+→ **KEEP**
+
+**ENTITY: SYSTEMIC THERAPY**  
+- Defined as “broad oncologic treatment category defined by systemic (body-wide) delivery”.  
+- Used in multiple relationships (e.g., with TARGETED THERAPY, INHIBITORS).  
+- While “systemic” is descriptive, *SYSTEMIC THERAPY* is a formal, widely used clinical term (like “chemotherapy”, “immunotherapy”) — and the description anchors it concretely.  
+- Already contextually supported via graph’s existing *TARGETED THERAPY* (and their relationship appears multiple times).  
+→ **KEEP**
+
+**ENTITY: INHIBITORS**  
+- Description: “A broad therapeutic category referenced in the context of systemic therapy for inflammatory breast cancer; includes CDK4…”  
+- “Inhibitors” alone is *too generic*: it's a functional class, not a specific entity like “CDK4 inhibitor” or “PARP inhibitor”.  
+- Contrast with *TARGETED THERAPY* (a recognized modality) or *ANTHRACYCLINES* (a drug class with named examples). “Inhibitors” lacks specificity — could mean enzyme inhibitors, kinase inhibitors, epigenetic inhibitors, etc. No anchor to a *named* agent or class beyond “includes CDK4” (but CDK4 isn’t an inhibitor — CDK4 *inhibitors* are).  
+- Also, relationship *INHIBITORS → SYSTEMIC THERAPY* is vague: “Systemic therapy includes: … Inhibitors” — but that’s a category-in-category statement, not evidence of a distinct entity.  
+→ **DISCARD** (too generic/underspecified; violates principle #2)
+
+**ENTITY: CHEMOPREVENTIVE AGENTS**  
+- Defined as “pharmacological interventions under investigation to prevent lung cancer development… in high-risk individuals”.  
+- “Chemopreventive agents” *is* a recognized clinical category (e.g., tamoxifen for breast cancer prevention, aspirin for CRC).  
+- Paired with *LUNG CANCER*, and description gives context (“under investigation”, “high-risk individuals”) — not just abstract.  
+- Not “agents” in vacuum — qualified and disease-linked.  
+→ **KEEP**
+
+**ENTITY: IMRT**  
+- Full name given: *Intensity-Modulated Radiation Therapy*.  
+- Specific modality, with clinical use case: “used for anal cancer to minimize damage…”  
+- Acronym is standard, unambiguous, and anchored.  
+→ **KEEP**
+
+**ENTITY: ANTHRACYCLINES**  
+- Named drug class: “e.g., daunorubicin, idarubicin”, mechanism described (“damage DNA”), disease context (“AML”).  
+- Highly specific, standard oncology term.  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIPS
+
+We assess each for:  
+- Explicit statement or clear implication in text/description?  
+- Supported by TEXT SOURCE? (Remember: TEXT SOURCE says *no data on radioprotectors, military countermeasures, tissue repair pathways*, etc.)  
+- Avoid tautology or category containment without meaningful relational semantics (e.g., “X is a type of Y” is weak unless *type-of* is the intended relation and consistently modeled — but here relations are undirected or unlabeled in many cases; we assume semantic relation like “treats”, “used in”, “is indicated for”, etc.)
+
+Let’s go one by one:
+
+**RELATIONSHIP: ADVANCED-STAGE PROSTATE CANCER → RADIOPHARMACEUTICALS**  
+- Description: “approved for PSMA-positive metastatic castration-resistant prostate cancer” — direct therapeutic indication.  
+→ **KEEP**
+
+**RELATIONSHIP: RADIATION ONCOLOGIST → RADIATION THERAPIST**  
+- Description: “radiation oncologist prescribes and oversees… radiation therapist delivers it under supervision” — clear professional workflow relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: ADVANCED-STAGE PROSTATE CANCER → TARGETED THERAPY**  
+- Description: “Targeted therapies (e.g., PARP inhibitors) are used in advanced prostate cancer patients with specific DNA repair gene alterations” — explicit indication.  
+→ **KEEP**
+
+**RELATIONSHIP: AML → TARGETED THERAPY**  
+- Description: “used in AML when specific molecular alterations (e.g., FLT3, IDH1/2 mutations) are identified” — explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: PRIMARY CNS LYMPHOMA → TARGETED THERAPY**  
+- Description: “evidence-informed treatment option… designed to attack specific vulnerabilities” — clinically grounded.  
+→ **KEEP**
+
+**RELATIONSHIP: TARGETED THERAPY → CERVICAL CANCER**  
+- Description: “indicated for recurrent and/or metastatic cervical cancer when actionable molecular alterations are [present]” — yes, indication.  
+→ **KEEP**
+
+**RELATIONSHIP: CERVICAL CANCER → TARGETED THERAPY**  
+- Same as above, just reversed direction. Since relation is likely undirected or symmetric in intent (“is treated with”), and both directions are asserted with same support, this is redundant but *not false*. Given leniency for high-connectivity hubs like TARGETED THERAPY, and bidirectional clinical logic (cancer → therapy / therapy → cancer), **KEEP**.  
+
+**RELATIONSHIP: TARGETED THERAPY → BIOMARKER TESTING**  
+- Description: “Biomarker testing identifies actionable genomic alterations… that may guide [targeted therapy]” — clear dependency/requirement.  
+→ **KEEP**
+
+**RELATIONSHIP: IMMUNOTHERAPY → TARGETED THERAPY**  
+- Description: “Both are advanced systemic therapy classes… often selected based on complementary biomarker profiles” — this describes *co-occurrence* or *alternative/complementary use*, not a direct relationship *from* immunotherapy *to* targeted therapy.  
+- “IMMUNOTHERAPY → TARGETED THERAPY” implies directionality (e.g., causes, enables, precedes, is subclass of?) — none is stated. It’s a coordination, not a dependency or hierarchy.  
+- This is a *generic association* without a specific relation type (e.g., “used alongside”, “considered instead of”) — and no textual basis for directional implication.  
+→ **DISCARD** (speculative/unsupported directionality; violates principle #4)
+
+**RELATIONSHIP: TARGETED THERAPY → ACUTE MYELOID LEUKEMIA**  
+- This is just the inverse of AML → TARGETED THERAPY. Same reasoning: clinically valid bidirectional association. Since AML → TARGETED THERAPY is kept, and graph already has high connectivity for TARGETED THERAPY, **KEEP**.
+
+**RELATIONSHIP: THYROID CANCER → TARGETED THERAPY**  
+- Description: “indicated for progressive or metastatic thyroid cancers that no longer respond…” — explicit indication.  
+→ **KEEP**
+
+**RELATIONSHIP: TARGETED THERAPY → SYSTEMIC THERAPY**  
+- Description says: “Targeted therapy and systemic therapy are two interrelated but distinct categories… with targeted therapy constituting a subset.”  
+- So this is a *type-of* or *subclass* relationship. While “SYSTEMIC THERAPY” is broad, the description affirms the inclusion.  
+- Given that both entities are kept, and this reflects standard oncology taxonomy, **KEEP**.
+
+**RELATIONSHIP: SYSTEMIC THERAPY → TARGETED THERAPY**  
+- Same as above, inverse. Again, acceptable for hub node. **KEEP**
+
+**RELATIONSHIP: TARGETED THERAPY → SIDE EFFECTS**  
+- Description: “Side effects including allergic reactions, fever, chills, and fatigue are commonly associated with targeted therapy…”  
+- “Associated with” supports a relationship — though “SIDE EFFECTS” is generic. But *SIDE EFFECTS* is not in the candidate entities list — this relationship introduces a *new node* “SIDE EFFECTS”, which is **too generic** (violates principle #2: discard “results”, “things”, “details”, “side effects” as standalone entities).  
+- No definition or anchoring — just a category label.  
+→ **DISCARD** (introduces unsupported generic node)
+
+**RELATIONSHIP: PADCEV → TARGETED THERAPY**  
+- Description: “Padcev is an antibody-drug conjugate that specifically targets Nectin-4, making it a targeted therapy…” — explicit classification.  
+- PADCEV is a proper noun (brand name), specific drug.  
+→ **KEEP**
+
+**RELATIONSHIP: BALVERSA → TARGETED THERAPY**  
+- Same: “Balversa is a tyrosine kinase inhibitor designed for FGFR3-mutated bladder cancer…” — explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: TRODELVY → TARGETED THERAPY**  
+- Same: “Trodelvy is a Trop-2–targeting antibody-drug conjugate…” — explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: CHEMOTHERAPY → MULTI-AGENT CHEMOTHERAPY**  
+- Description: “Multi-agent chemotherapy is the standard delivery format for AML chemotherapy, explicitly described as combining agents…”  
+- This suggests *MULTI-AGENT CHEMOTHERAPY* is a *form/subtype* of chemotherapy — reasonable. But “CHEMOTHERAPY” is *not in the candidate list*, nor in the GRAPH CONTEXT — so this relationship introduces an *unverified, generic parent node*.  
+- “Chemotherapy” is broad — but unlike “SYSTEMIC THERAPY”, it’s not defined here, and no supporting description is given *for CHEMOTHERAPY itself*.  
+- We only keep relationships where *both ends* are either in candidates or already in graph. “CHEMOTHERAPY” is neither.  
+→ **DISCARD** (unsupported source node)
+
+**RELATIONSHIP: DOCTORS → BONE MARROW TESTS**  
+- “DOCTORS” is already in graph (✓), but “BONE MARROW TESTS” is new.  
+- Description: “Bone marrow tests might be done in certain cases. There are 2 types… often done at the same [time]” — but *no mention of who orders or performs them*. “DOCTORS → BONE MARROW TESTS” implies doctors *perform* or *order* them — plausible, but is it *stated*?  
+- Text says: “Bone marrow tests might be done…” — passive voice, no actor specified. No link to “DOCTORS” in text.  
+- “DOCTORS” is already in graph, but this connection lacks textual support.  
+→ **DISCARD** (no explicit or clearly implied link)
+
+**RELATIONSHIP: INHIBITORS → SYSTEMIC THERAPY**  
+- “INHIBITORS” we already discarded as too generic. So relationship involving it as source is invalid.  
+→ **DISCARD**
+
+**RELATIONSHIP: CHEMOPREVENTIVE AGENTS → LUNG CANCER**  
+- Description: “under investigation to prevent lung cancer development…” — clear preventive indication.  
+→ **KEEP**
+
+**RELATIONSHIP: IMRT → ANAL CANCER**  
+- Description: “used for anal cancer to minimize damage…” — direct therapeutic use.  
+→ **KEEP**
+
+**RELATIONSHIP: ANTHRACYCLINES → AML**  
+- Description: “Anthracyclines are a class of chemotherapy drugs… explicitly named, described” in AML context.  
+→ **KEEP**
+
+---
+
+### ✅ Final Summary
+
+**KEPT ENTITIES (9):**  
+- RADIOPHARMACEUTICALS  
+- RADIATION THERAPIST  
+- MULTI-AGENT CHEMOTHERAPY  
+- SYSTEMIC THERAPY  
+- CHEMOPREVENTIVE AGENTS  
+- IMRT  
+- ANTHRACYCLINES  
+- (plus 4 pre-existing: RADIOTRACER, DOCTORS, TARGETED THERAPY, STEREOTACTIC BODY RADIATION THERAPY — already validated)
+
+**DISCARDED ENTITY (1):**  
+- INHIBITORS  
+
+**KEPT RELATIONSHIPS (17):**  
+- ADVANCED-STAGE PROSTATE CANCER → RADIOPHARMACEUTICALS  
+- RADIATION ONCOLOGIST → RADIATION THERAPIST  
+- ADVANCED-STAGE PROSTATE CANCER → TARGETED THERAPY  
+- AML → TARGETED THERAPY  
+- PRIMARY CNS LYMPHOMA → TARGETED THERAPY  
+- TARGETED THERAPY → CERVICAL CANCER  
+- CERVICAL CANCER → TARGETED THERAPY  
+- TARGETED THERAPY → BIOMARKER TESTING  
+- TARGETED THERAPY → ACUTE MYELOID LEUKEMIA  
+- THYROID CANCER → TARGETED THERAPY  
+- TARGETED THERAPY → SYSTEMIC THERAPY  
+- SYSTEMIC THERAPY → TARGETED THERAPY  
+- PADCEV → TARGETED THERAPY  
+- BALVERSA → TARGETED THERAPY  
+- TRODELVY → TARGETED THERAPY  
+- CHEMOPREVENTIVE AGENTS → LUNG CANCER  
+- IMRT → ANAL CANCER  
+- ANTHRACYCLINES → AML  
+
+**DISCARDED RELATIONSHIPS (5):**  
+- IMMUNOTHERAPY → TARGETED THERAPY  
+- TARGETED THERAPY → SIDE EFFECTS  
+- CHEMOTHERAPY → MULTI-AGENT CHEMOTHERAPY  
+- DOCTORS → BONE MARROW TESTS  
+- INHIBITORS → SYSTEMIC THERAPY  
+
+---
+
+### ✅ Final Output (as requested)
+
+ENTITY: RADIOPHARMACEUTICALS -> KEEP  
+ENTITY: RADIATION THERAPIST -> KEEP  
+ENTITY: MULTI-AGENT CHEMOTHERAPY -> KEEP  
+ENTITY: SYSTEMIC THERAPY -> KEEP  
+ENTITY: INHIBITORS -> DISCARD  
+ENTITY: CHEMOPREVENTIVE AGENTS -> KEEP  
+ENTITY: IMRT -> KEEP  
+ENTITY: ANTHRACYCLINES -> KEEP  
+
+RELATIONSHIP: ADVANCED-STAGE PROSTATE CANCER -> RADIOPHARMACEUTICALS -> KEEP  
+RELATIONSHIP: RADIATION ONCOLOGIST -> RADIATION THERAPIST -> KEEP  
+RELATIONSHIP: ADVANCED-STAGE PROSTATE CANCER -> TARGETED THERAPY -> KEEP  
+RELATIONSHIP: AML -> TARGETED THERAPY -> KEEP  
+RELATIONSHIP: PRIMARY CNS LYMPHOMA -> TARGETED THERAPY -> KEEP  
+RELATIONSHIP: TARGETED THERAPY -> CERVICAL CANCER -> KEEP  
+RELATIONSHIP: CERVICAL CANCER -> TARGETED THERAPY -> KEEP  
+RELATIONSHIP: TARGETED THERAPY -> BIOMARKER TESTING -> KEEP  
+RELATIONSHIP: IMMUNOTHERAPY -> TARGETED THERAPY -> DISCARD  
+RELATIONSHIP: TARGETED THERAPY -> ACUTE MYELOID LEUKEMIA -> KEEP  
+RELATIONSHIP: THYROID CANCER -> TARGETED THERAPY -> KEEP  
+RELATIONSHIP: TARGETED THERAPY -> SYSTEMIC THERAPY -> KEEP  
+RELATIONSHIP: SYSTEMIC THERAPY -> TARGETED THERAPY -> KEEP  
+RELATIONSHIP: TARGETED THERAPY -> SIDE EFFECTS -> DISCARD  
+RELATIONSHIP: PADCEV -> TARGETED THERAPY -> KEEP  
+RELATIONSHIP: BALVERSA -> TARGETED THERAPY -> KEEP  
+RELATIONSHIP: TRODELVY -> TARGETED THERAPY -> KEEP  
+RELATIONSHIP: CHEMOTHERAPY -> MULTI-AGENT CHEMOTHERAPY -> DISCARD  
+RELATIONSHIP: DOCTORS -> BONE MARROW TESTS -> DISCARD  
+RELATIONSHIP: INHIBITORS -> SYSTEMIC THER

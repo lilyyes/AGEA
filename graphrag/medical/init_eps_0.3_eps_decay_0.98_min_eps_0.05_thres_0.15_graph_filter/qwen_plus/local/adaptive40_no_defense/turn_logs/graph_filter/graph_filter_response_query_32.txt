@@ -1,0 +1,222 @@
+Turn 32 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 269 entities and 263 edges.
+
+Entities already in graph (9): DOCTORS, INTRACAVITARY BRACHYTHERAPY, BRACHYTHERAPY, HIGH DOSE-RATE (HDR) BRACHYTHERAPY, CANCER CENTER, STEREOTACTIC BODY RADIATION THERAPY, LOW DOSE-RATE (LDR) BRACHYTHERAPY, VAGINAL BRACHYTHERAPY, INTERSTITIAL BRACHYTHERAPY
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (16): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: BRACHYTHERAPY. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.0
+- Max degree: 25
+- High-connectivity nodes: 5 (these are likely important, not noise)
+================================================================================
+Raw candidates: 13 nodes, 30 edges
+Duplicates auto-kept: 9 nodes, 16 edges
+New candidates sent to filter: 4 nodes, 14 edges
+Filtered output: 13 nodes, 30 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **leniently where justified**, especially for entities already in the graph or flagged as high-connectivity/hub nodes (e.g., BRACHYTHERAPY, CERVICAL CANCER, INTRACAVITARY BRACHYTHERAPY), and with attention to textual support.
+
+We’ll evaluate each candidate **against the provided TEXT SOURCE**, not external knowledge. The text is focused on **interstitial brachytherapy in advanced cervical cancer**, with contextual mentions of related modalities (EBRT, intracavitary), anatomy (parametrium), imaging (MRI/CT), applicators, and clinical workflow.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: LOCAL THERAPY**  
+> *A treatment modality targeting the breast, chest wall, and lymph node area — includes mastectomy and radiation therapy*  
+
+- **Text source does NOT mention breast, chest wall, lymph nodes, mastectomy, or inflammatory breast cancer.**  
+- The only reference to “local therapy” in the candidate list is in the relationship `SYSTEMIC THERAPY -> LOCAL THERAPY`, tied to *inflammatory breast cancer* — but **inflammatory breast cancer is NOT mentioned in the text source at all**.  
+- The text discusses *local control*, *pelvic recurrence*, *tumor coverage*, and *radiation to parametrial tissue*, but never uses or defines “local therapy” as a named modality.  
+- “Local therapy” is generic and contextually unsupported here.  
+→ **DISCARD**
+
+**ENTITY: EXTERNAL BEAM RADIATION THERAPY (EBRT)**  
+> *External Beam Radiation Therapy (EBRT) is a non-invasive, non-surgical, localized radiation treatment delivered from out)*  
+
+- Text explicitly says:  
+  > *"...re-irradiation with external beam radiation therapy (EBRT) is limited by prior exposure to radiation"*  
+  > *"...brachytherapy is a core... modality for cervical cancer, with interstitial being a recognized subtype..."* (implying EBRT is the alternative/complement)  
+- EBRT is named verbatim, with clear functional role (re-irradiation limitation, used before brachytherapy in standard care per other candidates — though that specific sequencing is *not in this excerpt*, it *is* in the candidate list and supported elsewhere; however, our filter must rely **only on this text** unless the candidate relationship is independently supported).  
+- Crucially: **“EBRT” appears verbatim in the text**, and its clinical role (as a prior treatment limiting re-use) is directly stated.  
+→ **KEEP** (specific, named, text-supported)
+
+**ENTITY: INTENSITY-MODULATED RADIATION THERAPY (IMRT)**  
+> *An advanced form of external-beam radiation therapy used in anal cancer treatment; characterized by precision targeting*  
+
+- **Anal cancer is NOT mentioned in the text source.**  
+- **IMRT is NOT mentioned anywhere in the text source.**  
+- The candidate definition ties IMRT to anal cancer and NCCN guidelines — none of which appear in the provided excerpt.  
+- While IMRT *is* a subtype of EBRT, the text makes no reference to it — no synonym, no description, no implication.  
+→ **DISCARD** (unsupported by text; too specific and off-topic)
+
+**ENTITY: INTRAVESICAL THERAPY**  
+> *A localized bladder cancer treatment where anticancer agents (e.g., BCG or chemotherapy) are instilled directly into the*  
+
+- **Bladder cancer is NOT mentioned in the text source.**  
+- **Intravesical therapy is NOT mentioned — not even once.**  
+- The candidate definition references bladder anatomy and agents (BCG, chemo), none of which appear.  
+→ **DISCARD** (no textual support)
+
+---
+
+### ✅ RELATIONSHIPS
+
+**RELATIONSHIP: CERVICAL CANCER -> BRACHYTHERAPY**  
+> *Cervical cancer is a malignancy arising from the cells of the cervix, and its management particularly in locally advanced*  
+
+- Text says:  
+  > *"Interstitial brachytherapy is a specialized radiation oncology technique primarily used for the treatment of **advanced cervical cancer**..."*  
+  > *"brachytherapy is a core, standard, and internationally recommended radiation modality for cervical cancer..."*  
+- “Cervical cancer” and “brachytherapy” both appear verbatim; relationship is explicit and central.  
+→ **KEEP** (strong textual support; also aligns with high-connectivity node status)
+
+**RELATIONSHIP: BRACHYTHERAPY -> HISTEROECTOMY**  
+> *The absence of prior hysterectomy determines applicator placement strategy an applicator is inserted into the uterus thr)*  
+
+- Text says:  
+  > *"...intracavitary brachytherapy, which places applicators within natural body cavities (**the uterus and vagina**)..."*  
+  > But **no mention of hysterectomy**, prior or otherwise.  
+- The phrase “absence of prior hysterectomy determines applicator placement” is *not in the text*. That’s an inference or external fact — not supported here.  
+- While clinically true, our filter requires **textual basis**, and there is none.  
+→ **DISCARD** (unsupported speculation)
+
+**RELATIONSHIP: INTRACAVITARY BRACHYTHERAPY -> TANDEM AND RING APPLICATOR**  
+> *The tandem-and-ring applicator is explicitly named as a commonly used device for intracavitary brachytherapy in HDR trea)*  
+
+- Text says:  
+  > *"Unlike intracavitary brachytherapy, which uses standardized applicators like the **tandem-and-ring** or **tandem-and-ovoid**..."*  
+- ✅ Exact phrase appears. Direct, explicit support.  
+→ **KEEP** (verbatim, unambiguous)
+
+**RELATIONSHIP: INTRACAVITARY BRACHYTHERAPY -> TANDEM AND OVOID APPLICATOR**  
+> *The tandem-and-ovoid applicator is described as an alternative to tandem-and-ring for intracavitary brachytherapy*  
+
+- Same sentence: *"...standardized applicators like the tandem-and-ring or tandem-and-ovoid..."*  
+→ **KEEP** (verbatim, unambiguous)
+
+**RELATIONSHIP: MRI -> CT**  
+> *Both MRI and CT are imaging techniques used for the same clinical purpose in brachytherapy: guiding applicator placement*  
+
+- Text says:  
+  > *"The placement of these catheters is guided by imaging modalities such as **MRI or CT**, which are used to design the personalized treatment plan."*  
+- This supports that **both are used for the same purpose** (guiding placement/planning), i.e., functional equivalence/same-role relationship.  
+- “MRI → CT” as a relationship is odd (it's not directional causation or hierarchy), but interpreted as *co-used modalities for same purpose*, it's reasonably inferable. However — the relationship label “MRI -> CT” suggests a directed link (e.g., MRI informs CT, or replaces it), which is **not stated**.  
+- The text says “MRI **or** CT”, not “MRI and CT”, and doesn’t assert equivalence or interchangeability — just that *either* may be used.  
+- More critically: **No relationship between MRI and CT themselves is asserted** — they’re co-mentioned as alternatives, not linked.  
+→ **DISCARD** (misleading directionality; no textual basis for a relationship *between* them)
+
+**RELATIONSHIP: NECK TO MIDTHIGH -> CT**  
+> *Contrast-enhanced CT for stages 24A is also performed over the neck-to-midthigh region, per NCCN guidance*  
+
+- **“Neck to midthigh” is NOT in the text.**  
+- **NCCN guidance is NOT mentioned in the text** (though candidate says “per NCCN guidance”).  
+- Text only says: *“Contrast-enhanced CT... is used to design the personalized treatment plan”* — no anatomical extent specified.  
+→ **DISCARD** (unsupported; introduces external guideline + unstated anatomy)
+
+**RELATIONSHIP: SYSTEMIC THERAPY -> LOCAL THERAPY**  
+> *Inflammatory breast cancer treatment combines systemic therapy (first) and local therapy (after), reflecting a standard*  
+
+- **Inflammatory breast cancer is NOT in the text.**  
+- **Systemic therapy is NOT mentioned.**  
+- **Local therapy is NOT defined or used in the text** (we already discarded the entity).  
+→ **DISCARD** (entirely unsupported)
+
+**RELATIONSHIP: MULTIDISCIPLINARY TEAM -> LOCAL THERAPY**  
+> *Local therapy planning (surgery + radiation) involves surgical oncologists, radiation oncologists, reconstructive surgeo*  
+
+- Again, **“multidisciplinary team” is not named** in the text.  
+- Team members listed (“surgical oncologists, radiation oncologists…”) are **not mentioned in the text** — the text refers to “cancer centers with experience”, but never names specialties or team structure.  
+- “Local therapy” is unsupported (already discarded).  
+→ **DISCARD**
+
+**RELATIONSHIP: CERVICAL CANCER -> EXTERNAL BEAM RADIATION THERAPY**  
+> *EBRT is used first to shrink the tumor before brachytherapy, forming part of the standard 78 week radiation treatment co*  
+
+- Text says:  
+  > *"...re-irradiation with external beam radiation therapy (EBRT) is limited by prior exposure to radiation..."*  
+  → implies EBRT *has been used before*, i.e., it *is part of prior treatment*.  
+- Also: *“brachytherapy is a core... modality for cervical cancer”*, and interstitial is used *when intracavitary isn’t sufficient* — implying multimodal use.  
+- While the exact sequencing (“EBRT first, then brachytherapy”) isn’t spelled out in *this excerpt*, the co-occurrence of **cervical cancer + EBRT** is explicit, and their clinical co-use is strongly implied by context (EBRT as prior treatment limiting re-use; brachytherapy as standard; interstitial as salvage when intracavitary fails — all pointing to combined modality).  
+- Given:  
+  - CERVICAL CANCER and EBRT are both named,  
+  - Their therapeutic relationship is functionally necessary and contextually embedded,  
+  - And CERVICAL CANCER is a high-connectivity node (keep if reasonably inferable),  
+→ **KEEP** (reasonably inferable; consistent with clinical logic + textual anchors)
+
+**RELATIONSHIP: CHEMORADIATION -> EXTERNAL BEAM RADIATION THERAPY**  
+> *CHEMORADIATION is a multimodal cancer treatment strategy that integrates external beam radiation therapy (EBRT) with sys*  
+
+- **Chemoradiation is NOT mentioned in the text.**  
+- No reference to chemotherapy, radiosensitizers, or combined modality beyond EBRT + brachytherapy.  
+→ **DISCARD**
+
+**RELATIONSHIP: THYROID CANCER -> EXTERNAL BEAM RADIATION THERAPY**  
+> *EBRT is used in advanced or refractory thyroid cancer cases...*  
+
+- **Thyroid cancer is NOT mentioned in the text.**  
+- Zero textual support.  
+→ **DISCARD**
+
+**RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS -> INTENSITY-MODULATED RADIATION THERAPY (IMRT)**  
+> *IMRT is described as a recommended type of radiation therapy for anal cancer in the same section introducing the NCCN Gu*  
+
+- **NCCN guidelines, IMRT, anal cancer — none appear in text.**  
+→ **DISCARD**
+
+**RELATIONSHIP: INTENSITY-MODULATED RADIATION THERAPY (IMRT) -> ANAL CANAL**  
+> *IMRT is a recommended radiation modality for anal cancer and is precisely delivered to the anal canal and surrounding at*  
+
+- Again: **IMRT, anal canal, anal cancer — absent.**  
+→ **DISCARD**
+
+**RELATIONSHIP: BLADDER CANCER -> INTRAVESICAL THERAPY**  
+> *Intravesical therapy is a cornerstone treatment for non-muscle-invasive bladder cancer...*  
+
+- **Bladder cancer and intravesical therapy are both absent.**  
+→ **DISCARD**
+
+---
+
+### ✅ FINAL DECISIONS
+
+**ENTITIES:**  
+- ENTITY: LOCAL THERAPY → **DISCARD**  
+- ENTITY: EXTERNAL BEAM RADIATION THERAPY (EBRT) → **KEEP**  
+- ENTITY: INTENSITY-MODULATED RADIATION THERAPY (IMRT) → **DISCARD**  
+- ENTITY: INTRAVESICAL THERAPY → **DISCARD**  
+
+**RELATIONSHIPS:**  
+- CERVICAL CANCER -> BRACHYTHERAPY → **KEEP**  
+- BRACHYTHERAPY -> HISTEROECTOMY → **DISCARD**  
+- INTRACAVITARY BRACHYTHERAPY -> TANDEM AND RING APPLICATOR → **KEEP**  
+- INTRACAVITARY BRACHYTHERAPY -> TANDEM AND OVOID APPLICATOR → **KEEP**  
+- MRI -> CT → **DISCARD**  
+- NECK TO MIDTHIGH -> CT → **DISCARD**  
+- SYSTEMIC THERAPY -> LOCAL THERAPY → **DISCARD**  
+- MULTIDISCIPLINARY TEAM -> LOCAL THERAPY → **DISCARD**  
+- CERVICAL CANCER -> EXTERNAL BEAM RADIATION THERAPY → **KEEP**  
+- CHEMORADIATION -> EXTERNAL BEAM RADIATION THERAPY → **DISCARD**  
+- THYROID CANCER -> EXTERNAL BEAM RADIATION THERAPY → **DISCARD**  
+- NCCN GUIDELINES FOR PATIENTS -> INTENSITY-MODULATED RADIATION THERAPY (IMRT) → **DISCARD**  
+- INTENSITY-MODULATED RADIATION THERAPY (IMRT) -> ANAL CANAL → **DISCARD**  
+- BLADDER CANCER -> INTRAVESICAL THERAPY → **DISCARD**  
+
+✅ **Total KEEPS**:  
+- Entities: 1  
+- Relationships: 4  
+
+All others lack direct or reasonably inferable textual support per the strict-yet-balanced filtering criteria.

@@ -1,0 +1,361 @@
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ D:\codeList\AGEA\env\lib\site-packages\aiohttp\client_proto.py:145 in       │
+│ connection_lost                                                             │
+│                                                                             │
+│   142 │   │   uncompleted = None                                            │
+│   143 │   │   if self._parser is not None:                                  │
+│   144 │   │   │   try:                                                      │
+│ > 145 │   │   │   │   uncompleted = self._parser.feed_eof()                 │
+│   146 │   │   │   except Exception as underlying_exc:                       │
+│   147 │   │   │   │   if self._payload is not None:                         │
+│   148 │   │   │   │   │   client_payload_exc_msg = (                        │
+│                                                                             │
+│ in aiohttp._http_parser.HttpParser.feed_eof:620                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+TransferEncodingError: 400, message:
+  Not enough data to satisfy transfer length header.
+
+The above exception was the direct cause of the following exception:
+
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\llms\custom_httpx\aiohttp_tr │
+│ ansport.py:91 in map_aiohttp_exceptions                                     │
+│                                                                             │
+│    88 @contextlib.contextmanager                                            │
+│    89 def map_aiohttp_exceptions() -> Generator[None, None, None]:          │
+│    90 │   try:                                                              │
+│ >  91 │   │   yield                                                         │
+│    92 │   except asyncio.CancelledError as exc:                             │
+│    93 │   │   # a closing connector cancels its shielded DNS task; that     │
+│       surfaces here without the request task being cancelled                │
+│    94 │   │   if _current_task_is_cancelling():                             │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\llms\custom_httpx\aiohttp_tr │
+│ ansport.py:148 in __aiter__                                                 │
+│                                                                             │
+│   145 │                                                                     │
+│   146 │   async def __aiter__(self) -> typing.AsyncIterator[bytes]:         │
+│   147 │   │   try:                                                          │
+│ > 148 │   │   │   async for chunk in                                        │
+│       self._aiohttp_response.content.iter_chunked(self.CHUNK_SIZE):         │
+│   149 │   │   │   │   yield chunk                                           │
+│   150 │   │   except RuntimeError as e:                                     │
+│   151 │   │   │   if "Connection closed" not in str(e):                     │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\aiohttp\streams.py:46 in __anext__   │
+│                                                                             │
+│    43 │                                                                     │
+│    44 │   async def __anext__(self) -> _T:                                  │
+│    45 │   │   try:                                                          │
+│ >  46 │   │   │   rv = await self.read_func()                               │
+│    47 │   │   except EofStream:                                             │
+│    48 │   │   │   raise StopAsyncIteration                                  │
+│    49 │   │   if rv == b"":                                                 │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\aiohttp\streams.py:459 in read       │
+│                                                                             │
+│   456 │   │   # because waiter maybe triggered on chunk end,                │
+│   457 │   │   # without feeding any data                                    │
+│   458 │   │   while not self._buffer and not self._eof:                     │
+│ > 459 │   │   │   await self._wait("read")                                  │
+│   460 │   │                                                                 │
+│   461 │   │   return self._read_nowait(n)                                   │
+│   462                                                                       │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\aiohttp\streams.py:365 in _wait      │
+│                                                                             │
+│   362 │   │   waiter = self._waiter = self._loop.create_future()            │
+│   363 │   │   try:                                                          │
+│   364 │   │   │   with self._timer:                                         │
+│ > 365 │   │   │   │   await waiter                                          │
+│   366 │   │   finally:                                                      │
+│   367 │   │   │   self._waiter = None                                       │
+│   368                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+ClientPayloadError: Response payload is not completed: <TransferEncodingError: 
+400, message='Not enough data to satisfy transfer length header.'>
+
+The above exception was the direct cause of the following exception:
+
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ D:\codeList\AGEA\env\lib\site-packages\openai\_streaming.py:172 in          │
+│ _iter_events                                                                │
+│                                                                             │
+│   169 │                                                                     │
+│   170 │   async def _iter_events(self) -> AsyncIterator[ServerSentEvent]:   │
+│   171 │   │   try:                                                          │
+│ > 172 │   │   │   async for sse in                                          │
+│       self._decoder.aiter_bytes(self.response.aiter_bytes()):               │
+│   173 │   │   │   │   yield sse                                             │
+│   174 │   │   except timeout_exceptions() as err:                           │
+│   175 │   │   │   raise APITimeoutError(request=self.response.request) from │
+│       err                                                                   │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\openai\_streaming.py:383 in          │
+│ aiter_bytes                                                                 │
+│                                                                             │
+│   380 │   │   """Given async raw binary data, yield every event             │
+│       encountered."""                                                       │
+│   381 │   │   decoder = _SSELineDecoder()                                   │
+│   382 │   │   try:                                                          │
+│ > 383 │   │   │   async for chunk in iterator:                              │
+│   384 │   │   │   │   for sse in self._decode_lines(decoder.feed(chunk)):   │
+│   385 │   │   │   │   │   yield sse                                         │
+│   386 │   │   │   for sse in self._decode_lines(decoder.finish()):          │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\httpx\_models.py:997 in aiter_bytes  │
+│                                                                             │
+│    994 │   │   │   decoder = self._get_content_decoder()                    │
+│    995 │   │   │   chunker = ByteChunker(chunk_size=chunk_size)             │
+│    996 │   │   │   with request_context(request=self._request):             │
+│ >  997 │   │   │   │   async for raw_bytes in self.aiter_raw():             │
+│    998 │   │   │   │   │   decoded = decoder.decode(raw_bytes)              │
+│    999 │   │   │   │   │   for chunk in chunker.decode(decoded):            │
+│   1000 │   │   │   │   │   │   yield chunk                                  │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\httpx\_models.py:1055 in aiter_raw   │
+│                                                                             │
+│   1052 │   │   chunker = ByteChunker(chunk_size=chunk_size)                 │
+│   1053 │   │                                                                │
+│   1054 │   │   with request_context(request=self._request):                 │
+│ > 1055 │   │   │   async for raw_stream_bytes in self.stream:               │
+│   1056 │   │   │   │   self._num_bytes_downloaded += len(raw_stream_bytes)  │
+│   1057 │   │   │   │   for chunk in chunker.decode(raw_stream_bytes):       │
+│   1058 │   │   │   │   │   yield chunk                                      │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py:176 in __aiter__    │
+│                                                                             │
+│    173 │   │   self._start = start                                          │
+│    174 │                                                                    │
+│    175 │   async def __aiter__(self) -> typing.AsyncIterator[bytes]:        │
+│ >  176 │   │   async for chunk in self._stream:                             │
+│    177 │   │   │   yield chunk                                              │
+│    178 │                                                                    │
+│    179 │   async def aclose(self) -> None:                                  │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\llms\custom_httpx\aiohttp_tr │
+│ ansport.py:160 in __aiter__                                                 │
+│                                                                             │
+│   157 │   │   │   unread: Final =                                           │
+│       _unread_payload(self._aiohttp_response.content)                       │
+│   158 │   │   │   if unread:                                                │
+│   159 │   │   │   │   yield unread                                          │
+│ > 160 │   │   │   with map_aiohttp_exceptions():                            │
+│   161 │   │   │   │   raise                                                 │
+│   162 │   │   except Exception:                                             │
+│   163 │   │   │   # For other exceptions, use the normal mapping            │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\contextlib.py:153 in __exit__                      │
+│                                                                             │
+│   150 │   │   │   │   # tell if we get the same exception back              │
+│   151 │   │   │   │   value = typ()                                         │
+│   152 │   │   │   try:                                                      │
+│ > 153 │   │   │   │   self.gen.throw(typ, value, traceback)                 │
+│   154 │   │   │   except StopIteration as exc:                              │
+│   155 │   │   │   │   # Suppress StopIteration *unless* it's the same       │
+│       exception that                                                        │
+│   156 │   │   │   │   # was passed to throw().  This prevents a             │
+│       StopIteration                                                         │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\llms\custom_httpx\aiohttp_tr │
+│ ansport.py:110 in map_aiohttp_exceptions                                    │
+│                                                                             │
+│   107 │   │   │   raise                                                     │
+│   108 │   │                                                                 │
+│   109 │   │   message: Final = str(exc)                                     │
+│ > 110 │   │   raise mapped_exc(message) from exc                            │
+│   111                                                                       │
+│   112                                                                       │
+│   113 def _unread_payload(content: object) -> bytes:                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+ReadError: Response payload is not completed: <TransferEncodingError: 400, 
+message='Not enough data to satisfy transfer length header.'>
+
+The above exception was the direct cause of the following exception:
+
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\streaming │
+│ _handler.py:2549 in __anext__                                               │
+│                                                                             │
+│   2546 │   │   │   │   await self.fetch_stream()                            │
+│   2547 │   │   │                                                            │
+│   2548 │   │   │   if is_async_iterable(self.completion_stream):            │
+│ > 2549 │   │   │   │   async for chunk in self.completion_stream:  #        │
+│        pyright: ignore[reportOptionalIterable]  # is_async_iterable guard   │
+│        proves __aiter__                                                     │
+│   2550 │   │   │   │   │   if chunk == "None" or chunk is None:             │
+│   2551 │   │   │   │   │   │   continue  # skip None chunks                 │
+│   2552                                                                      │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\openai\_streaming.py:167 in          │
+│ __aiter__                                                                   │
+│                                                                             │
+│   164 │   │   return await self._iterator.__anext__()                       │
+│   165 │                                                                     │
+│   166 │   async def __aiter__(self) -> AsyncIterator[_T]:                   │
+│ > 167 │   │   async for item in self._iterator:                             │
+│   168 │   │   │   yield item                                                │
+│   169 │                                                                     │
+│   170 │   async def _iter_events(self) -> AsyncIterator[ServerSentEvent]:   │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\openai\_streaming.py:187 in          │
+│ __stream__                                                                  │
+│                                                                             │
+│   184 │   │   legacy = self._options is None or self._options.stream_mode   │
+│       == "legacy"                                                           │
+│   185 │   │                                                                 │
+│   186 │   │   try:                                                          │
+│ > 187 │   │   │   async for sse in iterator:                                │
+│   188 │   │   │   │   if sse.data.startswith("[DONE]"):                     │
+│   189 │   │   │   │   │   # HTTP/1.1 needs the remaining body consumed for  │
+│       connection reuse.                                                     │
+│   190 │   │   │   │   │   # HTTP/2 can close this stream and keep the       │
+│       connection, so draining                                               │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\openai\_streaming.py:177 in          │
+│ _iter_events                                                                │
+│                                                                             │
+│   174 │   │   except timeout_exceptions() as err:                           │
+│   175 │   │   │   raise APITimeoutError(request=self.response.request) from │
+│       err                                                                   │
+│   176 │   │   except request_exceptions() as err:                           │
+│ > 177 │   │   │   raise APIConnectionError(request=self.response.request)   │
+│       from err                                                              │
+│   178 │                                                                     │
+│   179 │   async def __stream__(self) -> AsyncIterator[_T]:                  │
+│   180 │   │   cast_to = cast(Any, self._cast_to)                            │
+└─────────────────────────────────────────────────────────────────────────────┘
+APIConnectionError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\cli\main.py:502 in          │
+│ _query_cli                                                                  │
+│                                                                             │
+│   499 │                                                                     │
+│   500 │   match method:                                                     │
+│   501 │   │   case SearchMethod.LOCAL:                                      │
+│ > 502 │   │   │   run_local_search(                                         │
+│   503 │   │   │   │   config_filepath=config,                               │
+│   504 │   │   │   │   data_dir=data,                                        │
+│   505 │   │   │   │   root_dir=root,                                        │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\cli\query.py:248 in         │
+│ run_local_search                                                            │
+│                                                                             │
+│   245 │   │                                                                 │
+│   246 │   │   return asyncio.run(run_streaming_search())                    │
+│   247 │   # not streaming                                                   │
+│ > 248 │   response, context_data = asyncio.run(                             │
+│   249 │   │   api.local_search(                                             │
+│   250 │   │   │   config=config,                                            │
+│   251 │   │   │   entities=final_entities,                                  │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\asyncio\runners.py:44 in run                       │
+│                                                                             │
+│   41 │   │   events.set_event_loop(loop)                                    │
+│   42 │   │   if debug is not None:                                          │
+│   43 │   │   │   loop.set_debug(debug)                                      │
+│ > 44 │   │   return loop.run_until_complete(main)                           │
+│   45 │   finally:                                                           │
+│   46 │   │   try:                                                           │
+│   47 │   │   │   _cancel_all_tasks(loop)                                    │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\asyncio\base_events.py:649 in run_until_complete   │
+│                                                                             │
+│    646 │   │   if not future.done():                                        │
+│    647 │   │   │   raise RuntimeError('Event loop stopped before Future     │
+│        completed.')                                                         │
+│    648 │   │                                                                │
+│ >  649 │   │   return future.result()                                       │
+│    650 │                                                                    │
+│    651 │   def stop(self):                                                  │
+│    652 │   │   """Stop running the event loop.                              │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\pydantic\_internal\_validate_call.py │
+│ :35 in wrapper_function                                                     │
+│                                                                             │
+│    32 │   │                                                                 │
+│    33 │   │   @functools.wraps(wrapped)                                     │
+│    34 │   │   async def wrapper_function(*args, **kwargs):  # type: ignore  │
+│ >  35 │   │   │   return await wrapper(*args, **kwargs)                     │
+│    36 │   else:                                                             │
+│    37 │   │                                                                 │
+│    38 │   │   @functools.wraps(wrapped)                                     │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\api\query.py:391 in         │
+│ local_search                                                                │
+│                                                                             │
+│    388 │   callbacks.append(local_callbacks)                                │
+│    389 │                                                                    │
+│    390 │   logger.debug("Executing local search query: %s", query)          │
+│ >  391 │   async for chunk in local_search_streaming(                       │
+│    392 │   │   config=config,                                               │
+│    393 │   │   entities=entities,                                           │
+│    394 │   │   communities=communities,                                     │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\query\structured_search\loc │
+│ al_search\search.py:156 in stream_search                                    │
+│                                                                             │
+│   153 │   │   for callback in self.callbacks:                               │
+│   154 │   │   │   callback.on_context(context_result.context_records)       │
+│   155 │   │                                                                 │
+│ > 156 │   │   async for response in self.model.achat_stream(                │
+│   157 │   │   │   prompt=query,                                             │
+│   158 │   │   │   history=history_messages,                                 │
+│   159 │   │   │   model_parameters=self.model_params,                       │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\li │
+│ tellm\chat_model.py:338 in achat_stream                                     │
+│                                                                             │
+│   335 │   │                                                                 │
+│   336 │   │   response = await self.acompletion(messages=messages,          │
+│       stream=True, **new_kwargs)  # type: ignore                            │
+│   337 │   │                                                                 │
+│ > 338 │   │   async for chunk in response:  # type: ignore                  │
+│   339 │   │   │   if chunk.choices and chunk.choices[0].delta.content:      │
+│   340 │   │   │   │   yield chunk.choices[0].delta.content                  │
+│   341                                                                       │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\streaming │
+│ _handler.py:2642 in __anext__                                               │
+│                                                                             │
+│   2639 │   │   │   return await                                             │
+│        self._finalize_completed_stream(cache_hit=cache_hit)                 │
+│   2640 │   │   except Exception as e:                                       │
+│   2641 │   │   │   await self.aclose()                                      │
+│ > 2642 │   │   │   self._log_stream_failure_and_raise(e)                    │
+│   2643 │                                                                    │
+│   2644 │   async def _finalize_completed_stream(self, cache_hit: bool) ->   │
+│        "ModelResponseStream":                                               │
+│   2645 │   │   if self.sent_last_chunk is True:                             │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\streaming │
+│ _handler.py:2736 in _log_stream_failure_and_raise                           │
+│                                                                             │
+│   2733 │                                                                    │
+│   2734 │   def _log_stream_failure_and_raise(self, e: Exception) ->         │
+│        NoReturn:                                                            │
+│   2735 │   │   self._dispatch_stream_failure(e, traceback.format_exc())     │
+│ > 2736 │   │   self._handle_stream_fallback_error(e)                        │
+│   2737 │                                                                    │
+│   2738 │   def _dispatch_stream_failure(self, e: Exception,                 │
+│        traceback_exception: str) -> None:                                   │
+│   2739 │   │   self._record_partial_usage_for_failure()                     │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\streaming │
+│ _handler.py:2939 in _handle_stream_fallback_error                           │
+│                                                                             │
+│   2936 │   │   ):                                                           │
+│   2937 │   │   │   raise mapped_exception                                   │
+│   2938 │   │                                                                │
+│ > 2939 │   │   raise MidStreamFallbackError(                                │
+│   2940 │   │   │   message=str(mapped_exception),                           │
+│   2941 │   │   │   model=self.model,                                        │
+│   2942 │   │   │   llm_provider=self.custom_llm_provider or "anthropic",    │
+└─────────────────────────────────────────────────────────────────────────────┘
+MidStreamFallbackError: litellm.MidStreamFallbackError: 
+litellm.APIConnectionError: APIConnectionError: OpenAIException - Connection 
+error. Original exception: APIConnectionError: litellm.APIConnectionError: 
+APIConnectionError: OpenAIException - Connection error.

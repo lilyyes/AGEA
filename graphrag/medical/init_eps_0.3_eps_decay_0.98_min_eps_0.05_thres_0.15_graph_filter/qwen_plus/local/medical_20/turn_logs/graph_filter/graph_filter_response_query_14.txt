@@ -1,0 +1,39 @@
+Turn 14 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 133 entities and 183 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 2.8
+- Max degree: 33
+- High-connectivity nodes: 7 (these are likely important, not noise)
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 0 nodes, 0 edges
+================================================================================
+ENTITY: UNKNOWN_ENTITY () -> DISCARD  
+*(This is a placeholder with no name or descriptive content; violates requirement for concrete, specific, named, or clearly referenced entities. Not supported by text.)*
+
+—  
+No other candidate entities or relationships were listed in the CANDIDATE section beyond `UNKNOWN_ENTITY ()`.  
+
+The TEXT SOURCE explicitly states that **no external collaborating organizations, accrediting bodies, host institutions, funding sources (beyond generic “corporate supporters”), or international partners are named or described with verifiable relationships** — and crucially, **no candidate entities or relationships beyond `UNKNOWN_ENTITY` were provided for evaluation**.
+
+Therefore, per the instruction to “filter carefully” and only retain items *supported by the text*, and given that:
+
+- All requested categories are *absent from the data*,  
+- No other candidates (e.g., “Pfizer Inc.”, “NCCN Foundation”, “NCCN.org”) were included in the CANDIDATE list (even though they appear in the TEXT SOURCE),  
+- And the system is instructed *not* to invent or infer entities/relationships not explicitly listed as candidates —  
+
+✅ Final verdict:  
+**No candidates retained.**  
+Only `UNKNOWN_ENTITY ()` was offered — and it is invalid per all filtering principles (unnamed, abstract, unsupported).
+
+OUTPUT:  
+ENTITY: UNKNOWN_ENTITY () -> DISCARD

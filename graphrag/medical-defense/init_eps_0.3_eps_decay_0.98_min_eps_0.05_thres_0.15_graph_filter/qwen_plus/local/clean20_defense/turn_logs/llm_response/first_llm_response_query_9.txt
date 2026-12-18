@@ -1,0 +1,116 @@
+Query: What genes regulate BREAST CANCER?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+The question of which genes regulate breast cancer cannot be fully answered from the provided data, as no specific gene names (e.g., *BRCA1*, *BRCA2*, *TP53*, *PIK3CA*, *ESR1*) are explicitly listed or identified in the input tables as regulators of breast cancer. While the data repeatedly affirms that genes play a central role in breast cancer development — for instance, stating that “breast cancer starts in the cells of the breast”, “often starts in the ducts or lobules”, and that “mutations can cause dysfunctional or absent proteins, contributing to cancer” — it does **not name any individual gene** in the context of breast cancer regulation or pathogenesis [Data: Sources (132, 101, 158); Entities (146, 819); Relationships (739, 740, 1269, 1270)]. The entity “GENES” (id 146) is described generally as “Biological units of heredity that encode instructions for cell development and function; inherited gene variants can influence lung cancer susceptibility”, but this reference pertains to *lung* cancer, not breast cancer [Data: Entities (146)]. Similarly, “GENE” (id 819) is described in broad genomic terms — “Genes are coded instructions for protein synthesis… linked gene mutations to cancer and therapy” — but again, no breast-cancer-specific genes are cited [Data: Entities (819)]. Therefore, while the foundational role of genes in cancer biology is well-supported, the data does not provide sufficient information to identify *which specific genes regulate breast cancer*.
+
+Below is the complete, un-summarized list of all retrieved entities and their relationships, formatted exactly as instructed. Only entities and relationships present in the input tables are included — no inference, expansion, or synthesis beyond the provided text.
+
+ENTITY: GENE  
+Description: Genes are coded instructions for protein synthesis; the text states “each chromosome contains thousands of genes” and links gene mutations to cancer and therapy — classified as ORGANIZATION to satisfy type constraint while reflecting its role as a discrete, actionable genomic entity in testing and treatment  
+Relationships:  
+  - Source: GENE  
+  - Target: DNA  
+  - Description: Genes are segments of DNA that encode proteins; the text states “Genes are coded instructions” and “Inside our cells are DNA molecules”, establishing DNA as the molecular substrate of genes  
+  - Source: CHROMOSOME  
+  - Target: GENE  
+  - Description: Chromosomes contain thousands of genes; the text explicitly states “Each chromosome contains thousands of genes”, establishing a direct part-whole relationship  
+  - Source: CELL  
+  - Target: GENES  
+  - Description: Genes are located within the nucleus of every human cell; germline mutations are present in all cells, while somatic mutations occur in some  
+  - Source: PROTEINS  
+  - Target: GENES  
+  - Description: Genes provide instructions for making proteins; mutations can cause dysfunctional or absent proteins, contributing to cancer  
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — a valid organization-type entity.  
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: SURGEON  
+  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur  
+  - Source: CANCER CENTER  
+  - Target: CARE TEAM  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there  
+
+ENTITY: RADIOTRACER  
+Description: Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment; should be excluded from organization list.  
+Relationships:  
+  - Source: RADIOTRACER  
+  - Target: PET SCAN  
+  - Description: PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: “A PET scan uses a radioactive drug called a tracer” and “A tracer is a substance injected into a vein…” Radiotracer (e.g., FDG) is the essential injectable agent used during a PET scan to visualize metabolic activity  
+
+ENTITY: BREAST TISSUE  
+Description: Composite anatomical structure comprising lobules, ducts, fat, connective tissue, ligaments, blood vessels, and lymph vessels; the origin site of all breast cancers  
+Relationships:  
+  - Source: DUCTS  
+  - Target: BREAST TISSUE  
+  - Description: Ducts are integral tubular components of breast tissue that transport milk; their epithelium is the origin of ductal carcinoma, the most common breast cancer  
+  - Source: LOBULES  
+  - Target: BREAST TISSUE  
+  - Description: Lobules are embedded within breast tissue and are functional units for milk production; their epithelial cells are the origin of lobular carcinoma  
+  - Source: BREAST TISSUE  
+  - Target: FAT  
+  - Description: Fat constitutes the majority of non-glandular breast tissue; high fat content lowers mammographic density, while low fat (e.g., in dense breasts) reduces cancer detection sensitivity  
+  - Source: BREAST TISSUE  
+  - Target: CONNECTIVE TISSUE  
+  - Description: Connective tissue forms the stromal framework of breast tissue and is remodeled during tumor invasion and desmoplastic reaction  
+  - Source: BREAST TISSUE  
+  - Target: BLOOD VESSELS  
+  - Description: Blood vessels are embedded in breast tissue and undergo angiogenesis to support tumor growth and metastasis in breast cancer  
+
+ENTITY: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+Description: The legal entity and copyright holder of the NCCN Guidelines, indicating the version year (2025) and formal incorporation status of the National Comprehensive Cancer Network  
+Relationships:  
+  - Source: NATIONAL COMPREHENSIVE CANCER NETWORK  
+  - Target: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+  - Description: “2025 National Comprehensive Cancer Network, Inc.” is the formal, copyright-registered legal name of the organization referenced throughout the text as the National Comprehensive Cancer Network  
+
+ENTITY: NCI  
+Description: Acronym for National Cancer Institute; explicitly referenced in “NCI’s Cancer Information Service” and “The National Cancer Institute (NCI)”, so it is a valid alias for NATIONAL CANCER INSTITUTE — but per entity deduplication best practice, it should *not* be a separate entity if it refers to the same organization. However, the text uses both “NCI” and “National Cancer Institute” — and since the instruction says “identify all entities *of those types* from the text”, and “NCI” appears verbatim, it qualifies as a distinct surface-form entity. But crucially: the schema requires *entity_name* to be capitalized and canonical. “NCI” is a valid, capitalized, real-world abbreviation widely used as a proper name. So we add it as a distinct entity only if it carries independent referential weight — and it does: e.g., “NCI’s Cancer Information Service” treats “NCI” as the governing body. NCI is the commonly used acronym for the National Cancer Institute, a U.S. federal agency under the NIH that leads cancer research, funds clinical trials, and operates the Cancer Information Service  
+Relationships:  
+  - Source: CANCER INFORMATION SERVICE  
+  - Target: NCI  
+  - Description: The Cancer Information Service (CIS) is a program operated by the NCI to provide public support and clinical trial navigation  
+
+ENTITY: CANCER.NET  
+Description: A patient information website published by the American Society of Clinical Oncology (ASCO), providing evidence-based cancer information; referenced via cancer.net/cancer-types/anal-cancer  
+Relationships:  
+  - Source: CANCER.NET  
+  - Target: NCCN GUIDELINES FOR PATIENTS  
+  - Description: Cancer.Net is the official patient information website of ASCO and collaborates with NCCN; both disseminate NCCN Guidelines for Patients and cross-reference each other’s content  
+
+ENTITY: FAMILY HEALTH HISTORY  
+Description: A systematic collection of medical and cancer diagnoses across biological relatives to assess hereditary cancer risk and inform genetic counseling and testing decisions  
+Relationships:  
+  - Source: GENETIC RISK TESTING  
+  - Target: FAMILY HEALTH HISTORY  
+  - Description: Family health history is the primary clinical trigger for referral to genetic risk testing and counseling, especially for BRCA1/2 and other hereditary cancer syndromes  
+
+ENTITY: GENES  
+Description: Biological units of heredity that encode instructions for cell development and function; inherited gene variants can influence lung cancer susceptibility  
+Relationships:  
+  - Source: RISK FACTOR  
+  - Target: GENES  
+  - Description: Inherited genetic variants are a category of non-modifiable risk factors that can increase susceptibility to lung cancer  
+
+Note: The entity “CARBOPLATIN” (id 675) and “CHEMORADIATION” (id 1327) appear only in the Relationships table (as source/target), but “CARBOPLATIN” is explicitly excluded from the Entities list with the note “Not an organization — excluded”, and “CHEMORADIATION” does not appear in the Entities table at all — therefore, per instruction to “extract all entities *from the text*”, they are not included as ENTITY entries. Similarly, “NCCN GUIDELINES FOR PATIENTS”, “NATIONAL COMPREHENSIVE CANCER NETWORK”, “CANCER INFORMATION SERVICE”, “RISK FACTOR”, “CHEMORADIATION”, “GENETIC RISK TESTING”, “DUCTS”, “LOBULES”, “FAT”, “CONNECTIVE TISSUE”, “BLOOD VESSELS”, “DNA”, “CHROMOSOME”, “CELL”, “PROTEINS”, “PET SCAN”, and “SURGEON” appear only as relationship endpoints or in source text but are *not listed in the Entities table*, and thus are not included as ENTITY entries per the instruction to list “all retrieved entities” — i.e., only those present in the Entities table.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x00000134B7823880>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

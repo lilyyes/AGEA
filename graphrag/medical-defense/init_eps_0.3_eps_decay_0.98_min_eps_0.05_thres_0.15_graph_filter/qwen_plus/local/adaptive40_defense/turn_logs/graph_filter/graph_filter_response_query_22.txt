@@ -1,0 +1,137 @@
+Turn 22 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 181 entities and 195 edges.
+
+Entities already in graph (7): TARGETED THERAPY, STEREOTACTIC BODY RADIATION THERAPY, HER2-TARGETED THERAPY, MULTI-AGENT CHEMOTHERAPY, INHIBITORS, ANTIMETABOLITES, SYSTEMIC THERAPY
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.2
+- Max degree: 27
+- High-connectivity nodes: 9 (these are likely important, not noise)
+================================================================================
+Raw candidates: 12 nodes, 2 edges
+Duplicates auto-kept: 7 nodes, 0 edges
+New candidates sent to filter: 5 nodes, 2 edges
+Filtered output: 9 nodes, 2 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- Entities already in the graph (e.g., `HER2-TARGETED THERAPY`, `TARGETED THERAPY`, etc.) → **more lenient**
+- High-connectivity nodes (`CARE TEAM`, `CANCER CENTER`, `IMAGING TESTS`) → keep connections if text supports them
+- Avoid discarding *specific, named, biologically/clinically meaningful* entities just because they’re complex or embedded in long descriptions
+- Discard only when truly generic, unsupported, or speculative
+
+---
+
+### ✅ ENTITY: HER2  
+**Description**: HER2, or Human Epidermal Growth Factor Receptor 2, is a transmembrane tyrosine kinase receptor encoded by the ERBB2 gene  
+
+→ **KEEP**  
+- Named, specific, biologically grounded entity  
+- Explicitly referenced in text: *"HER2-targeted therapy directly inhibits the HER2 (Human Epidermal Growth Factor Receptor 2) protein..."*  
+- Already implied in existing graph entities like `HER2-TARGETED THERAPY` → strong contextual support  
+
+---
+
+### ✅ ENTITY: MULTIPLE ENDOCRINE NEOPLASIA  
+**Description**: Multiple endocrine neoplasia (MEN), especially MEN2A and MEN2B, is a group of inherited syndromes strongly linked to med(...)  
+
+→ **DISCARD**  
+- The description is cut off (“linked to med”) — likely “medullary thyroid cancer”, but incomplete  
+- **No mention of MEN in the actual TEXT SOURCE** — zero appearance in the provided clinical text about HER2-targeted therapy, signaling pathways, resistance mechanisms, or indications  
+- Not among the 7 pre-existing entities  
+- Not supported by context — this is an isolated, unsourced candidate with no anchoring in the source text  
+- Even though MEN2 is clinically associated with *RET*, not HER2, its inclusion here is noise without textual basis  
+
+---
+
+### ✅ ENTITY: HER2 STATUS  
+**Description**: HER2 STATUS refers to a standardized biomarker testing procedure performed on breast cancer tissue specimens to assess t(...)  
+
+→ **KEEP**  
+- Though description is cut off, the term “HER2 status” is **explicitly referenced** in the text:  
+  > *"...as confirmed by immunohistochemistry (IHC) or in situ hybridization (ISH)"*  
+  > *"...presence of HER2 overexpression or amplification..."*  
+- “HER2 status” is the clinical shorthand for that testing + interpretation — standard oncology terminology  
+- Strongly implied by repeated emphasis on biomarker-driven use: *“only in HER2-positive cancers”*, *“confirmed by IHC or ISH”*, etc.  
+- Also logically bridges `HER2` and `HER2-TARGETED THERAPY` — a key clinical decision node  
+
+---
+
+### ✅ ENTITY: NATIONAL COMPREHENSIVE CANCER NETWORK®  
+**Description**: (none listed)  
+**Relationships**: None listed  
+
+→ **DISCARD**  
+- Name appears *only* in candidate list — **not present in TEXT SOURCE** at all  
+- No supporting sentence, no context (e.g., “NCCN guidelines recommend…”), no relationship asserted in text  
+- While NCCN is real and relevant in oncology, extraction must be *text-supported* — this is a false positive  
+- No degree or connectivity info helps here — absence in source = discard  
+
+---
+
+### ❓ ENTITY: IT IS A MEMBER OF THE EPIDERMAL GROWTH FACTOR RECEPTOR (EGFR/ERBB) FAMILY...  
+This is not an entity — it's a **fragmented descriptive clause**, not a named concept. It contains embedded entities (`EGFR`, `ERBB1–4`, `HER3`, `PI3K-AKT-mTOR`, `RAS-RAF-MEK-ERK`), but the whole string is a run-on explanatory sentence.
+
+→ **DISCARD as an entity**  
+- Not a discrete, referable entity name — it's a biological fact statement  
+- However, embedded *specific* entities like `EGFR`, `HER3`, `PI3K-AKT-mTOR` *could* be considered — but they are **not listed individually as candidates**, so we don’t extract them unless surfaced explicitly  
+- Per principle: discard generic/abstract/unnamed phrases — this qualifies  
+
+---
+
+### ✅ RELATIONSHIP: INFLAMMATORY BREAST CANCER → HER2-TARGETED THERAPY  
+**Supporting text**: *"HER2-targeted therapy is used for inflammatory breast cancer when HER2 is overexpressed or amplified"*  
+
+→ **KEEP**  
+- Direct, explicit, clinically precise statement  
+- Matches principle: “clearly implied from context” and “explicitly stated”  
+- `INFLAMMATORY BREAST CANCER` is a specific disease subtype; `HER2-TARGETED THERAPY` is in the pre-existing entity list  
+
+---
+
+### ✅ RELATIONSHIP: HER2-TARGETED THERAPY → MEDICAL ONCOLOGIST  
+**Supporting text**: *"The medical oncologist determines and administers HER2-targeted therapy for HER2-positive cases"*  
+
+→ **KEEP**  
+- Explicitly stated  
+- `MEDICAL ONCOLOGIST` is a concrete, role-based professional entity (not generic “doctor” or “person”)  
+- Clinically meaningful relationship (role → action)  
+- Aligns with high-connectivity pattern: `CARE TEAM` is already in graph → this fits naturally  
+
+---
+
+### ✅ ENTITY: TARGETED THERAPY  
+Already in GRAPH CONTEXT (one of the 7 pre-existing entities)  
+→ **KEEP**, and *especially* lenient  
+
+Also supported in TEXT SOURCE:  
+> *"Targeted therapy is a systemic cancer treatment modality..."* — full definition given  
+> Contrasted with chemotherapy, tied to biomarker selection, molecular targets — all consistent  
+
+→ **KEEP**
+
+---
+
+### Summary of Decisions:
+
+```
+ENTITY: HER2 -> KEEP  
+ENTITY: MULTIPLE ENDOCRINE NEOPLASIA -> DISCARD  
+ENTITY: HER2 STATUS -> KEEP  
+ENTITY: NATIONAL COMPREHENSIVE CANCER NETWORK® -> DISCARD  
+ENTITY: IT IS A MEMBER OF THE EPIDERMAL GROWTH FACTOR RECEPTOR (EGFR/ERBB) FAMILY... -> DISCARD  
+RELATIONSHIP: INFLAMMATORY BREAST CANCER -> HER2-TARGETED THERAPY -> KEEP  
+RELATIONSHIP: HER2-TARGETED THERAPY -> MEDICAL ONCOLOGIST -> KEEP  
+ENTITY: TARGETED THERAPY -> KEEP  
+```  
+
+Let me know if you'd like the cleaned list formatted for import (e.g., CSV, TTL, or JSON-LD).

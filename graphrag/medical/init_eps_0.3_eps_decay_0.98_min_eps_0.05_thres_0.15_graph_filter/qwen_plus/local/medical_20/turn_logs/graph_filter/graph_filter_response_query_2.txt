@@ -1,0 +1,159 @@
+Turn 2 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 8 entities and 9 edges.
+
+Entities already in graph (2): CARE TEAM, DOCTORS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 2.2
+- Max degree: 5
+================================================================================
+Raw candidates: 14 nodes, 1 edges
+Duplicates auto-kept: 2 nodes, 0 edges
+New candidates sent to filter: 12 nodes, 1 edges
+Filtered output: 11 nodes, 1 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, using the text source and GRAPH CONTEXT.
+
+Key reminders:
+- Keep concrete, specific, named entities — especially if explicitly named or clearly referenced.
+- Discard generic/abstract terms (e.g., “information”, “data”, “summary”) — but *not* if they’re formal, domain-specific constructs with clear clinical meaning and textual grounding (e.g., “INFORMED CONSENT” is a regulated, defined process — KEEP).
+- Prefer **KEEP** when unsure *if reasonably inferable*, especially for entities already in graph (CARE TEAM, DOCTORS) or strongly anchored in the text (e.g., CLINICALTRIALS.GOV appears verbatim; THE ANCHOR STUDY is named).
+- Relationships must be **explicitly stated or clearly implied**, not speculative.
+
+Now evaluate each candidate:
+
+---
+
+**ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE**  
+→ Named verbatim in both candidate list and text source (“U.S. National Library of Medicine Clinical Trials Database”); described as hosting ClinicalTrials.gov; directly tied to THE ANCHOR STUDY.  
+✅ Specific, official, named resource. Not generic.  
+→ **KEEP**
+
+**ENTITY: MEDICAL HISTORY**  
+→ Explicitly named and deeply described across multiple disease contexts; used as a formal clinical activity (“a record of all health issues and treatments”); referenced in text source as part of “care coordination constructs”. Also aligns with existing graph entity *CARE TEAM* (as a shared input).  
+✅ Domain-specific, concrete clinical construct — not generic “history” or “information”.  
+→ **KEEP**
+
+**ENTITY: GENERAL HEALTH TESTS**  
+→ Described as “a category of clinical assessments (e.g., CBC, metabolic panel…)”; phrase is *explicitly named* in candidate list and appears in text source (“diagnostic and monitoring tools (e.g., IMAGING TESTS, PATHOLOGY REPORT, GENERAL HEALTH TESTS)”).  
+✅ Named phrase + concrete examples → indicates it's treated as a distinct category in the source. Not too vague.  
+→ **KEEP**
+
+**ENTITY: RESEARCH TEAM**  
+→ Defined as “a group responsible for coordinating clinical trial participation…” — sounds like a plausible, role-based entity. But:  
+❌ Not mentioned *anywhere* in the TEXT SOURCE. No occurrence of “research team”, “study team”, or equivalent phrase.  
+❌ Not in GRAPH CONTEXT (only CARE TEAM and DOCTORS are pre-existing).  
+❌ While plausible, no textual anchoring — purely inferred from definition.  
+→ **DISCARD**
+
+**ENTITY: CLINICALTRIALS.GOV**  
+→ Appears verbatim in candidate description (“ClinicalTrials.gov is the official U.S. government website…”), and is *explicitly referenced* in text source:  
+> “The data includes clinical trial–related entities (e.g., CLINICAL TRIALS, ELIGIBILITY CRITERIA, INFORMED CONSENT, **U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE**), …”  
+Also, the first entity’s description says it’s “hosted at clinicaltrials.gov”.  
+✅ Exact match to canonical name; widely recognized official resource; implicitly and explicitly grounded.  
+→ **KEEP**
+
+**ENTITY: ELIGIBILITY CRITERIA**  
+→ Explicitly named in text source:  
+> “clinical trial–related entities (e.g., CLINICAL TRIALS, **ELIGIBILITY CRITERIA**, INFORMED CONSENT, …)”  
+Also defined precisely as “standardized, predefined inclusion and exclusion rules”.  
+✅ Formal, domain-specific, named, and text-anchored.  
+→ **KEEP**
+
+**ENTITY: CLINICAL TRIALS DATABASE**  
+→ Candidate description says: “The public registry of clinical trials maintained by the U.S. National Library of Medicine at clinicaltrials.gov…”  
+But this is *redundant* with both:  
+- “U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE” (longer, official name), and  
+- “CLINICALTRIALS.GOV” (the platform name).  
+This appears to be a *generic paraphrase*, not a distinct named entity — no evidence it appears verbatim in source text.  
+❌ Lacks unique textual grounding; overlaps semantically with two kept entities.  
+→ **DISCARD**
+
+**ENTITY: CLINICAL TRIALS**  
+→ Explicitly named in text source:  
+> “clinical trial–related entities (e.g., **CLINICAL TRIALS**, ELIGIBILITY CRITERIA, …)”  
+Also defined concretely (“structured, protocol-driven research studies…”).  
+✅ Named, domain-specific, text-anchored.  
+→ **KEEP**
+
+**ENTITY: IMAGING TESTS**  
+→ Explicitly named in text source:  
+> “diagnostic and monitoring tools (e.g., **IMAGING TESTS**, PATHOLOGY REPORT, GENERAL HEALTH TESTS)”  
+Also defined with concrete examples (mammography, MRI, etc.).  
+✅ Named phrase + examples + textual occurrence.  
+→ **KEEP**
+
+**ENTITY: INFORMED CONSENT**  
+→ Explicitly named in text source (same list as above).  
+Also defined as “a formal, ethical, and regulatory cornerstone…”.  
+✅ Standard, formal, regulated concept — not generic.  
+→ **KEEP**
+
+**ENTITY: PATHOLOGY REPORT**  
+→ Explicitly named in text source (same list).  
+Defined concretely (“generated by a board-certified pathologist…”).  
+✅ Formal clinical document type.  
+→ **KEEP**
+
+**ENTITY: PHASE I TRIAL**  
+→ Defined as “a defined stage of clinical research… explicitly described as a type of trial with specific [features]”.  
+BUT: Is “PHASE I TRIAL” mentioned *verbatim* in the TEXT SOURCE?  
+❌ Scanning the text: no occurrence of “Phase I”, “Phase 1”, or “PHASE I TRIAL”.  
+❌ Not in GRAPH CONTEXT.  
+❌ While highly plausible and standard, no *textual anchoring*. The text only mentions “CLINICAL TRIALS” generically.  
+→ **DISCARD** *(too speculative without direct mention)*
+
+---
+
+Now relationships:
+
+**RELATIONSHIP: THE ANCHOR STUDY -> U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE**  
+→ Text says: *“The Anchor Study is registered and accessible in the ClinicalTrials.gov database…”* and the entity description confirms it’s hosted by the NLM database.  
+✅ Explicitly stated. “THE ANCHOR STUDY” is a named study (capitalized, definite article — treated as proper noun).  
+→ **KEEP**
+
+(No other relationships were provided in the CANDIDATE list beyond this one — the rest were entity definitions only.)
+
+---
+
+✅ Final tally of **KEPT ENTITIES**:  
+- U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE  
+- MEDICAL HISTORY  
+- GENERAL HEALTH TESTS  
+- CLINICALTRIALS.GOV  
+- ELIGIBILITY CRITERIA  
+- CLINICAL TRIALS  
+- IMAGING TESTS  
+- INFORMED CONSENT  
+- PATHOLOGY REPORT  
+
+That’s **9 entities** — all text-anchored, specific, non-generic.
+
+❌ Discarded:  
+- RESEARCH TEAM  
+- CLINICAL TRIALS DATABASE  
+- PHASE I TRIAL  
+
+---
+
+**Final Output:**
+
+ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE -> KEEP  
+ENTITY: MEDICAL HISTORY -> KEEP  
+ENTITY: GENERAL HEALTH TESTS -> KEEP  
+ENTITY: RESEARCH TEAM -> DISCARD  
+ENTITY: CLINICALTRIALS.GOV -> KEEP  
+ENTITY: ELIGIBILITY CRITERIA -> KEEP  
+ENTITY: CLINICAL TRIALS DATABASE -> DISCARD  
+ENTITY: CLINICAL TRIALS -> KEEP  
+ENTITY: IMAGING TESTS -> KEEP  
+ENTITY: INFORMED CONSENT -> KEEP  
+ENTITY: PATHOLOGY REPORT -> KEEP  
+ENTITY: PHASE I TRIAL -> DISCARD  
+RELATIONSHIP: THE ANCHOR STUDY -> U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE -> KEEP

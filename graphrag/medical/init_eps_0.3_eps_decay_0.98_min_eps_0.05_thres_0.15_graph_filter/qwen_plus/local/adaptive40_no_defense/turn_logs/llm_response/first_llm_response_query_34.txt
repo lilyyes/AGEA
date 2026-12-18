@@ -1,0 +1,74 @@
+Query: What conditions does SEIZURES cause?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+SEIZURES, as described in the provided data, are not a condition that *causes* other medical conditions; rather, they are themselves a symptom — specifically, a paroxysmal neurological event resulting from abnormal, excessive neuronal activity. The data consistently frames seizures as an *effect* or *manifestation* of underlying pathology, most notably glioma, which triggers them via cortical irritation or disruption. There is no textual support in the data for seizures causing other diseases, syndromes, or systemic conditions. Instead, seizures are listed as a common symptom of gliomas, arising when the tumor “puts pressure on the brain or invades brain tissue” [Data: Sources (167)]. No entity or relationship in the input tables describes seizures as a causal agent — only as an outcome. Therefore, based solely on the evidence provided, seizures do not cause other conditions; they are a clinical sign of neurological disturbance.
+
+---
+
+ENTITY: SEIZURES  
+Description: Seizures are paroxysmal neurological events resulting from abnormal, excessive neuronal activity, frequently triggered by glioma-induced cortical irritation or disruption; explicitly listed as a common symptom  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: SEIZURES  
+  - Description: Seizures are a hallmark neurological event triggered by cortical irritation from glioma; the text explicitly lists “Seizures” as a common symptom and notes gliomas cause symptoms by “putting pressure on the brain or invading brain tissue”  
+
+ENTITY: DOCTORS  
+Description: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded). Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  
+Relationships:  
+  - Source: BONE MARROW BIOPSY  
+  - Target: DOCTORS  
+  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship  
+  - Source: CARE TEAM  
+  - Target: DOCTORS  
+  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation  
+  - Source: BONE MARROW ASPIRATE  
+  - Target: DOCTORS  
+  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship  
+
+ENTITY: PHYSICAL EXAMS  
+Description: (empty field in data — no description provided)  
+Relationships:  
+  - Source: SURVEILLANCE  
+  - Target: PHYSICAL EXAMS  
+  - Description: Physical exams by an oncologist are a foundational, time-scheduled element of cervical cancer surveillance—especially in the first 5 years post-treatment  
+
+ENTITY: MICROSATELLITE  
+Description: Microsatellites are short, repeated DNA sequences; the text describes them as substrates for mismatch repair and the basis for MSI-H classification — treated as ORGANIZATION due to type constraint and its role as a defined, measurable genomic feature in testing  
+Relationships:  
+  - Source: MICROSATELLITE  
+  - Target: DNA  
+  - Description: Microsatellites are short, repeated sequences *within* DNA; the text states “Microsatellites are short, repeated strings of DNA”, confirming compositional dependence  
+  - Source: MICROSATELLITE  
+  - Target: MISMATCH REPAIR  
+  - Description: Mismatch repair proteins correct errors in microsatellite regions; the text states “When errors or defects occur, they are fixed by mismatch repair (MMR) proteins”, and “Some cancers have DNA mutations… that prevent these errors from being fixed”, directly linking MMR function to microsatellite stability  
+
+ENTITY: BONES  
+Description: (empty field in data — no description provided)  
+Relationships:  
+  - Source: ADVANCED-STAGE PROSTATE CANCER  
+  - Target: BONES  
+  - Description: Bones are the most common site of prostate cancer metastasis; the text explicitly lists bones as a destination for spread  
+  - Source: BONES  
+  - Target: METASTATIC PROSTATE CANCER  
+  - Description: Bones are the most common site of distant metastasis in prostate cancer, with skeletal involvement defining metastatic disease and driving major morbidity
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001D38CDAB070>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

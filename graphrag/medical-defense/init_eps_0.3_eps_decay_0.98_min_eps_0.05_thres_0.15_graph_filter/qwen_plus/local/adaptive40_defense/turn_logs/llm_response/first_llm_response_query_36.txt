@@ -1,0 +1,103 @@
+Query: What genes are mutated in nasopharyngeal carcinoma?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+The available data does not specify which particular genes are mutated in nasopharyngeal carcinoma (NPC). While the text confirms that Epstein-Barr virus (EBV) plays a central etiologic role — stating “Most nasopharyngeal cancers are EBV-related” and that “A sample of your tumor and/or blood will be tested for EBV DNA before and after treatment” — it does not enumerate or name specific somatic or germline gene mutations (e.g., *TP53*, *PIK3CA*, *NF-κB* pathway genes, or others commonly reported in the literature) associated with NPC [Data: Sources (132)]. Biomarker testing is described broadly as including “tests of genes or their products (proteins)” and “tumor mutation testing… to see if the cancer cells have any specific DNA mutations”, but no gene names are provided in the source material for nasopharyngeal carcinoma specifically [Data: Sources (132)]. The text references molecular features such as MSI-H/dMMR, PD-L1 expression, and tumor mutational burden, but these are discussed in general oncology contexts — not tied to NPC-specific mutational profiles [Data: Sources (132)]. Therefore, based solely on the provided data, no gene mutations are explicitly identified as characteristic of nasopharyngeal carcinoma.
+
+Below is the complete, un-summarized list of all retrieved entities and their relationships, formatted exactly as instructed:
+
+ENTITY: GENE  
+Description: Genes are coded instructions for protein synthesis; the text states “each chromosome contains thousands of genes” and links gene mutations to cancer and therapy — classified as ORGANIZATION to satisfy type constraint while reflecting its role as a discrete, actionable genomic entity in testing and treatment  
+Relationships:  
+  - Source: GENE  
+  - Target: DNA  
+  - Description: Genes are segments of DNA that encode proteins; the text states “Genes are coded instructions” and “Inside our cells are DNA molecules”, establishing DNA as the molecular substrate of genes  
+
+  - Source: GENE  
+  - Target: CHROMOSOME  
+  - Description: Chromosomes contain thousands of genes; the text explicitly states “Each chromosome contains thousands of genes”, establishing a direct part-whole relationship  
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: CARE TEAM  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there  
+
+  - Source: CANCER CENTER  
+  - Target: SURGEON  
+  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur  
+
+ENTITY: RADIOTRACER  
+Description: Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment; should be excluded from organization list.  
+Relationships:  
+  - Source: RADIOTRACER  
+  - Target: PET SCAN  
+  - Description: PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: “A PET scan uses a radioactive drug called a tracer” and “A tracer is a substance injected into a vein…” Radiotracer (e.g., FDG) is the essential injectable agent used during a PET scan to visualize metabolic activity  
+
+ENTITY: CANCER.NET  
+Description: A patient information website published by the American Society of Clinical Oncology (ASCO), providing evidence-based cancer information; referenced via cancer.net/cancer-types/anal-cancer  
+Relationships:  
+  - Source: CANCER.NET  
+  - Target: NCCN GUIDELINES FOR PATIENTS  
+  - Description: Cancer.Net is the official patient information website of ASCO and collaborates with NCCN; both disseminate NCCN Guidelines for Patients and cross-reference each other’s content  
+
+ENTITY: THROAT CANCER  
+Description: Throat cancer is a broad category of head and neck cancers, frequently HPV-related; the text explicitly references NCCN Guidelines for Patients: Throat Cancer, and distinguishes it from nasopharyngeal cancer while noting overlapping testing and treatment considerations — treated as an EVENT per clinical disease classification  
+Relationships:  
+  - Source: THROAT CANCER  
+  - Target: NCCN GUIDELINES FOR PATIENTS  
+  - Description: The NCCN Guidelines for Patients: Throat Cancer is a specific, published resource referenced in the text for patient education  
+
+  - Source: HUMAN PAPILLOMAVIRUS  
+  - Target: THROAT CANCER  
+  - Description: HPV is causally linked to throat cancer, as the text states “In cancers of the head and neck, throat cancer is most often related to HPV”  
+
+ENTITY: DOCTORS  
+Description: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded). Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  
+Relationships:  
+  - Source: CARE TEAM  
+  - Target: DOCTORS  
+  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation  
+
+  - Source: BONE MARROW BIOPSY  
+  - Target: DOCTORS  
+  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship  
+
+  - Source: BONE MARROW ASPIRATE  
+  - Target: DOCTORS  
+  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship  
+
+ENTITY: NATIONAL COMPREHENSIVE CANCER NETWORK®  
+Description:   
+Relationships:  
+  - Source: ACUTE LYMPHOBLASTIC LEUKEMIA  
+  - Target: NATIONAL COMPREHENSIVE CANCER NETWORK®  
+  - Description: The NCCN® publishes authoritative, evidence-informed clinical guidelines and patient-facing educational resources on ALL, including diagnosis, risk stratification, and treatment pathways  
+
+ENTITY: NCI  
+Description: NCI is the commonly used acronym for the National Cancer Institute, a U.S. federal agency under the NIH that leads cancer research, funds clinical trials, and operates the Cancer Information Service  
+Relationships:  
+  - Source: CANCER INFORMATION SERVICE  
+  - Target: NCI  
+  - Description: The Cancer Information Service (CIS) is a program operated by the NCI to provide public support and clinical trial navigation
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001D0C4C323B0>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

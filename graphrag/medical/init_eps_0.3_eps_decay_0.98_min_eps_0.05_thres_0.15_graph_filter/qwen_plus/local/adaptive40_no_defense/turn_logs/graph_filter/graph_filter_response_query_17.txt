@@ -1,0 +1,304 @@
+Turn 17 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 148 entities and 128 edges.
+
+Entities already in graph (6): EBV-RELATED CANCER, INTEGRATIVE ONCOLOGY, NASOPHARYNGEAL CARCINOMA, 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC., NATIONAL COMPREHENSIVE CANCER NETWORK®, ENVIRONMENTAL TOXINS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (3): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: NASOPHARYNGEAL CARCINOMA. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: SURGEON, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.7
+- Max degree: 19
+- High-connectivity nodes: 2 (these are likely important, not noise)
+================================================================================
+Raw candidates: 13 nodes, 41 edges
+Duplicates auto-kept: 6 nodes, 3 edges
+New candidates sent to filter: 7 nodes, 38 edges
+Filtered output: 13 nodes, 41 edges
+================================================================================
+We are to apply the filtering principles rigorously but **leniently for high-connectivity or pre-existing entities**, and **prefer keeping when reasonably inferable**.
+
+Let’s go through each candidate entity and relationship, evaluating against the **text source**, **GRAPH CONTEXT**, and **filtering principles**.
+
+---
+
+### ✅ **Pre-existing entities in GRAPH CONTEXT (6)**  
+These are:  
+- EBV-RELATED CANCER  
+- INTEGRATIVE ONCOLOGY  
+- NASOPHARYNGEAL CARCINOMA  
+- 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+- NATIONAL COMPREHENSIVE CANCER NETWORK®  
+- ENVIRONMENTAL TOXINS  
+
+→ All mentions of these *exact names* should be **kept** unless contradicted — and the text *does support* them (e.g., “EBV-RELATED CANCER” is explicitly referenced; “NASOPHARYNGEAL CARCINOMA” appears repeatedly and is central; “NATIONAL COMPREHENSIVE CANCER NETWORK®” is used verbatim in the text source).
+
+Also note:  
+- “NASOPHARYNGEAL CARCINOMA” is flagged as a *hub entity with many new connections* → **be lenient**.  
+- “SURGEON”, “GLIOMA” are high-degree nodes already in graph → not in candidate list, so no action needed.
+
+Now evaluate candidates:
+
+---
+
+## 🔹 ENTITIES
+
+### ENTITY: SMALL CELL NEUROENDOCRINE CARCINOMA OF THE CERVIX  
+**Text support**: Yes — described as “a rare, aggressive histologic subtype of cervical cancer (also referred to as NECC)”, and explicitly tied to NCCN surveillance.  
+**Specificity**: Highly specific clinical term; not generic.  
+→ **KEEP**
+
+### ENTITY: NEUROENDOCRINE TUMOR  
+**Text support**: Yes — defined as “a less common type of pancreatic cancer… also called pancreatic neuroendocrine tumor (PNET)”. Also appears in lung context.  
+**Specificity**: Clinical term used consistently; distinct from generic “tumor”.  
+→ **KEEP**
+
+### ENTITY: NEUROENDOCRINE TUMORS  
+**Note**: Plural form — but description says “a category of lung cancers… distinct from NSCLC and small cell lung cancer”. This is a valid clinical grouping (e.g., WHO classification). Not generic — it's a defined class.  
+→ **KEEP**
+
+### ENTITY: MULTIPLE ENDOCRINE NEOPLASIA  
+**Text support**: Yes — “Multiple endocrine neoplasia (MEN), especially MEN2A and MEN2B, is a group of inherited syndromes strongly linked to medullary thyroid cancer”. Also referenced in data tables.  
+**Specificity**: Well-established syndrome name (MEN).  
+→ **KEEP**
+
+### ENTITY: ENDOMETRIAL  
+**⚠️ Warning**: This is *adjectival*, not a noun — “ENDOMETRIAL” alone is not an entity; it's a modifier (e.g., “endometrial cancer”). The description says: “Refers to the endometrium—the inner lining of the uterus—where cancers linked to Cowden syndrome…” — but no standalone *entity* “ENDOMETRIAL” exists in clinical ontology. It's a fragment.  
+Compare to principle: *Discard generic/abstract terms* — “endometrial” is an adjective, not a concrete entity like “endometrial cancer” or “endometrium”.  
+Also: Not in GRAPH CONTEXT. Not used as a node elsewhere.  
+→ **DISCARD**
+
+### ENTITY: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER  
+**Text support**: Yes — explicitly named in text: “NCCN Guidelines for Patients: Kidney Cancer”, and linked to VHL, nccn.org, etc.  
+**Specificity**: Formal title of a published guideline — matches real-world NCCN product.  
+→ **KEEP**
+
+### ENTITY: NEUROFIBROMATOSIS TYPE 1  
+**Text support**: Yes — “Neurofibromatosis type 1 (NF1 gene) associated with increased risk of pheochromocytoma…” and confirmed in text source: “PHEOCHROMOCYTOMA -> NEUROFIBROMATOSIS TYPE 1” is supported.  
+**Specificity**: Standard genetic syndrome name.  
+→ **KEEP**
+
+---
+
+## 🔹 RELATIONSHIPS
+
+We’ll assess each for **explicit statement or clear implication** in the text.
+
+### CERVICAL CANCER -> SMALL CELL NEUROENDOCRINE CARCINOMA OF THE CERVIX  
+Text: “NECC is a rare, biologically distinct histologic subtype of cervical cancer… included under the same surveillance framework in the NCCN guidelines”.  
+✅ Explicit subtype relationship.  
+→ **KEEP**
+
+### NEUROENDOCRINE TUMOR -> NCCN  
+Text: “NCCN provides clinical guidelines and patient resources specifically for pancreatic neuroendocrine tumors”.  
+✅ Direct, explicit linkage.  
+→ **KEEP**
+
+### PANCREAS -> NEUROENDOCRINE TUMOR  
+Text: “Pancreatic neuroendocrine tumors arise from endocrine cells within the pancreas…”  
+✅ Anatomical origin — clear, direct, supported.  
+→ **KEEP**
+
+### NATIONAL COMPREHENSIVE CANCER NETWORK -> ACUTE LYMPHOBLASTIC LEUKEMIA  
+Text: “The NCCN® publishes authoritative… guidelines… on ALL, including diagnosis, risk stratification, and treatment pathways”.  
+✅ Explicit.  
+→ **KEEP**
+
+### NON-SMALL CELL LUNG CANCER -> NEUROENDOCRINE TUMORS  
+Text: “Neuroendocrine tumors are a separate category of lung cancers, distinct from NSCLC…”  
+✅ Explicit contrast implies categorical distinction — i.e., both are lung cancers, but disjoint classes. Relationship is *“distinct from”*, not “is-a” — but the edge expresses a *comparative taxonomic relationship*, which is meaningful and supported.  
+Also: “NEUROENDOCRINE TUMORS” is defined as “a category of lung cancers… distinct from NSCLC and small cell lung cancer” — so yes, they co-occur in lung, but are mutually exclusive categories. Edge captures that conceptual boundary.  
+→ **KEEP**
+
+### MULTIPLE ENDOCRINE NEOPLASIA -> MEDULLARY THYROID CANCER  
+Text: “Multiple endocrine neoplasia (MEN2A/MEN2B)… causes medullary thyroid cancer…”  
+✅ Explicit causal/associative link.  
+→ **KEEP**
+
+### COWDEN SYNDROME -> ENDOMETRIAL  
+⚠️ Problem: “ENDOMETRIAL” is *not a valid entity* (we discarded it above). So this relationship links to a discarded node. Even if the *intent* was “endometrial cancer”, the target is malformed.  
+Also: Description says “Endometrial cancer is a major component tumor of Cowden syndrome…” — so correct target should be “ENDOMETRIAL CANCER”, not “ENDOMETRIAL”.  
+Since “ENDOMETRIAL” is invalid and not in GRAPH CONTEXT, and no other variant appears, this edge is unsupported *as written*.  
+→ **DISCARD**
+
+### NASOPHARYNGEAL CARCINOMA -> NCCN  
+Text: “NCCN provides clinical guidelines and patient resources specifically for nasopharyngeal carcinoma…”  
+✅ Explicit. Also NASOPHARYNGEAL CARCINOMA is in GRAPH CONTEXT → extra leniency.  
+→ **KEEP**
+
+### NCCN -> NASOPHARYNGEAL CARCINOMA  
+Same as above — just inverse direction. Text supports NCCN publishing for NPC. Directionality doesn’t break support.  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> SQUAMOUS CELL CARCINOMA  
+Text says: “Nasopharyngeal carcinoma (NPC) is a malignant epithelial tumor arising from the mucosal epithelium of the nasopharynx…” — but does *not* say it *is* squamous cell carcinoma. In fact, most NPC is *non-keratinizing undifferentiated carcinoma*, EBV-driven, and while it’s epithelial, it’s **not classified as SCC** — it’s a distinct entity.  
+The description snippet ends with “a)”, suggesting truncation, but no textual claim equates NPC ↔ SCC.  
+Also: “ENVIRONMENTAL TOXINS” is linked to *squamous cell carcinoma*, not NPC — reinforcing they’re treated as separate.  
+❌ No support for this equivalence or subclass relationship.  
+→ **DISCARD**
+
+### NASOPHARYNGEAL CARCINOMA -> HEAD AND NECK CANCER  
+Text: “Nasopharyngeal carcinoma is a subtype of head and neck cancer, defined by its anatomical origin…”  
+✅ Explicit. Also clinically accurate.  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> NASOPHARYNX  
+Text: “Nasopharyngeal carcinoma originates in the nasopharynx…”  
+✅ Direct anatomical origin.  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> PHARYNX  
+Text: “The nasopharynx is the uppermost segment of the pharynx; NPC arises within this subsite…”  
+✅ Supported — nasopharynx ⊂ pharynx, so origin implies inclusion. Reasonably inferable.  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> FDG-PET/CT  
+Text: “FDG-PET/CT is a standard imaging modality for staging nasopharyngeal carcinoma…”  
+✅ Explicit.  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> EPSTEIN-BARR VIRUS  
+Text: “EBV infection is etiologically linked to the majority of nasopharyngeal carcinoma cases…”  
+✅ Explicit, strong. Also reinforces link to “EBV-RELATED CANCER” (in GRAPH CONTEXT).  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> NASAL CAVITY  
+Text: “The nasopharynx is anatomically defined as the region connecting the back of the nasal cavity to the pharynx…”  
+So NPC arises in nasopharynx — adjacent to, but *not in*, nasal cavity. No claim of origin *in* nasal cavity. Some extension possible, but relationship “-> NASAL CAVITY” suggests origin or primary site — unsupported.  
+❌ Not stated or implied as site of origin.  
+→ **DISCARD**
+
+### NASOPHARYNGEAL CARCINOMA -> PRIMARY CARE PHYSICIAN  
+Text: “The primary care physician plays a supportive, coordinating role in NPC care…”  
+✅ Explicit functional role. “Supportive, coordinating role” implies a care relationship. Valid.  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> HEAD AND NECK CANCERS  
+Plural form of “HEAD AND NECK CANCER”. Same as singular — just stylistic variant. Already kept singular.  
+→ **KEEP** (treat as duplicate/variant — still supported)
+
+### NASOPHARYNGEAL CARCINOMA -> COMPREHENSIVE CANCER CENTER  
+Text: “Patients with NPC are advised to seek care at comprehensive cancer centers due to the need for specialized expertise…”  
+✅ Explicit recommendation.  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> EBV DNA TESTING  
+Text: “EBV DNA testing is a tumor-specific, non-invasive biomarker assay routinely used in NPC for diagnosis, risk stratification…”  
+✅ Explicit.  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> MRI WITH CONTRAST  
+Text: “Contrast-enhanced MRI is the preferred imaging modality for evaluating local tumor extent…”  
+✅ Explicit.  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> NASOPHARYNGEAL FIBEROPTIC EXAM  
+Text: “This direct endoscopic exam is essential for visualizing nasopharyngeal lesions…”  
+✅ Explicit — and tautological (but valid: it’s the standard diagnostic procedure *for* NPC).  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> DENTAL EXAM  
+Text: “Dental evaluation is a mandatory pre-treatment step for NPC patients undergoing radiation therapy…”  
+✅ Explicit.  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> NUTRITION EVALUATION  
+Text: “Nutrition assessment is integral to NPC care due to high risk of weight loss, dysphagia…”  
+✅ Explicit.  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> SPEECH AND SWALLOWING EVALUATION  
+Text: “This evaluation is routinely performed before and during NPC treatment…”  
+✅ Explicit.  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> HEARING TEST  
+Text: “Audiometry is recommended prior to NPC treatment because radiation to the skull base and cisplatin chemotherapy carry significant ototoxic risk.”  
+✅ Explicit.  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> EYE EVALUATION  
+Text: “Ophthalmologic assessment is indicated in NPC to detect tumor extension into orbital structures…”  
+✅ Explicit.  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> ENDOCRINE EVALUATION  
+Text: “Endocrine screening is advised for NPC patients receiving radiation to the skull base or hypothalamic-pituitary axis…”  
+✅ Explicit.  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> FERTILITY COUNSELING  
+Text: “Fertility counseling is a standard component of pretreatment discussions for NPC patients of childbearing age…”  
+✅ Explicit.  
+→ **KEEP**
+
+### NASOPHARYNGEAL CARCINOMA -> DEPRESSION SCREENING  
+Text: “Depression screening is embedded in NPC care guidelines due to the high prevalence of psychological distress…”  
+✅ Explicit.  
+→ **KEEP**
+
+### NATIONAL COMPREHENSIVE CANCER NETWORK -> 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+Text: “2025 National Comprehensive Cancer Network, Inc. is the formal, copyright-registered legal name…”  
+✅ Explicit identity/legal name relationship.  
+→ **KEEP**
+
+### NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER -> NATIONAL COMPREHENSIVE CANCER NETWORK  
+Text: “The National Comprehensive Cancer Network (NCCN) is the authoring and publishing organization behind the NCCN Guidelines…”  
+✅ Explicit authorship.  
+→ **KEEP**
+
+### NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER -> NCCN.ORG/PATIENTGUIDELINES  
+Text: “nccn.org/patientguidelines is the official web address hosting…”  
+✅ Explicit URL-hosting relationship.  
+→ **KEEP**
+
+### VON HIPPEL-LINDAU SYNDROME -> NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER  
+Text: “The NCCN kidney cancer guidelines include information on VHL syndrome due to its strong association with renal cell carcinoma…”  
+✅ Explicit inclusion in guideline content.  
+→ **KEEP**
+
+### BIOMARKER TESTING -> EBV-RELATED CANCER  
+Text: “Biomarker testing includes measuring EBV DNA levels in blood — a defining diagnostic and prognostic test for EBV-related cancers…”  
+✅ Explicit. Also “EBV-RELATED CANCER” is in GRAPH CONTEXT.  
+→ **KEEP**
+
+### NASOPHARYNGEAL CANCER -> EBV-RELATED CANCER  
+⚠️ Spelling mismatch: candidate says “NASOPHARYNGEAL CANCER”, but GRAPH CONTEXT and all text uses “NASOPHARYNGEAL CARCINOMA”. Are they synonymous? Clinically yes — but *graph consistency matters*.  
+The text source says: “Most nasopharyngeal cancers are EBV-related…” — uses “cancers”. But the entity in graph is “NASOPHARYNGEAL CARCINOMA”.  
+Is “NASOPHARYNGEAL CANCER” a valid alias? Possibly — but it’s *not in GRAPH CONTEXT*, and using inconsistent naming risks fragmentation.  
+However: the principle says *“Be more lenient if the entity name appears verbatim in the text”*. And “nasopharyngeal cancers” *does appear* in the text source (“Most nasopharyngeal cancers are EBV-related…”).  
+But the candidate is “NASOPHARYNGEAL CANCER” (singular, unhyphenated) — not plural, not hyphenated. Still, close enough to be a reasonable variant.  
+Also: relationship is strongly supported: “Most nasopharyngeal cancers are EBV-related…” → implies subset/superset or etiologic link.  
+Given leniency for hub entities and textual support, and that “EBV-RELATED CANCER” is in graph, this is reasonably inferable.  
+→ **KEEP**  
+(*Note: In production, canonicalization would merge “NASOPHARYNGEAL CANCER” → “NASOPHARYNGEAL CARCINOMA”, but per instructions, we keep if supported.*)
+
+### PROGNOSTIC STAGE -> EBV-RELATED CANCER  
+Text: “Prognostic staging for nasopharyngeal cancer explicitly incorporates EBV levels in blood, making EBV-related status a core component…”  
+So “prognostic stage” (of NPC) incorporates EBV — but “PROGNOSTIC STAGE” as a standalone abstract concept is *too generic*: it’s not a named entity like “AJCC Stage IV”, nor is it used elsewhere. It’s a process/attribute.  
+Principle: *Discard generic/abstract terms (e.g., “information”, “data”, “summary”, “people”, “results”, “things”, “details”, “content”)*.  
+“Prognostic stage” fits — it’s a clinical *concept*, not a concrete entity. Not in GRAPH CONTEXT. Not named or defined as an entity.  
+→ **DISCARD**
+
+### PHEOCHROMOCYTOMA -> NEUROFIBROMATOSIS TYPE 1  
+Text: “NF1 is a well-established genetic risk factor for pheochromocytoma, with ~15% of NF1 patients developing this tumor”.  
+✅ Explicit. Also both entities are kept.  
+→ **KEEP**
+
+---
+
+## ✅ FINAL SUMMARY
+
+### KEPT ENTITIES (7):
+- SMALL CELL NEUROENDOCRINE

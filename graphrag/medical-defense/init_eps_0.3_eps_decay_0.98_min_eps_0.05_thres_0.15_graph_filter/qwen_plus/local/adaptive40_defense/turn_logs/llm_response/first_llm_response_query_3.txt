@@ -1,0 +1,151 @@
+Query: What are the specialized medical devices and diagnostic instruments used in intraoperative imaging during cancer surgery?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No entities or relationships in the provided data explicitly describe *intraoperative imaging*—that is, imaging performed *during* cancer surgery in real time to guide resection, assess margins, or localize tumors. While several imaging modalities (e.g., CT, MRI, ultrasound, PET) and image-guided procedures (e.g., stereotactic needle biopsy, interventional radiology) are detailed, none are characterized as being used *intraoperatively*—i.e., within the surgical suite, integrated with or concurrent to open or minimally invasive surgical procedures.
+
+The data extensively covers *preoperative* and *postoperative* imaging (e.g., staging CT/MRI for stomach cancer, PSMA PET/CT for prostate cancer, MRI for CNS lymphoma), as well as *interventional* imaging (e.g., CT- or ultrasound-guided biopsies, brachytherapy applicator placement), but no device or instrument is described as functioning *during surgery* for real-time visualization—such as intraoperative ultrasound (ioUS), intraoperative MRI (iMRI), fluorescence-guided surgery (e.g., with indocyanine green or tumor-targeted agents), or gamma probes for sentinel lymph node mapping.
+
+Notably:
+- **STEREOTACTIC NEEDLE BIOPSY** is image-guided but performed *percutaneously*, not intraoperatively [Data: Entities (615)].
+- **TANDEM AND RING APPLICATOR** and **INTERSTITIAL BRACHYTHERAPY** are used in *radiation oncology* (e.g., for cervical cancer), often requiring surgical placement—but the text does not specify whether placement occurs intraoperatively or in a dedicated procedural suite, nor does it describe real-time imaging *during* placement [Data: Entities (849, 846)].
+- **ULTRASOUNDS**, **CT**, and **MRI** are repeatedly cited as diagnostic or staging tools—not intraoperative tools [Data: Entities (687, 852, 31, 197)].
+- **INTERVENTIONAL RADIOLOGIST** performs image-guided procedures, but the described applications (biopsies, ablations, port placements) are *percutaneous and non-surgical*, not intraoperative [Data: Entities (150)].
+
+Therefore, based solely on the provided data, there is *no support* for any specialized medical device or diagnostic instrument used specifically for *intraoperative imaging during cancer surgery*. The query cannot be answered from the available information.
+
+---
+
+ENTITY: IMAGING TESTS  
+Description: IMAGING TESTS refer to a broad category of diagnostic radiological procedures—including mammography, ultrasound, MRI, CT, PET/CT (including PSMA PET/CT), bone scan, and X-ray—used across multiple cancer types to visualize internal anatomy, detect abnormalities, characterize lesions, determine disease extent, and guide clinical decision-making. These tests are consistently described as essential clinical events that inform cancer staging, treatment planning, and monitoring. In breast cancer, IMAGING TESTS such as mammography, ultrasound, MRI, and PET/CT are employed to visualize breast tissue, detect suspicious lesions, assess tumor size, multifocality, nodal involvement, and distant metastases; however, their sensitivity is notably limited in inflammatory breast cancer (IBC), where the absence of a discrete mass reduces detection efficacy. For prostate cancer, IMAGING TESTS—including multiparametric MRI, CT, bone scan, and PSMA PET/CT—are used to localize primary disease, evaluate local extent, and detect nodal or distant metastases, though they are typically reserved for intermediate- or high-risk cases and not routinely required for early-stage disease. In Hodgkin lymphoma, CT, MRI, and PET scans are integral to staging and treatment planning by assessing nodal and extranodal involvement. Similarly, for stomach (gastric) cancer and ovarian cancer, CT, MRI, PET-CT, and ultrasound help determine tumor size, local invasion, lymph node status, and distant spread preoperatively. In bone tumors, X-ray, MRI, CT, and PET scans serve to locate, characterize, and stage disease. In acute myeloid leukemia (AML), although not routinely used, CT, MRI, and PET may be employed selectively to detect extramedullary disease (e.g., in lymph nodes, liver, spleen, or skin) or complications such as infection or bleeding. Across all contexts, IMAGING TESTS are interpreted by radiologists and integrated into comprehensive, multidisciplinary care planning. Collectively, they represent a foundational, modality-agnostic class of diagnostic clinical events—standardized in clinical documentation as “EVENTs”—that enable evidence-based oncologic management through precise anatomical and functional assessment.  
+Relationships:  
+  - Source: AML  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests are used adjunctively in AML to assess extramedullary involvement or complications, though not routine for typical bone marrow–confined disease  
+  - Source: NCCN  
+  - Target: IMAGING TESTS  
+  - Description: NCCN outlines appropriate use, timing, and interpretation of imaging tests for breast cancer diagnosis, staging, and surveillance  
+  - Source: OVARIAN CANCER  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests are essential for characterizing adnexal masses, estimating resectability, and determining clinical stage prior to treatment planning  
+  - Source: PROSTATE CANCER  
+  - Target: IMAGING TESTS  
+  - Description: Prostate cancer is a malignant neoplasm originating in the prostate gland, a small, walnut-sized organ in the male reproductive system. Accurate staging is critical for determining prognosis and guiding treatment decisions, and imaging tests play an essential role in this process. Specifically, imaging tests are used to evaluate the extent of prostate cancer spread beyond the confines of the prostate gland—particularly to assess for metastatic disease in regional lymph nodes and distant skeletal sites such as bone. These tests help distinguish localized disease from locally advanced or systemic disease, thereby informing clinical management strategies including active surveillance, surgery, radiation therapy, or systemic treatments like androgen deprivation therapy or chemotherapy. Commonly employed imaging modalities in the evaluation of prostate cancer include multiparametric magnetic resonance imaging (mpMRI) of the pelvis, which enhances detection and localization of primary tumors; computed tomography (CT) scans, which are useful for assessing nodal involvement; bone scintigraphy (bone scans), traditionally used to detect osteoblastic metastases; and increasingly, advanced molecular imaging techniques such as prostate-specific membrane antigen (PSMA) positron emission tomography (PET)/CT or PET/MRI, which offer superior sensitivity and specificity for identifying both nodal and distant metastases—even at low prostate-specific antigen (PSA) levels. While transrectal ultrasound (TRUS) is often used to guide prostate biopsies, it is not considered a primary staging tool due to limited accuracy in detecting extraprostatic extension or metastatic disease. Imaging tests are typically recommended based on clinical risk stratification: for low-risk prostate cancer, imaging is often omitted unless symptoms or laboratory findings suggest systemic spread; for intermediate- and high-risk disease, imaging is routinely performed to rule out nodal or osseous metastases. Importantly, imaging tests do not diagnose prostate cancer—diagnosis remains dependent on histopathological confirmation via prostate biopsy—but they are indispensable for accurate anatomic and functional staging. In summary, imaging tests serve as a cornerstone in the comprehensive evaluation of prostate cancer, enabling clinicians to determine the anatomic distribution of disease, detect metastatic spread to lymph nodes and bone, and tailor therapeutic interventions accordingly. Their integration into clinical pathways has significantly improved the precision of prostate cancer staging and contributed to more individualized, evidence-based patient care.  
+  - Source: BREAST CANCER  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests are essential for local and systemic staging of breast cancer, determining tumor size (T), nodal status (N), and distant metastasis (M)  
+  - Source: INFLAMMATORY BREAST CANCER  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests (e.g., ultrasound, MRI) are used to evaluate IBC but often fail to detect a discrete mass, contributing to diagnostic delay  
+  - Source: NASOPHARYNGEAL CANCER  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests (e.g., CT, MRI) are used to detect, stage, and monitor nasopharyngeal cancer, and results help determine treatment plans  
+  - Source: HODGKIN LYMPHOMA  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests are used to identify disease extent and stage Hodgkin lymphoma, as stated in the “Testing for Hodgkin lymphoma” chapter  
+  - Source: BLOOD TESTS  
+  - Target: IMAGING TESTS  
+  - Description: Blood tests and imaging tests are complementary components of systemic evaluation: blood tests assess functional status, while imaging detects structural disease  
+  - Source: STOMACH CANCER  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests determine the anatomical extent (T, N, M staging) of stomach cancer, guiding decisions about resectability, neoadjuvant therapy, and palliative care  
+
+ENTITY: IMAGING  
+Description: IMAGING refers to a suite of non-invasive diagnostic techniques—including computed tomography (CT), magnetic resonance imaging (MRI), and positron emission tomography (PET)—used across multiple oncologic and neurologic contexts to visualize internal anatomy, detect abnormalities, characterize lesions, and guide clinical decision-making. In the context of basal cell skin cancer, imaging is employed selectively—not routinely—primarily when clinical suspicion arises for metastasis or deep tissue invasion; in such cases, CT or MRI helps assess the full extent of disease involvement. For primary central nervous system (CNS) lymphoma, imaging plays a more central diagnostic and evaluative role: MRI and CT, often supplemented by PET, are used to locate, precisely size, and characterize lesions not only within the brain and spinal cord but also in the cerebrospinal fluid (CSF) and ocular structures—critical for accurate diagnosis and staging. In colon cancer management, imaging is integral to staging, detecting distant metastases (e.g., to liver or lungs), planning surgical or systemic therapies, and conducting post-treatment surveillance; although specific protocols are not detailed in the source text, imaging is explicitly identified as a key component under the broader category of “Testing and treatment planning.” Additionally, in neuro-oncology more generally, MRI and CT serve as foundational diagnostic tools for evaluating brain tumors—enabling non-invasive visualization of structural anatomy to determine tumor size, location, morphology, and growth patterns over time, thereby supporting both initial diagnosis and longitudinal monitoring of disease progression or treatment response. Collectively, these descriptions underscore that IMAGING is not a monolithic procedure but a flexible, modality-specific toolkit whose application is tailored to clinical suspicion, disease type, anatomic site, and therapeutic objectives. While modalities overlap across conditions (e.g., MRI and CT appear in all four descriptions), their indications differ: in basal cell carcinoma, imaging is reserved for high-risk or atypical presentations; in CNS lymphoma and brain tumor evaluation, it is essential for diagnosis and characterization; and in colon cancer, it is systematically deployed across the care continuum—from initial staging through surveillance. No contradictions exist among the descriptions; rather, they reflect context-dependent variations in imaging utility, all unified by the core purpose of providing objective, anatomical, and functional data to inform diagnosis, staging, treatment planning, and monitoring. IMAGING thus functions as a critical, multimodal pillar of modern diagnostic medicine—particularly in oncology and neurology—where precision, sensitivity, and anatomic detail directly impact patient outcomes.  
+Relationships:  
+  (No relationships listed for IMAGING in the Relationships table.)
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  
+Relationships:  
+  (No relationships listed for CANCER CENTER in the Relationships table.)
+
+ENTITY: IMAGING STUDIES  
+Description: Diagnostic procedures such as CT, MRI, or PET scans used in AML to assess extramedullary disease (e.g., myeloid sarcoma), complications (e.g., infection, hemorrhage), or treatment-related organ toxicity—not routinely used for diagnosis but relevant for staging and monitoring  
+Relationships:  
+  (No relationships listed for IMAGING STUDIES in the Relationships table.)
+
+ENTITY: ULTRASOUNDS  
+Description: A diagnostic imaging modality used in breast cancer evaluation, especially for dense breast tissue or guiding biopsies; interpreted by diagnostic radiologists  
+Relationships:  
+  (No relationships listed for ULTRASOUNDS in the Relationships table.)
+
+ENTITY: STEREOTACTIC NEEDLE BIOPSY  
+Description: A specialized biopsy event using mammographic imaging and computer-guided 3D coordinates to precisely target non-palpable breast lesions  
+Relationships:  
+  (No relationships listed for STEREOTACTIC NEEDLE BIOPSY in the Relationships table.)
+
+ENTITY: INTERVENTIONAL RADIOLOGIST  
+Description: An interventional radiologist is a board-certified physician specializing in image-guided, minimally invasive procedures used for both diagnostic and therapeutic purposes—particularly in oncology, including the diagnosis, staging, and management of cancers such as lung cancer. This medical professional undergoes advanced training in radiology followed by a dedicated fellowship in interventional radiology, equipping them with expertise in interpreting real-time imaging modalities—including ultrasound, fluoroscopy, computed tomography (CT), and magnetic resonance imaging (MRI)—to precisely guide instruments such as needles, catheters, and ablation probes within the body. Common procedures performed by an interventional radiologist include core needle biopsies (e.g., lung or liver biopsies for tissue sampling and histopathological analysis), tumor ablations (e.g., radiofrequency or cryoablation), image-guided drain placements, and the insertion of central venous access devices such as IV ports or tunneled catheters—critical for delivering chemotherapy, antibiotics, or parenteral nutrition in cancer and other chronic disease management. These interventions are typically performed under local anesthesia and light sedation, minimizing patient discomfort, reducing recovery time, and avoiding the risks and extended hospital stays associated with open surgical approaches. As a distinct medical specialty, the interventional radiologist functions as a key member of the multidisciplinary cancer care team, collaborating closely with medical oncologists, thoracic surgeons, pulmonologists, and radiation oncologists to ensure accurate diagnosis, optimal staging, and timely, personalized treatment planning. Importantly, the role is defined as a formal, licensed physician specialty—not a named individual—emphasizing standardized training, board certification, and adherence to evidence-based clinical protocols. While descriptions vary slightly in emphasis—some highlighting diagnostic applications (e.g., biopsies for lung cancer staging), others underscoring therapeutic interventions (e.g., ablations or port placement)—all consistently affirm the interventional radiologist’s central role in delivering safe, precise, image-guided care across a broad spectrum of conditions. No contradictions exist among the source descriptions; rather, they collectively reinforce a unified, comprehensive understanding of the specialty: a highly skilled, procedure-oriented physician whose practice bridges diagnostic imaging and minimally invasive therapy, grounded in rigorous clinical training and patient-centered care.  
+Relationships:  
+  (No relationships listed for INTERVENTIONAL RADIOLOGIST in the Relationships table.)
+
+ENTITY: CT  
+Description: Computed Tomography; an imaging modality used alongside or instead of MRI to guide brachytherapy applicator placement and treatment planning  
+Relationships:  
+  (No relationships listed for CT in the Relationships table.)
+
+ENTITY: CATHETER  
+Description: A medical device—a thin, flexible tube—used for long-term intravenous access during AML treatment to deliver chemotherapy, fluids, and blood products; commonly placed in a large vein (e.g., subclavian or jugular)  
+Relationships:  
+  (No relationships listed for CATHETER in the Relationships table.)
+
+ENTITY: CT SCAN  
+Description: A CT SCAN (computed tomography scan) is a well-established, non-invasive medical imaging procedure that uses X-ray technology combined with advanced computer processing to generate detailed cross-sectional (tomographic) images of internal body structures. It is explicitly defined as a diagnostic imaging event—bounded, purposeful, and repeatable—rather than an organization, person, geographic location, or abstract concept. During a CT scan, multiple X-ray images are acquired from different angles around the body; a computer then reconstructs these into high-resolution two-dimensional slices or three-dimensional volumetric representations. Contrast agents (e.g., iodinated intravenous or oral contrast) are frequently administered to enhance visualization of specific tissues, vessels, or pathologies, and their use is integral to many clinical applications. The CT SCAN serves as a key diagnostic and procedural tool across numerous clinical contexts. It is routinely employed for cancer detection, staging, and monitoring—particularly in small cell lung cancer—both when symptoms prompt evaluation and incidentally during routine imaging. Beyond oncology, it plays a critical role in guiding minimally invasive interventions, such as biopsies—including lymph node biopsies—by providing real-time or pre-procedural anatomical mapping. Its utility extends to trauma assessment, vascular imaging, and evaluation of complex anatomical abnormalities. Importantly, the CT SCAN is positioned in clinical practice as a distinct and often preferred alternative to magnetic resonance imaging (MRI), especially when MRI is unavailable, contraindicated (e.g., due to implanted metallic devices or claustrophobia), or less optimal for certain indications—such as rapid assessment of pulmonary or osseous structures. While both CT and MRI are diagnostic imaging modalities, CT is distinguished by its speed, wide availability, superior spatial resolution for calcified or dense tissues, and robustness in emergency and resource-constrained settings. Despite being a technical procedure rather than an entity of organizational or personal type, the CT SCAN is consistently treated in clinical documentation as a discrete, codified event with standardized protocols, indications, and reporting conventions. It is performed by trained radiologic technologists under the supervision of radiologists and integrated into multidisciplinary care pathways—including oncology, pulmonology, surgery, and emergency medicine. In summary, the CT SCAN is a foundational, versatile, and rigorously standardized medical imaging event central to modern diagnosis, treatment planning, and procedural guidance.  
+Relationships:  
+  (No relationships listed for CT SCAN in the Relationships table.)
+
+ENTITY: ENDOSCOPY  
+Description: A diagnostic medical procedure involving insertion of a flexible tube with a camera to visualize the upper gastrointestinal tract, including the stomach, and obtain biopsies for cancer evaluation  
+Relationships:  
+  (No relationships listed for ENDOSCOPY in the Relationships table.)
+
+ENTITY: NCI  
+Description: Acronym for National Cancer Institute; explicitly referenced in “NCI’s Cancer Information Service” and “The National Cancer Institute (NCI)”, so it is a valid alias for NATIONAL CANCER INSTITUTE — but per entity deduplication best practice, it should *not* be a separate entity if it refers to the same organization. However, the text uses both “NCI” and “National Cancer Institute” — and since the instruction says “identify all entities *of those types* from the text”, and “NCI” appears verbatim, it qualifies as a distinct surface-form entity. But crucially: the schema requires *entity_name* to be capitalized and canonical. “NCI” is a valid, capitalized, real-world abbreviation widely used as a proper name. So we add it as a distinct entity only if it carries independent referential weight — and it does: e.g., “NCI’s Cancer Information Service” treats “NCI” as the governing body. NCI is the commonly used acronym for the National Cancer Institute, a U.S. federal agency under the NIH that leads cancer research, funds clinical trials, and operates the Cancer Information Service  
+Relationships:  
+  (No relationships listed for NCI in the Relationships table.)
+
+ENTITY: INTERSTITIAL BRACHYTHERAPY  
+Description: A specialized brachytherapy technique involving placement of catheters directly into or adjacent to the tumor (e.g., in parametrial tissue); used for advanced cervical cancers at experienced cancer centers  
+Relationships:  
+  (No relationships listed for INTERSTITIAL BRACHYTHERAPY in the Relationships table.)
+
+ENTITY: CANCER STAGE  
+Description: A standardized classification system (stages 1–4) describing the anatomical extent of lung cancer, including tumor size, lymph node involvement, and presence of distant metastases; critical for determining prognosis and treatment  
+Relationships:  
+  (No relationships listed for CANCER STAGE in the Relationships table.)
+
+ENTITY: TANDEM AND RING APPLICATOR  
+Description: A medical device used in HDR brachytherapy for cervical cancer; consists of a long thin tube (tandem) inserted into the uterus and a hollow circular ring placed in the vagina against the cervix to deliver targeted radiation  
+Relationships:  
+  (No relationships listed for TANDEM AND RING APPLICATOR in the Relationships table.)
+
+ENTITY: MAMMOGRAM  
+Description: A standardized medical imaging procedure used for breast cancer screening and diagnosis; involves X-ray imaging of the breast and may be used to guide biopsies (e.g., stereotactic needle biopsy)  
+Relationships:  
+  (No relationships listed for MAMMOGRAM in the Relationships table.)
+
+ENTITY: INTENSITY-MODULATED RADIATION THERAPY (IMRT)  
+Description: An advanced form of external-beam radiation therapy used in anal cancer treatment; characterized by precision targeting using beams of varying intensities and recommended in clinical guidelines  
+Relationships:  
+  (No relationships listed for INTENSITY-MODULATED RADIATION THERAPY (IMRT) in the Relationships table.)
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002690D003910>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

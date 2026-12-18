@@ -1,0 +1,25 @@
+Turn 5 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 41 entities and 25 edges.
+
+Entities already in graph (2): RADIOTRACER, DOCTORS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (4): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.2
+- Max degree: 7
+================================================================================
+Raw candidates: 2 nodes, 4 edges
+Duplicates auto-kept: 2 nodes, 4 edges
+New candidates sent to filter: 0 nodes, 0 edges
+Filtered output: 2 nodes, 4 edges
+================================================================================
+All candidates were duplicates and auto-kept.

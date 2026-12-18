@@ -1,0 +1,120 @@
+Query: What other anatomical structures is BREAST TISSUE directly part of, located in, or adjacent to—excluding LYMPH VESSELS, FAT, CONNECTIVE TISSUE, and BLOOD VESSELS?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+ENTITY: BREAST TISSUE  
+Description: Composite anatomical structure comprising lobules, ducts, fat, connective tissue, ligaments, blood vessels, and lymph vessels; the origin site of all breast cancers  
+Relationships:  
+  - Source: BREAST TISSUE  
+  - Target: CONNECTIVE TISSUE  
+  - Description: Connective tissue forms the stromal framework of breast tissue and is remodeled during tumor invasion and desmoplastic reaction  
+  - Source: BREAST TISSUE  
+  - Target: BLOOD VESSELS  
+  - Description: Blood vessels are embedded in breast tissue and undergo angiogenesis to support tumor growth and metastasis in breast cancer  
+  - Source: BREAST TISSUE  
+  - Target: FAT  
+  - Description: Fat constitutes the majority of non-glandular breast tissue; high fat content lowers mammographic density, while low fat (e.g., in dense breasts) reduces cancer detection sensitivity  
+  - Source: BREAST TISSUE  
+  - Target: DUCTS  
+  - Description: Ducts are integral tubular components of breast tissue that transport milk; their epithelium is the origin of ductal carcinoma, the most common breast cancer  
+  - Source: BREAST TISSUE  
+  - Target: LOBULES  
+  - Description: Lobules are embedded within breast tissue and are functional units for milk production; their epithelial cells are the origin of lobular carcinoma  
+
+ENTITY: DUCTS  
+Description: DUCTS are tubular structures in the breast that serve a critical physiological function: they transport milk from the milk-producing lobules to the nipple during lactation. These ducts form an extensive branching network, beginning at the terminal ductal lobular units (TDLUs)—the functional units of the mammary gland—and converging toward the nipple. Structurally, they are lined by an inner layer of luminal epithelial cells and an outer layer of myoepithelial cells, which contract to facilitate milk ejection. DUCTS are not merely passive conduits; they are dynamic, hormonally responsive tissues that undergo cyclical remodeling across the menstrual cycle, pregnancy, lactation, and involution. As the primary conduits for milk transport, they are anatomically and functionally central to the breast’s role in infant nourishment. Importantly, DUCTS are also the most common site of origin for breast cancer—specifically ductal carcinoma, which accounts for approximately 70–80% of all invasive breast cancers and is the most prevalent breast cancer subtype overall. This malignancy arises from the epithelial cells lining the ducts, with ductal carcinoma in situ (DCIS) representing a non-invasive precursor confined to the ductal lumen, and invasive ductal carcinoma (IDC) denoting cancer that has breached the basement membrane and infiltrated surrounding stromal tissue. The susceptibility of DUCTS to carcinogenesis is attributed to their high proliferative activity, cumulative exposure to hormonal and environmental factors, and the large surface area of epithelial cells they encompass. While lobular carcinomas originate in the lobules, DUCTS remain the predominant anatomical site of breast cancer initiation, underscoring their clinical significance in both normal physiology and oncopathology. Understanding the biology, architecture, and molecular regulation of DUCTS is therefore essential for advancing early detection, risk assessment, and targeted therapeutic strategies in breast health and disease.  
+Relationships:  
+  - Source: DUCTS  
+  - Target: BREAST TISSUE  
+  - Description: Ducts are integral tubular components of breast tissue that transport milk; their epithelium is the origin of ductal carcinoma, the most common breast cancer  
+
+ENTITY: LOBULES  
+Description: LOBULES are glandular structures in the breast that are primarily responsible for milk production and constitute a fundamental component of normal breast anatomy. Anatomically, they are organized in clusters that resemble grapes—each lobule consisting of multiple acini (small sac-like units) connected to a ductal system that ultimately drains into the lactiferous ducts leading to the nipple. These structures are embedded within the fibrofatty stroma of the breast and are distributed throughout the mammary gland, with their number and activity varying across the lifespan—increasing in number and complexity during pregnancy and lactation, and undergoing involution after menopause. LOBULES are not merely functional units; they are also clinically significant as the primary site of origin for lobular breast cancer, a distinct histopathological subtype of invasive breast carcinoma. Unlike ductal carcinomas, which arise from the epithelial lining of the milk ducts, lobular carcinomas originate specifically within the terminal duct-lobular units (TDLUs), the most distal and hormonally responsive portion of the breast’s glandular architecture. This anatomical and biological specificity informs both the classification and clinical behavior of lobular breast cancers, which often exhibit characteristic growth patterns (e.g., single-file cell infiltration) and molecular features (e.g., frequent loss of E-cadherin expression). Furthermore, LOBULES serve as key landmarks in breast imaging and pathology, aiding in the localization and characterization of benign and malignant lesions. Their structural integrity and hormonal responsiveness make them central to understanding both normal mammary physiology and the pathogenesis of breast disease. In summary, LOBULES are essential, hormonally regulated, milk-producing glandular units organized in grape-like clusters within the breast; they represent critical anatomical and functional entities in health and disease—serving as the origin site for lobular breast cancer and playing a pivotal role in breast cancer classification, diagnosis, and research.  
+Relationships:  
+  - Source: LOBULES  
+  - Target: BREAST TISSUE  
+  - Description: Lobules are embedded within breast tissue and are functional units for milk production; their epithelial cells are the origin of lobular carcinoma  
+
+ENTITY: TERMINAL DUCT LOBULAR UNITS  
+Description: Anatomical microstructures in the breast (TDLUs) where the majority of breast carcinomas originate; functionally and spatially defined as the site of origin for epithelial breast cancer  
+Relationships:  
+  - Source: TERMINAL DUCT LOBULAR UNITS  
+  - Target: BREAST CANCER  
+  - Description: The text states: “most [breast carcinomas] arise in cells that make up the lining (epithelial cells) in the terminal duct lobular units (TDLUs) of the breast” — establishing TDLUs as the anatomical origin site  
+  - Source: BREAST CANCER  
+  - Target: TERMINAL DUCT LOBULAR UNITS  
+  - Description: The vast majority of breast cancers—both ductal and lobular subtypes—originate in the epithelial cells of the terminal duct lobular units (TDLUs)  
+
+ENTITY: BREAST CANCER  
+Description: Breast cancer is a malignant neoplasm arising from breast tissue—most commonly from epithelial cells of the terminal duct lobular units (TDLUs)—characterized by uncontrolled cell growth, local tissue invasion, and potential for distant metastasis. It is a broad category of oncologic disease events involving malignant transformation of breast tissue and encompasses multiple histopathological subtypes, including ductal carcinoma in situ (DCIS), invasive ductal carcinoma, and invasive lobular carcinoma. Although it predominantly manifests as carcinomas (ductal or lobular), breast cancer is clinically and biologically heterogeneous, influencing prognosis, therapeutic response, and surveillance strategies.
+
+While breast cancer affects people of all genders, it is significantly more frequent in individuals assigned female at birth. It is clinically linked to inherited pathogenic variants in the BRCA1 and BRCA2 genes, and its presence informs familial risk assessment—not only for first-degree relatives but also for associated malignancies, such as prostate cancer in male relatives. Within clinical oncology frameworks, breast cancer is classified as a discrete health EVENT per domain convention, reflecting its status as a distinct, time-bound oncologic occurrence rather than a chronic condition per se.
+
+Metastasis is a defining clinical feature: breast cancer can spread to distant organs—including the lungs—yet retains its original diagnosis and treatment paradigm. When breast cancer metastasizes to the lungs, it is correctly termed metastatic breast cancer—not primary lung cancer—distinguishing it from histologically and molecularly distinct entities such as non-small cell lung cancer (NSCLC). This diagnostic fidelity ensures appropriate therapeutic selection, as systemic treatments are guided by the primary tumor’s biology (e.g., hormone receptor status, HER2 expression), not the site of metastasis.
+
+Breast cancer serves as the central clinical context for a wide range of diagnostic, prognostic, and therapeutic activities described in the source material. These include comprehensive staging (both clinical and pathologic), histologic grading, multimodal treatment approaches (surgery, radiation, chemotherapy, endocrine therapy, targeted biologics, and immunotherapy), and longitudinal care pathways. Diagnostic testing protocols—ranging from imaging and biopsy to molecular profiling—are all anchored in the evaluation and management of breast cancer. Similarly, genetic risk assessments (e.g., germline BRCA testing) and personalized risk modeling are integral to its prevention, early detection, and familial counseling.
+
+In summary, breast cancer is a biologically diverse, clinically consequential malignancy originating in breast epithelium, with variable natural history, hereditary underpinnings, and site-specific metastatic behavior. Its diagnosis, classification, and management are governed by standardized oncologic frameworks that emphasize precision, evidence-based intervention, and integrated multidisciplinary care.  
+Relationships:  
+  - Source: BREAST CANCER  
+  - Target: CONNECTIVE TISSUE  
+  - Description: Connective tissue (e.g., stroma, ligaments) forms the tumor microenvironment and influences cancer progression, invasion, and response to therapy  
+  - Source: BREAST CANCER  
+  - Target: TERMINAL DUCT LOBULAR UNITS  
+  - Description: The vast majority of breast cancers—both ductal and lobular subtypes—originate in the epithelial cells of the terminal duct lobular units (TDLUs)  
+  - Source: BREAST CANCER  
+  - Target: REGIONAL LYMPH NODES  
+  - Description: Regional lymph nodes are a common site of early metastatic spread in breast cancer and are integral to TNM staging  
+
+ENTITY: REGIONAL LYMPH NODES  
+Description: Anatomic structures located near the breast (e.g., axillary, internal mammary nodes); clinically relevant sites for cancer spread and included in TNM staging  
+Relationships:  
+  - Source: BREAST CANCER  
+  - Target: REGIONAL LYMPH NODES  
+  - Description: Regional lymph nodes are a common site of early metastatic spread in breast cancer and are integral to TNM staging  
+
+ENTITY: CHEST WALL  
+Description: Anatomic region adjacent to the breast; targeted by local therapy (e.g., radiation) in inflammatory breast cancer due to high risk of dermal/lymphatic involvement  
+Relationships:  
+  — No relationships to BREAST TISSUE are documented in the provided data.  
+
+ENTITY: BONE  
+Description: BONE is a dynamic, living tissue composed of specialized bone cells—including osteocytes, osteoblasts, and osteclasts—as well as collagen, blood vessels, nerves, proteins, vitamins, and minerals such as calcium and phosphorus. Structurally, it is organized into two primary layers: dense, outer compact (cortical) bone and inner spongy (cancellous) bone, the latter of which houses red marrow (responsible for hematopoiesis) and yellow marrow (primarily adipose tissue). This complex architecture supports mechanical function, mineral homeostasis, and hematopoietic activity.
+
+In oncology, BONE is a clinically significant site of distant metastasis across multiple malignancies. It is a common and well-recognized metastatic destination for breast cancer, with the spine being a particularly frequent location; this pattern has important implications for oncology staging systems (e.g., AJCC/UICC TNM staging) and treatment planning, including the use of bone-targeted agents (e.g., bisphosphonates, denosumab) and radiation therapy. Similarly, BONE is a common site of distant metastasis in advanced liver cancer—especially in intrahepatic cholangiocarcinoma and mixed-type hepatocellular-cholangiocarcinoma tumors—where bone involvement often signals aggressive disease and influences prognosis and palliative management. While less frequent than in breast or liver cancers, BONE is also a clinically relevant metastatic site in cervical cancer; metastases to bone in this context are associated with substantial morbidity, including severe pain, pathologic fractures, spinal cord compression, and other skeletal-related events (SREs), necessitating multidisciplinary intervention.
+
+Collectively, these oncologic patterns underscore BONE’s role not only as a structural and metabolic organ but also as a “soil” that supports the growth of disseminated tumor cells—a phenomenon influenced by the bone microenvironment’s rich cytokine network, growth factors (e.g., TGF-β, IGF), and cellular interactions. Metastatic involvement of BONE is routinely assessed using imaging modalities such as bone scintigraphy, FDG-PET/CT, and MRI, and its detection triggers specific therapeutic strategies aimed at controlling tumor burden, preserving skeletal integrity, and improving quality of life. Thus, BONE represents both a vital physiological organ and a critical clinical compartment in cancer biology, diagnosis, staging, and management across diverse tumor types.  
+Relationships:  
+  — No relationships to BREAST TISSUE are documented in the provided data.  
+
+ENTITY: KIDNEYS  
+Description: The kidneys are paired abdominal organs located behind other abdominal organs; they are anatomical structures, not geopolitical entities — however, per entity type list, "geo" is intended for geographical locations (e.g., countries, cities, regions), not human anatomy. Therefore, "KIDNEYS" does not match any valid entity type and must be excluded.  
+Relationships:  
+  — No relationships to BREAST TISSUE are documented in the provided data.  
+
+ENTITY: PERIMUSCULAR FIBROUS TISSUE  
+Description: Connective tissue surrounding the muscular layer of the bile duct; included in the histologic layering model used for staging intrahepatic bile duct cancer  
+Relationships:  
+  — No relationships to BREAST TISSUE are documented in the provided data.  
+
+Note: Per the instruction to exclude LYMPH VESSELS, FAT, CONNECTIVE TISSUE, and BLOOD VESSELS, those entities and their relationships have been omitted from the list above—even though they appear in the data—because they are explicitly excluded by the user’s constraint. No other entities in the provided data are described as being *directly part of, located in, or adjacent to* BREAST TISSUE beyond those already listed and analyzed. Entities such as CHEST WALL, BONE, KIDNEYS, and PERIMUSCULAR FIBROUS TISSUE are anatomical but lack documented relational links to BREAST TISSUE in the input data. Therefore, only DUCTS, LOBULES, TERMINAL DUCT LOBULAR UNITS, BREAST CANCER, and REGIONAL LYMPH NODES appear in relationships involving BREAST TISSUE (either as source or target), and only DUCTS and LOBULES are explicitly described as *components* of BREAST TISSUE. TERMINAL DUCT LOBULAR UNITS are microanatomical subunits *within* the breast tissue architecture, and REGIONAL LYMPH NODES are *adjacent* (per description), but no direct “part of” or “located in” relationship to BREAST TISSUE is asserted for them in the data—only functional or clinical associations (e.g., metastatic spread). Thus, the only entities satisfying the criteria of being *directly part of or located in* BREAST TISSUE—excluding the four prohibited categories—are DUCTS and LOBULES.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002678CD5B1F0>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

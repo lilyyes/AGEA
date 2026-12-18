@@ -1,0 +1,157 @@
+Turn 10 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 99 entities and 73 edges.
+
+Entities already in graph (2): DOCTORS, GENE
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (4): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.5
+- Max degree: 14
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 8 nodes, 14 edges
+Duplicates auto-kept: 2 nodes, 4 edges
+New candidates sent to filter: 6 nodes, 10 edges
+Filtered output: 8 nodes, 13 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, with emphasis on:
+
+- ✅ Keeping concrete, named, specific entities (especially if already in graph or high-connectivity like SURGEON)
+- ✅ Keeping relationships that are **explicitly stated** or **clearly implied** (e.g., “HLA typing is a prerequisite for allogeneic stem cell transplant” → AML → HLA typing is supported because HLA typing is *required for a key AML therapy*)
+- ❌ Discarding generic/abstract terms without textual anchoring (e.g., “information”, “results”, “content”)
+- ⚠️ Being *more lenient* for entities already in graph: **DOCTORS**, **GENE**, and high-connectivity node **SURGEON**, and edges already validated (4 known edges)
+
+Also recall:  
+- “GENE” is already in graph → more lenient  
+- “DOCTORS” is already in graph → more lenient  
+- “SURGEON” has high connectivity → keep its connections if text supports them (though none of the candidates involve SURGEON directly here)
+
+Now evaluate each candidate:
+
+---
+
+### ENTITIES
+
+**ENTITY: GENETIC AND BIOMARKER TESTS**  
+→ *Description says:* “Laboratory analyses used to identify gene mutations, chromosomal abnormalities, and protein expression patterns in AML…”  
+→ Explicitly named, repeated across multiple contexts (in relationships, in text source), functionally specific, clinically defined category.  
+✅ **KEEP**
+
+**ENTITY: GENETIC AND BIOMARKER MUTATION TESTING**  
+→ Very similar to above, but note: this appears to be a *variant phrasing*, possibly redundant. However, the description adds specificity: “Molecular and cytogenetic testing (e.g., for FLT3, NPM1, CEBPA, TP53, PML::RARA) used to classify AML subtypes…”  
+→ The text source *does* explicitly list those genes and says: “Genetic and biomarker testing is essential in AML for risk stratification, subclassification (e.g., APL, FLT3-mutated)…”  
+→ So while “GENETIC AND BIOMARKER TESTS” and “GENETIC AND BIOMARKER MUTATION TESTING” are closely related, the latter emphasizes *mutation detection*, which is distinct from broader biomarker testing (e.g., protein expression). The text supports both scopes.  
+✅ **KEEP** — it's a semantically refined, text-supported subcategory.
+
+**ENTITY: MICROSATELLITE**  
+→ Defined as “short, repeated DNA sequences”; text states: “Microsatellites are short, repeated strings…” and links to mismatch repair.  
+→ Specific biological entity, named, referenced in context of DNA repair defects (e.g., in AML predisposition or therapy resistance). Not generic — it's a standard genomic feature.  
+✅ **KEEP**
+
+**ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)**  
+→ Named federal agency; text says: “The NLM supports and disseminates clinical trial information through its Clinical Trials Database…”  
+→ Proper noun, real-world organization, explicitly tied to CLINICAL TRIAL and CLINICAL TRIALS DATABASE.  
+✅ **KEEP**
+
+**ENTITY: RUNX1**  
+→ Gene symbol italicized in text: “*RUNX1* is highlighted both as a somatic adverse-risk marker… and as a germline cause of familial platelet disorder…”  
+→ Specific, named gene, directly tied to AML pathogenesis and predisposition. Already linked to GENE in graph context (via “GENE” entity).  
+✅ **KEEP**
+
+**ENTITY: HUMAN LEUKOCYTE ANTIGEN TYPING (HLA typing)**  
+→ Described as “performed to identify compatible donors for allogeneic hematopoietic stem cell transplantation, a potential curative therapy for AML”.  
+→ Standard clinical procedure, named, specific, and text explicitly ties it to AML treatment.  
+✅ **KEEP**
+
+---
+
+### RELATIONSHIPS
+
+**RELATIONSHIP: CHROMOSOME -> GENE**  
+→ Text says: “Each chromosome contains thousands of genes” — explicit part-whole relationship.  
+→ Also matches existing edge pattern (CHROMOSOME → GENE is consistent with prior graph logic).  
+✅ **KEEP**
+
+**RELATIONSHIP: AML -> GENETIC AND BIOMARKER TESTS**  
+→ Text: “Genetic and biomarker tests define AML subtype, inform prognosis, and identify actionable targets…”  
+→ Direct, functional, clinically grounded link.  
+✅ **KEEP**
+
+**RELATIONSHIP: GENETIC AND BIOMARKER TESTS -> PATHOLOGIST**  
+→ Text: “Pathologists (especially hematopathologists) oversee or interpret genetic and biomarker tests—including cytogenetics, FISH, PCR, and NGS—for AML classification”  
+→ Explicit role-based relationship.  
+✅ **KEEP**
+
+**RELATIONSHIP: AML -> GENETIC AND BIOMARKER MUTATION TESTING**  
+→ Text: “Genetic and biomarker testing is essential in AML for risk stratification, subclassification (e.g., APL, FLT3-mutated)…”  
+→ Same support as above; “mutation testing” is a core component emphasized repeatedly.  
+✅ **KEEP**
+
+**RELATIONSHIP: MICROSATELLITE -> DNA**  
+→ Text: “Microsatellites are short, repeated strings [of DNA]” — direct compositional relationship.  
+→ Supported.  
+✅ **KEEP**
+
+**RELATIONSHIP: MICROSATELLITE -> MISMATCH REPAIR**  
+→ Text: “When errors or defects occur, they are corrected by mismatch repair proteins” — and microsatellites are described as substrates for mismatch repair.  
+→ Implied functional relationship: mismatch repair acts *on* microsatellites.  
+✅ **KEEP** (clearly implied; standard molecular biology, and text anchors it)
+
+**RELATIONSHIP: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIAL**  
+→ Text: “The NLM supports and disseminates clinical trial information through its Clinical Trials Database…”  
+→ “Supports and disseminates” implies a stewardship/infrastructure relationship — not just association. This is a canonical, documented linkage (ClinicalTrials.gov is run by NLM).  
+✅ **KEEP**
+
+**RELATIONSHIP: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIALS DATABASE**  
+→ Text: “The Clinical Trials Database is a core service operated and maintained by the U.S. National Library of Medicine”  
+→ Direct operational relationship.  
+✅ **KEEP**
+
+**RELATIONSHIP: LEUKEMIA PREDISPOSITION SYNDROME -> RUNX1**  
+→ Text: “Germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM)”  
+→ So RUNX1 mutations *cause* the syndrome — i.e., LEUKEMIA PREDISPOSITION SYNDROME (FPD/MM) is *associated with* or *caused by* RUNX1. But is “LEUKEMIA PREDISPOSITION SYNDROME” itself an entity in the text?  
+Let’s check: The text names **“familial platelet disorder with predisposition to AML (FPD/MM)”**, and calls it a *syndrome caused by germline RUNX1 mutations*.  
+But “LEUKEMIA PREDISPOSITION SYNDROME” is a *generic descriptive phrase*, not a named, standardized entity like “FPD/MM” or “Li-Fraumeni”. It does **not appear verbatim** in the text — only “familial platelet disorder with predisposition to AML (FPD/MM)”.  
+So “LEUKEMIA PREDISPOSITION SYNDROME” is an abstraction/generalization not present in source text.  
+❌ **DISCARD** — too generic, not text-anchored. (Keep *FPD/MM* or *familial platelet disorder*, but not this umbrella phrase.)
+
+**RELATIONSHIP: AML -> HUMAN LEUKOCYTE ANTIGEN TYPING**  
+→ Text: “HLA typing is a prerequisite for allogeneic stem cell transplant, a cornerstone curative therapy for intermediate- and high-risk AML”  
+→ So HLA typing is required *for treating AML* → strong, clinically necessary relationship.  
+✅ **KEEP**
+
+---
+
+### Final Verdicts:
+
+```
+ENTITY: GENETIC AND BIOMARKER TESTS -> KEEP
+ENTITY: GENETIC AND BIOMARKER MUTATION TESTING -> KEEP
+ENTITY: MICROSATELLITE -> KEEP
+ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> KEEP
+ENTITY: RUNX1 -> KEEP
+ENTITY: HUMAN LEUKOCYTE ANTIGEN TYPING -> KEEP
+
+RELATIONSHIP: CHROMOSOME -> GENE -> KEEP
+RELATIONSHIP: AML -> GENETIC AND BIOMARKER TESTS -> KEEP
+RELATIONSHIP: GENETIC AND BIOMARKER TESTS -> PATHOLOGIST -> KEEP
+RELATIONSHIP: AML -> GENETIC AND BIOMARKER MUTATION TESTING -> KEEP
+RELATIONSHIP: MICROSATELLITE -> DNA -> KEEP
+RELATIONSHIP: MICROSATELLITE -> MISMATCH REPAIR -> KEEP
+RELATIONSHIP: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIAL -> KEEP
+RELATIONSHIP: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIALS DATABASE -> KEEP
+RELATIONSHIP: LEUKEMIA PREDISPOSITION SYNDROME -> RUNX1 -> DISCARD
+RELATIONSHIP: AML -> HUMAN LEUKOCYTE ANTIGEN TYPING -> KEEP
+```

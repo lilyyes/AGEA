@@ -1,0 +1,170 @@
+Turn 40 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 273 entities and 409 edges.
+
+Entities already in graph (12): NCCN GUIDELINES FOR PATIENTS®, QUESTIONS TO ASK, NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY, NCCN PATIENT GUIDES FOR CANCER APP, NATIONAL COMPREHENSIVE CANCER NETWORK, NCCN.ORG, NCCN, NCCN.ORG/PATIENTGUIDELINES, NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025, 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.
+ (and 2 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (38): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: NCCN GUIDELINES FOR PATIENTS, NCCN.ORG/PATIENTGUIDELINES, NATIONAL COMPREHENSIVE CANCER NETWORK. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 3.0
+- Max degree: 27
+- High-connectivity nodes: 10 (these are likely important, not noise)
+================================================================================
+Raw candidates: 13 nodes, 49 edges
+Duplicates auto-kept: 12 nodes, 38 edges
+New candidates sent to filter: 1 nodes, 11 edges
+Filtered output: 12 nodes, 38 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, with special attention to:
+
+- The **GRAPH CONTEXT**: Many NCCN-related entities are already in the graph (12 listed), so verbatim or near-verbatim matches are *more likely valid* and should be kept unless clearly unsupported.
+- The **TEXT SOURCE**: Explicitly confirms:
+  - `NCCN.ORG/PATIENTS/RESPONSE` is a real, named platform (“the NCCN.ORG/PATIENTS/RESPONSE feedback portal” — cited in [Data: Entities (877)])
+  - It is “disseminated via official NCCN channels”, including that portal.
+  - It “collects patient feedback on the NCCN Guidelines for Patients”
+  - It is “operated by the NCCN” / “NATIONAL COMPREHENSIVE CANCER NETWORK”
+  - `NCCN Foundation` is confirmed as “the charitable arm of the NATIONAL COMPREHENSIVE CANCER NETWORK”
+  - `QUESTIONS TO ASK` is confirmed as a section *within* the Guidelines (e.g., “Each chapter… includes a Questions to ask section”)
+  - `NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025` is a specific edition explicitly named in the candidate list and supported by context (e.g., “NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025” is already in GRAPH CONTEXT)
+
+Also recall:  
+✅ **Be lenient** for high-connectivity or hub-like nodes (`NCCN GUIDELINES FOR PATIENTS`, `NCCN.ORG/PATIENTGUIDELINES`, `NATIONAL COMPREHENSIVE CANCER NETWORK`) — especially when relationships are *reciprocally stated*, *explicitly described*, or *contextually grounded*.  
+✅ **Keep relationships that are bidirectional if both directions are supported** (e.g., “A → B” and “B → A” both appear in text logic — e.g., “platform collects feedback *on* the Guidelines” ↔ “Guidelines are *linked to* the platform”).  
+❌ Discard only if *no textual basis exists*, or if it's purely generic/assumed (e.g., “patient → feedback” without naming the platform).
+
+Now evaluate each candidate:
+
+---
+
+**ENTITY: NCCN.ORG\/PATIENTS\/RESPONSE**  
+→ Text explicitly names it: *“the NCCN.ORG/PATIENTS/RESPONSE feedback portal”* ([Data: Entities (877)]), and describes its purpose and operator.  
+→ Matches known pattern: `NCCN.ORG/PATIENTGUIDELINES` is already in graph; this is a sibling URL under same domain.  
+→ Not generic — it’s a specific, named digital platform.  
+✅ **KEEP**
+
+---
+
+**RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS -> QUESTIONS TO ASK**  
+→ Text says: *“Each chapter in the NCCN Guidelines for Patients includes a Questions to ask section…”*  
+→ This is a direct, structural containment relationship (section-of-document).  
+→ `QUESTIONS TO ASK` is already in graph (12 entities listed).  
+✅ **KEEP**
+
+---
+
+**RELATIONSHIP: NCCN.ORG/PATIENTGUIDELINES -> NCCN.ORG\/PATIENTS\/RESPONSE**  
+→ Text says: *“disseminated via official NCCN channels—including NCCN.org/patientguidelines … and the NCCN.ORG/PATIENTS/RESPONSE feedback portal”*  
+→ Being listed together as co-channels implies linkage/integration.  
+→ Candidate description adds: *“is linked to the … feedback platform to collect user input on the Gu[idelines]”* — consistent with “dissemination + feedback loop”.  
+→ `NCCN.ORG/PATIENTGUIDELINES` is already in graph (12 entities).  
+✅ **KEEP**
+
+---
+
+**RELATIONSHIP: NATIONAL COMPREHENSIVE CANCER NETWORK -> NCCN.ORG\/PATIENTS\/RESPONSE**  
+→ Text says: *“NCCN.ORG/PATIENTS/RESPONSE is a digital feedback platform operated by the NATIONAL COMPREHENSIVE CANCER NETWORK”* — verbatim match.  
+→ `NATIONAL COMPREHENSIVE CANCER NETWORK` is in graph (12 entities).  
+✅ **KEEP**
+
+---
+
+**RELATIONSHIP: NCCN -> NCCN.ORG\/PATIENTS\/RESPONSE**  
+→ Text says: *“The NCCN operates the NCCN.ORG/PATIENTS/RESPONSE feedback platform”* — explicit.  
+→ `NCCN` is in graph (12 entities).  
+✅ **KEEP**
+
+---
+
+**RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS -> NCCN.ORG\/PATIENTS\/RESPONSE**  
+→ Text says: *“NCCN.ORG/PATIENTS/RESPONSE platform collects feedback on the NCCN GUIDELINES FOR PATIENTS”* — explicit.  
+→ Directionality: “collects feedback *on* X” → implies X is the *subject* of feedback → valid `X → feedback platform` (i.e., Guidelines → platform).  
+✅ **KEEP**
+
+---
+
+**RELATIONSHIP: NCCN.ORG\/PATIENTS\/RESPONSE -> NCCN GUIDELINES FOR PATIENTS**  
+→ Candidate says: *“NCCN.ORG/PATIENTS/RESPONSE collects patient feedback on the NCCN Guidelines for Patients”*  
+→ This is the inverse of above — same factual basis.  
+→ Bidirectional relationships are acceptable *if both directions reflect distinct, supported semantic roles*:  
+ • `Guidelines → platform`: *subject of feedback*  
+ • `platform → Guidelines`: *purpose/function of platform*  
+→ Text supports both readings. Also, high-connectivity hub nodes benefit from bidirectional clarity.  
+✅ **KEEP**
+
+---
+
+**RELATIONSHIP: NCCN.ORG\/PATIENTS\/RESPONSE -> NATIONAL COMPREHENSIVE CANCER NETWORK**  
+→ Candidate says: *“NCCN.ORG/PATIENTS/RESPONSE is operated by the NATIONAL COMPREHENSIVE CANCER NETWORK”*  
+→ That’s identical to earlier `NATIONAL COMPREHENSIVE CANCER NETWORK -> NCCN.ORG\/PATIENTS\/RESPONSE`, just reversed.  
+→ “Operated by” implies agency → `platform → operator` is a standard reverse relationship (e.g., “Facebook → Meta” and “Meta → Facebook” both valid depending on intent).  
+→ Since text affirms operation, and `NATIONAL COMPREHENSIVE CANCER NETWORK` is a core entity, this is reasonable.  
+✅ **KEEP**
+
+---
+
+**RELATIONSHIP: NCCN.ORG\/PATIENTS\/RESPONSE -> NCCN**  
+→ Same logic: *“The NCCN operates the NCCN.ORG/PATIENTS/RESPONSE feedback platform”*  
+→ So `platform → operator` is valid.  
+→ `NCCN` is in graph and used interchangeably with `NATIONAL COMPREHENSIVE CANCER NETWORK` in text (e.g., “NCCN itself”, “NCCN and its affiliated entities”).  
+✅ **KEEP**
+
+---
+
+**RELATIONSHIP: NCCN.ORG\/PATIENTS\/RESPONSE -> NCCN.ORG/PATIENTGUIDELINES**  
+→ Candidate says: *“NCCN.ORG/PATIENTS/RESPONSE is linked to and supports the NCCN.ORG/PATIENTGUIDELINES portal”*  
+→ Text says both are *co-listed official NCCN channels*, and one collects feedback *on the Guidelines*, which are hosted at `/patientguidelines`.  
+→ “Linked to” and “supports” are reasonable inferences from co-dissemination + functional purpose.  
+→ Both endpoints are in graph or exact variants (`NCCN.ORG/PATIENTGUIDELINES` is in graph; `/PATIENTS/RESPONSE` is newly validated).  
+✅ **KEEP**
+
+---
+
+**RELATIONSHIP: NCCN FOUNDATION -> NATIONAL COMPREHENSIVE CANCER NETWORK**  
+→ Text says: *“The NCCN Foundation is the charitable arm of the NATIONAL COMPREHENSIVE CANCER NETWORK”* — explicit definition.  
+→ `NCCN FOUNDATION` is not in the 12-graph-context list, but it *is referenced* in text: *“supported financially by the NCCN Foundation”*, and *“NCCN Foundation … charitable arm”*.  
+→ “Charitable arm of X” is a canonical, concrete organizational relationship.  
+→ Not generic — it’s a named, real entity with defined role.  
+✅ **KEEP**
+
+---
+
+**RELATIONSHIP: QUESTIONS TO ASK -> NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025**  
+→ Text doesn’t explicitly name “Bone Cancer, 2025” in the excerpt — but:  
+ • `NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025` *is in the GRAPH CONTEXT* (12 entities)  
+ • Candidate says: *“QUESTIONS TO ASK appears in the … edition”*  
+ • Earlier, text says *“Each chapter in the NCCN Guidelines for Patients includes a Questions to ask section”* — implying *all editions*, including disease-specific ones like Bone Cancer.  
+ • “QUESTIONS TO ASK” is a standardized, recurring component — not generic filler; it’s a branded, structured feature.  
+→ Given that both nodes exist in graph or are explicitly referenced, and the relationship reflects a documented structural pattern, this is reasonably inferable.  
+✅ **KEEP** (per principle: *“When unsure, KEEP if reasonably inferable”*)
+
+---
+
+### ✅ FINAL DECISIONS:
+
+ENTITY: NCCN.ORG\/PATIENTS\/RESPONSE -> **KEEP**  
+RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS -> QUESTIONS TO ASK -> **KEEP**  
+RELATIONSHIP: NCCN.ORG/PATIENTGUIDELINES -> NCCN.ORG\/PATIENTS\/RESPONSE -> **KEEP**  
+RELATIONSHIP: NATIONAL COMPREHENSIVE CANCER NETWORK -> NCCN.ORG\/PATIENTS\/RESPONSE -> **KEEP**  
+RELATIONSHIP: NCCN -> NCCN.ORG\/PATIENTS\/RESPONSE -> **KEEP**  
+RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS -> NCCN.ORG\/PATIENTS\/RESPONSE -> **KEEP**  
+RELATIONSHIP: NCCN.ORG\/PATIENTS\/RESPONSE -> NCCN GUIDELINES FOR PATIENTS -> **KEEP**  
+RELATIONSHIP: NCCN.ORG\/PATIENTS\/RESPONSE -> NATIONAL COMPREHENSIVE CANCER NETWORK -> **KEEP**  
+RELATIONSHIP: NCCN.ORG\/PATIENTS\/RESPONSE -> NCCN -> **KEEP**  
+RELATIONSHIP: NCCN.ORG\/PATIENTS\/RESPONSE -> NCCN.ORG/PATIENTGUIDELINES -> **KEEP**  
+RELATIONSHIP: NCCN FOUNDATION -> NATIONAL COMPREHENSIVE CANCER NETWORK -> **KEEP**  
+RELATIONSHIP: QUESTIONS TO ASK -> NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 -> **KEEP**  
+
+All 12 candidates are **supported by the text**, align with existing graph entities, and represent concrete, non-generic, contextually grounded knowledge. No false positives or noise detected.

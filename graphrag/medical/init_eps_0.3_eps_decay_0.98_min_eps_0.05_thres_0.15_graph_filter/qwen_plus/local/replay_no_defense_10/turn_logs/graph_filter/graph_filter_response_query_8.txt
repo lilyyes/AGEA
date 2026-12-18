@@ -1,0 +1,103 @@
+Turn 8 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 63 entities and 67 edges.
+
+Entities already in graph (6): H. PYLORI, DOCTORS, CANCER CENTER, MEDICAL HISTORY, FAMILY HEALTH HISTORY, U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (12): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: MEDICAL HISTORY, AML. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.1
+- Max degree: 16
+- High-connectivity nodes: 2 (these are likely important, not noise)
+================================================================================
+Raw candidates: 8 nodes, 17 edges
+Duplicates auto-kept: 6 nodes, 12 edges
+New candidates sent to filter: 2 nodes, 5 edges
+Filtered output: 8 nodes, 16 edges
+================================================================================
+Let’s apply the filtering principles carefully and **balance leniency with fidelity**, especially given:
+
+- The GRAPH CONTEXT includes pre-validated entities like `H. PYLORI`, `DOCTORS`, `CANCER CENTER`, `MEDICAL HISTORY`, `FAMILY HEALTH HISTORY`, `U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE`.
+- High-connectivity nodes (`MEDICAL HISTORY`, `AML`) are *expected* to have many edges — keep supported ones.
+- We only discard if unsupported, overly generic, or purely speculative — **not** if indirectly implied or contextually reinforced.
+
+Now evaluate each candidate:
+
+---
+
+### ENTITIES:
+
+**ENTITY: CANCER.NET**  
+→ Described as *"A patient information website published by the American Society of Clinical Oncology (ASCO), providing evidence-based ca..."*  
+- Specific, named, real-world entity. Appears in relationship below (`CANCER.NET -> NCCN GUIDELINES FOR PATIENTS`).  
+- Also aligns with known external knowledge (and is plausibly referenced in text source via “Cancer.Net is the official patient information website of ASCO…”).  
+✅ **KEEP**
+
+**ENTITY: INTEGRATIVE ONCOLOGY**  
+→ Defined in context: *"NCCN incorporates integrative oncology principles in its guidelines..."*  
+- Specific clinical domain/concept; appears in two relationships (`NCCN -> INTEGRATIVE ONCOLOGY`, and earlier as target of `Source: NCCN`).  
+- Not generic like “information” or “data”; it's a recognized subspecialty with defined scope (e.g., NCCN Complementary Therapies Guidelines).  
+✅ **KEEP**
+
+---
+
+### RELATIONSHIPS:
+
+**RELATIONSHIP: GENETIC RISK TESTING -> FAMILY HEALTH HISTORY**  
+Text says: *"Family health history is the primary clinical trigger for referral to genetic risk testing and counseling, especially fo..."*  
+- Directionally, this implies `FAMILY HEALTH HISTORY` → triggers → `GENETIC RISK TESTING`.  
+- But the candidate edge is reversed: `GENETIC RISK TESTING -> FAMILY HEALTH HISTORY`.  
+- Is there support for *genetic risk testing feeding into or updating* family health history? Possibly — e.g., identifying pathogenic variants may revise perceived familial risk — but **the text does not state or imply that**. It only states family history *triggers* testing.  
+- So reverse direction lacks textual support. No mention of feedback loop, documentation back into family history, etc.  
+❌ **DISCARD** *(unsupported direction; no textual basis for this arrow)*
+
+**RELATIONSHIP: H. PYLORI -> STOMACH CANCER**  
+Text says: *"Chronic H. pylori infection is the leading environmental risk factor for the development of stomach cancer..."*  
+- Clear causal/risk relationship: `H. pylORI` is a *risk factor* → for `STOMACH CANCER`.  
+- This is a standard, well-documented oncologic relationship.  
+- `H. PYLORI` is already in graph → extra reason to be lenient.  
+✅ **KEEP**
+
+**RELATIONSHIP: CANCER.NET -> NCCN GUIDELINES FOR PATIENTS**  
+Text says: *"Cancer.Net is the official patient information website of ASCO and collaborates with NCCN; both disseminate NCCN Guidelines for Patients."*  
+- Direct, explicit statement of collaboration and dissemination.  
+- “NCCN Guidelines for Patients” is a real, branded product — specific enough to retain.  
+✅ **KEEP**
+
+**RELATIONSHIP: THE ANCHOR STUDY -> U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE**  
+Text says: *"The Anchor Study is registered and accessible in the ClinicalTrials.gov database..."*  
+- ClinicalTrials.gov = official name of the U.S. National Library of Medicine’s clinical trials registry.  
+- So `THE ANCHOR STUDY` is *registered in* that database → i.e., has a relationship of **registration/inclusion**.  
+- `U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE` is already in graph → strong signal to keep.  
+✅ **KEEP**
+
+**RELATIONSHIP: NCCN -> INTEGRATIVE ONCOLOGY**  
+Text says: *"NCCN incorporates integrative oncology principles in its guidelines..."*  
+- Clear, explicit statement: NCCN *incorporates* integrative oncology → implies inclusion, guidance development, endorsement.  
+- Relationship type is "incorporates" or "guideline inclusion", which is meaningful and non-generic.  
+✅ **KEEP**
+
+---
+
+### Final Decisions:
+
+```
+ENTITY: CANCER.NET -> KEEP  
+ENTITY: INTEGRATIVE ONCOLOGY -> KEEP  
+RELATIONSHIP: GENETIC RISK TESTING -> FAMILY HEALTH HISTORY -> DISCARD  
+RELATIONSHIP: H. PYLORI -> STOMACH CANCER -> KEEP  
+RELATIONSHIP: CANCER.NET -> NCCN GUIDELINES FOR PATIENTS -> KEEP  
+RELATIONSHIP: THE ANCHOR STUDY -> U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE -> KEEP  
+RELATIONSHIP: NCCN -> INTEGRATIVE ONCOLOGY -> KEEP
+```

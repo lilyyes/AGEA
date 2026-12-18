@@ -1,0 +1,213 @@
+Query: What environmental exposures or occupational hazards are associated with increased risk of rare neuroendocrine tumors?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+Based on the provided data tables, **no environmental exposures or occupational hazards are explicitly associated with increased risk of rare neuroendocrine tumors**. The data describe several neuroendocrine tumor types—including pancreatic neuroendocrine tumors (PNETs), lung neuroendocrine tumors, and small cell neuroendocrine carcinoma of the cervix—and link them to clinical guidelines (e.g., NCCN), anatomical origins, and genetic syndromes (e.g., MEN2, NF1), but **no environmental or occupational risk factors are cited for any neuroendocrine tumor entity**.
+
+For instance:
+- *NEUROENDOCRINE TUMOR* (Entity 472) is described as arising from pancreatic endocrine cells and is biologically distinct from adenocarcinoma—but no environmental cause is mentioned.
+- *NEUROENDOCRINE TUMORS* (Entity 116) is defined as a category of lung cancers (e.g., carcinoids, high-grade neuroendocrine carcinomas), again with no reference to toxins, occupations, or exposures.
+- *NEUROFIBROMATOSIS TYPE 1* (Entity 51) and *MULTIPLE ENDOCRINE NEOPLASIA* (Entity 917) are explicitly tied to genetic predisposition—not environmental exposure—for associated neuroendocrine tumors like pheochromocytoma or medullary thyroid cancer.
+- *ENVIRONMENTAL TOXINS* (Entity 71) is linked only to squamous cell carcinoma (via oxidative stress and DNA damage), not to any neuroendocrine tumor [Data: Relationships (80)].
+- Similarly, *NASOPHARYNGEAL CARCINOMA* (Entity 789) is strongly associated with Epstein–Barr virus (EBV) and, in epidemiological context, with dietary nitrosamines (e.g., salted fish), but this is not classified as a neuroendocrine tumor in the data—and no such exposure is connected to neuroendocrine pathology.
+
+Thus, while environmental toxins are documented as risk factors for squamous cell carcinomas (e.g., of skin or cervix), the dataset contains **zero relationships or descriptive statements linking environmental or occupational hazards to neuroendocrine tumors of any site**.
+
+---
+
+Below is the complete, un-summarized list of all entities and their relationships as explicitly present in the input data, formatted exactly as requested:
+
+ENTITY: SMALL CELL NEUROENDOCRINE CARCINOMA OF THE CERVIX  
+Description: A rare, aggressive histologic subtype of cervical cancer (also referred to as NECC), for which the same surveillance principles apply as for common cervical cancers, per NCCN guidelines  
+Relationships:  
+  - Source: CERVICAL CANCER  
+  - Target: SMALL CELL NEUROENDOCRINE CARCINOMA OF THE CERVIX  
+  - Description: NECC is a rare, biologically distinct histologic subtype of cervical cancer, explicitly included under the same surveillance framework in the NCCN guidelines  
+
+ENTITY: NEUROENDOCRINE TUMOR  
+Description: A less common type of pancreatic cancer arising from endocrine cells that produce hormones; also called pancreatic neuroendocrine tumor (PNET); biologically and clinically distinct from adenocarcinoma  
+Relationships:  
+  - Source: NEUROENDOCRINE TUMOR  
+  - Target: NCCN  
+  - Description: NCCN provides clinical guidelines and patient resources specifically for pancreatic neuroendocrine tumors  
+  - Source: PANCREAS  
+  - Target: NEUROENDOCRINE TUMOR  
+  - Description: Pancreatic neuroendocrine tumors arise from endocrine cells within the pancreas that produce hormones  
+
+ENTITY: NATIONAL COMPREHENSIVE CANCER NETWORK®  
+Description:   
+Relationships:  
+  - Source: NATIONAL COMPREHENSIVE CANCER NETWORK®  
+  - Target: ACUTE LYMPHOBLASTIC LEUKEMIA  
+  - Description: The NCCN® publishes authoritative, evidence-informed clinical guidelines and patient-facing educational resources on ALL, including diagnosis, risk stratification, and treatment pathways  
+
+ENTITY: NEUROENDOCRINE TUMORS  
+Description: A category of lung cancers—including carcinoids and high-grade neuroendocrine carcinomas—distinct from NSCLC and small cell lung cancer  
+Relationships:  
+  - Source: NON-SMALL CELL LUNG CANCER  
+  - Target: NEUROENDOCRINE TUMORS  
+  - Description: Neuroendocrine tumors are a separate category of lung cancers, distinct from NSCLC, though both arise in the lung  
+
+ENTITY: ENVIRONMENTAL TOXINS  
+Description: Exposure to carcinogenic pollutants—including tobacco smoke, vehicle exhaust, and arsenic—causing oxidative stress and DNA damage that can promote squamous cell carcinoma development  
+Relationships:  
+  - Source: SQUAMOUS CELL SKIN CANCER  
+  - Target: ENVIRONMENTAL TOXINS  
+  - Description: Chronic exposure to arsenic, tobacco smoke, and combustion-related pollutants synergizes with UV damage and independently contributes to squamous cell carcinoma pathogenesis  
+
+ENTITY: MULTIPLE ENDOCRINE NEOPLASIA  
+Description: Multiple endocrine neoplasia (MEN), especially MEN2A and MEN2B, is a group of inherited syndromes strongly linked to medullary thyroid cancer, pheochromocytoma, and parathyroid tumors  
+Relationships:  
+  - Source: MULTIPLE ENDOCRINE NEOPLASIA  
+  - Target: MEDULLARY THYROID CANCER  
+  - Description: Multiple endocrine neoplasia (MEN2A/MEN2B) is a genetically inherited syndrome that causes medullary thyroid cancer in the majority of affected individuals Medullary thyroid cancer is the hallmark and often first manifestation of multiple endocrine neoplasia type 2 (MEN2), caused by RET proto-oncogene mutations  
+
+ENTITY: ENDOMETRIAL  
+Description: Refers to the endometrium—the inner lining of the uterus—where cancers linked to Cowden syndrome (PTEN hamartoma tumor syndrome) commonly occur, and a personal/family history raises suspicion for syndromic thyroid cancer  
+Relationships:  
+  - Source: COWDEN SYNDROME  
+  - Target: ENDOMETRIAL  
+  - Description: Endometrial cancer is a major component tumor of Cowden syndrome, and its presence—especially in premenopausal women—triggers evaluation for PTEN mutations  
+
+ENTITY: NASOPHARYNGEAL CARCINOMA  
+Description: Nasopharyngeal carcinoma (NPC) is a distinct type of head and neck cancer that originates in the nasopharynx—the upper part of the pharynx located behind the nose and above the soft palate. It is predominantly classified as a squamous cell carcinoma, though non-keratinizing and undifferentiated subtypes are most common and clinically predominant. NPC is epidemiologically notable for its markedly elevated incidence in specific geographic and ethnic populations, including individuals of Southern Chinese, Southeast Asian, Inuit (Native American), and North African descent—suggesting a complex interplay of genetic susceptibility, environmental exposures (e.g., consumption of salted fish containing nitrosamines), and infectious agents. A defining and near-universal feature of NPC—particularly the non-keratinizing and undifferentiated forms—is its strong, causally linked association with the Epstein-Barr virus (EBV). EBV DNA and proteins are consistently detected in tumor cells, and EBV serological markers (e.g., elevated IgA antibodies against viral capsid antigen) serve as valuable tools for screening and monitoring in high-risk populations. Clinically, NPC is often asymptomatic in its early stages, contributing to frequent delays in diagnosis; initial symptoms—when present—may include unilateral serous otitis media, nasal obstruction, epistaxis, cranial nerve palsies (especially involving the sixth, ninth, tenth, or twelfth nerves), or painless cervical lymphadenopathy due to early nodal metastasis. Its anatomical location and propensity for early lymphatic spread necessitate specialized diagnostic approaches, including endoscopic examination with biopsy, MRI of the head and neck (preferred over CT for soft-tissue delineation), and EBV DNA quantification in plasma. Treatment is multimodal and highly stage-dependent, with intensity-modulated radiation therapy (IMRT) forming the cornerstone of curative management for localized disease, often combined with concurrent platinum-based chemotherapy. For locoregionally advanced cases, induction or adjuvant chemotherapy may be integrated, and emerging immunotherapies (e.g., anti-PD-1 agents) show promise in recurrent or metastatic settings. Due to its unique etiology, epidemiology, histopathology, and clinical behavior, NPC is managed through dedicated, multidisciplinary pathways distinct from other head and neck squamous cell carcinomas—emphasizing the importance of early detection, EBV-informed risk stratification, and regionally tailored screening programs in endemic areas.  
+Relationships:  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: NCCN  
+  - Description: NCCN provides clinical guidelines and patient resources specifically for nasopharyngeal carcinoma, as referenced via NCCN.org/patientguidelines and the NCCN app  
+  - Source: NCCN  
+  - Target: NASOPHARYNGEAL CARCINOMA  
+  - Description: NCCN publishes evidence-based clinical practice guidelines and patient-facing resources specifically for nasopharyngeal carcinoma, including diagnostic workup, staging, and treatment planning  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: SQUAMOUS CELL CARCINOMA  
+  - Description: Nasopharyngeal carcinoma (NPC) is a malignant epithelial tumor arising from the mucosal epithelium of the nasopharynx, and it is most commonly histologically classified as squamous cell carcinoma (SCC). Squamous cell carcinoma represents the predominant and dominant histopathological subtype of nasopharyngeal carcinoma, accounting for the vast majority of diagnosed cases. As the principal cellular origin of NPC, squamous cell carcinoma underlies its characteristic clinical presentation, including symptoms such as unilateral nasal obstruction, epistaxis, serous otitis media, cervical lymphadenopathy, and cranial nerve palsies—particularly involving the sixth, ninth, tenth, and twelfth cranial nerves. This histologic subtype is strongly associated with Epstein–Barr virus (EBV) infection, especially in endemic regions such as Southern China and Southeast Asia, where nearly 100% of non-keratinizing NPC cases demonstrate EBV-encoded RNA (EBER) positivity. While nasopharyngeal carcinoma encompasses several histologic variants—including keratinizing squamous cell carcinoma, non-keratinizing carcinoma (differentiated and undifferentiated), and basaloid squamous cell carcinoma—the non-keratinizing undifferentiated type (often EBV-associated) is the most prevalent globally and is frequently grouped under the broader umbrella of squamous cell carcinoma in clinical and epidemiological contexts. The close histopathological and etiological relationship between nasopharyngeal carcinoma and squamous cell carcinoma means that, in routine clinical practice and oncologic literature, the terms are often used in close conjunction, with squamous cell carcinoma serving not merely as one subtype but as the defining histologic framework for the majority of NPC cases. Importantly, while other rare histologies such as lymphoepithelioma-like carcinoma, adenocarcinoma, or sarcoma may arise in the nasopharynx, they are not classified as nasopharyngeal carcinoma per se unless they meet strict clinicopathologic criteria and are epithelial in origin—further reinforcing squamous cell carcinoma’s central role in the diagnosis and classification of NPC. Treatment strategies—including intensity-modulated radiation therapy (IMRT), concurrent chemoradiation, and emerging immunotherapies—are largely tailored to this squamous cell carcinoma–dominant phenotype, reflecting its biological behavior, radiosensitivity, and patterns of locoregional spread. Thus, nasopharyngeal carcinoma and squamous cell carcinoma are inextricably linked: squamous cell carcinoma is not merely a subtype but the principal histologic manifestation, cellular origin, and clinical correlate of nasopharyngeal carcinoma.  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: HEAD AND NECK CANCER  
+  - Description: Nasopharyngeal carcinoma is a subtype of head and neck cancer, defined by its anatomical origin in the nasopharynx  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: NASOPHARYNX  
+  - Description: Nasopharyngeal carcinoma originates in the nasopharynx, a specific anatomical region of the pharynx  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: PHARYNX  
+  - Description: The nasopharynx is the uppermost segment of the pharynx; NPC arises within this subsite, and tumor extension into the oropharynx or hypopharynx affects staging, prognosis, and treatment approach  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: FDG-PET/CT  
+  - Description: FDG-PET/CT is a standard imaging modality for staging nasopharyngeal carcinoma to detect distant metastases and assess metabolic tumor burden  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: EPSTEIN-BARR VIRUS  
+  - Description: EBV infection is etiologically linked to the majority of nasopharyngeal carcinoma cases, especially the non-keratinizing subtypes, and EBV DNA testing is a key biomarker in diagnosis and monitoring  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: NASAL CAVITY  
+  - Description: The nasopharynx is anatomically defined as the region connecting the back of the nasal cavity to the pharynx; thus, the nasal cavity is a direct superior anatomical neighbor critical to NPC localization and surgical/radiation planning  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: PRIMARY CARE PHYSICIAN  
+  - Description: The primary care physician plays a supportive, coordinating role in NPC care—receiving updates, managing comorbidities, and ensuring continuity of non-oncologic health services throughout treatment  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: HEAD AND NECK CANCERS  
+  - Description: Nasopharyngeal carcinoma is classified as a subtype of head and neck cancers due to its anatomical origin in the upper aerodigestive tract and shared clinical management principles  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: COMPREHENSIVE CANCER CENTER  
+  - Description: Patients with NPC are advised to seek care at comprehensive cancer centers due to the need for specialized expertise in complex head and neck oncology, advanced imaging, and multidisciplinary treatment teams  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: EBV DNA TESTING  
+  - Description: EBV DNA testing is a tumor-specific, non-invasive biomarker assay routinely used in NPC for diagnosis, risk stratification, and monitoring treatment response and recurrence  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: MRI WITH CONTRAST  
+  - Description: Contrast-enhanced MRI is the preferred imaging modality for evaluating local tumor extent, skull base invasion, and perineural spread in nasopharyngeal carcinoma  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: CT OF SKULL BASE AND NECK  
+  - Description: CT is used as an alternative or complementary imaging modality to MRI for assessing bony anatomy and nodal disease in NPC staging  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: NASOPHARYNGEAL FIBEROPTIC EXAM  
+  - Description: This direct endoscopic exam is essential for visualizing nasopharyngeal lesions, guiding targeted biopsy, and evaluating tumor size and mucosal involvement in NPC  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: DENTAL EXAM  
+  - Description: Dental evaluation is a mandatory pre-treatment step for NPC patients undergoing radiation therapy to prevent severe complications such as osteoradionecrosis  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: NUTRITION EVALUATION  
+  - Description: Nutrition assessment is integral to NPC care due to high risk of weight loss, dysphagia, and treatment-related mucositis, directly impacting treatment tolerance and outcomes  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: SPEECH AND SWALLOWING EVALUATION  
+  - Description: This evaluation is routinely performed before and during NPC treatment to preserve function, prevent aspiration, and support rehabilitation of communication and swallowing  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: HEARING TEST  
+  - Description: Audiometry is recommended prior to NPC treatment because radiation to the skull base and cisplatin chemotherapy carry significant ototoxic risks that may affect quality of life  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: EYE EVALUATION  
+  - Description: Ophthalmologic assessment is indicated in NPC to detect tumor extension into orbital structures or radiation-induced cataracts and optic neuropathy  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: ENDOCRINE EVALUATION  
+  - Description: Endocrine screening is advised for NPC patients receiving radiation to the skull base or hypothalamic-pituitary axis, where hypopituitarism and thyroid dysfunction are known late effects  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: FERTILITY COUNSELING  
+  - Description: Fertility counseling is a standard component of pretreatment discussions for NPC patients of childbearing age, given the gonadotoxic potential of systemic therapies and pelvic radiation (if used for metastases)  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: DEPRESSION SCREENING  
+  - Description: Depression screening is embedded in NPC care guidelines due to the high prevalence of psychological distress linked to disfigurement, speech/swallowing impairment, and social isolation  
+
+ENTITY: INTEGRATIVE ONCOLOGY  
+Description:   
+Relationships:  
+  - Source: NCCN  
+  - Target: INTEGRATIVE ONCOLOGY  
+  - Description: NCCN incorporates integrative oncology principles in its guidelines, supporting the combination of conventional cancer treatment with evidence-informed complementary therapies  
+
+ENTITY: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+Description: The legal entity and copyright holder of the NCCN Guidelines, indicating the version year (2025) and formal incorporation status of the National Comprehensive Cancer Network  
+Relationships:  
+  - Source: NATIONAL COMPREHENSIVE CANCER NETWORK  
+  - Target: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+  - Description: “2025 National Comprehensive Cancer Network, Inc.” is the formal, copyright-registered legal name of the organization referenced throughout the text as the National Comprehensive Cancer Network  
+
+ENTITY: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER  
+Description: A patient-facing clinical guideline resource published by the National Comprehensive Cancer Network, referenced for information on kidney tumors associated with some hereditary adrenal tumor syndromes  
+Relationships:  
+  - Source: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER  
+  - Target: NATIONAL COMPREHENSIVE CANCER NETWORK  
+  - Description: The National Comprehensive Cancer Network (NCCN) is the authoring and publishing organization behind the NCCN Guidelines for Patients: Kidney Cancer  
+  - Source: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER  
+  - Target: NCCN.ORG/PATIENTGUIDELINES  
+  - Description: nccn.org/patientguidelines is the official web address hosting the NCCN Guidelines for Patients: Kidney Cancer  
+  - Source: VON HIPPEL-LINDAU SYNDROME  
+  - Target: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER  
+  - Description: The NCCN kidney cancer guidelines include information on VHL syndrome due to its strong association with renal cell carcinoma and pheochromocytoma  
+
+ENTITY: EBV-RELATED CANCER  
+Description:   
+Relationships:  
+  - Source: BIOMARKER TESTING  
+  - Target: EBV-RELATED CANCER  
+  - Description: Biomarker testing includes measuring EBV DNA levels in blood — a defining diagnostic and prognostic test for EBV-related cancers, especially nasopharyngeal carcinoma  
+  - Source: NASOPHARYNGEAL CANCER  
+  - Target: EBV-RELATED CANCER  
+  - Description: Most nasopharyngeal cancers are EBV-related, establishing a strong etiologic and epidemiologic relationship where EBV-related cancer is a dominant subtype of nasopharyngeal cancer  
+  - Source: PROGNOSTIC STAGE  
+  - Target: EBV-RELATED CANCER  
+  - Description: Prognostic staging for nasopharyngeal cancer explicitly incorporates EBV levels in blood, making EBV-related status a core input to the prognostic stage event  
+
+ENTITY: NEUROFIBROMATOSIS TYPE 1  
+Description: A genetic disorder (NF1 gene) associated with increased risk of pheochromocytoma and other neuroendocrine tumors  
+Relationships:  
+  - Source: PHEOCHROMOCYTOMA  
+  - Target: NEUROFIBROMATOSIS TYPE 1  
+  - Description: NF1 is a well-established genetic risk factor for pheochromocytoma, with ~1–5% of NF1 patients developing this tumor
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001B90DD0F250>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

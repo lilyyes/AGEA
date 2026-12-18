@@ -1,0 +1,154 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {},
+  "nodes": [
+    {
+      "type": "extracted",
+      "description": "Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded). Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  \nRelationships:  \n  - Source: DOCTORS  \n  - Target: BONE MARROW BIOPSY  \n  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship   \n  - Source: DOCTORS  \n  - Target: BONE MARROW ASPIRATE  \n  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship   \n  - Source: CARE TEAM  \n  - Target: DOCTORS  \n  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation",
+      "frequency": 1,
+      "degree": 3,
+      "content": "ENTITY: DOCTORS\nDescription: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded). Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  \nRelationships:  \n  - Source: DOCTORS  \n  - Target: BONE MARROW BIOPSY  \n  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship   \n  - Source: DOCTORS  \n  - Target: BONE MARROW ASPIRATE  \n  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship   \n  - Source: CARE TEAM  \n  - Target: DOCTORS  \n  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation",
+      "id": "DOCTORS"
+    },
+    {
+      "type": "extracted",
+      "description": "The CARE TEAM is a collective, multidisciplinary clinical group—not a formally named or institutionally branded organization (e.g., it is distinct from entities like the “Dana-Farber Breast Oncology Program”). It functions as a coordinated healthcare unit responsible for the comprehensive management of individual patients, particularly in complex, longitudinal care settings such as oncology. Composed of diverse clinical and support professionals—including medical and radiation oncologists, surgeons, radiologists, oncology nurses, nurse coordinators, social workers, pharmacists, and other allied health specialists—the CARE TEAM operates through integrated communication and shared decision-making to deliver patient-centered, holistic care. Its structure is inherently functional and relational rather than administrative or bureaucratic: it is defined by its role in patient care rather than by formal charter, legal incorporation, or fixed membership rosters. The term is consistently used in direct, patient-facing communication (e.g., “talk to your care team” or “discuss with your care team about what to expect”), underscoring its role as a trusted, accessible, and unified point of contact for patients and families navigating diagnosis, treatment planning, symptom management, and survivorship or palliative care. While the composition of the CARE TEAM may vary depending on the patient’s clinical needs, disease stage, or treatment modality, its core purpose remains constant: to ensure continuity, coordination, and consistency across the care continuum. Importantly, the CARE TEAM is not extractable as a discrete, named organizational entity per standard entity recognition definitions—because it lacks formal naming conventions, governance structures, or independent institutional identity—but it is nonetheless a valid and meaningful organization-type concept in clinical and health informatics contexts, reflecting real-world care delivery models. Its validity stems from its repeated, intentional, and functional use in clinical documentation, patient education materials, and care coordination workflows. In summary, the CARE TEAM represents a dynamic, patient-anchored, interprofessional care unit grounded in collaboration and shared accountability—embodying the principles of team-based care without requiring formal organizational designation. It is both a practical operational construct and a semantic marker of coordinated, relationship-based healthcare delivery.  \nRelationships:  \n  - Source: CARE TEAM  \n  - Target: DOCTORS  \n  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation   \n  - Source: CANCER CENTER  \n  - Target: CARE TEAM  \n  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there   \n  - Source: CARE TEAM  \n  - Target: SURGEON  \n  - Description: The surgeon is a key member of the patient’s care team, coordinating diagnosis and treatment planning   \n  - Source: CARE TEAM  \n  - Target: INTERVENTIONAL RADIOLOGIST  \n  - Description: The interventional radiologist performs procedures (e.g., core needle biopsy) as part of coordinated patient care — implied functional integration with care team   \n  - Source: CARE TEAM  \n  - Target: TECHNOLOGIST  \n  - Description: The technologist works under the direction or coordination of the care team during imaging procedures",
+      "frequency": 1,
+      "degree": 5,
+      "content": "ENTITY: CARE TEAM\nDescription: The CARE TEAM is a collective, multidisciplinary clinical group—not a formally named or institutionally branded organization (e.g., it is distinct from entities like the “Dana-Farber Breast Oncology Program”). It functions as a coordinated healthcare unit responsible for the comprehensive management of individual patients, particularly in complex, longitudinal care settings such as oncology. Composed of diverse clinical and support professionals—including medical and radiation oncologists, surgeons, radiologists, oncology nurses, nurse coordinators, social workers, pharmacists, and other allied health specialists—the CARE TEAM operates through integrated communication and shared decision-making to deliver patient-centered, holistic care. Its structure is inherently functional and relational rather than administrative or bureaucratic: it is defined by its role in patient care rather than by formal charter, legal incorporation, or fixed membership rosters. The term is consistently used in direct, patient-facing communication (e.g., “talk to your care team” or “discuss with your care team about what to expect”), underscoring its role as a trusted, accessible, and unified point of contact for patients and families navigating diagnosis, treatment planning, symptom management, and survivorship or palliative care. While the composition of the CARE TEAM may vary depending on the patient’s clinical needs, disease stage, or treatment modality, its core purpose remains constant: to ensure continuity, coordination, and consistency across the care continuum. Importantly, the CARE TEAM is not extractable as a discrete, named organizational entity per standard entity recognition definitions—because it lacks formal naming conventions, governance structures, or independent institutional identity—but it is nonetheless a valid and meaningful organization-type concept in clinical and health informatics contexts, reflecting real-world care delivery models. Its validity stems from its repeated, intentional, and functional use in clinical documentation, patient education materials, and care coordination workflows. In summary, the CARE TEAM represents a dynamic, patient-anchored, interprofessional care unit grounded in collaboration and shared accountability—embodying the principles of team-based care without requiring formal organizational designation. It is both a practical operational construct and a semantic marker of coordinated, relationship-based healthcare delivery.  \nRelationships:  \n  - Source: CARE TEAM  \n  - Target: DOCTORS  \n  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation   \n  - Source: CANCER CENTER  \n  - Target: CARE TEAM  \n  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there   \n  - Source: CARE TEAM  \n  - Target: SURGEON  \n  - Description: The surgeon is a key member of the patient’s care team, coordinating diagnosis and treatment planning   \n  - Source: CARE TEAM  \n  - Target: INTERVENTIONAL RADIOLOGIST  \n  - Description: The interventional radiologist performs procedures (e.g., core needle biopsy) as part of coordinated patient care — implied functional integration with care team   \n  - Source: CARE TEAM  \n  - Target: TECHNOLOGIST  \n  - Description: The technologist works under the direction or coordination of the care team during imaging procedures",
+      "id": "CARE TEAM"
+    },
+    {
+      "type": "extracted",
+      "description": "Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment; should be excluded from organization list.  \nRelationships:  \n  - Source: RADIOTRACER  \n  - Target: PET SCAN  \n  - Description: PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: “A PET scan uses a radioactive drug called a tracer” and “A tracer is a substance injected into a vein…” Radiotracer (e.g., FDG) is the essential injectable agent used during a PET scan to visualize metabolic activity",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: RADIOTRACER\nDescription: Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment; should be excluded from organization list.  \nRelationships:  \n  - Source: RADIOTRACER  \n  - Target: PET SCAN  \n  - Description: PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: “A PET scan uses a radioactive drug called a tracer” and “A tracer is a substance injected into a vein…” Radiotracer (e.g., FDG) is the essential injectable agent used during a PET scan to visualize metabolic activity",
+      "id": "RADIOTRACER"
+    },
+    {
+      "type": "extracted",
+      "description": "A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  \nRelationships:  \n  - Source: CANCER CENTER  \n  - Target: CARE TEAM  \n  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there   \n  - Source: CANCER CENTER  \n  - Target: SURGEON  \n  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation. The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur   \n\nNo other entities (e.g., SURGEON, INTERVENTIONAL RADIOLOGIST, TECHNOLOGIST, PET SCAN, BONE MARROW BIOPSY, BONE MARROW ASPIRATE) are defined in the Entities table — only the four listed above (DOCTORS, CARE TEAM, RADIOTRACER, CANCER CENTER) appear in the Entities dataset. While Relationships references additional roles (e.g., SURGEON, INTERVENTIONAL RADIOLOGIST, TECHNOLOGIST), these are not present in the Entities table with full descriptions and therefore cannot be included as standalone ENTITY entries per the instruction to “extract all entities *from the text*” — meaning only those formally listed in the Entities table qualify. Likewise, PET SCAN, BONE MARROW BIOPSY, and BONE MARROW ASPIRATE appear only in Relationships as targets or sources but lack corresponding entries in the Entities table and thus are not valid ENTITY entries under the given data structure.\n\nAccordingly, no further ENTITY blocks are generated.",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: CANCER CENTER\nDescription: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  \nRelationships:  \n  - Source: CANCER CENTER  \n  - Target: CARE TEAM  \n  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there   \n  - Source: CANCER CENTER  \n  - Target: SURGEON  \n  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation. The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur   \n\nNo other entities (e.g., SURGEON, INTERVENTIONAL RADIOLOGIST, TECHNOLOGIST, PET SCAN, BONE MARROW BIOPSY, BONE MARROW ASPIRATE) are defined in the Entities table — only the four listed above (DOCTORS, CARE TEAM, RADIOTRACER, CANCER CENTER) appear in the Entities dataset. While Relationships references additional roles (e.g., SURGEON, INTERVENTIONAL RADIOLOGIST, TECHNOLOGIST), these are not present in the Entities table with full descriptions and therefore cannot be included as standalone ENTITY entries per the instruction to “extract all entities *from the text*” — meaning only those formally listed in the Entities table qualify. Likewise, PET SCAN, BONE MARROW BIOPSY, and BONE MARROW ASPIRATE appear only in Relationships as targets or sources but lack corresponding entries in the Entities table and thus are not valid ENTITY entries under the given data structure.\n\nAccordingly, no further ENTITY blocks are generated.",
+      "id": "CANCER CENTER"
+    },
+    {
+      "degree": 1,
+      "id": "BONE MARROW BIOPSY"
+    },
+    {
+      "degree": 1,
+      "id": "BONE MARROW ASPIRATE"
+    },
+    {
+      "degree": 2,
+      "id": "SURGEON"
+    },
+    {
+      "degree": 1,
+      "id": "INTERVENTIONAL RADIOLOGIST"
+    },
+    {
+      "degree": 1,
+      "id": "TECHNOLOGIST"
+    },
+    {
+      "degree": 1,
+      "id": "PET SCAN"
+    },
+    {
+      "type": "extracted",
+      "description": "",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: UNKNOWN_ENTITY\nDescription: ",
+      "id": "UNKNOWN_ENTITY"
+    }
+  ],
+  "links": [
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Doctors perform the bone marrow biopsy: same sentence sequence applies For the biopsy, a wider needle will be used explicit agent-action relationship",
+      "entity_context": "DOCTORS",
+      "source": "DOCTORS",
+      "target": "BONE MARROW BIOPSY",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Doctors perform the bone marrow aspirate: Your doctors will first clean and give sedation and For an aspirate, a hollow needle will be pushed explicit agent-action relationship",
+      "entity_context": "DOCTORS",
+      "source": "DOCTORS",
+      "target": "BONE MARROW ASPIRATE",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation",
+      "entity_context": "DOCTORS",
+      "source": "CARE TEAM",
+      "target": "DOCTORS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The surgeon is a key member of the patients care team, coordinating diagnosis and treatment planning",
+      "entity_context": "CARE TEAM",
+      "source": "CARE TEAM",
+      "target": "SURGEON",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The interventional radiologist performs procedures (e.g., core needle biopsy) as part of coordinated patient care implied functional integration with care team",
+      "entity_context": "CARE TEAM",
+      "source": "CARE TEAM",
+      "target": "INTERVENTIONAL RADIOLOGIST",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The technologist works under the direction or coordination of the care team during imaging procedures",
+      "entity_context": "CARE TEAM",
+      "source": "CARE TEAM",
+      "target": "TECHNOLOGIST",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: A PET scan uses a radioactive drug called a tracer and A tracer is a substance injected into a vein Radiotracer (e.g., FDG) is the essential injectable agent used during a PET scan to visualize metabolic activity",
+      "entity_context": "RADIOTRACER",
+      "source": "RADIOTRACER",
+      "target": "PET SCAN",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The care team operates within and is affiliated with the cancer center; text implies integration: at the center where you will receive treatment and cancer center where you will receive treatment care team delivers services there",
+      "entity_context": "CARE TEAM",
+      "source": "CANCER CENTER",
+      "target": "CARE TEAM",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The text states biopsy is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment explicit location-based affiliation. The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur \n\nNo other entities (e.g., SURGEON, INTERVENTIONAL RADIOLOGIST, TECHNOLOGIST, PET SCAN, BONE MARROW BIOPSY, BONE MARROW ASPIRATE) are defined in the Entities table only the four listed above (DOCTORS, CARE TEAM, RADIOTRACER, CANCER CENTER) appear in the Entities dataset. While Relationships references additional roles (e.g., SURGEON, INTERVENTIONAL RADIOLOGIST, TECHNOLOGIST), these are not present in the Entities table with full descriptions and therefore cannot be included as standalone ENTITY entries per the instruction to extract all entities *from the text* meaning only those formally listed in the Entities table qualify. Likewise, PET SCAN, BONE MARROW BIOPSY, and BONE MARROW ASPIRATE appear only in Relationships as targets or sources but lack corresponding entries in the Entities table and thus are not valid ENTITY entries under the given data structure.\n\nAccordingly, no further ENTITY blocks are generated.",
+      "entity_context": "CANCER CENTER",
+      "source": "CANCER CENTER",
+      "target": "SURGEON",
+      "key": 0
+    }
+  ]
+}

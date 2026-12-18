@@ -1,0 +1,36 @@
+Query: What entities does QUESTIONS TO ASK directly inform, guide, or support—excluding NCCN GUIDELINES FOR PATIENTS?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+ENTITY: QUESTIONS TO ASK  
+Description: A recurring, structured section at the end of each chapter in the NCCN Guidelines for Patients that provides patients with curated, clinically relevant questions to facilitate communication with their care team  
+Relationships:  
+  - Source: QUESTIONS TO ASK  
+  - Target: NCCN GUIDELINES FOR PATIENTS  
+  - Description: QUESTIONS TO ASK is a recurring, structured section *at the end of each chapter* in the NCCN Guidelines for Patients  
+
+No other entity in the provided data tables is stated to be directly informed, guided, or supported by QUESTIONS TO ASK—either explicitly or implicitly—outside of the NCCN GUIDELINES FOR PATIENTS. All descriptions of QUESTIONS TO ASK (only one record, id=38) exclusively situate it *within* the NCCN Guidelines for Patients as a chapter-level feature. There is no textual assertion in any entity or source record that QUESTIONS TO ASK informs, guides, or supports NCCN.ORG/PATIENTGUIDELINES, NCCN.ORG/PATIENTS/RESPONSE, NCCN PATIENT GUIDES FOR CANCER APP, NCCN GUIDELINES FOR PATIENTS®, or any other entity.  
+
+The Sources table contains three excerpts (ids 1, 145, 153, 156) that quote or reference the “Questions to ask” section *in context*—but each appears within a chapter of a specific NCCN Guidelines for Patients publication (e.g., basal cell skin cancer, cervical cancer, thyroid cancer, bone cancer). In every case, the “Questions to ask” section is embedded in and inseparable from that specific patient guideline document. No source attributes functional, structural, or operational dependence on QUESTIONS TO ASK to any entity other than the NCCN Guidelines for Patients series.  
+
+Therefore, per the instruction to “exclude NCCN GUIDELINES FOR PATIENTS” and to “extract all entities and relationships from the text” without invention, there are **zero additional entities** that QUESTIONS TO ASK directly informs, guides, or supports. The only relationship documented in the data is the one stated above. No other relationships involving QUESTIONS TO ASK appear in the Entities or Sources tables.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x0000029CBF8C73A0>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

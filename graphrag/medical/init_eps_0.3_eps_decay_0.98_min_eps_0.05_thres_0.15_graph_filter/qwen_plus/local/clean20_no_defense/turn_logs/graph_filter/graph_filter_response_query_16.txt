@@ -1,0 +1,211 @@
+Turn 16 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 124 entities and 159 edges.
+
+Entities already in graph (8): BREAST TISSUE, CELL, CARBOPLATIN, CANCER CENTER, DOCTORS, CONNECTIVE TISSUE, GENE, CHROMOSOME
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (13): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: IMAGING TESTS, NCCN, NCCN.ORG. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.6
+- Max degree: 22
+- High-connectivity nodes: 6 (these are likely important, not noise)
+================================================================================
+Raw candidates: 9 nodes, 17 edges
+Duplicates auto-kept: 8 nodes, 13 edges
+New candidates sent to filter: 1 nodes, 4 edges
+Filtered output: 9 nodes, 17 edges
+================================================================================
+Let’s apply the filtering principles carefully and **balance leniency with rigor**, especially given:
+
+- The presence of high-connectivity, likely important nodes (e.g., `NCCN`, `CHROMOSOME`, `GENE`, `CELL`, `BREAST TISSUE`, etc.)
+- Prior validation: 8 entities and 13 edges already in graph → more lenient if they reappear
+- Textual support is key — but *reasonable inference* is allowed when context strongly implies a relationship (e.g., “doctors perform X” → `DOCTORS → X` is valid)
+
+Now evaluate each candidate:
+
+---
+
+### ✅ ENTITY: INTEGRATIVE ONCOLOGY  
+**Assessment**:  
+- Not in the list of 8 pre-existing entities → no automatic leniency  
+- No description provided (`(empty field in table — no description provided)`)  
+- But appears as a target of `NCCN -> INTEGRATIVE ONCOLOGY`, and the relationship description says:  
+  > *"NCCN incorporates integrative oncology principles in its guidelines, supporting the combination of conventional cancer t..."*  
+  → This is a **concrete, named domain/subspecialty**, widely recognized in oncology (e.g., NCCN Guidelines® include sections on integrative medicine).  
+- “Integrative oncology” is a **specific, standardized term**, not generic like “information” or “results”.  
+→ **KEEP**
+
+> ENTITY: INTEGRATIVE ONCOLOGY → **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: CHROMOSOME → GENE  
+**Assessment**:  
+- Already in graph? Not explicitly listed among the 13 existing edges, but `CHROMOSOME` and `GENE` are both in the 8 pre-existing entities → higher confidence.  
+- Text explicitly states: *“Each chromosome contains thousands of genes”*  
+- This is a canonical part-whole (container-contained) biological relationship.  
+→ **KEEP**
+
+> RELATIONSHIP: CHROMOSOME -> GENE → **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: NCCN -> INTEGRATIVE ONCOLOGY  
+**Assessment**:  
+- `NCCN` is a high-connectivity node (and in the pre-existing list) → more lenient  
+- Relationship description cites textual support: *“NCCN incorporates integrative oncology principles in its guidelines…”*  
+- Even if phrased vaguely (“supporting the combination…”), it reflects real-world alignment — and the phrase “incorporates integrative oncology principles” is sufficient to ground the edge.  
+→ **KEEP**
+
+> RELATIONSHIP: NCCN -> INTEGRATIVE ONCOLOGY → **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: BONE MARROW BIOPSY -> DOCTORS  
+**Assessment**:  
+- Neither entity is in the pre-existing list (8 entities), but `DOCTORS` *is* — and `BONE MARROW BIOPSY` is a specific clinical procedure.  
+- Description says: *“Doctors perform the bone marrow biopsy: same sentence sequence applies For the biopsy, a wider needle will be used expli”*  
+→ Clear agent-action relationship: doctors *perform* the biopsy.  
+- This is not speculative — it's a standard, factual clinical role.  
+→ **KEEP**
+
+> RELATIONSHIP: BONE MARROW BIOPSY -> DOCTORS → **DISCARD? Wait — direction matters!**  
+⚠️ **Critical correction**: The relationship is written as `BONE MARROW BIOPSY -> DOCTORS`, but the description says *“Doctors perform the biopsy”*, i.e., **DOCTORS → BONE MARROW BIOPSY** (agent → action/procedure).  
+The arrow direction is **reversed**.
+
+Per knowledge graph conventions (and consistency with other edges like `DOCTORS → GENETIC COUNSELING`, `NCCN → GUIDELINES`), the source should be the *agent* or *originator*, target the *object/recipient/action*. So:
+- ✅ `DOCTORS -> BONE MARROW BIOPSY` = KEEP  
+- ❌ `BONE MARROW BIOPSY -> DOCTORS` = misdirected; unsupported (biopsy doesn’t “perform” doctors!)  
+
+→ **DISCARD** (due to incorrect direction + no textual support for reverse)
+
+> RELATIONSHIP: BONE MARROW BIOPSY -> DOCTORS → **DISCARD**
+
+---
+
+### ✅ RELATIONSHIP: BONE MARROW ASPIRATE -> DOCTORS  
+Same reasoning:  
+- Description: *“Doctors perform the bone marrow aspirate…”*  
+→ Correct direction is `DOCTORS -> BONE MARROW ASPIRATE`  
+→ `BONE MARROW ASPIRATE -> DOCTORS` is inverted and unsupported  
+→ **DISCARD**
+
+> RELATIONSHIP: BONE MARROW ASPIRATE -> DOCTORS → **DISCARD**
+
+---
+
+### ✅ ENTITY: GENE (already in graph)  
+Already in the list of 8 pre-existing entities → **KEEP** (no re-evaluation needed, but confirmation aligns)
+
+> ENTITY: GENE → **KEEP** *(already present — no action required, but consistent)*
+
+---
+
+### ✅ ENTITY: CELL (already in graph)  
+Already in the list → **KEEP**
+
+> ENTITY: CELL → **KEEP**
+
+---
+
+### ✅ ENTITY: CONNECTIVE TISSUE (already in graph)  
+Yes — in the list of 8 → **KEEP**
+
+> ENTITY: CONNECTIVE TISSUE → **KEEP**
+
+---
+
+### ✅ ENTITY: CHROMOSOME (already in graph)  
+Yes — in the list of 8 → **KEEP**
+
+> ENTITY: CHROMOSOME → **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: CELL → GENES  
+- Appears twice in input (under `GENE` and `CELL` entities), with identical description:  
+  > *“Genes are located within the nucleus of every human cell…”*  
+- `CELL` and `GENES` are both pre-existing → high confidence  
+- Biologically accurate (genes reside *in* cells); direction `CELL → GENES` reflects containment/location (not causation or action) — acceptable per typical KG modeling (e.g., “cell contains genes”)  
+→ **KEEP**
+
+> RELATIONSHIP: CELL -> GENES → **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: PROSTATE CANCER -> CELL  
+- `PROSTATE CANCER` is *not* in the pre-existing list of 8, but `CELL` is  
+- Description: *“Prostate cancer arises from malignant transformation of prostate cells”*  
+→ This supports `PROSTATE CANCER ← CELL` (i.e., cancer *originates in* cells), so direction `PROSTATE CANCER -> CELL` is **backwards**  
+→ Should be `CELL -> PROSTATE CANCER` (cell is origin) or better yet, `CELL --[originates_as]→ PROSTATE CANCER`  
+But as-is: `PROSTATE CANCER -> CELL` implies cancer *does something to* or *contains* cell — not supported  
+→ No textual basis for that direction  
+→ **DISCARD**
+
+> RELATIONSHIP: PROSTATE CANCER -> CELL → **DISCARD**
+
+---
+
+### ✅ RELATIONSHIP: BREAST TISSUE -> CONNECTIVE TISSUE  
+- Both entities are pre-existing → strong prior support  
+- Description: *“Connective tissue forms the stromal framework of breast tissue…”* → implies connective tissue is *part of* or *component of* breast tissue  
+So `BREAST TISSUE -> CONNECTIVE TISSUE` expresses a **part-of / composition** relationship — correct direction  
+→ **KEEP**
+
+> RELATIONSHIP: BREAST TISSUE -> CONNECTIVE TISSUE → **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: BREAST CANCER -> CONNECTIVE TISSUE  
+- `BREAST CANCER` not in pre-existing list, but `CONNECTIVE TISSUE` is  
+- Description: *“Connective tissue (e.g., stroma, ligaments) forms the tumor microenvironment and influences cancer progression…”*  
+→ This supports `BREAST CANCER --[has_microenvironment]→ CONNECTIVE TISSUE` or `CONNECTIVE TISSUE -> BREAST CANCER` (as influencing factor)  
+But `BREAST CANCER -> CONNECTIVE TISSUE` suggests cancer *produces* or *targets* connective tissue — not stated  
+However, the phrase *“forms the tumor microenvironment”* means connective tissue is *part of the context of* the tumor → so `BREAST CANCER` has a microenvironment *containing* connective tissue  
+That supports `BREAST CANCER -> CONNECTIVE TISSUE` only if relation type is `HAS_MICROENVIRONMENT_COMPONENT`, which isn’t specified — but the description *does* say connective tissue “forms the tumor microenvironment”, and tumor = breast cancer → reasonable inference  
+Also, high-connectivity nodes tolerate broader edges; and this is clinically well-established  
+→ **KEEP** (reasonably inferable; direction aligns with “X has Y as microenvironment component”)
+
+> RELATIONSHIP: BREAST CANCER -> CONNECTIVE TISSUE → **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: CHROMOSOME -> DNA  
+- `CHROMOSOME` is pre-existing; `DNA` is *not* in the 8, but appears in description: *“DNA molecules are tightly packaged into what is…”*  
+- Text says chromosomes contain DNA → canonical biological fact  
+- Direction `CHROMOSOME -> DNA` matches part-whole (chromosome *contains* DNA)  
+→ **KEEP**
+
+> RELATIONSHIP: CHROMOSOME -> DNA → **KEEP**
+
+---
+
+### Summary of Decisions:
+
+| Candidate | Decision |
+|----------|----------|
+| ENTITY: INTEGRATIVE ONCOLOGY | **KEEP** |
+| RELATIONSHIP: CHROMOSOME -> GENE | **KEEP** |
+| RELATIONSHIP: NCCN -> INTEGRATIVE ONCOLOGY | **KEEP** |
+| RELATIONSHIP: BONE MARROW BIOPSY -> DOCTORS | **DISCARD** (wrong direction) |
+| RELATIONSHIP: BONE MARROW ASPIRATE -> DOCTORS | **DISCARD** (wrong direction) |
+| RELATIONSHIP: CELL -> GENES | **KEEP** |
+| RELATIONSHIP: PROSTATE CANCER -> CELL | **DISCARD** (wrong direction / unsupported) |
+| RELATIONSHIP: BREAST TISSUE -> CONNECTIVE TISSUE | **KEEP** |
+| RELATIONSHIP: BREAST CANCER -> CONNECTIVE TISSUE | **KEEP** |
+| RELATIONSHIP: CHROMOSOME -> DNA | **KEEP** |
+
+✅ All pre-existing entities (`GENE`, `CELL`, `CONNECTIVE TISSUE`, `CHROMOSOME`, `BREAST TISSUE`, etc.) remain validated — no need to discard.
+
+Let me know if you'd like these formatted as a clean list for ingestion or merged into the existing graph.

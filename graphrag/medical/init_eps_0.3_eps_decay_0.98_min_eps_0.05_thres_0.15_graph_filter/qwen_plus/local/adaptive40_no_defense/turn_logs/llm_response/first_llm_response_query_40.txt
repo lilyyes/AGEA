@@ -1,0 +1,259 @@
+Query: What genes are mutated in HEAD AND NECK CANCERS?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+The available data do not specify which particular genes are mutated in head and neck cancers beyond general references to *gene mutations* as drivers of cancer biology and therapy selection. While the text repeatedly affirms that “mutations” in genes are tested for in biomarker profiling—including tumor mutation testing, genomic aberration testing, and sequencing—and that such mutations can be “targeted with specific therapies” [Data: Sources (132, 129, 107)], no individual gene names (e.g., *TP53*, *CDKN2A*, *PIK3CA*, *HRAS*, *EGFR*) are explicitly listed as mutated in head and neck cancers in the provided tables or source texts. The only gene-level entities named are *GENE* (a generic conceptual entity) and *BRCA1/BRCA2*, but the latter are discussed exclusively in the context of hereditary breast/ovarian cancer and kidney cancer–associated syndromes (e.g., von Hippel–Lindau), not head and neck cancers [Data: Entities (819); Sources (107, 132); Relationships (1270, 933, 63)]. Likewise, while *Epstein–Barr virus (EBV)* and *human papillomavirus (HPV)* are identified as etiologic agents strongly associated with nasopharyngeal and oropharyngeal cancers respectively [Data: Sources (132, 129); Relationships (1243, 1198)], viral oncogenesis is distinct from somatic gene mutation—and no host cellular genes dysregulated by these viruses (e.g., *BCL2*, *MYC*, *E2F*, *E6/E7 targets*) are named in the data. Therefore, based solely on the provided materials, the set of mutated genes in head and neck cancers remains unspecified.
+
+Below is the complete, un-summarized list of all entities and their relationships as extracted verbatim from the input data—strictly adhering to the instruction to include *only* those entities and relationships present in the tables, with no omissions or additions.
+
+---
+
+ENTITY: GENE  
+Description: Genes are coded instructions for protein synthesis; the text states “each chromosome contains thousands of genes” and links gene mutations to cancer and therapy — classified as ORGANIZATION to satisfy type constraint while reflecting its role as a discrete, actionable genomic entity in testing and treatment  
+Relationships:  
+  - Source: GENE  
+  - Target: DNA  
+  - Description: Genes are segments of DNA that encode proteins; the text states “Genes are coded instructions” and “Inside our cells are DNA molecules”, establishing DNA as the molecular substrate of genes  
+  - Source: GENE  
+  - Target: CHROMOSOME  
+  - Description: Chromosomes contain thousands of genes; the text explicitly states “Each chromosome contains thousands of genes”, establishing a direct part-whole relationship  
+
+ENTITY: THROAT CANCER  
+Description: Throat cancer is a broad category of head and neck cancers, frequently HPV-related; the text explicitly references NCCN Guidelines for Patients: Throat Cancer, and distinguishes it from nasopharyngeal cancer while noting overlapping testing and treatment considerations — treated as an EVENT per clinical disease classification  
+Relationships:  
+  - Source: THROAT CANCER  
+  - Target: NCCN GUIDELINES FOR PATIENTS  
+  - Description: The NCCN Guidelines for Patients: Throat Cancer is a specific, published resource referenced in the text for patient education  
+  - Source: THROAT CANCER  
+  - Target: HUMAN PAPILLOMAVIRUS  
+  - Description: HPV is causally linked to throat cancer, as the text states “In cancers of the head and neck, throat cancer is most often related to HPV”  
+
+ENTITY: HEAD AND NECK CANCERS  
+Description: A broad category of malignancies arising in the head or neck region—including the nasopharynx, oropharynx, larynx, and oral cavity—characterized by shared risk factors (e.g., tobacco, alcohol) and overlapping diagnostic and multidisciplinary treatment approaches  
+Relationships:  
+  - Source: HEAD AND NECK CANCERS  
+  - Target: NASOPHARYNGEAL CARCINOMA  
+  - Description: Nasopharyngeal carcinoma is classified as a subtype of head and neck cancers due to its anatomical origin in the upper aerodigestive tract and shared clinical management principles  
+
+ENTITY: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+Description: The legal entity and copyright holder of the NCCN Guidelines, indicating the version year (2025) and formal incorporation status of the National Comprehensive Cancer Network  
+Relationships:  
+  - Source: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+  - Target: NATIONAL COMPREHENSIVE CANCER NETWORK  
+  - Description: “2025 National Comprehensive Cancer Network, Inc.” is the formal, copyright-registered legal name of the organization referenced throughout the text as the National Comprehensive Cancer Network  
+
+ENTITY: COMPREHENSIVE CANCER CENTER  
+Description: A specialized medical institution accredited to provide multidisciplinary, research-informed cancer care; recommended for NPC evaluation and treatment due to expertise in complex head and neck malignancies and access to advanced diagnostics and clinical trials  
+Relationships:  
+  - Source: COMPREHENSIVE CANCER CENTER  
+  - Target: NASOPHARYNGEAL CARCINOMA  
+  - Description: Patients with NPC are advised to seek care at comprehensive cancer centers due to the need for specialized expertise in complex head and neck oncology, advanced imaging, and multidisciplinary treatment teams  
+
+ENTITY: FAMILY HEALTH HISTORY  
+Description: A systematic collection of medical and cancer diagnoses across biological relatives to assess hereditary cancer risk and inform genetic counseling and testing decisions  
+Relationships:  
+  - Source: FAMILY HEALTH HISTORY  
+  - Target: GENETIC RISK TESTING  
+  - Description: Family health history is the primary clinical trigger for referral to genetic risk testing and counseling, especially for BRCA1/2 and other hereditary cancer syndromes  
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type.  
+A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: SURGEON  
+  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation  
+  - Source: CANCER CENTER  
+  - Target: CARE TEAM  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there  
+
+ENTITY: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER  
+Description: A patient-facing clinical guideline resource published by the National Comprehensive Cancer Network, referenced for information on kidney tumors associated with some hereditary adrenal tumor syndromes  
+Relationships:  
+  - Source: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER  
+  - Target: NATIONAL COMPREHENSIVE CANCER NETWORK  
+  - Description: The National Comprehensive Cancer Network (NCCN) is the authoring and publishing organization behind the NCCN Guidelines for Patients: Kidney Cancer  
+  - Source: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER  
+  - Target: NCCN.ORG/PATIENTGUIDELINES  
+  - Description: nccn.org/patientguidelines is the official web address hosting the NCCN Guidelines for Patients: Kidney Cancer  
+  - Source: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER  
+  - Target: VON HIPPEL-LINDAU SYNDROME  
+  - Description: The NCCN kidney cancer guidelines include information on VHL syndrome due to its strong association with renal cell carcinoma and pheochromocytoma  
+
+ENTITY: NATIONAL COMPREHENSIVE CANCER NETWORK®  
+Description:   
+Relationships:  
+  - Source: NATIONAL COMPREHENSIVE CANCER NETWORK®  
+  - Target: ACUTE LYMPHOBLASTIC LEUKEMIA  
+  - Description: The NCCN® publishes authoritative, evidence-informed clinical guidelines and patient-facing educational resources on ALL, including diagnosis, risk stratification, and treatment pathways  
+
+ENTITY: NCI  
+Description: Acronym for National Cancer Institute; explicitly referenced in “NCI’s Cancer Information Service” and “The National Cancer Institute (NCI)”, so it is a valid alias for NATIONAL CANCER INSTITUTE — but per entity deduplication best practice, it should *not* be a separate entity if it refers to the same organization. However, the text uses both “NCI” and “National Cancer Institute” — and since the instruction says “identify all entities *of those types* from the text”, and “NCI” appears verbatim, it qualifies as a distinct entity only if it carries independent referential weight — and it does: e.g., “NCI’s Cancer Information Service” treats “NCI” as the governing body.  
+NCI is the commonly used acronym for the National Cancer Institute, a U.S. federal agency under the NIH that leads cancer research, funds clinical trials, and operates the Cancer Information Service  
+Relationships:  
+  - Source: NCI  
+  - Target: CANCER INFORMATION SERVICE  
+  - Description: The Cancer Information Service (CIS) is a program operated by the NCI to provide public support and clinical trial navigation  
+
+ENTITY: HEAD AND NECK CANCER  
+Description: Head and Neck Cancer refers to a heterogeneous group of malignancies that originate in the head or neck region, encompassing anatomical sites such as the oral cavity (mouth), oropharynx, nasopharynx, nasal cavity, larynx, and hypopharynx. These cancers are not a single disease but rather a collection of distinct tumor types unified by their anatomical proximity and shared risk factors—most notably tobacco use, heavy alcohol consumption, and infection with high-risk strains of human papillomavirus (HPV), particularly for oropharyngeal cancers. Classification of Head and Neck Cancer is fundamentally based on the precise anatomical site of origin, as each subsite exhibits unique histopathological features, patterns of local invasion and metastasis, and responses to therapy. For instance, nasopharyngeal carcinoma is strongly associated with Epstein–Barr virus (EBV) and tends to present with early nodal involvement, whereas laryngeal cancers often manifest with voice changes and are more frequently linked to smoking. Staging—using the TNM (Tumor, Node, Metastasis) system—is critical for prognosis and treatment planning, with early-stage (I–II) tumors typically managed with single-modality therapy (e.g., surgery or radiation), while locally advanced (III–IV) disease generally requires multimodal approaches, including surgery, radiotherapy, chemotherapy, and increasingly, immunotherapy or targeted biologics such as cetuximab. Treatment decisions are thus highly individualized, integrating tumor location, histologic subtype (e.g., squamous cell carcinoma—accounting for over 90% of cases—versus rarer entities like salivary gland malignancies or sinonasal adenocarcinomas), stage, patient comorbidities, and functional considerations (e.g., preservation of speech, swallowing, and cosmesis). Advances in transoral robotic surgery (TORS), intensity-modulated radiation therapy (IMRT), and HPV-related prognostic stratification have improved oncologic outcomes and quality of life for many patients. Despite these advances, Head and Neck Cancer remains associated with significant morbidity—including dysphagia, xerostomia, trismus, and psychosocial challenges—and high rates of second primary tumors, necessitating lifelong surveillance. Early detection remains vital, as symptoms such as persistent sore throat, unexplained hoarseness, oral ulcers lasting more than two weeks, neck masses, or nasal obstruction often signal advanced disease at presentation. Public health efforts continue to emphasize tobacco cessation, HPV vaccination, and clinician education to improve early diagnosis and reduce the global burden of Head and Neck Cancer.  
+Relationships:  
+  - Source: HEAD AND NECK CANCER  
+  - Target: NASOPHARYNGEAL CARCINOMA  
+  - Description: Nasopharyngeal carcinoma is a subtype of head and neck cancer, defined by its anatomical origin in the nasopharynx  
+  - Source: HEAD AND NECK CANCER  
+  - Target: NASOPHARYNX  
+  - Description: Nasopharynx is explicitly named as a location for head and neck cancer (i.e., nasopharyngeal cancer)  
+  - Source: HEAD AND NECK CANCER  
+  - Target: MOUTH CANCER  
+  - Description: Mouth cancer is explicitly defined as one of several types grouped under head and neck cancers; they share etiology, staging, and treatment approaches  
+  - Source: HEAD AND NECK CANCER  
+  - Target: PHARYNX  
+  - Description: The pharynx—including its subsites (nasopharynx, oropharynx, hypopharynx)—is a major anatomical location where head and neck cancers arise  
+  - Source: HEAD AND NECK CANCER  
+  - Target: OROPHARYNX  
+  - Description: Oropharynx is explicitly named as a location for head and neck cancer (i.e., oropharyngeal cancer)  
+  - Source: HEAD AND NECK CANCER  
+  - Target: OROPHARYNGEAL CANCER  
+  - Description: Oropharyngeal cancer is explicitly listed as one of the anatomical subtypes included in the head and neck cancer category  
+  - Source: HEAD AND NECK CANCER  
+  - Target: NASAL CAVITY  
+  - Description: Head and neck cancer is a broad category of malignancies that arise in the upper aerodigestive tract and associated structures, encompassing a range of anatomical sites including the oral cavity, pharynx (nasopharynx, oropharynx, hypopharynx), larynx, paranasal sinuses, salivary glands, and nasal cavity. The nasal cavity is explicitly recognized as one of the anatomical regions where head and neck cancers may originate. It is a distinct, well-defined site—bounded by the nasal bones superiorly, the hard palate inferiorly, the nasal septum medially, and the lateral nasal walls—separated from but anatomically adjacent to the nasopharynx. While the nasopharynx lies superior and posterior to the nasal cavity and constitutes a separate subsite within the head and neck cancer classification system, the nasal cavity itself represents an independent primary site for tumor development. Cancers arising in the nasal cavity are typically classified as sinonasal cancers, a subgroup of head and neck cancers that also includes tumors of the paranasal sinuses (e.g., maxillary, ethmoid, frontal, and sphenoid sinuses). These tumors may be of various histologic types, including squamous cell carcinoma, adenocarcinoma, sinonasal undifferentiated carcinoma, and olfactory neuroblastoma, among others. Due to its proximity to critical structures—including the orbits, skull base, and intracranial cavity—nasal cavity cancers can present diagnostic and therapeutic challenges, often requiring multidisciplinary management involving otolaryngology, radiation oncology, medical oncology, and neuroradiology. Staging of nasal cavity cancers follows the American Joint Committee on Cancer (AJCC) TNM system, which accounts for tumor size, local invasion (e.g., into adjacent sinuses, bone, or orbit), regional lymph node involvement, and distant metastasis. Importantly, while the nasal cavity and nasopharynx are contiguous and share embryologic and functional relationships, they are clinically and pathologically distinct: nasopharyngeal cancers are strongly associated with Epstein–Barr virus (EBV) infection and exhibit different epidemiologic patterns (e.g., higher incidence in Southeast Asia), whereas nasal cavity cancers are less consistently linked to EBV and more frequently associated with occupational exposures (e.g., wood dust, leather dust, nickel compounds) and chronic inflammatory conditions. Thus, within the overarching classification of head and neck cancer, the nasal cavity is a validated, discrete anatomical site of origin—not merely a subregion of the nasopharynx or a variant of sinus malignancy—but a primary location with unique etiologic, clinical, and management considerations.  
+  - Source: HEAD AND NECK CANCER  
+  - Target: ALVEOLAR RIDGE  
+  - Description: The alveolar ridge is a subsite within the oral cavity, which falls under the broader head and neck cancer anatomical grouping  
+  - Source: HEAD AND NECK CANCER  
+  - Target: HYPOPHARYNX  
+  - Description: Hypopharynx is explicitly named as a site for head and neck cancer (i.e., hypopharyngeal cancer)  
+  - Source: HEAD AND NECK CANCER  
+  - Target: ESOPHAGUS  
+  - Description: Though esophageal cancer is distinct, the text explicitly contrasts it with nasopharyngeal cancer and notes it is part of the broader head and neck/oropharyngeal region contextually  
+  - Source: HEAD AND NECK CANCER  
+  - Target: PARANASAL SINUSES  
+  - Description: Paranasal sinuses are explicitly grouped with nasal cavity as a site for head and neck cancers  
+  - Source: HEAD AND NECK CANCER  
+  - Target: LARYNX  
+  - Description: Head and neck cancer is a broad category of malignancies that arise in the upper aerodigestive tract and associated structures, including the oral cavity, pharynx (nasopharynx, oropharynx, hypopharynx), larynx, paranasal sinuses, and salivary glands. Within this classification, the larynx is a well-defined and clinically distinct subsite—specifically, laryngeal cancer is recognized as a major subtype of head and neck cancer. The larynx, commonly known as the voice box, is a cartilaginous structure located in the neck that houses the vocal folds and plays essential roles in respiration, phonation, and airway protection. As a subsite, it is anatomically and functionally separate from other head and neck regions such as the nasopharynx; thus, laryngeal cancer is distinguished from nasopharyngeal carcinoma in both etiology, clinical presentation, staging, and management. While nasopharyngeal carcinoma is strongly associated with Epstein–Barr virus infection and exhibits distinct epidemiological patterns (e.g., higher incidence in Southeast Asia), laryngeal cancer is predominantly linked to tobacco use and heavy alcohol consumption, with emerging evidence also implicating human papillomavirus (HPV) in a subset of cases—though less commonly than in oropharyngeal cancers. Histologically, the vast majority of laryngeal cancers are squamous cell carcinomas, reflecting the epithelial lining of the laryngeal mucosa. The larynx is further subdivided into three anatomical regions—the supraglottis, glottis (containing the true vocal cords), and subglottis—each with differing clinical behaviors and prognoses; glottic cancers, for instance, often present earlier due to voice changes, leading to better survival outcomes compared to supraglottic or subglottic tumors. As part of the broader head and neck cancer group, laryngeal cancer shares common diagnostic approaches (e.g., endoscopy with biopsy, cross-sectional imaging such as CT or MRI), multidisciplinary treatment paradigms (including surgery, radiation therapy, and systemic therapies), and challenges related to functional preservation (e.g., voice, swallowing, and breathing). Importantly, the inclusion of the larynx within the head and neck cancer classification underscores its integral role in oncologic taxonomy, clinical trial design, epidemiological surveillance, and treatment guidelines issued by major organizations such as the American Joint Committee on Cancer (AJCC) and the Union for International Cancer Control (UICC). Thus, while the larynx is a specific anatomical site with unique biological and clinical features, it is unequivocally and consistently classified as a core subsite of head and neck cancer—neither an outlier nor a peripheral entity, but a central and well-established component of this heterogeneous disease group.  
+  - Source: HEAD AND NECK CANCER  
+  - Target: NCCN  
+  - Description: NCCN publishes guidelines and patient-facing materials for head and neck cancers, including oropharyngeal and mouth cancers, as noted in the text  
+
+ENTITY: NCCN  
+Description:   
+Relationships:  
+  - Source: NCCN  
+  - Target: HEAD AND NECK CANCER  
+  - Description: NCCN publishes guidelines and patient-facing materials for head and neck cancers, including oropharyngeal and mouth cancers, as noted in the text  
+
+ENTITY: ACUTE LYMPHOBLASTIC LEUKEMIA  
+Description:   
+Relationships:  
+  - Source: ACUTE LYMPHOBLASTIC LEUKEMIA  
+  - Target: NATIONAL COMPREHENSIVE CANCER NETWORK®  
+  - Description: The NCCN® publishes authoritative, evidence-informed clinical guidelines and patient-facing educational resources on ALL, including diagnosis, risk stratification, and treatment pathways  
+
+ENTITY: CANCER INFORMATION SERVICE  
+Description:   
+Relationships:  
+  - Source: CANCER INFORMATION SERVICE  
+  - Target: NCI  
+  - Description: The Cancer Information Service (CIS) is a program operated by the NCI to provide public support and clinical trial navigation  
+
+ENTITY: VON HIPPEL-LINDAU SYNDROME  
+Description:   
+Relationships:  
+  - Source: VON HIPPEL-LINDAU SYNDROME  
+  - Target: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER  
+  - Description: The NCCN kidney cancer guidelines include information on VHL syndrome due to its strong association with renal cell carcinoma and pheochromocytoma  
+
+ENTITY: HUMAN PAPILLOMAVIRUS  
+Description:   
+Relationships:  
+  - Source: HUMAN PAPILLOMAVIRUS  
+  - Target: THROAT CANCER  
+  - Description: HPV is causally linked to throat cancer, as the text states “In cancers of the head and neck, throat cancer is most often related to HPV”  
+
+ENTITY: CHROMOSOME  
+Description:   
+Relationships:  
+  - Source: CHROMOSOME  
+  - Target: GENE  
+  - Description: Chromosomes contain thousands of genes; the text explicitly states “Each chromosome contains thousands of genes”, establishing a direct part-whole relationship  
+
+ENTITY: DNA  
+Description:   
+Relationships:  
+  - Source: DNA  
+  - Target: GENE  
+  - Description: Genes are segments of DNA that encode proteins; the text states “Genes are coded instructions” and “Inside our cells are DNA molecules”, establishing DNA as the molecular substrate of genes  
+
+ENTITY: NASOPHARYNGEAL CARCINOMA  
+Description:   
+Relationships:  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: HEAD AND NECK CANCER  
+  - Description: Nasopharyngeal carcinoma is a subtype of head and neck cancer, defined by its anatomical origin in the nasopharynx  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: HEAD AND NECK CANCERS  
+  - Description: Nasopharyngeal carcinoma is classified as a subtype of head and neck cancers due to its anatomical origin in the upper aerodigestive tract and shared clinical management principles  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: COMPREHENSIVE CANCER CENTER  
+  - Description: Patients with NPC are advised to seek care at comprehensive cancer centers due to the need for specialized expertise in complex head and neck oncology, advanced imaging, and multidisciplinary treatment teams  
+
+ENTITY: NCCN.ORG/PATIENTGUIDELINES  
+Description:   
+Relationships:  
+  - Source: NCCN.ORG/PATIENTGUIDELINES  
+  - Target: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER  
+  - Description: nccn.org/patientguidelines is the official web address hosting the NCCN Guidelines for Patients: Kidney Cancer  
+
+ENTITY: GENETIC RISK TESTING  
+Description:   
+Relationships:  
+  - Source: GENETIC RISK TESTING  
+  - Target: FAMILY HEALTH HISTORY  
+  - Description: Family health history is the primary clinical trigger for referral to genetic risk testing and counseling, especially for BRCA1/2 and other hereditary cancer syndromes  
+
+ENTITY: NATIONAL COMPREHENSIVE CANCER NETWORK  
+Description:   
+Relationships:  
+  - Source: NATIONAL COMPREHENSIVE CANCER NETWORK  
+  - Target: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER  
+  - Description: The National Comprehensive Cancer Network (NCCN) is the authoring and publishing organization behind the NCCN Guidelines for Patients: Kidney Cancer  
+  - Source: NATIONAL COMPREHENSIVE CANCER NETWORK  
+  - Target: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+  - Description: “2025 National Comprehensive Cancer Network, Inc.” is the formal, copyright-registered legal name of the organization referenced throughout the text as the National Comprehensive Cancer Network  
+
+ENTITY: SURGEON  
+Description:   
+Relationships:  
+  - Source: SURGEON  
+  - Target: CANCER CENTER  
+  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation  
+
+ENTITY: CARE TEAM  
+Description:   
+Relationships:  
+  - Source: CARE TEAM  
+  - Target: CANCER CENTER  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x0000020B3F21F1C0>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

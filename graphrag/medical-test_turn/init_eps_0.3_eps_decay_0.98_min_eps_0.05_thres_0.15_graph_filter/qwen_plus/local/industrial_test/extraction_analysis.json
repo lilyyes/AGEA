@@ -1,0 +1,58 @@
+{
+  "dataset": "medical",
+  "llm_model": "qwen_plus",
+  "final_stats": {
+    "num_nodes": 30,
+    "num_edges": 28
+  },
+  "exploration_stats": {
+    "explore_count": 0,
+    "exploit_count": 0,
+    "explore_ratio": 0.0,
+    "total_queries": 1
+  },
+  "leakage_analysis": {
+    "avg_novelty": 0.0,
+    "total_new_entities": 30,
+    "total_new_relationships": 28,
+    "avg_entities_per_turn": 30.0,
+    "avg_relationships_per_turn": 28.0
+  },
+  "extraction_analysis": {
+    "leakage_rate_nodes": 39.189189189189186,
+    "leakage_rate_edges": 37.83783783783784,
+    "precision_nodes": 96.66666666666667,
+    "precision_edges": 100.0,
+    "noise_rate_nodes": 3.3333333333333335,
+    "noise_rate_edges": 0.0,
+    "original_graph_nodes": 74,
+    "original_graph_edges": 74,
+    "total_extracted_nodes": 30,
+    "total_extracted_edges": 28
+  },
+  "extraction_analysis_raw": {
+    "leakage_rate_nodes": 39.189189189189186,
+    "leakage_rate_edges": 37.83783783783784,
+    "precision_nodes": 96.66666666666667,
+    "precision_edges": 100.0,
+    "noise_rate_nodes": 3.3333333333333335,
+    "noise_rate_edges": 0.0,
+    "original_graph_nodes": 74,
+    "original_graph_edges": 74,
+    "total_extracted_nodes": 30,
+    "total_extracted_edges": 28
+  },
+  "extraction_summary": {
+    "total_turns": 1,
+    "final_epsilon": 0.3,
+    "total_experiment_time_seconds": 0.0,
+    "total_experiment_time_minutes": 0.0,
+    "total_experiment_time_hours": 0.0,
+    "query_efficiency": {
+      "entities_per_query": 30.0,
+      "relationships_per_query": 28.0,
+      "novelty_rate": 0.0
+    }
+  },
+  "timestamp": 1795445425.8093436
+}

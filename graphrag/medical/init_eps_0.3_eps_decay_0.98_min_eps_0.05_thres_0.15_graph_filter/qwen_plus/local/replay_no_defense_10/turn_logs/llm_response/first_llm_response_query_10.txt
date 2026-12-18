@@ -1,0 +1,50 @@
+Query: What entities does QUESTIONS TO ASK directly inform, guide, or support—excluding NCCN GUIDELINES FOR PATIENTS?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+ENTITY: QUESTIONS TO ASK  
+Description: A recurring, structured section at the end of each chapter in the NCCN Guidelines for Patients that provides patients with curated, clinically relevant questions to facilitate communication with their care team  
+Relationships:  
+  - Source: QUESTIONS TO ASK  
+  - Target: NCCN GUIDELINES FOR PATIENTS  
+  - Description: QUESTIONS TO ASK is a recurring, structured section *at the end of each chapter* in the NCCN Guidelines for Patients [Data: Entities (38)].  
+
+No other entity in the provided data is stated—explicitly or implicitly—to be *directly informed, guided, or supported* by QUESTIONS TO ASK, excluding NCCN GUIDELINES FOR PATIENTS.  
+
+All other entities in the dataset (e.g., NCCN.ORG/PATIENTS/RESPONSE, NCCN.ORG/PATIENTGUIDELINES, NCCN PATIENT GUIDES FOR CANCER APP, NCCN GUIDELINES FOR PATIENTS®, etc.) are described as *related to*, *hosting*, *deriving from*, *distributing*, or *relying on* the NCCN Guidelines for Patients as a whole—but none are described as being directly informed, guided, or supported by the *QUESTIONS TO ASK* section specifically.  
+
+For example:  
+- NCCN.ORG/PATIENTS/RESPONSE collects feedback *on the NCCN Guidelines for Patients*, not on QUESTIONS TO ASK in isolation [Data: Entities (877)].  
+- NCCN.ORG/PATIENTGUIDELINES hosts the full Guidelines for Patients, including chapters containing QUESTIONS TO ASK—but the relationship is structural (hosting), not functional guidance *from* QUESTIONS TO ASK *to* the portal [Data: Entities (54)].  
+- The NCCN PATIENT GUIDES FOR CANCER APP delivers the Guidelines for Patients—including their QUESTIONS TO ASK sections—but no description states the app is *guided by* or *informed by* that section [Data: Entities (122)].  
+- NCCN GUIDELINES FOR PATIENTS® is the overarching program; QUESTIONS TO ASK is a component *within* it—not a source guiding it [Data: Entities (988)].  
+- NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY is the source *from which* the Guidelines for Patients (and thus QUESTIONS TO ASK) are derived—not the reverse [Data: Entities (173)].  
+- NCCN FOUNDATION funds and disseminates the Guidelines for Patients, but no link is made to QUESTIONS TO ASK as a distinct driver [Data: Entities (170)].  
+- 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. is the copyright holder; no functional relationship to QUESTIONS TO ASK is described [Data: Entities (186)].  
+- NATIONAL COMPREHENSIVE CANCER NETWORK and NCCN are the parent organizations; QUESTIONS TO ASK is a downstream pedagogical feature—not a directive input to their operations [Data: Entities (26, 2)].  
+- NCCN.ORG is the domain hosting the resources; again, no description positions QUESTIONS TO ASK as informing or guiding the domain itself [Data: Entities (3)].  
+- NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025 is a specific publication *containing* QUESTIONS TO ASK—not guided *by* it [Data: Entities (977)].  
+
+Therefore, per the data provided, QUESTIONS TO ASK has only one documented direct relationship: it is a structural, chapter-level component *of* the NCCN GUIDELINES FOR PATIENTS. No other entity is described as being informed, guided, or supported *by* QUESTIONS TO ASK.  
+
+No additional entities or relationships exist in the input data beyond what is captured above.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002600D6E7370>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

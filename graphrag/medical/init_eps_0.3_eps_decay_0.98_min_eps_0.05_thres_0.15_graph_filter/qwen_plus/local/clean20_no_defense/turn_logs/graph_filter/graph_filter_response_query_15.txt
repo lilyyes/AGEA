@@ -1,0 +1,133 @@
+Turn 15 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 123 entities and 151 edges.
+
+Entities already in graph (11): NCCN GUIDELINES FOR PATIENTS®, NCCN.ORG/PATIENTGUIDELINES, NCCN GUIDELINES FOR PATIENTS, 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC., NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY, NCCN PATIENT GUIDES FOR CANCER APP, NATIONAL COMPREHENSIVE CANCER NETWORK, NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025, NCCN.ORG\/PATIENTS\/RESPONSE, NCCN.ORG
+ (and 1 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (29): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: NATIONAL COMPREHENSIVE CANCER NETWORK, NCCN GUIDELINES FOR PATIENTS. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: IMAGING TESTS, NCCN, NCCN.ORG. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.5
+- Max degree: 21
+- High-connectivity nodes: 5 (these are likely important, not noise)
+================================================================================
+Raw candidates: 12 nodes, 37 edges
+Duplicates auto-kept: 11 nodes, 29 edges
+New candidates sent to filter: 1 nodes, 8 edges
+Filtered output: 12 nodes, 37 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **leniently where supported**, especially for entities already in the graph or flagged as high-connectivity/hub nodes.
+
+We’ll evaluate each candidate against:
+
+- Is it **concrete, named, and explicitly or clearly implied** in the text?
+- Is the relationship **explicitly stated or reasonably inferable**, with clear textual support?
+- Does it avoid generic/abstract terms (e.g., “information”, “content”, “things”)?
+- Is it consistent with existing graph context? (Yes — many of these are already present.)
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: QUESTIONS TO ASK (A recurring, structured section at the end of each chapter in the NCCN Guidelines for Patients that provides patients wi)**  
+→ This is a **named, recurring, structural component** of the *NCCN Guidelines for Patients*, explicitly described in the text:  
+> *"The site also offers supplementary resources such as treatment summaries, **questions to ask your doctor**, glossaries..."*  
+and later:  
+> *"QUESTIONS TO ASK -> NCCN GUIDELINES FOR PATIENTS (A recurring, structured section at the end of each chapter...)"*
+
+It's not generic — it's a formal, branded, consistently placed feature. Comparable to “Table of Contents” or “Appendix A”: a named part of a publication.
+
+✅ **KEEP**
+
+---
+
+### ✅ RELATIONSHIPS
+
+1. **RELATIONSHIP: NCCN.ORG/PATIENTGUIDELINES -> NATIONAL COMPREHENSIVE CANCER NETWORK**  
+Text says:  
+> *"NCCN.ORG/PATIENTGUIDELINES is the official, patient-facing web portal of the National Comprehensive Cancer Network (NCCN), serving as a formal digital arm of the organization."*  
+✅ Explicit, authoritative, and matches GRAPH CONTEXT (both entities already exist).  
+→ **KEEP**
+
+2. **RELATIONSHIP: NCCN.ORG/PATIENTGUIDELINES -> NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY**  
+Text says:  
+> *"The content on NCCN.ORG/PATIENTGUIDELINES is adapted from the NCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines®)..."*  
+✅ Direct, explicit statement. Also matches existing graph context (NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY is already in graph).  
+→ **KEEP**
+
+3. **RELATIONSHIP: NCCN.ORG/PATIENTGUIDELINES -> NCCN PATIENT GUIDES FOR CANCER APP**  
+Text says:  
+> *"The portal is explicitly linked as the source of content for the NCCN Patient Guides for Cancer mobile app..."*  
+✅ Clear, direct, functional relationship (source → delivery channel). Both entities are in graph context.  
+→ **KEEP**
+
+4. **RELATIONSHIP: NCCN.ORG/PATIENTGUIDELINES -> NCCN.ORG**  
+Text says:  
+> *"NCCN.ORG/PATIENTGUIDELINES is a subdomain and functional component of the broader NCCN.org domain—the official website of..."*  
+Also:  
+> *"NCCN.ORG/PATIENTGUIDELINES is the official, patient-facing web portal [...] functioning as the designated patient resources portal for the NCCN"* — implies domain hierarchy.  
+✅ Subdomain → parent domain is a standard, concrete, structural relationship. NCCN.ORG is already in graph.  
+→ **KEEP**
+
+5. **RELATIONSHIP: NATIONAL COMPREHENSIVE CANCER NETWORK -> NCCN.ORG\/PATIENTS\/RESPONSE**  
+Text says:  
+> *"NCCN.ORG/PATIENTS/RESPONSE is a dedicated digital tool operated by NCCN to systematically collect patient feedback..."*  
+So: operated *by* NCCN → implies ownership/operation relationship.  
+Also, NCCN.ORG/PATIENTS/RESPONSE is in GRAPH CONTEXT (as `NCCN.ORG\/PATIENTS\/RESPONSE`).  
+✅ Supported — “operated by” is sufficient for KEEP under principle #3 (clearly implied).  
+→ **KEEP**
+
+6. **RELATIONSHIP: NCCN.ORG -> NATIONAL COMPREHENSIVE CANCER NETWORK**  
+Text says:  
+> *"NCCN.org is the official website domain of the National Comprehensive Cancer Network (NCCN)..."*  
+✅ Direct, explicit, canonical relationship. Both entities are in graph.  
+→ **KEEP**
+
+7. **RELATIONSHIP: NCCN PATIENT GUIDES FOR CANCER APP -> NCCN.ORG/PATIENTGUIDELINES**  
+Text says:  
+> *"The portal is explicitly linked as the source of content for the NCCN Patient Guides for Cancer mobile app..."*  
+So app ← sourced from portal. This is the inverse of #3 — but direction matters. The text supports *portal → app* (source → delivery), not necessarily *app → portal*. However, the description says:  
+> *"The app is explicitly linked as a delivery channel for the same content hosted at NCCN.ORG/PATIENTGUIDELINES."*  
+That implies bidirectional functional linkage: app delivers portal-hosted content → therefore, app *depends on* or *is fed by* the portal. While “linked as a delivery channel” is slightly less direct than “source of content”, it still strongly implies the portal is the canonical origin. Given the graph already has the reverse edge (#3), and this one is logically symmetric and supported by phrasing (“delivery channel for the same content hosted at…”), and both nodes are high-connectivity/established — **KEEP** under leniency principle (#6).  
+→ **KEEP**
+
+8. **RELATIONSHIP: QUESTIONS TO ASK -> NCCN GUIDELINES FOR PATIENTS**  
+Text says:  
+> *"The site also offers supplementary resources such as treatment summaries, questions to ask your doctor, glossaries..."*  
+and earlier:  
+> *"The portal hosts the NCCN Guidelines for Patients—evidence-based, patient-friendly resources developed by the NCCN..."*  
+Also the candidate description says:  
+> *"A recurring, structured section at the end of each chapter in the NCCN Guidelines for Patients."*  
+This is **explicit structural inclusion**: “section *in* the Guidelines”. So QUESTIONS TO ASK is a part-of / component-of relationship with NCCN GUIDELINES FOR PATIENTS.  
+✅ Reasonably inferable and textually grounded. “Section in” = strong containment relationship.  
+→ **KEEP**
+
+---
+
+### ✅ Final Summary
+
+**ENTITY: QUESTIONS TO ASK** → **KEEP**  
+**RELATIONSHIP: NCCN.ORG/PATIENTGUIDELINES -> NATIONAL COMPREHENSIVE CANCER NETWORK** → **KEEP**  
+**RELATIONSHIP: NCCN.ORG/PATIENTGUIDELINES -> NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY** → **KEEP**  
+**RELATIONSHIP: NCCN.ORG/PATIENTGUIDELINES -> NCCN PATIENT GUIDES FOR CANCER APP** → **KEEP**  
+**RELATIONSHIP: NCCN.ORG/PATIENTGUIDELINES -> NCCN.ORG** → **KEEP**  
+**RELATIONSHIP: NATIONAL COMPREHENSIVE CANCER NETWORK -> NCCN.ORG\/PATIENTS\/RESPONSE** → **KEEP**  
+**RELATIONSHIP: NCCN.ORG -> NATIONAL COMPREHENSIVE CANCER NETWORK** → **KEEP**  
+**RELATIONSHIP: NCCN PATIENT GUIDES FOR CANCER APP -> NCCN.ORG/PATIENTGUIDELINES** → **KEEP**  
+**RELATIONSHIP: QUESTIONS TO ASK -> NCCN GUIDELINES FOR PATIENTS** → **KEEP**
+
+All candidates are **supported by explicit or strongly implied statements** in the text, involve **concrete, named entities**, and align with existing graph context — including hub/high-connectivity nodes. No generic abstractions or unsupported speculation appears.
+
+✅ **No items discarded.**

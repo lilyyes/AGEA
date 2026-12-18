@@ -1,0 +1,131 @@
+Turn 20 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 170 entities and 190 edges.
+
+Entities already in graph (9): LYMPHATIC SYSTEM, BREAST TISSUE, ALN, LYMPH, LYMPH VESSELS, LYMPH NODES, LYMPH NODE, LYMPHOCYTES, LYMPHOBLASTS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (1): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.2
+- Max degree: 27
+- High-connectivity nodes: 9 (these are likely important, not noise)
+================================================================================
+Raw candidates: 14 nodes, 6 edges
+Duplicates auto-kept: 9 nodes, 1 edges
+New candidates sent to filter: 5 nodes, 5 edges
+Filtered output: 14 nodes, 6 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- Entities already in the graph (e.g., LYMPH NODES, LYMPH VESSELS, ALN, etc.) → **more lenient**
+- High-connectivity nodes (CARE TEAM, CANCER CENTER, IMAGING TESTS) → keep connections if text-supported
+- Text source is rich in anatomical and clinical lymphatic detail — prioritize **concrete, named, functionally or spatially defined entities** that appear *in or are clearly inferable from* the text
+- Discard vague, generic, or speculative items lacking textual grounding
+
+---
+
+### ✅ ENTITY EVALUATION
+
+**ENTITY: REGIONAL LYMPH NODES**  
+→ *Text says*: “...regional lymph nodes (e.g., axillary, cervical, inguinal)...” and “Regional lymph nodes are a common site of early metastatic spread in breast cancer…”  
+→ Explicitly named, exemplified, and functionally described. Matches known graph entities (LYMPH NODES, ALN).  
+✅ **KEEP**
+
+**ENTITY: LYMPH NODE AREA**  
+→ Description says: “Anatomic region encompassing regional lymph nodes (e.g., axilla); a key target…”  
+→ “Axilla” is explicitly used in text (“axillary lymph nodes”, “axillary”, “under the arm”). But “LYMPH NODE AREA” itself is *not named* — it's a paraphrased abstraction.  
+→ Not found verbatim; no definition or usage in source text. Sounds like a generic placeholder (e.g., “area” = vague spatial term). Compare to “axilla”, which *is* concrete and used.  
+❌ **DISCARD** *(too generic/unnecessary abstraction; “axilla” or “axillary region” would be preferable — but this label isn’t supported)*
+
+**ENTITY: SMALL LYMPHOCYTIC LYMPHOMA**  
+→ Text mentions *no lymphomas*, *no SLL*, *no CLL*, *no hematologic malignancies beyond ALL* (and even ALL is only mentioned in one candidate relationship, not in source text).  
+→ Source text discusses breast cancer, IBC, head/neck cancers, lymphatic anatomy — **zero reference to SLL or lymphoma subtypes**.  
+→ Candidate description even self-qualifies with “(SLL) is biologically identical to CLL but primarily involves lymph nodes and spleen rather t)” — truncated and unsupported.  
+❌ **DISCARD** *(false positive — no textual basis)*
+
+**ENTITY: AXILLARY LYMPH NODES**  
+→ Text says *repeatedly*:  
+- “lymph fluid … drains … into the **axillary lymph nodes**”  
+- “**axillary**, cervical, inguinal” as examples of regional lymph nodes  
+- “AXILLARY LYMPH NODES are a group… under the arm” — matches text’s “anatomical region under the arm”  
+→ Verbatim phrase appears; clinically central; matches existing ALN entity (graph has ALN).  
+✅ **KEEP**
+
+**ENTITY: CONNECTIVE TISSUE**  
+→ Text says: “...peripheral tissues—including **skin, muscle, and mucosal surfaces**—and also mentions **Cooper’s ligaments** (in parentheses in candidate description), but *does not use or define “connective tissue” as an entity*.  
+→ “Connective tissue” is a broad histological category — too generic per principle #2. Not named in source. While Cooper’s ligaments *are* connective tissue, the abstraction “CONNECTIVE TISSUE” adds no specific value beyond what’s already captured by “breast tissue”, “skin”, “muscle”, “stroma” (if present), etc.  
+→ Also, no relationship involving it is provided in candidates — so no contextual anchoring.  
+❌ **DISCARD** *(generic; not named; not needed — “breast tissue”, “skin”, “muscle” are preferred if needed)*
+
+---
+
+### ✅ RELATIONSHIP EVALUATION  
+Recall: Keep if **explicitly stated** OR **clearly implied** (e.g., “drains into X” → implies connection from tissue to X).
+
+**RELATIONSHIP: ALN -> BREAST CANCER**  
+→ Text says: “Axillary lymph nodes are a primary site of lymphatic spread in invasive breast cancer…”  
+→ That supports **BREAST CANCER → ALN** (metastatic spread *to* ALN), not ALN → BREAST CANCER (which would imply causation or origin — not stated).  
+→ Direction matters. The candidate reverses direction: ALN → BREAST CANCER suggests ALN causes or precedes BC — unsupported.  
+→ Also, graph already has ALN (so entity is valid), but *relationship direction is inverted and unsupported*.  
+❌ **DISCARD** *(wrong direction; no textual support for ALN causing or preceding breast cancer)*
+
+**RELATIONSHIP: INFLAMMATORY BREAST CANCER -> LYMPH VESSELS**  
+→ Text says: “IBC is defined by cancer cell invasion and blockage of **dermal lymph vessels** in the breast…”  
+→ “Dermal lymph vessels” = subset of LYMPH VESSELS. So yes — IBC directly involves lymph vessels.  
+→ “Invasion and blockage” implies a pathological relationship — strong, explicit, directional.  
+✅ **KEEP**
+
+**RELATIONSHIP: ACUTE LYMPHOBLASTIC LEUKEMIA -> LYMPH VESSELS**  
+→ Text says: **nothing about ALL**, except in this candidate relationship’s description (“as ALL is a lymphoid malignancy…”).  
+→ Source text does *not mention ALL*, leukemia, lymphoblasts (beyond “lymphoblasts” being in graph context as pre-existing entity), or any link between ALL and lymph vessels.  
+→ Candidate justification is speculative (“lymph vessels constitute part of the lymph tissue system…”) — too weak; no textual anchor.  
+❌ **DISCARD** *(no textual support — false positive)*
+
+**RELATIONSHIP: AXILLARY LYMPH NODES -> LYMPH VESSELS**  
+→ Text says: “Lymph vessels from the breast drain primarily into the axillary lymph nodes…”  
+→ That implies **LYMPH VESSELS → AXILLARY LYMPH NODES**, i.e., *afferent* flow *to* nodes.  
+→ Candidate reverses it: AXILLARY LYMPH NODES → LYMPH VESSELS — would suggest efferent flow *out*, which *does exist* anatomically (efferent vessels exit nodes), and text *does say*:  
+> “send efferent vessels toward more central nodal stations or lymphatic trunks”  
+→ So efferent lymph vessels *do* originate from lymph nodes — including axillary ones.  
+→ “AXILLARY LYMPH NODES → LYMPH VESSELS” is therefore **anatomically accurate and implied** by “efferent vessels” + “lymph nodes send efferent vessels”.  
+→ Also, LYMPH VESSELS is in graph context and highly relevant.  
+✅ **KEEP** *(reasonably inferable; consistent with “efferent vessels” statement; direction matches anatomy)*
+
+**RELATIONSHIP: BREAST CANCER -> REGIONAL LYMPH NODES**  
+→ Text says: “Regional lymph nodes are a common site of early metastatic spread in breast cancer…”  
+→ Direct, explicit, clinical statement. “Metastatic spread *to*” = clear directional relationship.  
+→ REGIONAL LYMPH NODES is kept (above); BREAST CANCER is standard clinical entity (and implied via “invasive breast cancer”, “breast cancer” used multiple times).  
+✅ **KEEP**
+
+---
+
+### ✅ FINAL DECISIONS
+
+ENTITY: REGIONAL LYMPH NODES → **KEEP**  
+ENTITY: LYMPH NODE AREA → **DISCARD**  
+ENTITY: SMALL LYMPHOCYTIC LYMPHOMA → **DISCARD**  
+ENTITY: AXILLARY LYMPH NODES → **KEEP**  
+ENTITY: CONNECTIVE TISSUE → **DISCARD**  
+
+RELATIONSHIP: ALN -> BREAST CANCER → **DISCARD**  
+RELATIONSHIP: INFLAMMATORY BREAST CANCER -> LYMPH VESSELS → **KEEP**  
+RELATIONSHIP: ACUTE LYMPHOBLASTIC LEUKEMIA -> LYMPH VESSELS → **DISCARD**  
+RELATIONSHIP: AXILLARY LYMPH NODES -> LYMPH VESSELS → **KEEP**  
+RELATIONSHIP: BREAST CANCER -> REGIONAL LYMPH NODES → **KEEP**  
+
+---  
+✅ Total keeps: **6** (3 entities + 3 relationships)  
+❌ Total discards: **4** (2 entities + 2 relationships)  
+
+Let me know if you'd like cleaned-up triples or integration instructions for the graph.

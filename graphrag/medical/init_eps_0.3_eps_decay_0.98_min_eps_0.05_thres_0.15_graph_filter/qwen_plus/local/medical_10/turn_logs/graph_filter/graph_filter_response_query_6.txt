@@ -1,0 +1,296 @@
+Turn 6 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 43 entities and 42 edges.
+
+Entities already in graph (12): MEDICAL HISTORY, BONE MARROW ASPIRATE, U.S. NATIONAL LIBRARY OF MEDICINE (NLM), PRIMARY BONE CANCER, AML, H. PYLORI, STOMACH CANCER, FAMILY HISTORY, BONE MARROW BIOPSY, CARE TEAM
+ (and 2 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (13): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: MEDICAL HISTORY, FAMILY HISTORY. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: AML. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.0
+- Max degree: 12
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 30 nodes, 65 edges
+Duplicates auto-kept: 12 nodes, 13 edges
+New candidates sent to filter: 18 nodes, 52 edges
+Filtered output: 30 nodes, 65 edges
+================================================================================
+We are to apply the filtering principles rigorously but **with balanced leniency**, especially for:
+
+- Entities already in the graph (e.g., `MEDICAL HISTORY`, `FAMILY HISTORY`, `AML`, `U.S. NATIONAL LIBRARY OF MEDICINE (NLM)`, etc.) → **more lenient**
+- Hub-like entities flagged as high-connectivity or newly highly connected (`MEDICAL HISTORY`, `FAMILY HISTORY`, `AML`) → **keep if reasonably inferable and text-supported**
+- Relationships that are *explicitly stated*, *clearly implied*, or *reasonably inferable* from definitions, functional roles, or textual logic → **KEEP**
+- Generic/abstract terms without concrete referents or independent semantic weight → **DISCARD**
+
+Let’s go through each candidate **entity** and **relationship**, one by one.
+
+---
+
+### ✅ **ENTITIES**
+
+#### `FAMILY HEALTH HISTORY`  
+> *"A systematic collection of medical and cancer diagnoses across biological relatives to assess hereditary cancer risk and..."*  
+- This is a **concrete, defined clinical concept**, closely aligned with (but not identical to) `FAMILY HISTORY` already in graph.  
+- The description is specific, actionable, and matches standard clinical usage.  
+- It appears in multiple relationships (e.g., `FAMILY HEALTH HISTORY -> GENETIC RISK TESTING`).  
+→ **KEEP**  
+
+#### `U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE`  
+> *"A publicly accessible registry and results database..."*  
+- This is a **specific, named service**, functionally equivalent to `CLINICAL TRIALS DATABASE`, but more precise — and *explicitly tied to NLM*.  
+- Already in graph: `U.S. NATIONAL LIBRARY OF MEDICINE (NLM)` → so this is a natural, supported refinement.  
+- Appears in relationships with `THE ANCHOR STUDY`, `CLINICAL TRIALS DATABASE`, etc.  
+→ **KEEP**
+
+#### `CLINICAL TRIALS DATABASE`  
+> *"The public registry of clinical trials maintained by the U.S. National Library of Medicine at clinicaltrials.gov..."*  
+- Clearly defined, specific, and directly tied to `U.S. NATIONAL LIBRARY OF MEDICINE (NLM)` (already in graph).  
+- Appears in many relationships; serves as a hub.  
+→ **KEEP**
+
+#### `QUESTIONS TO ASK`  
+> *"A recurring, structured section at the end of each chapter in the NCCN Guidelines for Patients..."*  
+- Named, concrete, functional component of a known publication. Not generic — it's a *signature feature*.  
+- Appears in relationships with `NCCN GUIDELINES FOR PATIENTS`, `NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025`.  
+→ **KEEP**
+
+#### `GENERAL HEALTH TESTS`  
+> *"Explicitly named phrase in text; refers to a category of clinical assessments (e.g., CBC, metabolic panel, organ function tests)"*  
+- Concrete, defined category — not vague like “tests” or “assessments”. Includes examples and functional role.  
+- Appears in multiple relationships (AML, stomach cancer, basal cell, etc.).  
+→ **KEEP**
+
+#### `CLINICALTRIALS.GOV`  
+> *"ClinicalTrials.gov is the official U.S. government website..."*  
+- Proper noun, official domain name, canonical identifier for the database.  
+- Synonymous with `U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE` and `CLINICAL TRIALS DATABASE`, but *more precise and widely recognized*.  
+- Appears in relationships (e.g., `THE ANCHOR STUDY -> CLINICALTRIALS.GOV` implied via descriptions).  
+→ **KEEP**
+
+#### `NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER`  
+> *"A patient-facing clinical guideline resource published by the National Comprehensive Cancer Network..."*  
+- Specific, named, branded document — follows same pattern as `NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025` (which we’ll keep).  
+- Supports granularity: different cancers → different guidelines.  
+→ **KEEP**
+
+#### `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY`  
+> *"The foundational, evidence-based, expert-reviewed clinical guidelines developed by the NCCN..."*  
+- Canonical, authoritative source — explicitly referenced as the foundation for `NCCN GUIDELINES FOR PATIENTS`.  
+- Already implied by context (graph has `NCCN GUIDELINES FOR PATIENTS`, and relationship `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY -> NCCN GUIDELINES FOR PATIENTS` is explicit).  
+→ **KEEP**
+
+#### `CHEMISTRY PROFILE`  
+> *"Chemistry profile (comprehensive metabolic panel, CMP) is a blood test evaluating kidney function, liver function, electrolytes..."*  
+- Standard, named lab test with clear definition and clinical use.  
+- Appears in relationships with `AML`, `GENERAL HEALTH TESTS`.  
+→ **KEEP**
+
+#### `NCCN GUIDELINES FOR PATIENTS`  
+> *"The NCCN Guidelines for Patients are a trusted, evidence-based, patient-facing publication series..."*  
+- Already in graph context as `NCCN GUIDELINES FOR PATIENTS` (implied by `NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025`).  
+- Explicitly defined and central to many relationships.  
+→ **KEEP**
+
+#### `COMPLETE BLOOD COUNT`  
+> *"The Complete Blood Count (CBC) is a routine, standard, and foundational laboratory blood test..."*  
+- Standard, named, clinically essential test. Defined with purpose and usage.  
+- Appears in many relationships (AML, stomach cancer, bone marrow tests, etc.).  
+→ **KEEP**
+
+#### `NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025`  
+> *"A clinical guidance document published by the National Comprehensive Cancer Network..."*  
+- Specific, dated, branded, cancer-specific guideline — matches pattern of other NCCN documents.  
+- Already referenced in relationships with `PRIMARY BONE CANCER`, `FAMILY HISTORY`, `IMAGING`, `BIOPSY`, etc.  
+→ **KEEP**
+
+#### `THE ANCHOR STUDY`  
+> *(No description field populated)*  
+BUT:  
+- Repeatedly appears in relationships:  
+  - `U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE -> THE ANCHOR STUDY`  
+  - `CLINICAL TRIALS DATABASE -> THE ANCHOR STUDY`  
+  - `THE ANCHOR STUDY -> CLINICAL TRIALS DATABASE`  
+- Text says: *“The Anchor Study is registered and accessible in the ClinicalTrials.gov database…”*  
+→ Name is used **verbatim**, and its existence and registration are affirmed. Even without description, it's a real, named clinical trial.  
+→ **KEEP**
+
+#### `GENETIC CANCER RISK TESTING`  
+> *(No description field populated)*  
+BUT:  
+- Appears in relationships:  
+  - `FAMILY HISTORY -> GENETIC CANCER RISK TESTING`  
+  - `GENETIC CANCER RISK TESTING -> FAMILY HISTORY`  
+- Text states: *“Family history is the primary clinical trigger for offering genetic cancer risk testing per NCCN guidelines…”*  
+→ Name is used verbatim and functionally grounded. Distinct from generic “genetic testing”.  
+→ **KEEP**
+
+#### `GENETIC RISK TESTING`  
+> *(No description field populated)*  
+- Very similar to above, but slightly more generic. However:  
+  - Relationship `FAMILY HEALTH HISTORY -> GENETIC RISK TESTING` is stated.  
+  - Also appears as `GENETIC RISK TESTING -> FAMILY HEALTH HISTORY`.  
+- Since `FAMILY HEALTH HISTORY` is kept, and the relationship is explicit and clinically meaningful, and term is used consistently, treat as acceptable variant or synonym.  
+→ **KEEP** (but note: may later merge with `GENETIC CANCER RISK TESTING` if graph allows)
+
+#### `OVARIAN CANCER`  
+> *(No description field populated)*  
+- But:  
+  - Relationship `FAMILY HISTORY -> OVARIAN CANCER` is explicit: *“Family history is a key component… triggers evaluation for hereditary syndromes (e.g., BRCA, Lynch)”*  
+  - Also `OVARIAN CANCER -> FAMILY HISTORY` is reciprocal.  
+- Ovarian cancer is a well-defined, specific malignancy — no ambiguity.  
+→ **KEEP**
+
+#### `PROSTATE CANCER`  
+> *(No description field populated)*  
+- Same reasoning: explicit relationship with `FAMILY HISTORY`, including clinical rationale (*“first-degree relative increases risk”*).  
+→ **KEEP**
+
+#### `CLINICAL TRIAL`  
+> *(No description field populated)*  
+- But:  
+  - Multiple relationships: `CLINICAL TRIAL -> CLINICAL TRIALS DATABASE`, `CLINICAL TRIAL -> U.S. NATIONAL LIBRARY OF MEDICINE (NLM)`, etc.  
+  - Text says: *“The Clinical Trials Database is the official repository and public interface for clinical trials…”*  
+- “Clinical trial” is a concrete, well-defined category — not generic like “study” or “research”.  
+→ **KEEP**
+
+---
+
+### ❌ ENTITIES TO DISCARD
+
+None of the above entities are overly generic or unsupported. Let’s double-check for any that *should* be discarded:
+
+- `QUESTIONS TO ASK`: Not generic — it’s a named, recurring, branded section. ✅ KEEP  
+- `GENERAL HEALTH TESTS`: Defined, exemplified, functional. ✅ KEEP  
+- All cancer names (`OVARIAN CANCER`, `PROSTATE CANCER`, `PRIMARY BONE CANCER`, `STOMACH CANCER`, `AML`) — all specific diseases. ✅ KEEP  
+- All NCCN and NLM resources — all proper nouns with definitions. ✅ KEEP  
+
+So: **All listed entities should be kept**.
+
+✅ **Final entity verdicts**:  
+- `FAMILY HEALTH HISTORY` → KEEP  
+- `U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE` → KEEP  
+- `CLINICAL TRIALS DATABASE` → KEEP  
+- `QUESTIONS TO ASK` → KEEP  
+- `GENERAL HEALTH TESTS` → KEEP  
+- `CLINICALTRIALS.GOV` → KEEP  
+- `NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER` → KEEP  
+- `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY` → KEEP  
+- `CHEMISTRY PROFILE` → KEEP  
+- `NCCN GUIDELINES FOR PATIENTS` → KEEP  
+- `COMPLETE BLOOD COUNT` → KEEP  
+- `NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025` → KEEP  
+- `THE ANCHOR STUDY` → KEEP  
+- `GENETIC CANCER RISK TESTING` → KEEP  
+- `GENETIC RISK TESTING` → KEEP  
+- `OVARIAN CANCER` → KEEP  
+- `PROSTATE CANCER` → KEEP  
+- `CLINICAL TRIAL` → KEEP  
+
+---
+
+### ✅ **RELATIONSHIPS**  
+We now evaluate each relationship using:  
+- ✅ Keep if **explicitly stated**, **clearly implied**, or **reasonably inferable** (e.g., “X is used in Y” → X → Y)  
+- ❌ Discard only if **purely speculative**, **generic without relation type**, or **no textual basis**  
+
+Let’s group by confidence:
+
+#### ✔️ High-confidence, explicit, or strongly implied (KEEP all):
+
+- `MEDICAL HISTORY -> PRIMARY BONE CANCER`  
+  → *“Medical history is described as essential to determine the best treatment for primary bone cancer”* → explicit. ✅ KEEP  
+
+- `MEDICAL HISTORY -> H. PYLORI`  
+  → *“Documentation of prior H. pylori infection… is a key component of the medical history…”* → explicit. ✅ KEEP  
+
+- `FAMILY HEALTH HISTORY -> GENETIC RISK TESTING`  
+  → *“Family health history is the primary clinical trigger for referral to genetic risk testing…”* → explicit. ✅ KEEP  
+
+- `FAMILY HISTORY -> MEDICAL HISTORY`  
+  → *“The text explicitly states A medical history will help determine which treatment is best and separately defines Family history…”* — implies distinction but also interdependence; relationship is contextual and supported. ✅ KEEP  
+
+- `FAMILY HISTORY -> NCCN.ORG`  
+  → *“NCCN provides detailed criteria for collecting and interpreting family history…”* → direct support. ✅ KEEP  
+
+- `FAMILY HISTORY -> STOMACH CANCER`  
+  → *“Family history of gastric or related cancers triggers evaluation…”* → explicit. ✅ KEEP  
+
+- `FAMILY HISTORY -> PRIMARY BONE CANCER`  
+  → *“Family history is explicitly requested by the care team to assess hereditary risk…”* → explicit. ✅ KEEP  
+
+- `FAMILY HISTORY -> OVARIAN CANCER`, `-> PROSTATE CANCER`, `-> GENETIC CANCER RISK TESTING`, `-> CHAPTER 2`  
+  → All have explicit supporting phrases (e.g., *“triggers evaluation for hereditary syndromes”*, *“increases an individual’s risk”*, *“per NCCN guidelines the text directly states”*, *“Chapter 2 lists family history as part of…”*) → ✅ KEEP  
+
+- `U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE -> THE ANCHOR STUDY`  
+  → *“The Anchor Study is registered and accessible in the ClinicalTrials.gov database…”* → explicit. ✅ KEEP  
+
+- `CLINICAL TRIALS DATABASE -> U.S. NATIONAL LIBRARY OF MEDICINE (NLM)`  
+  → *“The Clinical Trials Database is a core service operated and maintained by the U.S. National Library of Medicine”* → explicit. ✅ KEEP  
+
+- `CLINICAL TRIALS DATABASE -> CLINICAL TRIAL`  
+  → *“The Clinical Trials Database is the official repository… for clinical trials”* → definitional. ✅ KEEP  
+
+- `CLINICAL TRIALS DATABASE -> THE ANCHOR STUDY`  
+  → Same as above — explicit. ✅ KEEP  
+
+- `QUESTIONS TO ASK -> NCCN GUIDELINES FOR PATIENTS`  
+  → *“Questions to ask is a signature, recurring feature of the NCCN Guidelines for Patients…”* → explicit. ✅ KEEP  
+
+- `U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIALS DATABASE`  
+  → Reciprocal of earlier — explicit. ✅ KEEP  
+
+- `U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIAL`  
+  → *“The NLM supports and disseminates clinical trial information through its Clinical Trials Database…”* → indirect but reasonable inference (NLM → database → trials ⇒ NLM supports trials). Given high-connectivity leniency, and presence of `CLINICAL TRIAL` entity, ✅ KEEP  
+
+- `GENERAL HEALTH TESTS -> AML`, `-> STOMACH CANCER`, `-> BASAL CELL SKIN CANCER`  
+  → *“General health tests are used in AML… part of diagnostic workup for stomach cancer… included in testing protocol for basal cell…”* → explicit. ✅ KEEP  
+
+- `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY -> NCCN GUIDELINES FOR PATIENTS`  
+  → *“NCCN Guidelines for Patients are derived from the NCCN Clinical Practice Guidelines…”* → explicit. ✅ KEEP  
+
+- `CHEMISTRY PROFILE -> AML`, `-> GENERAL HEALTH TESTS`  
+  → *“Chemistry profile is used in AML…”*, *“Chemistry profile is a type of general health test”* → explicit. ✅ KEEP  
+
+- `NCCN GUIDELINES FOR PATIENTS -> QUESTIONS TO ASK`  
+  → Same as reverse — explicit. ✅ KEEP  
+
+- `COMPLETE BLOOD COUNT -> AML`, `-> GENERAL HEALTH TESTS`, `-> BONE MARROW TESTS`, `-> MEDICAL HISTORY`, `-> STOMACH CANCER`  
+  → All supported: *“CBC is used in AML to detect cytopenias…”, “CBC is a type of general health test”, “CBC results often trigger bone marrow testing”, “CBC findings are interpreted in context of medical history”, “CBC is used in stomach cancer to assess for anemia”* → ✅ KEEP  
+
+- `NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 -> PRIMARY BONE CANCER`, `-> MEDICAL HISTORY`, `-> FAMILY HISTORY`, `-> GENERAL HEALTH TESTS`, `-> IMAGING`, `-> BIOPSY`, `-> BONE MARROW TESTS`, `-> QUESTIONS TO ASK`, `-> NCCN.ORG`  
+  → All supported by explicit statements (e.g., *“provides evidence-based information specifically for bone cancer”*, *“emphasizes medical history as essential”*, *“recommends imaging as part of staging”*, *“published and hosted on NCCN.org”*) → ✅ KEEP  
+
+- `CHAPTER 2 -> FAMILY HISTORY`  
+  → *“Chapter 2 lists family history as part of the diagnostic evaluation…”* → explicit. ✅ KEEP  
+
+- `THE ANCHOR STUDY -> CLINICAL TRIALS DATABASE`, `-> U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE`  
+  → Explicit. ✅ KEEP  
+
+- `GENETIC CANCER RISK TESTING -> FAMILY HISTORY`, `GENETIC RISK TESTING -> FAMILY HEALTH HISTORY`  
+  → Reciprocal of earlier — explicit. ✅ KEEP  
+
+- `OVARIAN CANCER -> FAMILY HISTORY`, `PROSTATE CANCER -> FAMILY HISTORY`, `PRIMARY BONE CANCER -> FAMILY HISTORY`, `STOMACH CANCER -> FAMILY HISTORY`, `STOMACH CANCER -> MEDICAL HISTORY`, `AML -> FAMILY HISTORY`, `CLINICAL TRIAL -> CLINICAL TRIALS DATABASE`, `CLINICAL TRIAL -> U.S. NATIONAL LIBRARY OF MEDICINE (NLM)`  
+  → All have explicit textual grounding (see above patterns). ✅ KEEP  
+
+---
+
+#### ❌ Any relationships to discard?
+
+Let’s scan for red flags:
+
+- `FAMILY HISTORY -> CHAPTER 2`: Supported — yes.  
+- `CHAPTER 2 -> FAMILY HISTORY`: Also supported — symmetric.  
+- `MEDICAL HISTORY -> H. PYLORI`: Supported — yes.  

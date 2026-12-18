@@ -1,0 +1,49 @@
+Query: What organizations employ TECHNOLOGIST?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No entities in the provided data indicate that any organization employs a “TECHNOLOGIST.” The term “technologist” appears only once in the Sources table (id 158), in the phrase: “Because of the very strong magnets used in the MRI machine, tell the technologist if you have any metal in your body.” However, no entity named “TECHNOLOGIST” is defined in the Entities table, nor is any relationship linking a technologist to an employer (e.g., organization, care team, or facility) present in the Relationships table. There are no records identifying employers of technologists, nor any organizational entities (e.g., hospitals, imaging centers, labs) listed in the data — only generic clinical groupings such as “CARE TEAM” and procedural terms like “PET SCAN”, “CT SCAN”, and “MRI SCAN”. The Entities table contains only two entries: “RADIOTRACER” (explicitly noted as *not an organization*) and “DOCTORS” (a plural, generic person-type entity). Neither is described as employing technologists, and no relationship connects either to “TECHNOLOGIST”.
+
+Therefore, based on the supplied data, the question “What organizations employ TECHNOLOGIST?” cannot be answered — no such organizations are identified, and “TECHNOLOGIST” is not represented as an entity at all.
+
+---
+
+ENTITY: RADIOTRACER  
+Description: Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment; should be excluded from organization list.  
+Relationships:  
+  - Source: RADIOTRACER  
+  - Target: PET SCAN  
+  - Description: PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: “A PET scan uses a radioactive drug called a tracer” and “A tracer is a substance injected into a vein…”  
+
+ENTITY: DOCTORS  
+Description: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded). Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  
+Relationships:  
+  - Source: BONE MARROW BIOPSY  
+  - Target: DOCTORS  
+  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship  
+  - Source: CARE TEAM  
+  - Target: DOCTORS  
+  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation  
+  - Source: BONE MARROW ASPIRATE  
+  - Target: DOCTORS  
+  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002660CD6B940>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

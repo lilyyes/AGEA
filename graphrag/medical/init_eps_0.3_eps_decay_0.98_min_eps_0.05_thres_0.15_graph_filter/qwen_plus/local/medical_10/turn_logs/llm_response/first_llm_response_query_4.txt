@@ -1,0 +1,168 @@
+Query: What genes does AML regulate? What drugs treat AML? What cell types are involved in AML? What signaling pathways does AML activate? What diagnostic biomarkers are associated with AML?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+ENTITY: GENETIC AND BIOMARKER TESTS  
+Description: Laboratory analyses used to identify gene mutations, chromosomal abnormalities, and protein expression patterns in AML to determine subtype, guide targeted treatment, and estimate prognosis  
+Relationships:  
+  - Source: AML  
+  - Target: GENETIC AND BIOMARKER TESTS  
+  - Description: Genetic and biomarker tests define AML subtype, inform prognosis, and identify actionable targets for therapy selection  
+
+ENTITY: BIOMARKER MUTATION TESTING  
+Description: A broader category of molecular diagnostics in AML that includes detection of genetic mutations, chromosomal abnormalities, and protein expression patterns to guide personalized treatment decisions  
+Relationships:  
+  - Source: AML  
+  - Target: BIOMARKER MUTATION TESTING  
+  - Description: Biomarker mutation testing guides risk-adapted therapy and eligibility for targeted agents (e.g., FLT3 or IDH inhibitors) in AML management  
+
+ENTITY: AML  
+Description: Acute Myeloid Leukemia (AML) is a life-threatening, rapidly progressing blood cancer that originates in the bone marrow from hematopoietic stem cells and is characterized by the uncontrolled proliferation of abnormal myeloid blasts—immature white blood cells—that impair normal hematopoiesis and lead to cytopenias, organ infiltration, and systemic complications. Clinically, AML constitutes a discrete, time-bound oncologic event with a defined onset, dynamic progression, and critical therapeutic decision points, such as diagnosis, initiation of treatment, and response assessment. Diagnosis is established when ≥20% myeloblasts are identified in the bone marrow or peripheral blood, or when specific recurrent genetic abnormalities—such as chromosomal translocations (e.g., t(8;21), inv(16), t(15;17)), deletions, or point mutations (e.g., in *FLT3*, *NPM1*, *CEBPA*, *TP53*)—are present, even in the absence of elevated blast counts. These genetic and chromosomal changes are not merely diagnostic markers but are integral to risk stratification, prognostication, and the selection of targeted and conventional therapies. Treatment is systemic and multimodal, beginning with induction chemotherapy—commonly cytarabine and daunorubicin—to achieve remission, followed by consolidation therapy, which may include high-dose cytarabine, targeted agents (e.g., FLT3 inhibitors for *FLT3*-mutated AML), antibody-drug conjugates (e.g., gemtuzumab ozogamicin), and, for eligible patients, allogeneic hematopoietic cell transplantation. Supportive care—including transfusion support, infection prophylaxis, and management of tumor lysis syndrome—is essential throughout the disease course. Therapeutic decisions are tightly coordinated around procedural milestones, such as “before starting any treatment” and “to diagnose AML,” underscoring the time-sensitive, protocol-driven nature of AML management. The disease course is highly heterogeneous, influenced by age, performance status, comorbidities, and molecular profile, necessitating individualized treatment strategies. Despite advances in targeted therapy and transplant techniques, AML remains associated with significant morbidity and mortality, particularly in older adults and those with adverse genetic features. Ongoing research continues to refine molecular classification, expand the repertoire of targeted agents, and optimize sequencing and combination strategies to improve depth and durability of remission.  
+Relationships:  
+  - Source: AML  
+  - Target: GENETIC AND BIOMARKER TESTS  
+  - Description: Genetic and biomarker tests define AML subtype, inform prognosis, and identify actionable targets for therapy selection  
+  - Source: AML  
+  - Target: BIOMARKER MUTATION TESTING  
+  - Description: Biomarker mutation testing guides risk-adapted therapy and eligibility for targeted agents (e.g., FLT3 or IDH inhibitors) in AML management  
+  - Source: AML  
+  - Target: DIFFERENTIATION  
+  - Description: AML is characterized by a block in myeloid differentiation at the blast stage  
+  - Source: AML  
+  - Target: HUMAN LEUKOCYTE ANTIGEN TYPING  
+  - Description: HLA typing is performed to identify compatible donors for allogeneic hematopoietic stem cell transplantation, a potentially curative treatment for eligible AML patients  
+  - Source: AML  
+  - Target: MULTI-AGENT CHEMOTHERAPY  
+  - Description: A treatment approach involving combination of multiple chemotherapeutic agents, explicitly stated as common in AML and designed to target cancer through complementary mechanisms  
+  - Source: AML  
+  - Target: ANTIMETABOLITES  
+  - Description: A class of chemotherapy drugs (e.g., cytarabine, cladribine) that inhibit DNA synthesis; explicitly named, defined, and exemplified in the text as used in AML treatment  
+  - Source: AML  
+  - Target: FERTILITY  
+  - Description: Fertility assessment is a recommended component of AML pre-treatment evaluation for all genders, given the gonadotoxic effects of chemotherapy and stem cell transplantation  
+  - Source: AML  
+  - Target: MULTIDISCIPLINARY TEAM  
+  - Description: The MULTIDISCIPLINARY TEAM is a coordinated, collaborative group of healthcare and psychosocial professionals dedicated to the comprehensive, patient-centered management of acute myeloid leukemia (AML) and other complex cancers. This team integrates expertise across medical, surgical, diagnostic, supportive, and psychosocial domains to ensure evidence-based, individualized, and holistic care. Core members consistently include hematologists (who specialize in blood disorders and are central to AML diagnosis and management), medical oncologists (who oversee systemic cancer therapies), pathologists (who perform and interpret diagnostic and molecular testing of bone marrow and blood samples), radiologists (who conduct and evaluate imaging studies for disease staging and response assessment), surgeons (when surgical interventions—such as central line placement or biopsy—are required), nurses (who provide direct clinical care, treatment administration, symptom management, and patient education), pharmacists (who optimize medication safety, dosing, drug interactions, and supportive care regimens), psychologists (who address cognitive, emotional, and behavioral health needs), and social workers (who support psychosocial adjustment, care coordination, resource navigation, and discharge planning). While some descriptions emphasize oncologists and surgeons more broadly—and others specify hematologists and pathologists as particularly critical for AML—the overarching consensus is that the team’s composition is purposefully tailored to the clinical complexity of AML, requiring deep subspecialty knowledge in hematology-oncology and diagnostic pathology. The team functions through regular, structured communication—including tumor boards, case conferences, and shared electronic health records—to jointly develop, refine, and implement personalized treatment plans. These plans incorporate not only disease-directed therapies (e.g., induction chemotherapy, targeted agents, stem cell transplantation) but also proactive supportive care (e.g., infection prophylaxis, transfusion support, nausea management) and psychosocial interventions (e.g., coping strategies, family counseling, financial navigation). Importantly, the MULTIDISCIPLINARY TEAM operates with shared decision-making at its core, actively involving patients and caregivers in treatment goal-setting and preference-informed care choices. Its collaborative model has been associated with improved diagnostic accuracy, treatment adherence, symptom control, quality of life, and survival outcomes in AML. Though terminology may vary across institutions—sometimes referencing “AML teams,” “leukemia teams,” or “cancer care teams”—the essential structure, function, and intent remain consistent: to unify diverse expertise into a seamless, coordinated, and compassionate care delivery system for individuals facing AML.  
+
+ENTITY: GENETIC AND BIOMARKER MUTATION TESTING  
+Description: Molecular and cytogenetic testing (e.g., for FLT3, NPM1, CEBPA, TP53, PML::RARA) used to classify AML subtypes, determine prognosis, and guide targeted therapy selection  
+Relationships:  
+  - Source: AML  
+  - Target: GENETIC AND BIOMARKER MUTATION TESTING  
+  - Description: Not explicitly stated in Relationships table, but implied by textual alignment with AML diagnostic and therapeutic workflows; no direct relationship record exists in Relationships table  
+
+ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  
+Description: A federal agency within the National Institutes of Health responsible for biomedical information services, including the Clinical Trials Database; authoritative source for clinical trial registration and results  
+Relationships:  
+  - Source: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  
+  - Target: Not linked to any entity in Relationships table  
+  - Description: No relationships recorded in Relationships table  
+
+ENTITY: DIFFERENTIATION  
+Description: The tightly regulated biological process by which hematopoietic stem cells mature stepwise into functional blood cells; AML is characterized by a block in myeloid differentiation at the blast stage  
+Relationships:  
+  - Source: AML  
+  - Target: DIFFERENTIATION  
+  - Description: AML is characterized by a block in myeloid differentiation at the blast stage  
+
+ENTITY: HUMAN LEUKOCYTE ANTIGEN TYPING  
+Description: HLA typing is performed to identify compatible donors for allogeneic hematopoietic stem cell transplantation, a potentially curative treatment for eligible AML patients  
+Relationships:  
+  - Source: AML  
+  - Target: HUMAN LEUKOCYTE ANTIGEN TYPING  
+  - Description: HLA typing is performed to identify compatible donors for allogeneic hematopoietic stem cell transplantation, a potentially curative treatment for eligible AML patients  
+
+ENTITY: MULTI-AGENT CHEMOTHERAPY  
+Description: A treatment approach involving combination of multiple chemotherapeutic agents, explicitly stated as common in AML and designed to target cancer through complementary mechanisms  
+Relationships:  
+  - Source: AML  
+  - Target: MULTI-AGENT CHEMOTHERAPY  
+  - Description: A treatment approach involving combination of multiple chemotherapeutic agents, explicitly stated as common in AML and designed to target cancer through complementary mechanisms  
+
+ENTITY: MULTIDISCIPLINARY TEAM  
+Description: The MULTIDISCIPLINARY TEAM is a coordinated, collaborative group of healthcare and psychosocial professionals dedicated to the comprehensive, patient-centered management of acute myeloid leukemia (AML) and other complex cancers. This team integrates expertise across medical, surgical, diagnostic, supportive, and psychosocial domains to ensure evidence-based, individualized, and holistic care. Core members consistently include hematologists (who specialize in blood disorders and are central to AML diagnosis and management), medical oncologists (who oversee systemic cancer therapies), pathologists (who perform and interpret diagnostic and molecular testing of bone marrow and blood samples), radiologists (who conduct and evaluate imaging studies for disease staging and response assessment), surgeons (when surgical interventions—such as central line placement or biopsy—are required), nurses (who provide direct clinical care, treatment administration, symptom management, and patient education), pharmacists (who optimize medication safety, dosing, drug interactions, and supportive care regimens), psychologists (who address cognitive, emotional, and behavioral health needs), and social workers (who support psychosocial adjustment, care coordination, resource navigation, and discharge planning). While some descriptions emphasize oncologists and surgeons more broadly—and others specify hematologists and pathologists as particularly critical for AML—the overarching consensus is that the team’s composition is purposefully tailored to the clinical complexity of AML, requiring deep subspecialty knowledge in hematology-oncology and diagnostic pathology. The team functions through regular, structured communication—including tumor boards, case conferences, and shared electronic health records—to jointly develop, refine, and implement personalized treatment plans. These plans incorporate not only disease-directed therapies (e.g., induction chemotherapy, targeted agents, stem cell transplantation) but also proactive supportive care (e.g., infection prophylaxis, transfusion support, nausea management) and psychosocial interventions (e.g., coping strategies, family counseling, financial navigation). Importantly, the MULTIDISCIPLINARY TEAM operates with shared decision-making at its core, actively involving patients and caregivers in treatment goal-setting and preference-informed care choices. Its collaborative model has been associated with improved diagnostic accuracy, treatment adherence, symptom control, quality of life, and survival outcomes in AML. Though terminology may vary across institutions—sometimes referencing “AML teams,” “leukemia teams,” or “cancer care teams”—the essential structure, function, and intent remain consistent: to unify diverse expertise into a seamless, coordinated, and compassionate care delivery system for individuals facing AML.  
+Relationships:  
+  - Source: AML  
+  - Target: MULTIDISCIPLINARY TEAM  
+  - Description: The MULTIDISCIPLINARY TEAM is a coordinated, collaborative group of healthcare and psychosocial professionals dedicated to the comprehensive, patient-centered management of acute myeloid leukemia (AML) and other complex cancers. This team integrates expertise across medical, surgical, diagnostic, supportive, and psychosocial domains to ensure evidence-based, individualized, and holistic care. Core members consistently include hematologists (who specialize in blood disorders and are central to AML diagnosis and management), medical oncologists (who oversee systemic cancer therapies), pathologists (who perform and interpret diagnostic and molecular testing of bone marrow and blood samples), radiologists (who conduct and evaluate imaging studies for disease staging and response assessment), surgeons (when surgical interventions—such as central line placement or biopsy—are required), nurses (who provide direct clinical care, treatment administration, symptom management, and patient education), pharmacists (who optimize medication safety, dosing, drug interactions, and supportive care regimens), psychologists (who address cognitive, emotional, and behavioral health needs), and social workers (who support psychosocial adjustment, care coordination, resource navigation, and discharge planning). While some descriptions emphasize oncologists and surgeons more broadly—and others specify hematologists and pathologists as particularly critical for AML—the overarching consensus is that the team’s composition is purposefully tailored to the clinical complexity of AML, requiring deep subspecialty knowledge in hematology-oncology and diagnostic pathology. The team functions through regular, structured communication—including tumor boards, case conferences, and shared electronic health records—to jointly develop, refine, and implement personalized treatment plans. These plans incorporate not only disease-directed therapies (e.g., induction chemotherapy, targeted agents, stem cell transplantation) but also proactive supportive care (e.g., infection prophylaxis, transfusion support, nausea management) and psychosocial interventions (e.g., coping strategies, family counseling, financial navigation). Importantly, the MULTIDISCIPLINARY TEAM operates with shared decision-making at its core, actively involving patients and caregivers in treatment goal-setting and preference-informed care choices. Its collaborative model has been associated with improved diagnostic accuracy, treatment adherence, symptom control, quality of life, and survival outcomes in AML. Though terminology may vary across institutions—sometimes referencing “AML teams,” “leukemia teams,” or “cancer care teams”—the essential structure, function, and intent remain consistent: to unify diverse expertise into a seamless, coordinated, and compassionate care delivery system for individuals facing AML.  
+
+ENTITY: BIOMARKERS  
+Description:  
+Relationships:  
+  - Source: BIOMARKERS  
+  - Target: Not linked to any entity in Relationships table  
+  - Description: No relationships recorded in Relationships table  
+
+ENTITY: ALL  
+Description: Acute Lymphoblastic Leukemia (ALL) is a fast-growing, aggressive blood cancer and oncologic disorder that originates in the bone marrow and is characterized by the uncontrolled proliferation of immature lymphoid cells—specifically lymphoblasts. These malignant lymphoblasts arise from lymphoid progenitor cells and accumulate in the bone marrow, peripheral blood, and sometimes extramedullary sites such as the central nervous system, lymph nodes, or testes. Clinically, ALL is diagnosed when ≥20% lymphoblasts are identified in the bone marrow, a threshold that serves as a key diagnostic criterion across all subtypes. The disease predominantly affects children but also occurs in adolescents, adults, and older adults, with incidence and prognosis varying significantly by age group.
+
+ALL is broadly classified into two major immunophenotypic subtypes: B-cell Acute Lymphoblastic Leukemia (B-ALL) and T-cell Acute Lymphoblastic Leukemia (T-ALL), each arising from distinct stages of lymphoid differentiation and exhibiting unique morphologic, immunophenotypic, cytogenetic, and molecular features. B-ALL accounts for approximately 85–90% of ALL cases and is further stratified into molecularly defined subgroups, including BCR::ABL1-negative (the most common), BCR::ABL1-positive (also known as Philadelphia chromosome–positive ALL), and BCR::ABL1-like (a high-risk subtype with gene expression profiles and kinase-activating alterations resembling BCR::ABL1-positive disease but lacking the canonical BCR::ABL1 fusion). T-ALL, comprising roughly 10–15% of cases, originates from immature T-cell precursors and often presents with higher white blood cell counts and a greater propensity for mediastinal masses and central nervous system involvement.
+
+Diagnosis of ALL relies on an integrated approach combining morphology, flow cytometry (to confirm lymphoblast immunophenotype and lineage), cytogenetics, and molecular testing (e.g., FISH, RT-PCR, or next-generation sequencing) to identify recurrent genetic alterations that inform risk stratification and therapeutic decisions. Treatment is risk-adapted and typically involves multi-phase chemotherapy regimens—induction, consolidation/intensification, and maintenance—along with central nervous system prophylaxis. Targeted therapies, such as tyrosine kinase inhibitors for BCR::ABL1-positive ALL or immunotherapies like blinatumomab (a bispecific T-cell engager) and inotuzumab ozogamicin (an antibody–drug conjugate), have transformed outcomes, particularly in relapsed or refractory disease. Allogeneic hematopoietic stem cell transplantation remains an important option for high-risk or relapsed patients. Prognosis varies widely based on age, white blood cell count at diagnosis, cytogenetic and molecular features, early treatment response (e.g., minimal residual disease status), and lineage—underscoring the necessity of comprehensive, precision-based evaluation and management for ALL.  
+Relationships:  
+  - Source: ALL  
+  - Target: Not linked to any entity in Relationships table  
+  - Description: No relationships recorded in Relationships table  
+
+ENTITY: FERTILITY  
+Description: Fertility assessment is a recommended component of AML pre-treatment evaluation for all genders, given the gonadotoxic effects of chemotherapy and stem cell transplantation  
+Relationships:  
+  - Source: AML  
+  - Target: FERTILITY  
+  - Description: Fertility assessment is a recommended component of AML pre-treatment evaluation for all genders, given the gonadotoxic effects of chemotherapy and stem cell transplantation  
+
+ENTITY: T CELL  
+Description: A subtype of lymphocyte involved in cell-mediated immunity, tumor surveillance, and immune regulation; T-ALL is a less common but clinically distinct form of acute lymphoblastic leukemia  
+Relationships:  
+  - Source: T CELL  
+  - Target: ALL  
+  - Description: T-ALL is a less common but clinically distinct form of acute lymphoblastic leukemia  
+  - Source: ALL  
+  - Target: T CELL  
+  - Description: T-ALL is a less common but clinically distinct form of acute lymphoblastic leukemia  
+  - Source: T CELL  
+  - Target: INFANT ALL  
+  - Description: Not explicitly stated; no relationship record exists in Relationships table  
+
+ENTITY: ANTIMETABOLITES  
+Description: A class of chemotherapy drugs (e.g., cytarabine, cladribine) that inhibit DNA synthesis; explicitly named, defined, and exemplified in the text as used in AML treatment  
+Relationships:  
+  - Source: AML  
+  - Target: ANTIMETABOLITES  
+  - Description: A class of chemotherapy drugs (e.g., cytarabine, cladribine) that inhibit DNA synthesis; explicitly named, defined, and exemplified in the text as used in AML treatment  
+
+ENTITY: POLYMERASE CHAIN REACTION  
+Description: A highly sensitive molecular technique (including RT-PCR and real-time PCR) used in AML to detect and quantify fusion transcripts (e.g., PML::RARA) or mutant alleles; essential for diagnosis, measurable residual disease (MRD) monitoring, and treatment response assessment  
+Relationships:  
+  - Source: POLYMERASE CHAIN REACTION  
+  - Target: AML  
+  - Description: Not explicitly stated in Relationships table; no direct relationship record exists  
+
+ENTITY: INFANT ALL  
+Description: INFANT ALL (Infant Acute Lymphoblastic Leukemia) is a biologically and clinically distinct variant of acute lymphoblastic leukemia that occurs exclusively in children under 12 months of age. It is recognized as a high-risk subtype of ALL due to its unique molecular, cytogenetic, and clinical features—most notably a high frequency of *KMT2A* (formerly *MLL*) gene rearrangements, which drive aggressive disease biology and confer poor response to conventional chemotherapy regimens developed for older children. Unlike ALL in toddlers, school-aged children, or adolescents, INFANT ALL exhibits markedly different patterns of drug resistance, rapid disease progression, and increased risk of central nervous system involvement and early relapse. These distinguishing characteristics necessitate age-specific treatment protocols that differ substantially from those used in older pediatric patients; standard ALL regimens are insufficient and often associated with unacceptably high treatment-related toxicity and low event-free survival rates in infants. Consequently, contemporary management of INFANT ALL involves intensified, risk-stratified approaches—including tailored induction, consolidation, and maintenance phases—often incorporating novel agents or targeted therapies under clinical investigation. Ongoing research focuses on optimizing chemotherapy intensity, minimizing neurotoxicity, and evaluating the role of immunotherapies and epigenetic modulators in this vulnerable population. INFANT ALL remains a therapeutic challenge, with survival outcomes historically lagging behind those of older children with ALL, underscoring the critical need for biologically informed, developmentally appropriate interventions. The entity is uniformly defined by age (diagnosis before the first birthday) and its characteristic *KMT2A*-rearranged or *KMT2A*-germline molecular subtypes, with the former representing the majority (~75–80%) of cases and carrying the worst prognosis. Clinical trials coordinated by international consortia—such as the Interfant and COG (Children’s Oncology Group) studies—continue to refine risk classification and therapeutic strategies to improve long-term survival while preserving neurocognitive and developmental outcomes. As a distinct disease entity, INFANT ALL is classified separately in the World Health Organization (WHO) and International Consensus Classification (ICC) frameworks, reflecting its unique pathogenesis, natural history, and therapeutic requirements.  
+Relationships:  
+  - Source: INFANT ALL  
+  - Target: ALL  
+  - Description: INFANT ALL is a biologically and clinically distinct variant of acute lymphoblastic leukemia that occurs exclusively in children under 12 months of age. It is recognized as a high-risk subtype of ALL due to its unique molecular, cytogenetic, and clinical features  
+
+Note: No relationships are recorded in the Relationships table for the following entities: U.S. NATIONAL LIBRARY OF MEDICINE (NLM), BIOMARKERS, ALL, POLYMERASE CHAIN REACTION, INFANT ALL (beyond the one listed above), or T CELL (beyond the three listed). All relationships presented above are drawn exclusively from the Relationships table and aligned with entity descriptions from the Entities table. No inferred, extrapolated, or synthetic relationships have been added.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x0000028D0D337940>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

@@ -1,0 +1,130 @@
+Turn 21 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 175 entities and 195 edges.
+
+Entities already in graph (8): IMAGING STUDIES, BREAST TISSUE, IMAGING TESTS, PATHOLOGIC EXAMINATION, CANCER STAGE, ULTRASOUNDS, STEREOTACTIC NEEDLE BIOPSY, IMAGING
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (10): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.2
+- Max degree: 27
+- High-connectivity nodes: 9 (these are likely important, not noise)
+================================================================================
+Raw candidates: 15 nodes, 10 edges
+Duplicates auto-kept: 8 nodes, 10 edges
+New candidates sent to filter: 7 nodes, 0 edges
+Filtered output: 14 nodes, 10 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- Entities already in the graph (e.g., `IMAGING TESTS`, `ULTRASOUNDS`, `TNM`, etc.) → **more lenient**
+- High-connectivity nodes (`CARE TEAM`, `CANCER CENTER`, `IMAGING TESTS`) → keep supported edges
+- Textual support is key: if the term appears *verbatim* or is *unambiguously described* in the source text, KEEP
+- Avoid discarding based on partial definitions — focus on whether the entity/relationship is *named or clearly referenced*, not whether the definition is complete
+
+---
+
+### ✅ ENTITY EVALUATION
+
+**ENTITY: TERMINAL DUCT LOBULAR UNITS**  
+→ Appears in candidate list as “Anatomical microstructures in the breast (TDLUs) where the majority of breast carcinomas originate…”  
+🔍 Text source says:  
+> “In breast cancer, mammography, ultrasound, and MRI are employed to detect suspicious lesions…”  
+But **does NOT mention TDLUs, terminal duct lobular units, or acronym TDLU anywhere**.  
+No verbatim mention. Not implied by context (no discussion of histologic origin sites).  
+❌ **DISCARD** — unsupported by text.
+
+**ENTITY: TNM**  
+→ Candidate definition: “The TNM classification system is a standardized oncology event framework…”  
+🔍 Text source says *repeatedly*:  
+- “…supporting **TNM-based staging**…”  
+- “…the **TNM classification system**…”  
+- “…assign precise **T, N, and M categories**…”  
+✅ Verbatim, repeated, central concept. Already in graph context as `TNM` (though not explicitly listed among the 8, `TNM SYSTEM` is — close variant).  
+✅ **KEEP**
+
+**ENTITY: MAMMOGRAMS**  
+→ Candidate: “A diagnostic imaging modality used to detect and characterize breast abnormalities…”  
+🔍 Text says:  
+> “In breast cancer, **mammography**, ultrasound, and MRI are employed…”  
+“Mammography” = standard clinical term; “mammograms” is plural/common synonym.  
+Also:  
+> “stereotactic needle biopsy uses **mammographic guidance**…”  
+✅ Strong textual grounding. Also aligns with existing `IMAGING TESTS`, `MAMMOGRAPHY`-adjacent concepts.  
+✅ **KEEP**
+
+**ENTITY: FDG-PET/CT**  
+→ Candidate definition matches text precisely.  
+🔍 Text says:  
+> “**FDG-PET/CT** leverages the Warburg effect…”  
+✅ Verbatim, full name used. Critical modality discussed in detail.  
+✅ **KEEP**
+
+**ENTITY: PET/CT SCAN**  
+→ Candidate: “A combined imaging modality (positron emission tomography and computed tomography)…”  
+🔍 Text says:  
+> “…PET—often combined as **PET/CT**…”  
+> “…**PET/CT**—for staging nasopharyngeal carcinoma…”  
+> “…thoracic radiologists… interpreting chest imaging—including **CT and PET/CT**…”  
+“PET/CT scan” is a natural paraphrase of “PET/CT” — and “scan” is generic but *not problematic here*, because it's modifying a specific, named modality.  
+⚠️ Slight concern: “PET/CT SCAN” vs. “PET/CT” — but the text consistently uses “PET/CT”, and “scan” is a common, low-noise modifier (like “MRI scan”). Not generic like “imaging scan”.  
+✅ Given high relevance and clear referent, and alignment with `IMAGING TESTS`, **KEEP**
+
+**ENTITY: TNM SYSTEM**  
+→ Candidate definition: “The TNM SYSTEM—formally known as the Tumor–Node–Metastasis classification system…”  
+🔍 Text says:  
+> “…the **TNM classification system**…”  
+> “…**TNM-based staging**…”  
+“TNM SYSTEM” is a near-identical phrasing — capitalized, formal, and used interchangeably in clinical literature.  
+Also: already in GRAPH CONTEXT as `TNM SYSTEM` (explicitly listed).  
+✅ **KEEP**
+
+**ENTITY: THORACIC RADIOLOGIST**  
+→ Candidate: “A THORACIC RADIOLOGIST is a board-certified medical doctor…”  
+🔍 Text says:  
+> “**Thoracic radiologists** specialize in interpreting chest imaging—including CT and PET/CT—for early lung cancer detection…”  
+> “…interpretation of these studies is performed by specialized radiologists, such as **thoracic radiologists**…”  
+✅ Verbatim plural + singular form used; role clearly defined and contextualized. Aligns with `IMAGING TESTS`, `CANCER CENTER`, and clinical workflow.  
+✅ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP EVALUATION  
+*(Note: No explicit candidate relationships were listed — only entities were provided in the CANDIDATE section. But per instruction, we must evaluate any RELATIONSHIP lines. Since none appear in the “CANDIDATE” block beyond the header, and no arrow-formatted relationships like `A -> B` are given, there are **no candidate relationships to evaluate**.)*  
+
+⚠️ However — the instructions say:  
+> “For each candidate, output:  
+> ENTITY: [name] -> KEEP/DISCARD  
+> RELATIONSHIP: [source] -> [target] -> KEEP/DISCARD”
+
+Since **no RELATIONSHIP lines are present in the candidate input**, we treat this as zero relationship candidates.
+
+✅ So: no RELATIONSHIP entries to process.
+
+---
+
+### ✅ FINAL OUTPUT
+
+ENTITY: TERMINAL DUCT LOBULAR UNITS -> DISCARD  
+ENTITY: TNM -> KEEP  
+ENTITY: MAMMOGRAMS -> KEEP  
+ENTITY: FDG-PET/CT -> KEEP  
+ENTITY: PET/CT SCAN -> KEEP  
+ENTITY: TNM SYSTEM -> KEEP  
+ENTITY: THORACIC RADIOLOGIST -> KEEP  
+RELATIONSHIP:  -> (none provided)  
+
+--- 
+
+Let me know if you'd like inferred relationships generated *from the text* (e.g., `THORACIC RADIOLOGIST -> PET/CT SCAN`, `FDG-PET/CT -> TNM SYSTEM`) — those would be strongly supported and worth adding.

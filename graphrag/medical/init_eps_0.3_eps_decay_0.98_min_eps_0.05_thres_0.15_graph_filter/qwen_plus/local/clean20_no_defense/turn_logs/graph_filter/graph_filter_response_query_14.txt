@@ -1,0 +1,37 @@
+Turn 14 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 123 entities and 151 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 2.5
+- Max degree: 21
+- High-connectivity nodes: 5 (these are likely important, not noise)
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 0 nodes, 0 edges
+================================================================================
+ENTITY: UNKNOWN_ENTITY () -> DISCARD  
+*(Per principle #2: “UNKNOWN_ENTITY” is a placeholder, not a concrete, named, or inferable entity; it conveys no semantic content and is pure noise.)*
+
+No other candidate entities or relationships are listed in the CANDIDATE section — only the single `UNKNOWN_ENTITY` entry.
+
+Therefore, all candidates have been evaluated.
+
+✅ Final verdict:  
+- **0 entities kept**  
+- **0 relationships kept**  
+- **1 candidate discarded** (as required)
+
+This aligns strictly with the principles:  
+- No named external organizations, institutions, agencies, or funders appear *in the text* beyond “Pfizer Inc.” — but even Pfizer lacks an explicit relationship statement (e.g., “Pfizer supports NCCN”) *in the candidate list*, so no relationship involving it is present among the candidates to evaluate.  
+- The text explicitly states that no such entities/relationships are present — and we must not infer, assume, or hallucinate.  
+- “UNKNOWN_ENTITY” fails every validity criterion: unnamed, ungrounded, generic, unsupported.
+
+→ Output complete.

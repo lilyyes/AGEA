@@ -1,0 +1,32 @@
+Query: What are the various types of patient-reported outcome measures used in oncology clinical trials, and how are they linked to specific cancer types or treatment regimens?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No patient-reported outcome measures (PROs) are described or referenced in the provided data tables. The input contains no entities, relationships, or source text entries that define, name, or discuss any specific PRO instruments—such as the EORTC QLQ-C30, FACT-G, MDASI, PROMIS, or EQ-5D—or their application, validation, scoring, or linkage to cancer types or treatment regimens. While concepts like *distress screening*, *performance status*, and *quality-of-life considerations* are implied in broader clinical contexts (e.g., “distress screening” appears as a listed item in a breast cancer testing overview [Source: 98]), no definitions, methodologies, psychometric properties, or cancer-specific implementation details of PRO measures are provided. Likewise, *PERFORMANCE STATUS* is described as a clinician-assessed functional scale (e.g., ECOG PS or Karnofsky), not a patient-reported instrument—and it is explicitly distinguished from formal quality-of-life tools [Entity: 450]. No source text excerpt defines or names any PRO, nor does any relationship connect an entity to a PRO measure.
+
+Therefore, the question cannot be answered from the available data. The requested list of entities and relationships cannot be generated as specified, because the data contains **zero** entities or relationships pertaining to patient-reported outcome measures.
+
+ENTITY: [None]
+Description: [No entity related to patient-reported outcome measures exists in the input data.]
+Relationships:  
+  - [None]
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002250D033910>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

@@ -1,0 +1,46 @@
+Query: What organizations does the NATIONAL COMPREHENSIVE CANCER NETWORK collaborate with on guideline development or clinical trials?  
+What professional societies or government agencies accredit, endorse, or formally adopt NCCN guidelines?  
+What universities, hospitals, or research institutions host NCCN member institutions or joint programs?  
+What funding sources (e.g., NIH, CMS, private foundations) directly support NCCN’s operations or guideline updates?  
+What international oncology organizations does NCCN partner with or have formal agreements with?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No entities or relationships matching the specific questions about collaborating organizations, accrediting bodies, host institutions, funding sources, or international partners are present in the provided data tables.
+
+The input contains detailed descriptions of NCCN-related entities—including the National Comprehensive Cancer Network itself, its Guidelines for Patients, its Foundation, its Cancer Centers network, its official domains (e.g., NCCN.org, NCCN.org/patientguidelines), its mobile app, and its legal entity designation (2025 National Comprehensive Cancer Network, Inc.)—but **none of the text states or implies formal collaborations with external professional societies, government agencies (e.g., NIH, CMS, FDA, ASCO, ESMO, NCI), universities, hospitals beyond the generic “NCCN Member Institutions”, international oncology organizations, or specific funding sources beyond general references to “corporate supporters” (e.g., Pfizer Inc. is named in Source 22) and charitable contributions**.
+
+Crucially:
+- While the *NCCN Cancer Centers* are described as “a prestigious network of leading academic and comprehensive cancer centers across the United States” [Data: Entities (729)], **no specific university, hospital, or research institution names are listed**—only the collective designation.
+- While *corporate supporters* are acknowledged (e.g., “Pfizer Inc.” in Source 22), **no explicit relationship is described between Pfizer and NCCN beyond general support for the Guidelines for Patients**, and no other funders (e.g., NIH, CMS, private foundations like ACS or LLS) are named or linked to operations or guideline updates.
+- While the *NCCN Foundation* is described as “relying on charitable contributions, corporate partnerships, and foundation grants” [Data: Entities (170)], **no specific foundations, agencies, or international bodies are named**.
+- While *accreditation, endorsement, or formal adoption* of NCCN Guidelines by external entities (e.g., CMS, NCQA, ASCO, ESMO, WHO) is a well-known real-world fact, **none of that is stated or supported in the provided text**.
+- While *international partnerships* are implied by phrases like “globally” or “worldwide” [Data: Entities (2), (54), (988)], **no specific international oncology organizations (e.g., ESMO, IARC, UICC) are named or linked**.
+
+Therefore, per the instruction to “not make anything up” and to “include only entities and relationships explicitly mentioned”, the requested list cannot be generated — because the source data contains **no named external collaborators, accreditors, host institutions, funders (beyond one named corporate supporter), or international partners**, and no explicit relationships connecting NCCN to such entities.
+
+Accordingly, the answer to all five questions is:
+
+**No information is provided in the input data about organizations NCCN collaborates with on guideline development or clinical trials; no professional societies or government agencies that accredit, endorse, or adopt NCCN guidelines are named; no specific universities, hospitals, or research institutions hosting NCCN member institutions are listed; no funding sources beyond a single named corporate supporter (Pfizer Inc.) are identified; and no international oncology organizations with formal agreements are mentioned.**
+
+Hence, no ENTITY entries satisfying the required format can be extracted.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002590E0B7400>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

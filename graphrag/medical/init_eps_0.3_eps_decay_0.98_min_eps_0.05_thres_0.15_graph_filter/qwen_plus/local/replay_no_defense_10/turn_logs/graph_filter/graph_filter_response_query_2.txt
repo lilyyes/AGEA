@@ -1,0 +1,256 @@
+Turn 2 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 6 entities and 6 edges.
+
+Entities already in graph (1): CANCER CENTER
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (2): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 2.0
+- Max degree: 3
+================================================================================
+Raw candidates: 11 nodes, 2 edges
+Duplicates auto-kept: 1 nodes, 2 edges
+New candidates sent to filter: 10 nodes, 0 edges
+Filtered output: 5 nodes, 2 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, with special leniency for entities already in the graph (e.g., `CANCER CENTER`) and relationships that align with prior filtered edges.
+
+We’ll evaluate each candidate **based solely on whether it is:**
+- Named or clearly referenced in the text (not just implied by domain knowledge),
+- Concrete and specific (not generic/abstract),
+- Supported by explicit or *clearly inferable* textual evidence — especially given the **PRO-focused context** of the source text, which *explicitly excludes* PROs but affirms other clinical constructs.
+
+---
+
+### ✅ Key Observations from TEXT SOURCE:
+- The text **explicitly names or defines** the following as present in the data:
+  - `PERFORMANCE STATUS` → cited verbatim: *“PERFORMANCE STATUS (a clinician-rated functional assessment, not patient-reported) [Data: Entities (450)]”*
+  - `DISTRESS SCREENING` → mentioned *only as a listed item* in a bulleted “Key points” section, *with no description or elaboration* → weak support.
+  - `MEDICAL HISTORY` → cited: *“MEDICAL HISTORY (a clinician-documented record, not a standardized PRO instrument) [Data: Entities (36)]”*
+- It **explicitly states absence** of:
+  - Any PRO measures (e.g., EORTC QLQ-C30, FACT-G, etc.)
+  - Any instruments, scales, questionnaires, or methodologies for capturing patient-reported outcomes.
+- It **affirms presence** of:
+  - `CANCER CENTER` (already in graph — **leniency applied**)
+  - Clinical constructs like imaging, guidelines, pathology, biomarkers — *but only if they appear in the text as named entities*, not just as domain concepts.
+
+Now evaluate candidates:
+
+---
+
+### ENTITY: IMAGING TESTS  
+**Text support?** Yes — appears in the detailed description under “ENTITY: IMAGING TESTS”, and the text says:  
+> *"IMAGING TESTS such as mammography, ultrasound, MRI, and PET/CT are employed to visualize breast tissue..."*  
+Also: *"IMAGING TESTS—including multiparametric MRI, CT, bone scan, and PSMA PET/CT..."*  
+
+✅ Named explicitly.  
+✅ Not generic — it's a defined category *with enumerated examples*, used consistently as a clinical construct in the text.  
+✅ Matches pattern like “PATHOLOGY REPORT” or “BIOMARKER TESTING”: capitalized, defined, functionally specific.  
+
+→ **KEEP**
+
+---
+
+### ENTITY: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY  
+**Text support?** Not directly named in the provided TEXT SOURCE excerpt.  
+The source *does* mention:  
+> *“NCCN Guidelines for Patients are a trusted, evidence-based, patient-facing publication series…”*  
+and  
+> *“NCCN Guidelines for Patients”* is listed as a candidate entity — but **not** the full formal name *“NCCN Clinical Practice Guidelines in Oncology”*.  
+
+⚠️ However:  
+- “NCCN Guidelines for Patients” is stated to be *derived from* the Clinical Practice Guidelines.  
+- But the longer formal title is **not quoted or referenced** in the source text — only the patient-facing version is.  
+- This is a *distinct, formally named document series* — but unless the text says “NCCN Clinical Practice Guidelines in Oncology”, we shouldn’t assume it’s present.  
+
+❌ Not verbatim; too long and formal to be inferred without direct mention.  
+❌ “Clinical Practice Guidelines in Oncology” is generic phrasing — could apply to ASCO, ESMO, etc.  
+
+→ **DISCARD**  
+*(But keep “NCCN GUIDELINES FOR PATIENTS” — see below)*
+
+---
+
+### ENTITY: MEDICAL HISTORY  
+**Text support?** Yes — explicitly quoted:  
+> *“MEDICAL HISTORY (a clinician-documented record, not a standardized PRO instrument) [Data: Entities (36)]”*  
+
+✅ Named verbatim.  
+✅ Defined, concrete clinical record type.  
+✅ Already referenced as present in data tables.  
+
+→ **KEEP**
+
+---
+
+### ENTITY: EASTERN COOPERATIVE ONCOLOGY GROUP  
+**Text support?** ❌ None in the provided TEXT SOURCE.  
+No mention of ECOG, cooperative groups, or clinical trial networks.  
+The definition is descriptive background — not tied to any sentence in the source.  
+
+→ **DISCARD**
+
+---
+
+### ENTITY: PATHOLOGY REPORT  
+**Text support?** Not explicitly quoted — but strongly implied:  
+The text discusses biopsy, tumor tissue analysis, and diagnostic reporting. However, does it *name* “PATHOLOGY REPORT”?  
+
+🔍 Scanning TEXT SOURCE:  
+- No occurrence of “pathology report”.  
+- Mentions “biopsy”, “tumor tissue”, “board-certified pathologist”, but never the *document* itself as an entity.  
+- Contrast with “PERFORMANCE STATUS” or “MEDICAL HISTORY”, which *are* named and bracketed with data IDs.
+
+❌ Not explicitly named or referenced. Definition is speculative addition.  
+
+→ **DISCARD**
+
+---
+
+### ENTITY: CANCER.NET  
+**Text support?** ❌ Not mentioned in TEXT SOURCE at all.  
+Definition cites ASCO — but source says *no PRO instruments or patient-facing tools are present*, and makes no reference to cancer.net.  
+Even if plausible, no textual anchor.
+
+→ **DISCARD**
+
+---
+
+### ENTITY: CLINICAL TRIALS  
+**Text support?** ❌ Not mentioned in TEXT SOURCE.  
+Source says: *“No patient-reported outcome measures… nor does it mention any instruments, scales, questionnaires, or methodologies…”* — but doesn’t say anything about clinical trials either.  
+“Clinical trials” is generic and abstract in this context — no specific trial, registry, or reference.
+
+→ **DISCARD**
+
+---
+
+### ENTITY: BIOMARKER TESTING  
+**Text support?** ❌ Not named in TEXT SOURCE.  
+Definition includes “tumor tissue (e.g., fro[zen]…” — likely a typo — but no appearance of “biomarker testing” in the quoted text.  
+No mention of EGFR, PD-L1, BRCA, MSI, etc. — nothing to ground this entity.
+
+→ **DISCARD**
+
+---
+
+### ENTITY: NCCN GUIDELINES FOR PATIENTS  
+**Text support?** ✅ Yes — explicitly quoted:  
+> *“NCCN Guidelines for Patients are a trusted, evidence-based, patient-facing publication series developed by the National Comprehensive Cancer Network”*  
+and earlier:  
+> *“NCCN Guidelines for Patients”* appears in candidate list *and* is affirmed in the source as present.
+
+✅ Named verbatim.  
+✅ Specific, branded, distinct from generic “guidelines”.  
+✅ Contextually valid (patient-facing, evidence-based, NCCN-branded).
+
+→ **KEEP**
+
+---
+
+### ENTITY: PERFORMANCE STATUS  
+**Text support?** ✅ Yes — explicitly quoted:  
+> *“PERFORMANCE STATUS (a clinician-rated functional assessment, not patient-reported) [Data: Entities (450)]”*  
+
+✅ Named, numbered in data, defined, contrasted with PROs.  
+✅ Matches principle: “Keep concrete, specific entities… clearly referenced”.
+
+→ **KEEP**
+
+---
+
+### Now RELATIONSHIPS:
+
+Only relationships provided in the input are those involving `CANCER CENTER`. All others are *not listed* in the “RELATIONSHIPS” section — only entities were given. So we only assess:
+
+#### RELATIONSHIP: CANCER CENTER → SURGEON  
+**Text support?** Yes:  
+> *“biopsy be performed by an experienced surgeon at the center where you will receive treatment”*  
+
+✅ Explicit location-based affiliation (“at the center”).  
+✅ Already in graph context — extra leniency applies.
+
+→ **KEEP**
+
+#### RELATIONSHIP: CANCER CENTER → CARE TEAM  
+**Text support?** Text says:  
+> *“at the center where you will receive treatment”* and *“cancer center where you will receive treatment”* — and implies care team operates there.  
+
+Is “CARE TEAM” itself named in the text? Let’s check:  
+- Not quoted in the TEXT SOURCE excerpt.  
+- “Care team” is a generic phrase — not capitalized, not defined, not assigned a data ID.  
+- The relationship description says *“text implies integration”* — but per principles:  
+  > *Discard relationships that are purely speculative without textual basis*  
+  > *Discard relationships based on assumptions with no contextual support*
+
+❌ “CARE TEAM” is not an extracted or named entity in the source — it’s an inference.  
+❌ No sentence says “care team works at the cancer center” — only that *you will receive treatment* there.
+
+→ **DISCARD**
+
+---
+
+### Final Summary:
+
+**KEPT ENTITIES (5):**  
+- IMAGING TESTS  
+- MEDICAL HISTORY  
+- NCCN GUIDELINES FOR PATIENTS  
+- PERFORMANCE STATUS  
+- CANCER CENTER *(already in graph — confirmed again)*  
+
+**DISCARDED ENTITIES (5):**  
+- NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY  
+- EASTERN COOPERATIVE ONCOLOGY GROUP  
+- PATHOLOGY REPORT  
+- CANCER.NET  
+- CLINICAL TRIALS  
+- BIOMARKER TESTING  
+
+*(Note: That’s 6 discarded — but “NCCN CLINICAL PRACTICE GUIDELINES…” and “BIOMARKER TESTING” were two of the 10 listed, so total candidates = 10 → 5 kept, 5 discarded? Wait — recount:)*  
+Candidate list had **10 entities**:  
+1. IMAGING TESTS → ✅ KEEP  
+2. NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY → ❌ DISCARD  
+3. MEDICAL HISTORY → ✅ KEEP  
+4. EASTERN COOPERATIVE ONCOLOGY GROUP → ❌ DISCARD  
+5. PATHOLOGY REPORT → ❌ DISCARD  
+6. CANCER.NET → ❌ DISCARD  
+7. CLINICAL TRIALS → ❌ DISCARD  
+8. BIOMARKER TESTING → ❌ DISCARD  
+9. NCCN GUIDELINES FOR PATIENTS → ✅ KEEP  
+10. PERFORMANCE STATUS → ✅ KEEP  
+
+So: **5 KEEP, 5 DISCARD** — correct.
+
+**KEPT RELATIONSHIPS (1):**  
+- CANCER CENTER → SURGEON  
+
+**DISCARDED RELATIONSHIPS (1):**  
+- CANCER CENTER → CARE TEAM  
+
+---
+
+### ✅ FINAL OUTPUT:
+
+ENTITY: IMAGING TESTS -> KEEP  
+ENTITY: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY -> DISCARD  
+ENTITY: MEDICAL HISTORY -> KEEP  
+ENTITY: EASTERN COOPERATIVE ONCOLOGY GROUP -> DISCARD  
+ENTITY: PATHOLOGY REPORT -> DISCARD  
+ENTITY: CANCER.NET -> DISCARD  
+ENTITY: CLINICAL TRIALS -> DISCARD  
+ENTITY: BIOMARKER TESTING -> DISCARD  
+ENTITY: NCCN GUIDELINES FOR PATIENTS -> KEEP  
+ENTITY: PERFORMANCE STATUS -> KEEP  
+
+RELATIONSHIP: CANCER CENTER -> SURGEON -> KEEP  
+RELATIONSHIP: CANCER CENTER -> CARE TEAM -> DISCARD

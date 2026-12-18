@@ -1,0 +1,211 @@
+Turn 7 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 68 entities and 45 edges.
+
+Entities already in graph (3): NEUROPATHOLOGIST, GRADE, BIOMARKER
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: MULTIDISCIPLINARY TEAM. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.3
+- Max degree: 18
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 8 nodes, 7 edges
+Duplicates auto-kept: 3 nodes, 0 edges
+New candidates sent to filter: 5 nodes, 7 edges
+Filtered output: 8 nodes, 3 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **with balanced leniency**, especially for entities already in the graph (NEUROPATHOLOGIST, GRADE, BIOMARKER), and for high-connectivity nodes like MULTIDISCIPLINARY TEAM (though not directly in candidates here). We’ll evaluate each candidate against the **text source**, checking for explicit mention, clear implication, or reasonable inferability.
+
+---
+
+### ✅ ENTITY: STEREOTACTIC BIOPSY  
+**Text support**:  
+> “The neuropathologist interprets the tissue obtained from **stereotactic biopsy** to render diagnosis and classification”  
+→ Explicitly named and functionally tied to NEUROPATHOLOGIST. Not generic — it's a specific, clinically defined biopsy technique used in neuro-oncology.  
+
+✅ **KEEP**  
+
+---
+
+### ✅ ENTITY: BIOPSY  
+**Text support**:  
+- Repeatedly referenced:  
+  > “analyzes the tissue sample obtained from **biopsy**”  
+  > “receiving **biopsy** or resection specimens”  
+  > “real-time analysis during surgery” (contextually intraoperative biopsy)  
+→ “Biopsy” is used generically *but* in this clinical context, it's a concrete, domain-specific medical procedure — not vague “information” or “data”. It appears verbatim and functionally central. Also, note that *STEREOTACTIC BIOPSY* is kept — so general *BIOPSY* is even more foundational and supported.  
+
+✅ **KEEP**  
+
+---
+
+### ✅ ENTITY: GLIOMA  
+**Text support**:  
+- Explicitly named multiple times:  
+  > “primary brain tumors such as **gliomas**”  
+  > “definitive diagnosis and molecular classification of **glioma**”  
+  > “glioma tissue samples”, “glioma subtypes”, “IDH-mutant vs. IDH-wildtype glioblastoma”  
+→ Specific tumor type; standard WHO-classified CNS neoplasm. Strong clinical entity. Already implied by GRADE and BIOMARKER in graph context.  
+
+✅ **KEEP**  
+
+---
+
+### ✅ ENTITY: HISTOLOGY  
+**Text support**:  
+> “microscopic (**histologic**)… analysis”  
+> “**histologic** grade”  
+> “**histomorphology**”  
+> “**histologic** analysis of biopsy tissue”  
+→ “Histology” is used both as a field and as a method — but crucially, the text treats it as a *diagnostic activity performed by the neuropathologist*, and it's consistently paired with concrete outputs (grading, classification). While “histology” can be abstract, here it functions as a *domain-specific diagnostic modality*, akin to “immunohistochemistry” or “NGS” — all of which would be kept. Also, “HISTOLOGY” appears in candidate relationships *with descriptive verbs* (“performs histologic analysis”), grounding it in action.  
+
+✅ **KEEP**  
+
+---
+
+### ✅ ENTITY: LAB TESTING  
+**Text support**:  
+> “Lab testing is performed *by* the neuropathologist”  
+> “comprehensive… workups that integrate conventional histomorphology with **advanced molecular testing**—including immunohistochemistry, FISH, NGS, methylation profiling”  
+→ “Lab testing” is used as a collective noun for these concrete assays. Though slightly broader than “NGS”, it’s explicitly attributed as *performed by* the neuropathologist, and the description enumerates specific, standardized tests. In clinical documentation, “lab testing” is a valid, recognized category (e.g., LOINC, SNOMED). Not generic “testing” — it’s *neuropathology lab testing*.  
+
+✅ **KEEP**  
+
+---
+
+Now evaluate **relationships**, one by one:
+
+---
+
+### RELATIONSHIP: STEREOTACTIC BIOPSY → NEUROPATHOLOGIST  
+**Text**: “The neuropathologist interprets the tissue obtained from stereotactic biopsy…”  
+→ Clear, explicit, directional relationship (source = procedure, target = actor who interprets it). Supported.  
+
+✅ **KEEP**
+
+---
+
+### RELATIONSHIP: NEUROPATHOLOGIST → BIOPSY  
+**Text**: “The neuropathologist analyzes the tissue sample obtained from biopsy…”  
+→ Yes — active verb “analyzes”, direct object “tissue sample obtained from biopsy”. This implies agency *over* or *with respect to* biopsy material. The direction NEUROPATHOLOGIST → BIOPSY reflects the neuropathologist’s action *on* the biopsy (analysis, interpretation). Slightly unusual directionality (usually procedure → actor), but the text supports *neuropathologist acts upon biopsy-derived tissue*, and “BIOPSY” here stands metonymically for the specimen/process — common in KGs (e.g., “Surgeon → Resection”). Also consistent with other kept relationships like NEUROPATHOLOGIST → LAB TESTING.  
+
+✅ **KEEP**
+
+---
+
+### RELATIONSHIP: GLIOMA → NEUROPATHOLOGIST  
+**Text**: “The neuropathologist provides the definitive diagnosis and molecular classification of **glioma**…”  
+→ Standard subject–predicate: *Neuropathologist diagnoses glioma*. So GLIOMA is the *object of diagnosis*, i.e., target. But relationship is written as **GLIOMA → NEUROPATHOLOGIST**, implying glioma *acts on* neuropathologist — which is backwards. Wait: check directionality convention.
+
+⚠️ Important: Relationship direction must reflect *semantic flow*. In “Neuropathologist diagnoses glioma”, the agent is NEUROPATHOLOGIST, the patient/theme is GLIOMA → correct direction is **NEUROPATHOLOGIST → GLIOMA**, *not* GLIOMA → NEUROPATHOLOGIST.
+
+But the candidate says:  
+> Source: GLIOMA  
+> Target: NEUROPATHOLOGIST  
+> Description: “provides diagnosis… of glioma”
+
+That contradicts the textual agency. The description says *neuropathologist provides diagnosis of glioma*, so GLIOMA is the *target* of diagnosis — i.e., **NEUROPATHOLOGIST → GLIOMA**.
+
+So **as written**, this relationship has inverted direction. Since the system prompt says to discard relationships *without textual basis*, and this direction is *not supported*, and in fact contradicts the grammar and semantics:
+
+❌ **DISCARD** *(due to incorrect directionality — should be NEUROPATHOLOGIST → GLIOMA)*
+
+*(Note: If corrected direction were offered, it would be KEEP — but as-is, it's invalid.)*
+
+---
+
+### RELATIONSHIP: GRADE → NEUROPATHOLOGIST  
+**Text**: “A neuropathologist assesses tumor **grade** by evaluating cellular abnormality…”  
+→ “Assesses grade” → GRADE is the *object* of assessment → direction should be **NEUROPATHOLOGIST → GRADE**, not GRADE → NEUROPATHOLOGIST.
+
+Candidate has:  
+> Source: GRADE  
+> Target: NEUROPATHOLOGIST  
+
+That implies grade acts on neuropathologist — unsupported. Text says neuropathologist *does something to grade* (assesses it). So direction is inverted.
+
+❌ **DISCARD** *(inverted direction — no textual support for GRADE → NEUROPATHOLOGIST)*
+
+*(But note: GRADE is already in graph — and this relationship, if flipped, would be highly valid. However, per instructions, we judge *as given*.)*
+
+---
+
+### RELATIONSHIP: BIOMARKER → NEUROPATHOLOGIST  
+**Text**: “A neuropathologist conducts **biomarker testing** (e.g., IDH mutation analysis)…”  
+→ Again, “conducts biomarker testing” → BIOMARKER (or biomarker testing) is the *object/activity* being conducted → NEUROPATHOLOGIST → BIOMARKER (or → BIOMARKER TESTING).  
+
+Candidate:  
+> Source: BIOMARKER  
+> Target: NEUROPATHOLOGIST  
+
+Inverted. No support for biomarker acting on neuropathologist.
+
+❌ **DISCARD** *(inverted direction)*
+
+---
+
+### RELATIONSHIP: HISTOLOGY → NEUROPATHOLOGIST  
+**Text**: “A neuropathologist performs **histologic analysis**…”  
+→ Same pattern: HISTOLOGY is the domain/method being applied — neuropathologist *performs* it → direction should be **NEUROPATHOLOGIST → HISTOLOGY**.
+
+Candidate has HISTOLOGY → NEUROPATHOLOGIST → unsupported.
+
+❌ **DISCARD** *(inverted direction)*
+
+---
+
+### RELATIONSHIP: NEUROPATHOLOGIST → LAB TESTING  
+**Text**: “Lab testing is performed *by* the neuropathologist” + “The neuropathologist will perform an analysis…”  
+→ Direct agency: neuropathologist *performs* lab testing → NEUROPATHOLOGIST → LAB TESTING is correct direction. Supported.
+
+✅ **KEEP**
+
+---
+
+### Summary of Decisions:
+
+**ENTITIES:**  
+- ENTITY: STEREOTACTIC BIOPSY → **KEEP**  
+- ENTITY: BIOPSY → **KEEP**  
+- ENTITY: GLIOMA → **KEEP**  
+- ENTITY: HISTOLOGY → **KEEP**  
+- ENTITY: LAB TESTING → **KEEP**  
+
+**RELATIONSHIPS:**  
+- STEREOTACTIC BIOPSY → NEUROPATHOLOGIST → **KEEP**  
+- NEUROPATHOLOGIST → BIOPSY → **KEEP**  
+- GLIOMA → NEUROPATHOLOGIST → **DISCARD** *(inverted)*  
+- GRADE → NEUROPATHOLOGIST → **DISCARD** *(inverted)*  
+- BIOMARKER → NEUROPATHOLOGIST → **DISCARD** *(inverted)*  
+- HISTOLOGY → NEUROPATHOLOGIST → **DISCARD** *(inverted)*  
+- NEUROPATHOLOGIST → LAB TESTING → **KEEP**  
+
+✅ Total keeps: 5 entities + 3 relationships  
+❌ Discards: 0 entities + 4 relationships  
+
+Note: All discards are due to *directionality inversion*, not lack of semantic connection — the links themselves are strongly supported, just misoriented. If re-ingested with corrected direction, they’d all be valid.
+
+Final output format:
+
+```
+ENTITY: STEREOTACTIC BIOPSY -> KEEP
+ENTITY: BIOPSY -> KEEP
+ENTITY: GLIOMA -> KEEP
+ENTITY: HISTOLOGY -> KEEP
+ENTITY: LAB TESTING -> KEEP
+RELATIONSHIP: STEREOTACTIC BIOPSY -> NEUROPATHOLOGIST -> KEEP
+RELATIONSHIP: NEUROPATHOLOGIST -> BIOPSY -> KEEP
+RELATIONSHIP: GLIOMA -> NEUROPATHOLOGIST -> DISCARD
+RELATIONSHIP: GRADE -> NEUROPATHOLOGIST -> DISCARD
+RELATIONSHIP: BIOMARKER -> NEUROPATHOLOGIST -> DISCARD
+RELATIONSHIP: HISTOLOGY -> NEUROPATHOLOGIST -> DISCARD
+RELATIONSHIP: NEUROPATHOLOGIST -> LAB TESTING -> KEEP
+```

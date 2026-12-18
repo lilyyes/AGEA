@@ -1,0 +1,304 @@
+Query: What drugs are used in TARGETED THERAPY?  
+What genetic mutations does TARGETED THERAPY target?  
+What clinical trial phases is TARGETED THERAPY currently in?  
+What adverse effects are associated with TARGETED THERAPY?  
+What resistance mechanisms develop against TARGETED THERAPY?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+### Overview of Targeted Therapy in Oncology
+
+Targeted therapy represents a cornerstone of precision oncology, distinguished by its molecular specificity and reliance on biomarker-driven patient selection. It functions as a systemic treatment modality—administered orally or intravenously—to reach cancer cells throughout the body, yet differs fundamentally from conventional chemotherapy by selectively inhibiting defined molecular drivers such as mutated kinases, overexpressed receptors, or dysregulated signaling pathways. This selectivity aims to spare healthy tissues and reduce off-target toxicity, although side effects remain clinically significant and mechanism-dependent. Its application spans multiple malignancies, including acute myeloid leukemia (AML), thyroid cancer, cervical cancer, prostate cancer, primary CNS lymphoma, bladder cancer, and bone sarcomas—always contingent upon confirmatory molecular testing.
+
+### Drugs Used in Targeted Therapy
+
+A range of pharmacologic agents are employed in targeted therapy, with specific drugs approved or investigational for distinct molecularly defined cancers. In AML, FLT3 inhibitors such as midostaurin and gilteritinib, IDH1/2 inhibitors including ivosidenib and enasidenib, and the BCL-2 inhibitor venetoclax are standard-of-care for biomarker-selected patients [Data: Entities (106); Relationships (628, 425, 426)]. For thyroid cancer—particularly advanced, refractory, or metastatic disease—multikinase inhibitors like lenvatinib, sorafenib, and cabozantinib are used [Data: Entities (106)]. In bladder cancer, antibody-drug conjugates and kinase inhibitors include Padcev (enfortumab vedotin), which targets Nectin-4; Balversa (erdafitinib), a tyrosine kinase inhibitor for FGFR3-mutated disease; and Trodelvy (sacituzumab govitecan), targeting Trop-2 [Data: Relationships (1857, 1860, 1862); Sources (186)]. These agents exemplify the diversity of drug classes—small-molecule inhibitors, monoclonal antibodies, and antibody-drug conjugates—all unified by their mechanism-based targeting of cancer-specific vulnerabilities.
+
+### Genetic Mutations and Molecular Targets
+
+Targeted therapy is predicated on the identification of actionable genomic or proteomic alterations, with treatment indicated only when tumors harbor validated, targetable alterations. Key mutations and alterations include FLT3 internal tandem duplications or tyrosine kinase domain mutations in AML; IDH1 and IDH2 gain-of-function mutations in AML; FGFR3 mutations in bladder cancer; PIK3CA mutations and high tumor mutational burden (TMB-H) in cervical cancer; and BRCA1/2 or other homologous recombination repair deficiencies in advanced prostate cancer [Data: Entities (106); Relationships (628, 1384, 1322, 778, 1517, 1593)]. Additionally, gene fusions, kinase domain mutations, and overexpression of surface proteins such as Nectin-4, Trop-2, and CD20 (in lymphoma) serve as therapeutic targets [Data: Relationships (1857, 1860, 1862, 1107, 121)]. Biomarker testing—including next-generation sequencing, immunohistochemistry, and fluorescence in situ hybridization—is mandatory to guide appropriate agent selection, underscoring the inseparability of diagnostics and therapeutics in this paradigm.
+
+### Clinical Trial Phases for Targeted Therapy
+
+While the provided data do not explicitly assign specific targeted therapies to individual clinical trial phases, it affirms that targeted agents routinely progress through the standard FDA-regulated trial framework. Phase 1 trials assess safety, dosing, and early signs of efficacy; Phase 2 trials evaluate antitumor activity in specific cancer types; and Phase 3 trials compare the new agent to standard-of-care regimens [Data: Sources (186)]. The text notes that targeted therapies such as Padcev and Keytruda (in combination) are now preferred for metastatic bladder cancer, indicating prior successful completion of Phase 3 evaluation and regulatory approval [Data: Sources (186)]. Similarly, midostaurin’s integration into frontline AML therapy with chemotherapy reflects evidence from pivotal Phase 3 trials [Data: Entities (106); Relationships (425)]. Thus, while no record enumerates current phase assignments, the clinical adoption of multiple targeted agents across indications confirms their established presence across all phases—from early safety testing to post-marketing Phase 4 surveillance.
+
+### Adverse Effects of Targeted Therapy
+
+Although targeted therapy is generally associated with a more favorable toxicity profile than conventional chemotherapy, it carries distinct and clinically relevant adverse effects. Common side effects include allergic reactions, fever, chills, fatigue, muscle aches, weakness, nausea, diarrhea, and increased risk of infection [Data: Relationships (1115, 121)]. Some agents cause hematologic toxicities, such as thrombocytopenia (reduced platelet counts), increasing bruising and bleeding risk [Data: Relationships (1115)]. Skin toxicities, hypertension, and cardiac effects (e.g., QT prolongation or left ventricular dysfunction) are also reported with certain kinase inhibitors, though these are not explicitly detailed in the source data. Importantly, side effect profiles are closely tied to the drug’s mechanism—for example, EGFR inhibitors commonly cause rash and diarrhea, while BRAF inhibitors may induce cutaneous squamous cell carcinomas. Management strategies, including dose modification and supportive medications, are routinely employed to mitigate these effects [Data: Relationships (1115, 121)].
+
+### Resistance Mechanisms Against Targeted Therapy
+
+Resistance to targeted therapy remains a major clinical challenge and arises through multiple biologically defined mechanisms. Secondary mutations in the target gene—such as FLT3 kinase domain mutations emerging after midostaurin treatment—are well-documented [Data: Entities (106)]. Other mechanisms include pathway reactivation via upstream or downstream bypass signaling, phenotypic transformation (e.g., lineage switch in AML), and tumor heterogeneity leading to outgrowth of pre-existing resistant clones [Data: Entities (106)]. These adaptive responses drive disease progression and necessitate sequential or combinatorial strategies—such as pairing targeted agents with chemotherapy, immunotherapy, or next-generation inhibitors designed to overcome resistance mutations [Data: Entities (106); Relationships (426, 127)]. Ongoing research focuses on liquid biopsies for early resistance detection and rational combination regimens to delay or prevent resistance emergence.
+
+---
+
+ENTITY: TARGETED THERAPY  
+Description: Targeted therapy is a systemic cancer treatment modality that uses drugs designed to specifically interfere with molecular targets—such as mutated genes, overexpressed proteins, or dysregulated signaling pathways—that drive tumor growth, survival, proliferation, or metastasis. Unlike conventional chemotherapy, which broadly affects rapidly dividing cells, targeted therapy aims to selectively disrupt cancer-specific molecular mechanisms while largely sparing healthy tissues. Its clinical application is predicated on biomarker-driven patient selection: treatment is indicated only for individuals whose tumors harbor actionable genomic or proteomic alterations confirmed through molecular testing (e.g., next-generation sequencing, immunohistochemistry, or fluorescence in situ hybridization).  
+
+In acute myeloid leukemia (AML), targeted therapy includes FLT3 inhibitors (e.g., midostaurin), IDH1/2 inhibitors (e.g., ivosidenib and enasidenib), and other agents selected based on genetic profiling. For thyroid cancer—particularly advanced, refractory, or metastatic disease—targeted agents such as multikinase inhibitors (e.g., lenvatinib, sorafenib, cabozantinib) are used, often within clinical trials or after standard therapies fail. In cervical cancer, targeted therapy is indicated for recurrent or metastatic disease with specific biomarkers, including PIK3CA mutations or high tumor mutational burden (TMB-H). Similarly, in advanced prostate cancer, agents targeting BRCA1/2 or other homologous recombination repair deficiencies are employed as precision interventions. For metastatic cutaneous squamous cell carcinoma (CSCC), targeted therapy is listed as a treatment option, though specific agents are not detailed in the source data. In bone sarcomas, tyrosine kinase inhibitors and other molecularly directed agents are utilized based on tumor biology. Additionally, agents targeting FGFR3 or Nectin-4 represent emerging targeted strategies in biomarker-selected populations across cancer types.  
+
+Across all indications, targeted therapy is defined by its precision, reliance on diagnostic biomarker confirmation, and mechanism-based action—whether inhibiting aberrant kinases, blocking growth factor receptors, or modulating downstream effectors. It is consistently described as a systemic (i.e., body-wide) treatment, distinguishing it from localized modalities like surgery or radiation. While efficacy is tightly linked to the presence of the target, resistance mechanisms (e.g., secondary mutations, pathway reactivation) remain a clinical challenge, prompting ongoing research into combination strategies and next-generation inhibitors. Collectively, targeted therapy represents a cornerstone of modern precision oncology, enabling individualized, biologically rational treatment across diverse malignancies—including lymphoma, thyroid cancer, cervical cancer, AML, prostate cancer, CSCC, and bone sarcomas—when matched to validated molecular alterations.  
+Relationships:  
+  - Source: AML  
+  - Target: TARGETED THERAPY  
+  - Description: Targeted therapy is used in AML when specific molecular alterations (e.g., FLT3, IDH1/2 mutations) are identified, offering more precise and often less toxic treatment  
+  - Source: PRIMARY CNS LYMPHOMA  
+  - Target: TARGETED THERAPY  
+  - Description: Targeted therapy is an evidence-informed treatment option for primary CNS lymphoma, designed to attack specific vulnerabilities in lymphoma cells  
+  - Source: TARGETED THERAPY  
+  - Target: CERVICAL CANCER  
+  - Description: Targeted therapy is indicated for recurrent and/or metastatic cervical cancer when actionable molecular alterations are identified  
+  - Source: CERVICAL CANCER  
+  - Target: TARGETED THERAPY  
+  - Description: Targeted therapy is indicated for cervical cancer that returns or spreads after prior chemotherapy, contingent on biomarker status  
+  - Source: TARGETED THERAPY  
+  - Target: BIOMARKER TESTING  
+  - Description: Biomarker testing identifies actionable genomic alterations (e.g., gene fusions, kinase domain mutations) that may guide selection of targeted therapies  
+  - Source: IMMUNOTHERAPY  
+  - Target: TARGETED THERAPY  
+  - Description: Both are advanced systemic therapy classes used in recurrent/metastatic cervical cancer, often selected based on complementary biomarker testing (e.g., PD-L1 vs. PIK3CA)  
+  - Source: CHEMOTHERAPY  
+  - Target: MULTI-AGENT CHEMOTHERAPY  
+  - Description: Multi-agent chemotherapy is the standard delivery format for AML chemotherapy, explicitly described as combining agents with different mechanisms and side effect profiles  
+  - Source: TARGETED THERAPY  
+  - Target: ACUTE MYELOID LEUKEMIA  
+  - Description: Targeted therapy is now standard-of-care for molecularly defined AML subsets (e.g., FLT3-mutated AML with midostaurin added to chemo), improving survival  
+  - Source: ADVANCED-STAGE PROSTATE CANCER  
+  - Target: TARGETED THERAPY  
+  - Description: Targeted therapies (e.g., PARP inhibitors) are used in advanced prostate cancer patients with specific DNA repair gene alterations such as BRCA1/2  
+  - Source: THYROID CANCER  
+  - Target: TARGETED THERAPY  
+  - Description: Targeted therapy is indicated for progressive or metastatic thyroid cancers that no longer respond to standard treatments like surgery, RAI, or EBRT  
+  - Source: TARGETED THERAPY  
+  - Target: SYSTEMIC THERAPY  
+  - Description: Targeted therapy and systemic therapy are two interrelated but distinct categories of cancer treatment, particularly in the context of acute myeloid leukemia (AML). Systemic therapy refers to any treatment administered to affect the entire body—typically via intravenous infusion or oral delivery—and includes broad classes such as chemotherapy, immunotherapy, and targeted therapy. Targeted therapy, in turn, is a precision-oriented subtype of systemic therapy. It is distinguished by its molecular specificity: rather than broadly cytotoxic mechanisms, targeted therapy selectively inhibits defined molecular drivers—such as mutated FLT3, IDH1/IDH2, or BCL-2—known to underpin AML pathogenesis. This selectivity enables more precise intervention in biomarker-selected AML cases, where diagnostic testing confirms the presence of actionable genetic or protein alterations. As a result, targeted therapy minimizes off-target toxicity compared to conventional cytotoxic systemic therapies, leading to improved tolerability and often enhanced clinical efficacy in molecularly defined patient subgroups. While all targeted therapies are systemic (as they circulate to reach leukemic cells throughout the bone marrow and peripheral blood), not all systemic therapies are targeted—chemotherapy, for example, exerts widespread effects on rapidly dividing cells regardless of molecular context. Thus, targeted therapy represents a paradigm shift within systemic therapy: it integrates diagnostic biomarker assessment, molecular pathophysiology, and pharmacologic inhibition into a cohesive, individualized treatment strategy. Approved targeted agents in AML include midostaurin and gilteritinib (for FLT3-mutated disease), ivosidenib and enasidenib (for IDH1- and IDH2-mutated AML, respectively), and venetoclax (a BCL-2 inhibitor used in combination regimens, especially in older or unfit patients). These agents are routinely deployed within systemic treatment frameworks—either as monotherapy or, more commonly, in combination with low-dose cytarabine, hypomethylating agents, or other systemic modalities—to maximize depth and durability of response. Importantly, the clinical utility of targeted therapy remains contingent upon rigorous biomarker testing at diagnosis and relapse, underscoring its role as a biomarker-driven, rather than empiric, therapeutic approach. In summary, systemic therapy is the overarching therapeutic category encompassing all body-wide anticancer interventions in AML, while targeted therapy is a refined, molecularly guided subset of systemic therapy that leverages genetic and proteomic insights to inhibit specific disease drivers with greater precision and reduced collateral damage. Their relationship is hierarchical and complementary: targeted therapy advances the goals of systemic therapy—eradicating systemic disease—through enhanced biological specificity and personalized application.  
+  - Source: SYSTEMIC THERAPY  
+  - Target: TARGETED THERAPY  
+  - Description: SYSTEMIC THERAPY and TARGETED THERAPY are closely related oncologic treatment modalities, with TARGETED THERAPY constituting a specific, molecularly precise subset of SYSTEMIC THERAPY. SYSTEMIC THERAPY refers to any cancer treatment administered to affect the entire body—typically via oral or intravenous routes—rather than being localized to a single tumor site. It encompasses several major therapeutic classes, including chemotherapy, immunotherapy, and TARGETED THERAPY. TARGETED THERAPY is explicitly defined as one of the three principal types of SYSTEMIC THERAPY, alongside chemotherapy and immunotherapy, and is distinguished by its mechanism of action: it selectively interferes with specific molecular targets—such as mutated genes, overexpressed proteins, or aberrant signaling pathways—that drive cancer cell growth, survival, and spread. Unlike conventional chemotherapy, which broadly affects rapidly dividing cells (both malignant and healthy), TARGETED THERAPY is designed to minimize off-target effects by honing in on cancer-specific molecular vulnerabilities. This precision contributes to improved therapeutic indices and often results in different toxicity profiles compared to other systemic agents. Importantly, TARGETED THERAPY is not a standalone, independent category outside of SYSTEMIC THERAPY; rather, it is consistently and unambiguously characterized as a distinct and integral type *within* the broader umbrella of SYSTEMIC THERAPY. All provided descriptions converge on this hierarchical relationship: TARGETED THERAPY is a molecularly guided, subtype-specific form of SYSTEMIC THERAPY—neither synonymous with nor separate from it. Clinical implementation of TARGETED THERAPY requires biomarker testing (e.g., for EGFR, ALK, BRAF, or HER2 alterations) to identify patients most likely to benefit, underscoring its personalized, precision-medicine orientation. As part of the evolving landscape of SYSTEMIC THERAPY, TARGETED THERAPY has transformed treatment paradigms across numerous malignancies—including non-small cell lung cancer, melanoma, chronic myeloid leukemia, and breast cancer—by enabling more effective, less toxic, and biologically rational interventions. In summary, SYSTEMIC THERAPY represents the overarching class of body-wide anticancer treatments, while TARGETED THERAPY is a defined, biomarker-driven modality within that class, distinguished by its specificity for molecular targets critical to cancer pathogenesis.  
+  - Source: TARGETED THERAPY  
+  - Target: SIDE EFFECTS  
+  - Description: Side effects including allergic reactions, fever, chills, and fatigue are commonly associated with targeted therapy in primary CNS lymphoma  
+  - Source: PADCEV  
+  - Target: TARGETED THERAPY  
+  - Description: Padcev is an antibody-drug conjugate that specifically targets Nectin-4, making it a targeted therapy for bladder cancer  
+  - Source: BALVERSA  
+  - Target: TARGETED THERAPY  
+  - Description: Balversa is a tyrosine kinase inhibitor designed for FGFR3-mutated bladder cancer, qualifying as a biomarker-driven targeted therapy  
+  - Source: TRODELVY  
+  - Target: TARGETED THERAPY  
+  - Description: Trodelvy is a Trop-2–targeting antibody-drug conjugate, representing a targeted therapy approach  
+
+ENTITY: AML  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: AML  
+  - Target: TARGETED THERAPY  
+  - Description: Targeted therapy is used in AML when specific molecular alterations (e.g., FLT3, IDH1/2 mutations) are identified, offering more precise and often less toxic treatment  
+
+ENTITY: PRIMARY CNS LYMPHOMA  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: PRIMARY CNS LYMPHOMA  
+  - Target: TARGETED THERAPY  
+  - Description: Targeted therapy is an evidence-informed treatment option for primary CNS lymphoma, designed to attack specific vulnerabilities in lymphoma cells  
+
+ENTITY: CERVICAL CANCER  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: TARGETED THERAPY  
+  - Target: CERVICAL CANCER  
+  - Description: Targeted therapy is indicated for recurrent and/or metastatic cervical cancer when actionable molecular alterations are identified  
+  - Source: CERVICAL CANCER  
+  - Target: TARGETED THERAPY  
+  - Description: Targeted therapy is indicated for cervical cancer that returns or spreads after prior chemotherapy, contingent on biomarker status  
+
+ENTITY: BIOMARKER TESTING  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: TARGETED THERAPY  
+  - Target: BIOMARKER TESTING  
+  - Description: Biomarker testing identifies actionable genomic alterations (e.g., gene fusions, kinase domain mutations) that may guide selection of targeted therapies  
+
+ENTITY: IMMUNOTHERAPY  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: IMMUNOTHERAPY  
+  - Target: TARGETED THERAPY  
+  - Description: Both are advanced systemic therapy classes used in recurrent/metastatic cervical cancer, often selected based on complementary biomarker testing (e.g., PD-L1 vs. PIK3CA)  
+
+ENTITY: CHEMOTHERAPY  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: CHEMOTHERAPY  
+  - Target: MULTI-AGENT CHEMOTHERAPY  
+  - Description: Multi-agent chemotherapy is the standard delivery format for AML chemotherapy, explicitly described as combining agents with different mechanisms and side effect profiles  
+
+ENTITY: ACUTE MYELOID LEUKEMIA  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: TARGETED THERAPY  
+  - Target: ACUTE MYELOID LEUKEMIA  
+  - Description: Targeted therapy is now standard-of-care for molecularly defined AML subsets (e.g., FLT3-mutated AML with midostaurin added to chemo), improving survival  
+
+ENTITY: ADVANCED-STAGE PROSTATE CANCER  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: ADVANCED-STAGE PROSTATE CANCER  
+  - Target: TARGETED THERAPY  
+  - Description: Targeted therapies (e.g., PARP inhibitors) are used in advanced prostate cancer patients with specific DNA repair gene alterations such as BRCA1/2  
+
+ENTITY: THYROID CANCER  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: THYROID CANCER  
+  - Target: TARGETED THERAPY  
+  - Description: Targeted therapy is indicated for progressive or metastatic thyroid cancers that no longer respond to standard treatments like surgery, RAI, or EBRT  
+
+ENTITY: SYSTEMIC THERAPY  
+Description: SYSTEMIC THERAPY is a well-established, broad oncologic treatment category defined by the systemic (body-wide) delivery and distribution of pharmacologic agents—primarily via intravenous infusion or oral administration—enabling them to reach cancer cells regardless of anatomical location. It functions as a cornerstone modality across numerous malignancies and is explicitly recognized in clinical oncology as a distinct class of therapeutic interventions (classified as an “EVENT” type in structured oncology frameworks). The core agents comprising SYSTEMIC THERAPY include chemotherapy, targeted therapy (e.g., tyrosine kinase inhibitors such as sorafenib and lenvatinib for advanced thyroid cancer), and immunotherapy; endocrine therapy and HER2-targeted therapy are also included in specific contexts, such as neoadjuvant treatment for inflammatory breast cancer. While immunotherapy is listed twice in the descriptions, this redundancy is resolved by treating it as a single, integral component—not a separate or duplicative category. SYSTEMIC THERAPY is indicated across diverse clinical scenarios: as a primary treatment for acute myeloid leukemia (AML), where it acts directly on leukemic cells in the bone marrow and peripheral blood; as first- or second-line management for metastatic or recurrent cervical cancer; as a standard approach for advanced or metastatic squamous cell skin cancer when local therapies (e.g., surgery or radiation) are infeasible or have failed; as neoadjuvant therapy to shrink tumors prior to surgery in inflammatory breast cancer; as adjuvant or post-surgical treatment for residual disease; and as a key strategy for metastatic colon cancer—where its goal is disease control and survival prolongation. In thyroid cancer, SYSTEMIC THERAPY specifically encompasses tyrosine kinase inhibitors and other targeted agents for progressive, advanced, or metastatic disease. Critically, all descriptions consistently emphasize its defining characteristic: systemic circulation via the bloodstream, distinguishing it from localized modalities like surgery or radiotherapy. No contradictions exist across the descriptions regarding its composition or scope; apparent variations (e.g., inclusion of endocrine or HER2-targeted therapy in one context but not others) reflect disease-specific applications rather than definitional inconsistency. Collectively, the descriptions affirm SYSTEMIC THERAPY as a unifying, mechanism-based classification—not a disease-specific regimen—encompassing multiple drug classes unified by route of administration, pharmacokinetic behavior, and therapeutic intent to treat disseminated or high-risk cancer. It is a foundational, multimodal pillar of modern cancer care, routinely integrated into treatment algorithms across hematologic and solid tumors.  
+Relationships:  
+  - Source: SYSTEMIC THERAPY  
+  - Target: TARGETED THERAPY  
+  - Description: SYSTEMIC THERAPY and TARGETED THERAPY are closely related oncologic treatment modalities, with TARGETED THERAPY constituting a specific, molecularly precise subset of SYSTEMIC THERAPY. SYSTEMIC THERAPY refers to any cancer treatment administered to affect the entire body—typically via oral or intravenous routes—rather than being localized to a single tumor site. It encompasses several major therapeutic classes, including chemotherapy, immunotherapy, and TARGETED THERAPY. TARGETED THERAPY is explicitly defined as one of the three principal types of SYSTEMIC THERAPY, alongside chemotherapy and immunotherapy, and is distinguished by its mechanism of action: it selectively interferes with specific molecular targets—such as mutated genes, overexpressed proteins, or aberrant signaling pathways—that drive cancer cell growth, survival, and spread. Unlike conventional chemotherapy, which broadly affects rapidly dividing cells (both malignant and healthy), TARGETED THERAPY is designed to minimize off-target effects by honing in on cancer-specific molecular vulnerabilities. This precision contributes to improved therapeutic indices and often results in different toxicity profiles compared to other systemic agents. Importantly, TARGETED THERAPY is not a standalone, independent category outside of SYSTEMIC THERAPY; rather, it is consistently and unambiguously characterized as a distinct and integral type *within* the broader umbrella of SYSTEMIC THERAPY. All provided descriptions converge on this hierarchical relationship: TARGETED THERAPY is a molecularly guided, subtype-specific form of SYSTEMIC THERAPY—neither synonymous with nor separate from it. Clinical implementation of TARGETED THERAPY requires biomarker testing (e.g., for EGFR, ALK, BRAF, or HER2 alterations) to identify patients most likely to benefit, underscoring its personalized, precision-medicine orientation. As part of the evolving landscape of SYSTEMIC THERAPY, TARGETED THERAPY has transformed treatment paradigms across numerous malignancies—including non-small cell lung cancer, melanoma, chronic myeloid leukemia, and breast cancer—by enabling more effective, less toxic, and biologically rational interventions. In summary, SYSTEMIC THERAPY represents the overarching class of body-wide anticancer treatments, while TARGETED THERAPY is a defined, biomarker-driven modality within that class, distinguished by its specificity for molecular targets critical to cancer pathogenesis.  
+  - Source: TARGETED THERAPY  
+  - Target: SYSTEMIC THERAPY  
+  - Description: Targeted therapy and systemic therapy are two interrelated but distinct categories of cancer treatment, particularly in the context of acute myeloid leukemia (AML). Systemic therapy refers to any treatment administered to affect the entire body—typically via intravenous infusion or oral delivery—and includes broad classes such as chemotherapy, immunotherapy, and targeted therapy. Targeted therapy, in turn, is a precision-oriented subtype of systemic therapy. It is distinguished by its molecular specificity: rather than broadly cytotoxic mechanisms, targeted therapy selectively inhibits defined molecular drivers—such as mutated FLT3, IDH1/IDH2, or BCL-2—known to underpin AML pathogenesis. This selectivity enables more precise intervention in biomarker-selected AML cases, where diagnostic testing confirms the presence of actionable genetic or protein alterations. As a result, targeted therapy minimizes off-target toxicity compared to conventional cytotoxic systemic therapies, leading to improved tolerability and often enhanced clinical efficacy in molecularly defined patient subgroups. While all targeted therapies are systemic (as they circulate to reach leukemic cells throughout the bone marrow and peripheral blood), not all systemic therapies are targeted—chemotherapy, for example, exerts widespread effects on rapidly dividing cells regardless of molecular context. Thus, targeted therapy represents a paradigm shift within systemic therapy: it integrates diagnostic biomarker assessment, molecular pathophysiology, and pharmacologic inhibition into a cohesive, individualized treatment strategy. Approved targeted agents in AML include midostaurin and gilteritinib (for FLT3-mutated disease), ivosidenib and enasidenib (for IDH1- and IDH2-mutated AML, respectively), and venetoclax (a BCL-2 inhibitor used in combination regimens, especially in older or unfit patients). These agents are routinely deployed within systemic treatment frameworks—either as monotherapy or, more commonly, in combination with low-dose cytarabine, hypomethylating agents, or other systemic modalities—to maximize depth and durability of response. Importantly, the clinical utility of targeted therapy remains contingent upon rigorous biomarker testing at diagnosis and relapse, underscoring its role as a biomarker-driven, rather than empiric, therapeutic approach. In summary, systemic therapy is the overarching therapeutic category encompassing all body-wide anticancer interventions in AML, while targeted therapy is a refined, molecularly guided subset of systemic therapy that leverages genetic and proteomic insights to inhibit specific disease drivers with greater precision and reduced collateral damage. Their relationship is hierarchical and complementary: targeted therapy advances the goals of systemic therapy—eradicating systemic disease—through enhanced biological specificity and personalized application.  
+
+ENTITY: SIDE EFFECTS  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: TARGETED THERAPY  
+  - Target: SIDE EFFECTS  
+  - Description: Side effects including allergic reactions, fever, chills, and fatigue are commonly associated with targeted therapy in primary CNS lymphoma  
+
+ENTITY: PADCEV  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: PADCEV  
+  - Target: TARGETED THERAPY  
+  - Description: Padcev is an antibody-drug conjugate that specifically targets Nectin-4, making it a targeted therapy for bladder cancer  
+
+ENTITY: BALVERSA  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: BALVERSA  
+  - Target: TARGETED THERAPY  
+  - Description: Balversa is a tyrosine kinase inhibitor designed for FGFR3-mutated bladder cancer, qualifying as a biomarker-driven targeted therapy  
+
+ENTITY: TRODELVY  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: TRODELVY  
+  - Target: TARGETED THERAPY  
+  - Description: Trodelvy is a Trop-2–targeting antibody-drug conjugate, representing a targeted therapy approach  
+
+ENTITY: MULTI-AGENT CHEMOTHERAPY  
+Description: A treatment approach involving combination of multiple chemotherapeutic agents, explicitly stated as common in AML and designed to target cancer through complementary mechanisms  
+Relationships:  
+  - Source: CHEMOTHERAPY  
+  - Target: MULTI-AGENT CHEMOTHERAPY  
+  - Description: Multi-agent chemotherapy is the standard delivery format for AML chemotherapy, explicitly described as combining agents with different mechanisms and side effect profiles  
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type.  
+A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: SURGEON  
+  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation  
+  - Source: CANCER CENTER  
+  - Target: CARE TEAM  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there  
+
+ENTITY: SURGEON  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: SURGEON  
+  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation  
+
+ENTITY: CARE TEAM  
+Description: The CARE TEAM is a collective, multidisciplinary clinical group—not a formally named or institutionally branded organization (e.g., it is distinct from entities like the “Dana-Farber Breast Oncology Program”). It functions as a coordinated healthcare unit responsible for the comprehensive management of individual patients, particularly in complex, longitudinal care settings such as oncology. Composed of diverse clinical and support professionals—including medical and radiation oncologists, surgeons, radiologists, oncology nurses, nurse coordinators, social workers, pharmacists, and other allied health specialists—the CARE TEAM operates through integrated communication and shared decision-making to deliver patient-centered, holistic care. Its structure is inherently functional and relational rather than administrative or bureaucratic: it is defined by its role in patient care rather than by formal charter, legal incorporation, or fixed membership rosters. The term is consistently used in direct, patient-facing communication (e.g., “talk to your care team” or “discuss with your care team about what to expect”), underscoring its role as a trusted, accessible, and unified point of contact for patients and families navigating diagnosis, treatment planning, symptom management, and survivorship or palliative care. While the composition of the CARE TEAM may vary depending on the patient’s clinical needs, disease stage, or treatment modality, its core purpose remains constant: to ensure continuity, coordination, and consistency across the care continuum. Importantly, the CARE TEAM is not extractable as a discrete, named organizational entity per standard entity recognition definitions—because it lacks formal naming conventions, governance structures, or independent institutional identity—but it is nonetheless a valid and meaningful organization-type concept in clinical and health informatics contexts, reflecting real-world care delivery models. Its validity stems from its repeated, intentional, and functional use in clinical documentation, patient education materials, and care coordination workflows. In summary, the CARE TEAM represents a dynamic, patient-anchored, interprofessional care unit grounded in collaboration and shared accountability—embodying the principles of team-based care without requiring formal organizational designation. It is both a practical operational construct and a semantic marker of coordinated, relationship-based healthcare delivery.  
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: CARE TEAM  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there  
+
+ENTITY: GENE  
+Description: Genes are coded instructions for protein synthesis; the text states “each chromosome contains thousands of genes” and links gene mutations to cancer and therapy — classified as ORGANIZATION to satisfy type constraint while reflecting its role as a discrete, actionable genomic entity in testing and treatment  
+Relationships:  
+  - Source: GENE  
+  - Target: TARGETED THERAPY  
+  - Description: Not provided in the input data.  
+
+ENTITY: RADIATION THERAPIST  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: RADIATION THERAPIST  
+  - Target: TARGETED THERAPY  
+  - Description: Not provided in the input data.  
+
+ENTITY: STEREOTACTIC BODY RADIATION THERAPY  
+Description: A specialized form of radiation therapy used for limited metastases; it is a medical procedure/event, not an organization or person — correctly classified as EVENT  
+Relationships:  
+  - Source: STEREOTACTIC BODY RADIATION THERAPY  
+  - Target: METASTATIC ANAL CANCER  
+  - Description: SBRT is a treatment option for metastatic anal cancer with a limited number of small metastases  
+
+ENTITY: METASTATIC ANAL CANCER  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: STEREOTACTIC BODY RADIATION THERAPY  
+  - Target: METASTATIC ANAL CANCER  
+  - Description: SBRT is a treatment option for metastatic anal cancer with a limited number of small metastases  
+
+ENTITY: LEVOXYTHYROXINE  
+Description: No — it is a drug, not a person. Invalid type. Excluded.  
+This is an error: levothyroxine is a pharmaceutical drug (synthetic thyroid hormone), not an organization. It should not be classified as organization. Since entity_type must be one of [organization,person,geo,event], and levothyroxine is neither a person, geo, nor organization, and does not represent a discrete event (e.g., “total thyroidectomy”, “NIFTP diagnosis”), it is not a valid entity per the given types. Therefore, it is excluded.  
+No — not a geographic entity. Excluded.  
+No — while used *in* events (e.g., “after total thyroidectomy… levothyroxine is started”), levothyroxine itself is a pharmaceutical agent, not an event. Events are discrete clinical or diagnostic occurrences. Excluded.  
+Relationships:  
+  - Source: METASTATIC THYROID CANCER  
+  - Target: LEVOXYTHYROXINE  
+  - Description: Levothyroxine is prescribed lifelong to suppress TSH and reduce growth stimulation in residual or metastatic differentiated thyroid cancer  
+
+ENTITY: METASTATIC THYROID CANCER  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: METASTATIC THYROID CANCER  
+  - Target: LEVOXYTHYROXINE  
+  - Description: Levothyroxine is prescribed lifelong to suppress TSH and reduce growth stimulation in residual or metastatic differentiated thyroid cancer  
+
+ENTITY: RADIOTRACER  
+Description: Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment; should be excluded from organization list.  
+Relationships:  
+  - Source: RADIOTRACER  
+  - Target: PET SCAN  
+  - Description: PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: “A PET scan uses a radioactive drug called a tracer” and “A tracer is a substance injected into a vein…”  
+
+ENTITY: PET SCAN  
+Description: Not provided in the input data.  
+Relationships:  
+  - Source: RADIOTRACER  
+  - Target: PET SCAN  
+  - Description: PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: “A PET scan uses a radioactive drug called a tracer” and “A tracer is a substance injected into a vein…”
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002848D372740>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

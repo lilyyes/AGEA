@@ -1,0 +1,118 @@
+Turn 7 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 70 entities and 53 edges.
+
+Entities already in graph (9): MEDICAL HISTORY, PRIMARY BONE CANCER, NCCN.ORG, FAMILY HISTORY, FAMILY HEALTH HISTORY, CHAPTER 2, H. PYLORI, AML, STOMACH CANCER
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (7): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: MEDICAL HISTORY. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.5
+- Max degree: 16
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 9 nodes, 17 edges
+Duplicates auto-kept: 9 nodes, 7 edges
+New candidates sent to filter: 0 nodes, 10 edges
+Filtered output: 9 nodes, 16 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **with appropriate leniency for high-connectivity and previously validated entities**, especially given the strong textual support in the detailed description.
+
+We’ll evaluate each candidate **entity** (though none are listed under “ENTITIES:” — only relationships are provided) and each **relationship**, using:
+
+- ✅ Explicit textual support  
+- ✅ Clear implication or reasonable inference  
+- ✅ Prior presence in graph → more lenient  
+- ❌ Generic, vague, or unsupported connections → discard  
+
+---
+
+### 🔍 Candidate Relationships:
+
+1. **NCCN.ORG -> MEDICAL HISTORY**  
+   - Text says: *“NCCN guidelines require comprehensive medical history as foundational for treatment selection, comorbidity management, and toxicity risk assessment”*  
+   - This is explicit, bidirectional in intent (NCCN mandates it → NCCN.ORG *requires* MEDICAL HISTORY), and both nodes are already in graph.  
+   ✅ **KEEP**
+
+2. **NCCN.ORG -> GENERAL HEALTH TESTS**  
+   - Text says: *“NCCN guidelines specify which general health tests are required before initiating systemic therapies for breast cancer”*  
+   - But note: **“GENERAL HEALTH TESTS” is NOT in the existing graph**, nor is it mentioned elsewhere in the provided context. It's generic (not named like “CBC”, “LFTs”, “ECG”) and lacks specificity.  
+   - Also, no definition or anchoring in the long MEDICAL HISTORY description — this relationship appears *only* in the candidate list, not in the TEXT SOURCE.  
+   ❌ **DISCARD** (generic, unsupported by the provided text source; no grounding in definitions or prior graph)
+
+3. **FAMILY HISTORY -> MEDICAL HISTORY**  
+   - Text says: *“A medical history… will help determine which treatment is best” and separately defines ‘Family history’ as part of that process, with family history being a required *component* of a comprehensive medical history in oncology*  
+   - Also, FAMILY HISTORY and FAMILY HEALTH HISTORY are both already in graph.  
+   ✅ **KEEP** (explicitly stated as a *component*)
+
+4. **FAMILY HISTORY -> GENETIC RISK TESTING**  
+   - Text says: *“Family health history is the primary clinical trigger for referral to genetic risk testing and counseling…”*  
+   - While the quote uses “Family health history”, not “Family history”, these are treated as synonymous in clinical usage and both are in the graph (and even listed as separate but related entities). The relationship is explicitly supported.  
+   ✅ **KEEP** (strong textual basis; “primary clinical trigger” = direct, meaningful relationship)
+
+5. **FAMILY HEALTH HISTORY -> GENETIC RISK TESTING**  
+   - Identical quote applies: *“Family health history is the primary clinical trigger…”*  
+   - Both entities exist in graph.  
+   ✅ **KEEP**
+
+6. **STOMACH CANCER -> MEDICAL HISTORY**  
+   - Text says: *“Medical history helps identify modifiable and non-modifiable risk factors… relevant to stomach cancer etiology and management”*  
+   - That implies MEDICAL HISTORY informs STOMACH CANCER care — but the direction here is **STOMACH CANCER → MEDICAL HISTORY**, i.e., stomach cancer *requires* or *relates to* medical history. Is that supported?  
+     - Yes: the text states medical history helps identify risk factors *for stomach cancer*, and is used *in its management*. So STOMACH CANCER is a clinical context *that depends on* MEDICAL HISTORY. Directionality is reasonable and clinically standard (disease → required assessment).  
+     - Also, STOMACH CANCER is in graph.  
+   ✅ **KEEP**
+
+7. **PRIMARY BONE CANCER -> MEDICAL HISTORY**  
+   - Text says: *“Medical history is described as essential to determine the best treatment for primary bone cancer”*  
+   - Again, direction is disease → required assessment. Fully supported. PRIMARY BONE CANCER is in graph.  
+   ✅ **KEEP**
+
+8. **AML -> MEDICAL HISTORY**  
+   - Text says: *“Medical history informs AML treatment selection by identifying comorbidities, prior malignancies…”*  
+   - Same logic: AML management requires medical history → valid directional relationship. AML is in graph.  
+   ✅ **KEEP**
+
+9. **H. PYLORI -> MEDICAL HISTORY**  
+   - Text says: *“Documentation of prior H. pylori infection or treatment is a key component of the medical history…”*  
+   - So H. PYLORI status is *recorded in* MEDICAL HISTORY → implies H. PYLORI is relevant *to* MEDICAL HISTORY. Relationship is well-supported. H. PYLORI is in graph.  
+   ✅ **KEEP**
+
+10. **CHAPTER 2 -> MEDICAL HISTORY**  
+    - Text says: *“Chapter 2 specifies medical history as essential for diagnosing and staging basal cell skin cancer”*  
+    - So CHAPTER 2 (a document/resource) *specifies* or *prescribes* MEDICAL HISTORY → valid authoritative relationship (e.g., “guideline chapter → required clinical activity”). CHAPTER 2 is in graph.  
+    ✅ **KEEP**
+
+---
+
+### 🧩 Candidate Entities?
+
+The input says `ENTITIES:` but lists nothing — so no new entities to evaluate. All relationships involve entities already in graph **except** `GENERAL HEALTH TESTS`, which we discarded above.
+
+No other candidate entities appear — so no additional ENTITY lines to output.
+
+---
+
+### ✅ Final Output:
+
+ENTITY: GENERAL HEALTH TESTS -> DISCARD  
+RELATIONSHIP: NCCN.ORG -> MEDICAL HISTORY -> KEEP  
+RELATIONSHIP: NCCN.ORG -> GENERAL HEALTH TESTS -> DISCARD  
+RELATIONSHIP: FAMILY HISTORY -> MEDICAL HISTORY -> KEEP  
+RELATIONSHIP: FAMILY HISTORY -> GENETIC RISK TESTING -> KEEP  
+RELATIONSHIP: FAMILY HEALTH HISTORY -> GENETIC RISK TESTING -> KEEP  
+RELATIONSHIP: STOMACH CANCER -> MEDICAL HISTORY -> KEEP  
+RELATIONSHIP: PRIMARY BONE CANCER -> MEDICAL HISTORY -> KEEP  
+RELATIONSHIP: AML -> MEDICAL HISTORY -> KEEP  
+RELATIONSHIP: H. PYLORI -> MEDICAL HISTORY -> KEEP  
+RELATIONSHIP: CHAPTER 2 -> MEDICAL HISTORY -> KEEP

@@ -1,0 +1,99 @@
+Query: What other entities does NEUROPATHOLOGIST directly interact with, such as diseases they diagnose, brain regions they study, diagnostic techniques they use, or professional organizations they belong to?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+ENTITY: NEUROPATHOLOGIST  
+Description: A neuropathologist is a medical doctor specializing in the diagnosis and classification of diseases of the nervous system—particularly brain and spinal cord disorders—through detailed microscopic (histologic), histochemical, and molecular analysis of nervous system tissue. As a highly trained subspecialist within anatomical and clinical pathology, the neuropathologist plays a critical, time-sensitive role in the multidisciplinary management of neurological conditions, especially primary brain tumors such as gliomas. Upon receiving biopsy or resection specimens—often intraoperatively—the neuropathologist performs rapid, expert evaluation, including frozen section analysis and immediate microscopic assessment to determine tumor presence, benignity versus malignancy, and preliminary tumor type and histologic grade. This real-time diagnostic input directly informs surgical decision-making and guides subsequent treatment planning. Beyond intraoperative assessment, the neuropathologist conducts comprehensive, definitive diagnostic workups that integrate conventional histomorphology with advanced molecular testing—including immunohistochemistry, fluorescence in situ hybridization (FISH), next-generation sequencing (NGS), and methylation profiling—to assign precise tumor classifications per current WHO guidelines (e.g., IDH-mutant vs. IDH-wildtype glioblastoma, 1p/19q codeletion status, MGMT promoter methylation). These biomarker-driven determinations are essential for prognostication and therapeutic selection, including eligibility for targeted therapies or clinical trials. While the term “neuropathologist” refers to a professional role rather than a specific named individual, the role is consistently characterized in clinical contexts as one of authoritative expertise, independent judgment, and direct clinical responsibility—meeting domain-specific criteria for a PERSON entity in structured clinical documentation due to its attribution of agency, decision-making authority, and impact on patient care. Neuropathologists collaborate closely with neurosurgeons, neuro-oncologists, and radiation oncologists, serving as diagnostic gatekeepers whose findings anchor the entire neuro-oncologic care pathway. Their work bridges laboratory science and clinical practice, ensuring that diagnoses reflect not only morphologic features but also the underlying molecular architecture of nervous system disease.  
+Relationships:  
+  - Source: STEREOTACTIC BIOPSY  
+  - Target: NEUROPATHOLOGIST  
+  - Description: The neuropathologist interprets the tissue obtained from stereotactic biopsy to render diagnosis and classification  
+  - Source: NEUROPATHOLOGIST  
+  - Target: BIOPSY  
+  - Description: The neuropathologist analyzes the tissue sample obtained from biopsy, and their real-time analysis during surgery directly informs surgical decisions—making them the central diagnostic actor dependent on biopsy  
+  - Source: GLIOMA  
+  - Target: NEUROPATHOLOGIST  
+  - Description: The neuropathologist provides the definitive diagnosis and molecular classification of glioma based on biopsy analysis  
+  - Source: GRADE  
+  - Target: NEUROPATHOLOGIST  
+  - Description: A neuropathologist assesses tumor grade by evaluating cellular abnormality in the biopsy specimen  
+  - Source: BIOMARKER  
+  - Target: NEUROPATHOLOGIST  
+  - Description: A neuropathologist conducts biomarker testing (e.g., IDH mutation analysis) on glioma tissue samples  
+  - Source: HISTOLOGY  
+  - Target: NEUROPATHOLOGIST  
+  - Description: A neuropathologist performs histologic analysis of biopsy tissue to classify glioma subtypes  
+  - Source: NEUROPATHOLOGIST  
+  - Target: LAB TESTING  
+  - Description: Lab testing is performed *by* the neuropathologist (“A specialist called a neuropathologist will examine the tissue… The neuropathologist will perform an analysis…”), indicating direct agency and execution—thus a strong actor–action relationship  
+
+ENTITY: STEREOTACTIC BIOPSY  
+Description: Not provided in the input data tables.  
+Relationships:  
+  - Source: STEREOTACTIC BIOPSY  
+  - Target: NEUROPATHOLOGIST  
+  - Description: The neuropathologist interprets the tissue obtained from stereotactic biopsy to render diagnosis and classification  
+
+ENTITY: BIOPSY  
+Description: Not provided in the input data tables.  
+Relationships:  
+  - Source: NEUROPATHOLOGIST  
+  - Target: BIOPSY  
+  - Description: The neuropathologist analyzes the tissue sample obtained from biopsy, and their real-time analysis during surgery directly informs surgical decisions—making them the central diagnostic actor dependent on biopsy  
+
+ENTITY: GLIOMA  
+Description: Not provided in the input data tables.  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: NEUROPATHOLOGIST  
+  - Description: The neuropathologist provides the definitive diagnosis and molecular classification of glioma based on biopsy analysis  
+
+ENTITY: GRADE  
+Description: Not provided in the input data tables.  
+Relationships:  
+  - Source: GRADE  
+  - Target: NEUROPATHOLOGIST  
+  - Description: A neuropathologist assesses tumor grade by evaluating cellular abnormality in the biopsy specimen  
+
+ENTITY: BIOMARKER  
+Description: Not provided in the input data tables.  
+Relationships:  
+  - Source: BIOMARKER  
+  - Target: NEUROPATHOLOGIST  
+  - Description: A neuropathologist conducts biomarker testing (e.g., IDH mutation analysis) on glioma tissue samples  
+
+ENTITY: HISTOLOGY  
+Description: Not provided in the input data tables.  
+Relationships:  
+  - Source: HISTOLOGY  
+  - Target: NEUROPATHOLOGIST  
+  - Description: A neuropathologist performs histologic analysis of biopsy tissue to classify glioma subtypes  
+
+ENTITY: LAB TESTING  
+Description: Not provided in the input data tables.  
+Relationships:  
+  - Source: NEUROPATHOLOGIST  
+  - Target: LAB TESTING  
+  - Description: Lab testing is performed *by* the neuropathologist (“A specialist called a neuropathologist will examine the tissue… The neuropathologist will perform an analysis…”), indicating direct agency and execution—thus a strong actor–action relationship  
+
+No other entities in the provided data tables are explicitly stated to directly interact with NEUROPATHOLOGIST beyond those listed above. The data does not mention brain regions (e.g., frontal lobe, hippocampus), specific professional organizations (e.g., American Association of Neuropathologists), or non-disease entities such as imaging modalities (e.g., MRI, CT) as *direct* interaction partners of the NEUROPATHOLOGIST — though MRI and CT are associated with RADIOLIST, not NEUROPATHOLOGIST. Diseases other than glioma (e.g., nasopharyngeal carcinoma, AML, CLL, lymphoma, thyroid cancer, ovarian cancer, squamous cell skin cancer) are associated with other specialists (e.g., hematopathologist, radiologist, pathologist, oncologist), but no direct relationship between NEUROPATHOLOGIST and those diseases is asserted in the data. Similarly, no relationships between NEUROPATHOLOGIST and entities such as CARE TEAM, ONCOLOGIST, NEUROSURGEON, or RADIOLIST are listed in the Relationships table — only indirect or contextual associations appear in entity descriptions (e.g., “collaborates closely with neurosurgeons”), but per instructions, only *explicitly stated relationships* from the Relationships table are included.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001D38ED878E0>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

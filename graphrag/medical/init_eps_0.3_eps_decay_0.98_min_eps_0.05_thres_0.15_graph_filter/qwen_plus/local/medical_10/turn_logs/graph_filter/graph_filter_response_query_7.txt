@@ -1,0 +1,177 @@
+Turn 7 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 64 entities and 94 edges.
+
+Entities already in graph (5): COMPLETE BLOOD COUNT, MEDICAL HISTORY, FAMILY HEALTH HISTORY, CHEMISTRY PROFILE, GENERAL HEALTH TESTS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (1): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: COMPLETE BLOOD COUNT. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: MEDICAL HISTORY, AML, FAMILY HISTORY. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.9
+- Max degree: 17
+- High-connectivity nodes: 3 (these are likely important, not noise)
+================================================================================
+Raw candidates: 14 nodes, 33 edges
+Duplicates auto-kept: 5 nodes, 1 edges
+New candidates sent to filter: 9 nodes, 32 edges
+Filtered output: 14 nodes, 33 edges
+================================================================================
+We are to apply the filtering principles rigorously but **balanced**, with leniency for:
+- Entities already in the graph (e.g., `COMPLETE BLOOD COUNT`, `MEDICAL HISTORY`, `FAMILY HEALTH HISTORY`, `CHEMISTRY PROFILE`, `GENERAL HEALTH TESTS`)
+- Hub-like entities flagged as high-connectivity or newly highly connected (e.g., `COMPLETE BLOOD COUNT` is flagged — *be lenient*)
+- Relationships that are explicitly stated, clearly implied, or reasonably inferable from the text
+
+We must discard:
+- Generic/abstract terms without concrete referents (e.g., “information”, “data”, “summary”)
+- Relationships that are speculative, tautological, or lack textual grounding
+- Redundant or trivially definitional links *unless* the text explicitly states them (e.g., “X is a type of Y” → KEEP; “X is used in medicine” → DISCARD unless qualified)
+
+Let’s now evaluate each candidate **against the actual TEXT SOURCE**, not just the definitions in the candidate list. The definitions provided in parentheses (e.g., “BLOOD is a dynamic, fluid connective tissue…”) are *not part of the source text* — they’re auxiliary descriptions and **must be ignored** unless echoed or supported by the source.
+
+✅ Key: Only what appears *in the TEXT SOURCE* (the “Clinical Utility…” section) counts.
+
+---
+
+### ✅ Step 1: Review TEXT SOURCE for explicit mentions & implications
+
+Relevant excerpts:
+
+1. **"The Complete Blood Count (CBC) serves as a foundational diagnostic and monitoring tool..."**  
+   → Confirms `COMPLETE BLOOD COUNT` is central.
+
+2. **"The CBC directly measures a core set of laboratory parameters... including the quantitative counts of red blood cells (RBCs), white blood cells (WBCs), and platelets (thrombocytes)"**  
+   → Explicit: `COMPLETE BLOOD COUNT` → `THROMBOCYTES` (as measured component); also implies `BLOOD` as specimen (since RBCs/WBCs/platelets are blood components).
+
+3. **"Its results are often interpreted alongside related tests like the Comprehensive Metabolic Panel (CMP) and coagulation studies..."**  
+   → Explicit: `COMPLETE BLOOD COUNT` ↔ `COMPREHENSIVE METABOLIC PANEL`; `COMPLETE BLOOD COUNT` ↔ `BLOOD CLOTTING TESTS` (coagulation studies = BLOOD CLOTTING TESTS).  
+   Also supports `COMPREHENSIVE METABOLIC PANEL` and `BLOOD CLOTTING TESTS` as valid entities (named, specific, contextualized).
+
+4. **"The CBC requires a single blood draw..."**  
+   → Explicit: `COMPLETE BLOOD COUNT` is performed on `BLOOD`. So `BLOOD` is a valid *specimen entity*, not too generic here — it's biologically specific and directly referenced.
+
+5. **"BLOOD TESTS" appears in data citations**: `[Data: BLOOD TESTS (196)]` — i.e., the phrase “BLOOD TESTS” is used *in the source* as a category label (in a citation anchor). Not just a definition — it's a documented, referenced concept. So `BLOOD TESTS` is supported.
+
+6. **"coagulation studies (e.g., PT, aPTT, fibrinogen, D-dimer) used in AML to detect coagulopathies..."** — this phrase is *not in the TEXT SOURCE*. It's only in the candidate list. So we **ignore that definition**. What *is* in the source?  
+   → `"coagulation studies"` is mentioned *once*, as a category alongside CMP:  
+   > *"its results are often interpreted alongside related tests like the Comprehensive Metabolic Panel (CMP) and coagulation studies..."*  
+   So `COAGULATION STUDIES` is implied — but `BLOOD CLOTTING TESTS` is a synonym used in candidate list. Is that justified?  
+   Yes: “coagulation studies” = standard clinical term for blood clotting tests. And the candidate label `BLOOD CLOTTING TESTS` is used *consistently* and matches the meaning. Given `AML` is already in graph and `BLOOD CLOTTING TESTS` is contextually anchored (and even appears in a data tag: `BLOOD CLOTTING TESTS (457)`), → **KEEP**.
+
+7. **"IMAGING TESTS"** — appears *only* in the candidate definition and in the long paragraph *outside the TEXT SOURCE* (the one starting “IN OVARIAN CANCER, ASSAYS LIKE CA-125…”). That paragraph is **NOT part of the TEXT SOURCE** — it's an external illustrative block (likely from another doc or prompt). So:  
+   ❌ `IMAGING TESTS` is *not mentioned* in the actual TEXT SOURCE.  
+   → Discard all `IMAGING TESTS`-related entities & relationships.
+
+8. **"HEMATOPATHOLOGIST"** — appears *nowhere* in the TEXT SOURCE. Not even implied (no mention of who interprets the test — only that it’s used for diagnosis/monitoring). The candidate says: *"The HEMATOPATHOLOGIST interprets the COMPLETE BLOOD COUNT..."* — but source says nothing about hematopathologists.  
+   → ❌ DISCARD `HEMATOPATHOLOGIST` and its relationship.
+
+9. **"PHYSICAL EXAM"** — appears *nowhere* in the TEXT SOURCE. Not cited, not implied. Candidate definition is generic and unsupported.  
+   → ❌ DISCARD `PHYSICAL EXAM` and all its relationships.
+
+10. **"GENERAL HEALTH TESTS"** — is *already in graph*, and the source says CBC is “foundational”, “routine”, “cornerstone of hematologic evaluation”, and used for “baseline assessment, diagnostic evaluation, and longitudinal monitoring”. While “GENERAL HEALTH TESTS” isn’t verbatim, it’s a reasonable umbrella consistent with “routine”, “baseline”, and its grouping with CMP/coag studies. Since it’s *already in graph*, and `BLOOD TESTS` is cited, and `BLOOD TESTS` → `GENERAL HEALTH TESTS` is asserted in candidate list *and* plausible (blood tests *are* general health tests), and `GENERAL HEALTH TESTS` is pre-validated → **KEEP that link** (leniency applies).
+
+11. **"CHEMISTRY PROFILE"** — already in graph. Source says: *"Comprehensive Metabolic Panel (CMP)"*. And candidate says: *"The COMPREHENSIVE METABOLIC PANEL is synonymous with the CHEMISTRY PROFILE."* This is clinically accurate and the synonymy is standard. Since `CHEMISTRY PROFILE` is pre-existing and `CMP` is explicitly named and linked to `COMPLETE BLOOD COUNT`, the synonymy is reasonably inferable → **KEEP** `CHEMISTRY PROFILE` ↔ `COMPREHENSIVE METABOLIC PANEL`.
+
+12. **"MEDICAL HISTORY"**, **"FAMILY HEALTH HISTORY"** — both already in graph. Source does *not* mention either — no sentence like “CBC is interpreted with medical history”. But wait: the source says:  
+    > *"its patterns, when interpreted within the full clinical context, provide crucial early clues..."*  
+    → “Full clinical context” strongly implies inclusion of medical history, physical exam, symptoms, etc. While not explicit, “clinical context” is a standard phrase that *encompasses* medical history — and since both nodes are already in graph and high-connectivity, and the relationship `MEDICAL HISTORY -> COMPLETE BLOOD COUNT` is bidirectionally asserted in candidates *and* aligns with standard clinical reasoning (e.g., “CBC ordered due to family history of anemia”), and the principle says: *“When unsure, KEEP if reasonably inferable”* → **KEEP** `MEDICAL HISTORY` ↔ `COMPLETE BLOOD COUNT`, `MEDICAL HISTORY` ↔ `BLOOD TESTS`, `MEDICAL HISTORY` ↔ `FAMILY HEALTH HISTORY`.
+
+13. **"BLOOD"** — source says: *"The CBC requires a single blood draw..."* → `BLOOD` is a concrete biological specimen, not generic. Supported. ✅ KEEP.
+
+14. **"THROMBOCYTES"** — source says: *"quantitative counts of [...] platelets (thrombocytes)"* → explicit naming and definition. ✅ KEEP.
+
+15. **"BLOOD TESTS"** — appears in data citation `[Data: BLOOD TESTS (196)]`, and source repeatedly refers to CBC as a “blood test” (e.g., “laboratory blood test”, “blood draw”). So `BLOOD TESTS` is a valid categorical entity. ✅ KEEP.
+
+16. **"COMPREHENSIVE METABOLIC PANEL"** — explicitly named and cited: `[Data: COMPREHENSIVE METABOLIC PANEL (452)]`. ✅ KEEP.
+
+17. **"BLOOD CLOTTING TESTS"** — source says “coagulation studies”, and cites `[Data: BLOOD CLOTTING TESTS (457)]`. So it’s a tagged, referenced concept. ✅ KEEP.
+
+18. **"IMAGING TESTS"**, **"HEMATOPATHOLOGIST"**, **"PHYSICAL EXAM"** — none appear in source text or citations. ❌ DISCARD all.
+
+19. **"BLOOD" → "THROMBOCYTES"**: source says thrombocytes *are platelets*, and platelets *are in blood*, and CBC measures them *from blood*. So yes — thrombocytes are a cellular component of blood. Reasonably inferable. ✅ KEEP.
+
+20. **"BLOOD TESTS" → "BLOOD"**: source says CBC is a blood test requiring a blood draw → so blood is the specimen. ✅ KEEP.
+
+21. **"BLOOD TESTS" → "COMPLETE BLOOD COUNT"**: source treats CBC as *an instance* of a blood test (“a laboratory blood test”, “foundational blood test”). ✅ KEEP.
+
+22. **"COMPLETE BLOOD COUNT" → "COMPREHENSIVE METABOLIC PANEL"**: source says “interpreted alongside... CMP”. That implies complementary use — not subtyping, but association. So `COMPLETE BLOOD COUNT` → `COMPREHENSIVE METABOLIC PANEL` is supported as a *clinical association*, not a taxonomic “is-a”. Still — relationship is explicit and meaningful. ✅ KEEP.
+
+23. **"BLOOD TESTS" → "COMPREHENSIVE METABOLIC PANEL"**: same logic — CMP is a blood test (it’s serum-based, standard lab panel). Source calls it a “test”, and cites it under `BLOOD TESTS`-adjacent context. Also, `BLOOD TESTS` is a category, and CMP is a named member. ✅ KEEP.
+
+24. **"BLOOD TESTS" → "BLOOD CLOTTING TESTS"**: source says “coagulation studies” — and `BLOOD CLOTTING TESTS` is the labeled, cited entity. So yes — coagulation studies *are* a type of blood test. ✅ KEEP.
+
+25. **"BLOOD TESTS" → "GENERAL HEALTH TESTS"**: `GENERAL HEALTH TESTS` is pre-existing; blood tests *are* general health tests (source: “routine”, “baseline”, “foundational”). Leniently supported. ✅ KEEP.
+
+26. **"BLOOD CLOTTING TESTS" → "BLOOD"**: coagulation studies use plasma/serum → derived from blood. Reasonably inferable. ✅ KEEP.
+
+27. **"COMPREHENSIVE METABOLIC PANEL" → "BLOOD"**: same — serum-based blood test. ✅ KEEP.
+
+28. **"COMPREHENSIVE METABOLIC PANEL" → "CHEMISTRY PROFILE"**: synonymy is standard and `CHEMISTRY PROFILE` is pre-existing. ✅ KEEP.
+
+29. **"THROMBOCYTES" → "COMPLETE BLOOD COUNT"**: source says CBC *measures* platelets (thrombocytes). So direction matters: `COMPLETE BLOOD COUNT` → `THROMBOCYTES` (CBC measures thrombocytes) is direct. Reverse (`THROMBOCYTES` → `COMPLETE BLOOD COUNT`) is less natural (thrombocytes don’t “lead to” or “cause” CBC), but the candidate defines it as “CBC directly measures THROMBOCYTES” — which supports *both* directions as a measurement relationship? Wait — relationship type isn’t specified. But per instructions: keep if *explicitly stated or clearly implied*. The text says:  
+    > *"The CBC directly measures [...] platelets (thrombocytes)"*  
+    So `COMPLETE BLOOD COUNT` → `THROMBOCYTES` is primary. The reverse (`THROMBOCYTES` → `COMPLETE BLOOD COUNT`) is not stated or implied (e.g., no “thrombocytopenia triggers CBC”). So:  
+    ✅ `COMPLETE BLOOD COUNT` → `THROMBOCYTES`: KEEP  
+    ❌ `THROMBOCYTES` → `COMPLETE BLOOD COUNT`: DISCARD (reverse direction unsupported)
+
+30. **"IMAGING TESTS" → "COMPLETE BLOOD COUNT"**: not in source. ❌ DISCARD.
+
+31. **"HEMATOPATHOLOGIST" → "COMPLETE BLOOD COUNT"**: not in source. ❌ DISCARD.
+
+32. **"PHYSICAL EXAM" → "MEDICAL HISTORY"**: not in source. ❌ DISCARD.
+
+33. **"FAMILY HEALTH HISTORY" → "MEDICAL HISTORY"**: already in graph; standard clinical hierarchy; source’s “full clinical context” supports it. ✅ KEEP.
+
+34. **"MEDICAL HISTORY" → "PHYSICAL EXAM"**: PHYSICAL EXAM is not in source → relationship unsupported. ❌ DISCARD.
+
+35. **"GENERAL HEALTH TESTS" → "MEDICAL HISTORY"**: source doesn’t say this, but says “used alongside GENERAL HEALTH TESTS to determine best treatment plan” — wait, that phrase is *not in source*. It’s in the candidate list. So: no support. However — `MEDICAL HISTORY` and `GENERAL HEALTH TESTS` are both pre-existing, and their *co-use* is standard. But principle says: discard if *no textual basis*. There is *zero mention* of `GENERAL HEALTH TESTS` in source — only inference from “routine”, “baseline”, etc. Since `GENERAL HEALTH TESTS` is pre-existing and high-connectivity, and the relationship is asserted in candidate *and* plausible, and principle says *“be more lenient if entity name appears verbatim in text”* — but it doesn’t. So:  
+    → `GENERAL HEALTH TESTS` is *not verbatim* in source. But it *is* in graph, and `BLOOD TESTS` is cited, and `BLOOD TESTS` → `GENERAL HEALTH TESTS` is asserted. So to be consistent: if we keep `BLOOD TESTS` → `GENERAL HEALTH TESTS`, then `GENERAL HEALTH TESTS` → `MEDICAL HISTORY` is *less supported*, because source never links them.  
+    → Better to keep only edges *directly anchored*: `MEDICAL HISTORY` ↔ `COMPLETE BLOOD COUNT`, `MEDICAL HISTORY` ↔ `BLOOD TESTS`, `MEDICAL HISTORY` ↔ `FAMILY HEALTH HISTORY`.  
+    → `MEDICAL HISTORY` ↔ `GENERAL HEALTH TESTS`: ❌ DISCARD (no direct or cited link).
+
+36. **"BLOOD" → "BLOOD TESTS"**: yes — blood is specimen for blood tests. ✅ KEEP.
+
+37. **"BLOOD" → "COMPLETE BLOOD COUNT"**, `"BLOOD"` → `"COMPREHENSIVE METABOLIC PANEL"`, `"BLOOD"` → `"BLOOD CLOTTING TESTS"`: all supported (blood draw required; all are blood-derived tests). ✅ KEEP.
+
+38. **"BLOOD TESTS" → "MEDICAL HISTORY"**: candidate says “used in conjunction with MEDICAL HISTORY”. Source says “interpreted within the full clinical context” — and medical history is a core part of that. Reasonably inferable. ✅ KEEP.
+
+39. **"MEDICAL HISTORY" → "BLOOD TESTS"**: same. ✅ KEEP.
+
+40. **"BLOOD TESTS" → "COMPREHENSIVE METABOLIC PANEL"**: already covered — ✅ KEEP.
+
+---
+
+### ✅ Final Decisions
+
+#### ENTITIES:
+- `COMPREHENSIVE METABOLIC PANEL` → ✅ KEEP (explicitly named & cited)  
+- `BLOOD TESTS` → ✅ KEEP (cited: `[Data: BLOOD TESTS (196)]`; repeatedly implied)  
+- `BLOOD` → ✅ KEEP (“blood draw” — concrete specimen)  
+- `BLOOD CLOTTING TESTS` → ✅ KEEP (synonym for “coagulation studies”, cited as `[Data: BLOOD CLOTTING TESTS (457)]`)  
+- `IMAGING TESTS` → ❌ DISCARD (not in source text)  
+- `HEMATOPATHOLOGIST` → ❌ DISCARD (not in source)  
+- `PHYSICAL EXAM` → ❌ DISCARD (not in source)  
+- `THROMBOCYTES` → ✅ KEEP (explicitly named: “platelets (thrombocytes)”)  
+
+#### RELATIONSHIPS:
+We go one-by-one (only those involving kept entities, unless clearly invalid):
+
+- `BLOOD TESTS` → `COMPLETE BLOOD COUNT` → ✅ KEEP (CBC is a blood test)  
+- `COMPLETE BLOOD COUNT` → `COMPREHENSIVE METABOLIC PANEL` → ✅ KEEP (“interpreted alongside”)  
+- `COMPLETE BLOOD COUNT` → `BLOOD` → ✅ KEEP (“requires a blood draw”)  
+- `COMPLETE BLOOD COUNT` → `THROMBOCYTES` → ✅ KEEP (“directly measures [...] platelets (thrombocytes)”)  
+- `BLOOD TESTS` → `COMPREHENSIVE METABOLIC PANEL` → ✅ KEEP (CMP is a blood test)  
+- `COMPREHENSIVE METABOLIC PANEL` → `CHEMISTRY PROFILE` → ✅ KEEP (synonymous; both in graph)  
+- `COMPREHENSIVE METABOLIC PANEL` → `COMPLETE BLOOD COUNT` → ✅ KEEP (same as above — symmetric association is fine; source says “alongside”)  
+- `COMPREHENSIVE METABOLIC PANEL` → `BLOOD` → ✅ KEEP  
+- `B

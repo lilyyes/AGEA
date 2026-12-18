@@ -1,0 +1,170 @@
+Turn 13 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 123 entities and 123 edges.
+
+Entities already in graph (5): NCCN.ORG, NATIONAL COMPREHENSIVE CANCER NETWORK, NCCN GUIDELINES FOR PATIENTS, NCCN, 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: NCCN, NCCN.ORG, NCCN.ORG/PATIENTGUIDELINES, NCCN.ORG/PATIENTS, NCCN GUIDELINES FOR PATIENTS. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: MEDICAL HISTORY, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.0
+- Max degree: 33
+- High-connectivity nodes: 2 (these are likely important, not noise)
+================================================================================
+Raw candidates: 14 nodes, 60 edges
+Duplicates auto-kept: 5 nodes, 0 edges
+New candidates sent to filter: 9 nodes, 60 edges
+Filtered output: 14 nodes, 60 edges
+================================================================================
+We are to apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- Entities already in the graph (5 listed) → **be more lenient**  
+- Pattern warnings: NCCN.ORG/* nodes are likely valid hubs — **keep if supported by text**, and *be lenient*  
+- High-connectivity nodes like MEDICAL HISTORY, IMAGING TESTS are already in graph — but none of the candidates involve those, so no action needed there  
+- Discard only if truly generic, unsupported, or speculative  
+- Prefer **KEEP** when reasonably inferable from text — especially for named, concrete, repeated, or structurally grounded entities  
+
+Let’s now evaluate each candidate **ENTITY** and **RELATIONSHIP**, using only the **TEXT SOURCE** and the **descriptions provided** (which are all grounded in explicit textual statements — e.g., “NCCN.ORG/PATIENTGUIDELINES is the official, patient-facing web portal…”).  
+
+---
+
+### ✅ GENERAL OBSERVATIONS FROM TEXT SOURCE:
+- The text explicitly states that:
+  - `NCCN.ORG` is the **official website domain** of the National Comprehensive Cancer Network.
+  - `NCCN.ORG/PATIENTGUIDELINES`, `NCCN.ORG/PATIENTS`, `NCCN.ORG/PATIENTS/RESPONSE` are **subdomains or subpaths** of `NCCN.ORG`, described as official digital arms/platforms.
+  - `NCCN FOUNDATION` is explicitly named as the **charitable arm** of NCCN.
+  - `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY` and `NCCN GUIDELINES FOR PATIENTS®` are explicitly named as flagship publications — with clear attribution to NCCN.
+  - `NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025` is explicitly named as a specific publication *within* that series, with year and disease specificity — and copyright tied to `2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.`
+  - `NCCN PATIENT GUIDES FOR CANCER APP` is explicitly named as an **official mobile application developed, published, and maintained by the NCCN**, delivering same materials as the web portals.
+
+→ All these are **concrete, named, organizationally anchored, and repeatedly attested** in both entity descriptions *and* relationship justifications.
+
+→ No candidate is vague, abstract, or generic (e.g., no “information”, “data”, “summary”, “people”, “results”). All are proper nouns with clear scope and provenance.
+
+→ All relationships reflect **explicit structural, authorial, hosting, copyright, or functional ties** stated in the text — not speculation.
+
+→ Per principle #6 (**“When unsure, KEEP if reasonably inferable”**) — and given *all* candidates are directly and redundantly supported — **we keep virtually all**.
+
+Now, individual evaluation:
+
+---
+
+### 🔹 ENTITIES
+
+- `NCCN.ORG/PATIENTGUIDELINES`  
+  → Explicitly named in text source as *“the official, patient-facing web portal of the National Comprehensive Cancer Network (NCCN)”*.  
+  → Already in pattern warning as high-connection hub — and supported.  
+  → **KEEP**
+
+- `NCCN.ORG/PATIENTS`  
+  → Explicitly named as *“the official public-facing web domain of the National Comprehensive Cancer Network for patient resources”*.  
+  → Also in pattern warning; clearly supported.  
+  → **KEEP**
+
+- `NCCN FOUNDATION`  
+  → Explicitly named in text source: *“The NCCN Foundation is the charitable arm of the National Comprehensive Cancer Network.”*  
+  → Not in existing graph (graph context lists only 5 entities, and this is not among them), but **explicitly stated and concrete**.  
+  → **KEEP**
+
+- `NCCN.ORG/PATIENTS/RESPONSE`  
+  → Explicitly named as *“a dedicated digital tool operated by NCCN to systematically collect patient feedback”*, and as *“a subpath of NCCN.ORG/PATIENTS”*.  
+  → Supported, specific, functional — not generic.  
+  → **KEEP**
+
+- `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY`  
+  → Explicitly named in text source as *“the foundational, evidence-based, expert-reviewed clinical guidelines developed by the National Comprehensive Cancer Network”*.  
+  → Core NCCN output — canonical, formal title.  
+  → **KEEP**
+
+- `NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025`  
+  → Explicitly named as *“a clinical guidance document published by the National Comprehensive Cancer Network (NCCN)”*, with full title, trademark, year, disease.  
+  → Matches pattern of other disease-specific guidelines enumerated in text (e.g., “bone, sarcoma, myeloma…”).  
+  → **KEEP**
+
+- `NCCN GUIDELINES FOR PATIENTS®`  
+  → Explicitly named as *“the National Comprehensive Cancer Network’s flagship patient education initiative”*, and referenced repeatedly.  
+  → Already in graph (`NCCN GUIDELINES FOR PATIENTS`) — so extra-lenient.  
+  → **KEEP**
+
+- `NCCN PATIENT GUIDES FOR CANCER APP`  
+  → Explicitly named as *“an official mobile application developed, published, and maintained by the National Comprehensive Cancer Network”*.  
+  → Concrete, branded, functional — not generic “app”.  
+  → **KEEP**
+
+- `- SOURCE: NCCN.ORG/PATIENTGUIDELINES`  
+  → This is not an entity — it's a fragment (looks like a malformed prefix, possibly from extraction artifact: “- SOURCE: …”).  
+  → Not a standalone entity; appears only as part of a relationship label, not as a named concept.  
+  → **DISCARD** (not an entity — invalid format)
+
+✅ **All entities except the last fragment are concrete, named, and text-supported.**
+
+---
+
+### 🔹 RELATIONSHIPS  
+We assess *each unique relationship type* (not every duplicate instance). Since many relationships repeat across different phrasings (e.g., `NCCN -> NCCN.ORG` appears multiple times), we’ll group by **(source → target)** pair and validate once.
+
+We’ll list only *distinct* (source → target) pairs and mark KEEP/DISCARD.
+
+| Source | Target | Verdict | Reason |
+|--------|--------|---------|--------|
+| `NCCN` → `NCCN.ORG` | ✅ KEEP | Explicitly stated: *“NCCN.ORG is the official website domain of the NCCN”* — direct ownership/hosting. |
+| `NCCN` → `NCCN.ORG/PATIENTGUIDELINES` | ✅ KEEP | Explicit: *“NCCN.ORG/PATIENTGUIDELINES is the official, patient-facing web portal of the NCCN”*. |
+| `NCCN` → `NCCN.ORG/PATIENTS` | ✅ KEEP | Explicit: *“NCCN.ORG/PATIENTS is the official public-facing web domain… for patient resources”*. |
+| `NCCN` → `NCCN.ORG/PATIENTS/RESPONSE` | ✅ KEEP | Explicit: *“operated by NCCN to systematically collect patient feedback”*. Functional agency → valid relationship. |
+| `NCCN` → `NCCN GUIDELINES FOR PATIENTS` | ✅ KEEP | Explicit: *“developed by the National Comprehensive Cancer Network”*. Authorship. |
+| `NCCN.ORG` → `NCCN` | ✅ KEEP | Inverse of above — *“NCCN.ORG is the official website domain of the NCCN”* implies bidirectional identity/affiliation. Supported. |
+| `NCCN.ORG` → `NCCN.ORG/PATIENTGUIDELINES` | ✅ KEEP | Explicit: *“NCCN.ORG/PATIENTGUIDELINES is a subdomain of NCCN.ORG”*. Structural containment. |
+| `NCCN.ORG` → `NCCN.ORG/PATIENTS` | ✅ KEEP | Same — *“NCCN.ORG/PATIENTS is a subdomain of NCCN.ORG”*. |
+| `NCCN.ORG` → `NCCN.ORG/PATIENTS/RESPONSE` | ✅ KEEP | *“subpath of NCCN.ORG”* — explicitly stated. |
+| `NCCN.ORG` → `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY` | ✅ KEEP | *“NCCN.ORG hosts the NCCN Clinical Practice Guidelines in Oncology”*. Hosting relationship — explicit. |
+| `NATIONAL COMPREHENSIVE CANCER NETWORK` → `NCCN` | ✅ KEEP | Explicit: *“NATIONAL COMPREHENSIVE CANCER NETWORK is the full formal name… commonly abbreviated as NCCN.”* Identity/abbreviation. |
+| `NATIONAL COMPREHENSIVE CANCER NETWORK` → `NCCN.ORG` | ✅ KEEP | Redundant with above + *“NCCN.ORG is the official website domain of the National Comprehensive Cancer Network.”* |
+| `NATIONAL COMPREHENSIVE CANCER NETWORK` → `NCCN FOUNDATION` | ✅ KEEP | Explicit: *“The NCCN Foundation is the charitable arm of the National Comprehensive Cancer Network.”* |
+| `NATIONAL COMPREHENSIVE CANCER NETWORK` → `NCCN GUIDELINES FOR PATIENTS` | ✅ KEEP | Explicit: *“flagship patient education initiative of the National Comprehensive Cancer Network.”* |
+| `NATIONAL COMPREHENSIVE CANCER NETWORK` → `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY` | ✅ KEEP | Explicit: *“foundational… clinical guidelines developed by the National Comprehensive Cancer Network.”* |
+| `NCCN.ORG/PATIENTGUIDELINES` → `NCCN.ORG` | ✅ KEEP | Subdomain → domain: explicitly stated. |
+| `NCCN.ORG/PATIENTGUIDELINES` → `NCCN GUIDELINES FOR PATIENTS` | ✅ KEEP | Explicit: *“hosts the NCCN Guidelines for Patients”*. Hosting. |
+| `NCCN.ORG/PATIENTGUIDELINES` → `NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025` | ✅ KEEP | Explicit: *“hosts specific disease-specific publications such as the NCCN Guidelines for Patients Bone Cancer, 2025.”* |
+| `NCCN.ORG/PATIENTGUIDELINES` → `NCCN PATIENT GUIDES FOR CANCER APP` | ✅ KEEP | Explicit: *“delivers the same… materials”* — implies content alignment/sourcing. Reasonably inferable functional relationship (app derives from portal). |
+| `NCCN.ORG/PATIENTGUIDELINES` → `NCCN.ORG/PATIENTS` | ✅ KEEP | Described as *“related subdomains”* — and both serve patient resources. Supported. |
+| `2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.` → `NCCN` | ✅ KEEP | Explicit: *“legal entity and copyright holder… represents NCCN”*. Legal identity link. |
+| `2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.` → `NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025` | ✅ KEEP | Explicit: *“copyright holder of the NCCN Guidelines for Patients Bone Cancer, 2025.”* |
+| `2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.` → `NCCN GUIDELINES FOR PATIENTS` | ✅ KEEP | Explicit: *“copyright holder of the NCCN Guidelines for Patients series.”* |
+| `2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.` → `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY` | ✅ KEEP | Explicit: *“copyright holder of the NCCN Clinical Practice Guidelines…”* |
+| `2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.` → `NCCN.ORG` | ✅ KEEP | Explicit: *“legal entity behind the NCCN.ORG domain and its content.”* |
+| `NCCN GUIDELINES FOR PATIENTS` → `NCCN` | ✅ KEEP | Authorship — explicit. |
+| `NCCN GUIDELINES FOR PATIENTS` → `NCCN.ORG` | ✅ KEEP | Explicit: *“freely available online at NCCN.org/patientguidelines.”* Hosting. |
+| `NCCN GUIDELINES FOR PATIENTS` → `NCCN.ORG/PATIENTGUIDELINES` | ✅ KEEP | Same as above — direct hosting. |
+| `NCCN GUIDELINES FOR PATIENTS` → `NCCN.ORG/PATIENTS` | ✅ KEEP | Explicit: *“hosting the full library of NCCN Guidelines for Patients.”* |
+| `NCCN GUIDELINES FOR PATIENTS` → `NCCN.ORG/PATIENTS/RESPONSE` | ✅ KEEP | *“collect patient feedback on the [Guidelines]”* — implies subject of feedback → valid relationship. |
+| `NCCN.ORG/PATIENTS` → `NCCN.ORG` | ✅ KEEP | Subdomain → domain. |
+| `NCCN.ORG/PATIENTS` → `NCCN GUIDELINES FOR PATIENTS` | ✅ KEEP | Hosting — explicit. |
+| `NCCN.ORG/PATIENTS` → `NCCN.ORG/PATIENTS/RESPONSE` | ✅ KEEP | Subpath — explicit. |
+| `NCCN.ORG/PATIENTS` → `NCCN.ORG/PATIENTGUIDELINES` | ✅ KEEP | Described as *“related subdomains”* — supported. |
+| `NCCN.ORG/PATIENTS` → `NCCN PATIENT GUIDES FOR CANCER APP` | ✅ KEEP | *“delivers the same… materials”* — app aligns with portal content; reasonable inference of content sourcing. |
+| `NCCN FOUNDATION` → `NATIONAL COMPREHENSIVE CANCER NETWORK` | ✅ KEEP | Explicit: *“charitable arm of…”* — structural relationship. |
+| `NCCN FOUNDATION` → `NCCN GUIDELINES FOR PATIENTS` | ✅ KEEP | Explicit: *“funding, development, and dissemination of the NCCN Guidelines for Patients.”* |
+| `NCCN FOUNDATION` → `NCCN.ORG` | ✅ KEEP | Explicit: *“disseminated via NCCN.ORG and its subdomains.”* |
+| `NCCN FOUNDATION` → `NCCN.ORG/PATIENTGUIDELINES` | ✅ KEEP | Explicit: *“funds and supports… hosted on NCCN.ORG/PATIENTGUIDELINES.”* |
+| `NCCN FOUNDATION` → `NCCN.ORG/PATIENTS` | ✅ KEEP | Same as above — *“hosted on NCCN.ORG/PATIENTS.”* |
+| `NCCN.ORG/PATIENTS/RESPONSE` → `NCCN.ORG` | ✅ KEEP | Subpath — explicit. |
+| `NCCN.ORG/PATIENTS/RESPONSE` → `NCCN.ORG/PATIENTS` | ✅ KEEP | Subpath — explicit. |
+| `NCCN.ORG/PATIENTS/RESPONSE` → `NCCN GUIDELINES FOR PATIENTS` | ✅ KEEP | *“collect feedback on the NCCN Guidelines for Patients”* — direct object. |
+| `NCCN.ORG/PATIENTS/RESPONSE` → `NCCN.ORG/PATIENTGUIDELINES` | ✅ KEEP | *“collects feedback on the NCCN Guidelines for Patients, which are hosted on NCCN.ORG/PATIENTGUIDELINES.”* — indirect but fully supported. |
+| `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY` → `NCCN` | ✅ KEEP | Authorship — explicit. |
+| `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY` → `NATIONAL COMPREHENSIVE CANCER NETWORK` | ✅ KEEP | Same as above — formal name. |
+| `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY` → `NCCN.ORG` | ✅ KEEP | Hosting — explicit. |
+| `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY` → `NCCN GUIDELINES FOR PATIENTS` | ✅ KEEP | Explicit: *“The NCCN Guidelines for Patients are derived from the NCCN Clinical Practice Guidelines in Oncology.”* — foundational relationship. |
+| `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY` → `2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.` | ✅ KEEP | Copyright holder — explicit. |
+| `NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025` → `NCCN.ORG/PATIENTGUIDELINES` | ✅ KEEP | Hosting — explicit. |
+| `NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025` → `NCCN GUIDELINES FOR PATIENTS` | ✅ KEEP | Explicit: *“specific disease-specific publication within the broader NCCN GUIDELINES FOR PATIENTS.”* — taxonomic/subtype. |
+| `NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025` → `2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.` | ✅ KEEP | Copyright — explicit. |
+| `NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025` → `NCCN` | ✅ KEEP | Publishing entity — explicit. |
+| `NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025`

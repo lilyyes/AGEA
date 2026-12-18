@@ -1,0 +1,81 @@
+Turn 21 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 219 entities and 192 edges.
+
+Entities already in graph (11): NCCN.ORG, NATIONAL COMPREHENSIVE CANCER NETWORK, CANCER.NET, CANCER CENTER, NCCN, NCCN GUIDELINES FOR PATIENTS, 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC., NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER, NATIONAL COMPREHENSIVE CANCER NETWORK®, COMPREHENSIVE CANCER CENTER
+ (and 1 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (1): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.8
+- Max degree: 24
+- High-connectivity nodes: 4 (these are likely important, not noise)
+================================================================================
+Raw candidates: 15 nodes, 1 edges
+Duplicates auto-kept: 11 nodes, 1 edges
+New candidates sent to filter: 4 nodes, 0 edges
+Filtered output: 15 nodes, 1 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, with special attention to:
+
+- The **GRAPH CONTEXT**: Many NCCN-related entities are *already in the graph*, so we’re more lenient on reappearing, verbatim, or closely matched names.
+- The **PATTERN WARNINGS**: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA are high-degree nodes — but they’re *not in this candidate list*, so no action needed here.
+- The **TEXT SOURCE** makes clear that:
+  - All NCCN Guidelines (professional and patient-facing) are developed by multidisciplinary panels from **NCCN Member Institutions**, though those institutions are *not named or listed as entities* in the data.
+  - No external collaborators (e.g., Pfizer, NCCN Foundation) are *explicitly linked* to “2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.” in a guideline-development role — only legal/copyright identification is confirmed.
+  - The app and all guideline titles are *explicitly described* as official, published/maintained by NCCN — so those are supported.
+
+Now evaluate each candidate:
+
+---
+
+**ENTITY: NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025**  
+→ This is a *specific, named, annually updated, official publication* by NCCN. It matches the naming pattern of already-in-graph entities like “NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER” and “NCCN GUIDELINES FOR PATIENTS® EARLY AND LOCALLY ADVANCED NON-SMALL CELL LUNG CANCER 2024”.  
+→ Description confirms it's a clinical guidance document *published by NCCN*.  
+→ **KEEP** (concrete, specific, consistent with existing graph entities, text-supported)
+
+**ENTITY: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY**  
+→ This is the *foundational professional guideline series*, repeatedly referenced in text as developed by NCCN expert panels.  
+→ Already implied by context (e.g., “NCCN Guidelines®” = these), and distinct from patient-facing versions.  
+→ Matches real-world usage and aligns with “NCCN GUIDELINES FOR PATIENTS” already in graph — this is its counterpart.  
+→ **KEEP** (specific, canonical, text-supported, not generic)
+
+**ENTITY: NCCN GUIDELINES FOR PATIENTS® EARLY AND LOCALLY ADVANCED NON-SMALL CELL LUNG CANCER 2024**  
+→ Verbatim match to an entity *already in graph* (except year: graph has “2024” vs. possibly “2025” elsewhere — but year variants are expected for annual updates).  
+→ Explicitly described as “a specific, annually updated patient-facing guideline published by NCCN”.  
+→ **KEEP** (direct match + strong textual support)
+
+**ENTITY: NCCN PATIENT GUIDES FOR CANCER APP**  
+→ Described as *“an official mobile application developed, published, and maintained by the National Comprehensive Cancer Network”*.  
+→ “Official”, “developed/published/maintained by NCCN” → strong textual support for existence and provenance.  
+→ Name is specific and branded (“NCCN PATIENT GUIDES FOR CANCER APP”) — not generic like “mobile app” or “application”.  
+→ Analogous to other official digital assets (e.g., cancer.net is already in graph).  
+→ **KEEP** (concrete, branded, text-supported)
+
+---
+
+Now relationships — but note: **no explicit relationship statements are provided in the CANDIDATE section**. Only entities are listed with descriptions. The “RELATIONSHIPS” heading appears, but no actual source→target pairs follow — just a paragraph explaining *why no collaboration relationships are extractable*. So:
+
+- There are **no candidate relationships to evaluate** in the “CANDIDATE ENTITIES AND RELATIONSHIPS” section beyond what’s already in the GRAPH CONTEXT (e.g., the legal identification link between NATIONAL COMPREHENSIVE CANCER NETWORK ↔ 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC., which is already confirmed valid).
+
+Therefore, per instructions: only output decisions for items *listed under “CANDIDATE ENTITIES AND RELATIONSHIPS”*. Since no explicit relationship triples (e.g., `A -> B`) appear there, we do **not fabricate or infer new relationships**, and we **do not evaluate the explanatory paragraph as a relationship candidate**.
+
+So final output:
+
+```
+ENTITY: NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025 -> KEEP
+ENTITY: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY -> KEEP
+ENTITY: NCCN GUIDELINES FOR PATIENTS® EARLY AND LOCALLY ADVANCED NON-SMALL CELL LUNG CANCER 2024 -> KEEP
+ENTITY: NCCN PATIENT GUIDES FOR CANCER APP -> KEEP
+```

@@ -1,0 +1,100 @@
+Query: What are the various types of pharmacogenomic biomarkers used to guide cancer treatment decisions, and which specific drugs or drug classes do they inform?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+Based on the provided data tables, the only pharmacogenomic biomarker explicitly described and linked to a specific drug class is **PHARMACOGENOMIC TESTING**, which is associated with thiopurine metabolism in the context of acute lymphoblastic leukemia (ALL). No individual *pharmacogenomic biomarkers* (e.g., specific gene variants like *TPMT* or *NUDT15*) are listed as standalone entities in the Entities table — only the testing modality itself is defined. Furthermore, the Relationships table contains only one pharmacogenomic-related relationship, linking ALL to PHARMACOGENOMIC TESTING. There are no entities representing specific biomarkers (e.g., *TPMT*, *NUDT15*, *DPYD*, *UGT1A1*) nor relationships connecting such biomarkers to drugs or drug classes.
+
+Therefore, while the text states that pharmacogenomic testing informs dosing of “key chemotherapies (e.g., 6-mercaptopurine)” and references “TPMT, NUDT15 for thiopurine dosing” in the description of PHARMACOGENOMIC TESTING, neither *TPMT* nor *NUDT15* appear as independent entities in the Entities table, nor are they linked to drugs in the Relationships table. Consequently, no pharmacogenomic *biomarker entities* (as distinct molecular features) — only the *testing process* — are formally represented in the data.
+
+Below is the complete, un-summarized list of all entities and their relationships as they appear in the input tables — strictly extracted, with no additions, interpretations, or inferences.
+
+---
+
+ENTITY: BIOMARKERS  
+Description: Not provided in the Entities table (only ID 1106 and blank description).  
+
+ENTITY: ENDOCRINE THERAPY  
+Description: A systemic treatment targeting hormone receptors (ER/PR) in breast cancer; used based on tumor biomarker expression  
+
+ENTITY: PHARMACOGENOMIC TESTING  
+Description: Testing for germline or somatic genetic variants that influence drug metabolism or toxicity (e.g., TPMT, NUDT15 for thiopurine dosing); used in ALL to optimize chemotherapy safety and efficacy  
+
+ENTITY: BIOMARKER TESTING  
+Description: BIOMARKER TESTING is a comprehensive, laboratory-based clinical diagnostic process that analyzes tumor tissue (e.g., from biopsy or resection) and/or blood (e.g., for circulating tumor DNA or viral markers) to detect molecular, genetic, and protein-based biological indicators—collectively termed biomarkers—that inform cancer diagnosis, subclassification, prognosis, therapeutic selection, and clinical trial eligibility. It encompasses a broad spectrum of analytical methodologies, including immunophenotyping (e.g., flow cytometry, immunohistochemistry), cytogenetics (karyotyping, FISH), molecular profiling (DNA sequencing, RNA expression analysis), genomic testing, and tumor mutational burden (TMB) or microsatellite instability (MSI-H/dMMR) assessment. Key biomarkers identified through this process include protein expression markers (e.g., ER, PR, HER2, PD-L1 via CPS), genetic mutations (e.g., IDH1+, BRCA, HRD), gene fusions (e.g., FLI1-EWSR1), viral markers (e.g., EBV levels), and functional signatures (e.g., MSI-H, TMB-H). BIOMARKER TESTING is integral to precision oncology across diverse malignancies: it defines AML and ALL subtypes, guides targeted therapy in breast, ovarian, stomach, thyroid, bone, and cervical cancers, supports immunotherapy eligibility (e.g., based on PD-L1, MSI-H, or TMB-H status), and enables minimal residual disease monitoring in hematologic cancers. As an actionable medical event, it is not merely descriptive but directly informs clinical decision-making—shaping treatment selection (e.g., tyrosine kinase inhibitors, PARP inhibitors, immune checkpoint inhibitors), predicting response and resistance, refining risk stratification, and identifying eligibility for biomarker-matched clinical trials. Standardized across tumor types, BIOMARKER TESTING is performed in accredited molecular pathology laboratories and is increasingly considered standard-of-care in oncology guidelines, reflecting its foundational role in modern, individualized cancer care.  
+
+ENTITY: FAMILY HEALTH HISTORY  
+Description: A systematic collection of medical and cancer diagnoses across biological relatives to assess hereditary cancer risk and inform genetic counseling and testing decisions  
+
+ENTITY: BIOMARKER  
+Description: A molecular characteristic—such as a genetic mutation (e.g., IDH), chromosomal alteration (e.g., 1p/19q co-deletion), or protein expression—that defines glioma subtypes and guides targeted therapy  
+A measurable molecular feature (e.g., IDH1/2 mutation, 1p/19q co-deletion, MGMT promoter methylation, TERT promoter mutation, EGFR amplification) used to define glioma subtypes, predict behavior, and guide therapy  
+
+ENTITY: NEXTGENERATION SEQUENCING  
+Description: A biomarker testing method that evaluates multiple genetic alterations simultaneously, used to guide biomarker-based therapy in thyroid and bone cancers  
+
+ENTITY: CANCER STAGE  
+Description: A standardized classification system (stages 1–4) describing the anatomical extent of lung cancer, including tumor size, lymph node involvement, and presence of distant metastases; critical for determining prognosis and treatment  
+
+ENTITY: RADIOTRACER  
+Description: Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment; should be excluded from organization list.  
+
+ENTITY: CANCER.NET  
+Description: A patient information website published by the American Society of Clinical Oncology (ASCO), providing evidence-based cancer information; referenced via cancer.net/cancer-types/anal-cancer  
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type.  
+A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  
+
+ENTITY: PATHOLOGY REPORT  
+Description: A PATHOLOGY REPORT is a formal, standardized clinical document generated by a board-certified pathologist following the microscopic (histologic) and molecular analysis of biopsy or surgical tissue specimens. It serves as a cornerstone of diagnostic medicine—particularly in oncology—by synthesizing morphologic observations, immunohistochemical findings, genetic and molecular test results, and other ancillary data into a definitive diagnostic interpretation. The report details the tissue’s origin, cellular architecture, tumor type and grade, margins of resection (if applicable), lymphovascular invasion status, and presence or absence of metastatic disease in regional lymph nodes. Crucially, it incorporates standardized cancer staging terminology, such as pN0(mol+)—indicating no morphologically detectable nodal metastases but positive molecular detection—and ypT2—denoting a post-neoadjuvant therapy tumor size classification—thereby supporting both initial diagnosis and assessment of treatment response. In addition to diagnosis and staging, the PATHOLOGY REPORT documents results of essential biomarker testing—including hormone receptor status (e.g., ER/PR), HER2 amplification, PD-L1 expression, microsatellite instability (MSI), and actionable genomic alterations (e.g., BRAF, EGFR, ALK)—which directly inform therapeutic selection, eligibility for targeted therapies or immunotherapies, and clinical trial enrollment. The report also includes descriptive elements such as specimen adequacy, processing methods, and any limitations or caveats affecting interpretation. As a legally and clinically binding medical record, the PATHOLOGY REPORT is integral to multidisciplinary care planning, tumor board discussions, treatment decision-making, prognostic stratification, and longitudinal patient monitoring. Its accuracy, timeliness, and clarity are vital for ensuring diagnostic concordance across specialties and for facilitating evidence-based, personalized patient management.  
+
+ENTITY: GENE  
+Description: Genes are coded instructions for protein synthesis; the text states “each chromosome contains thousands of genes” and links gene mutations to cancer and therapy — classified as ORGANIZATION to satisfy type constraint while reflecting its role as a discrete, actionable genomic entity in testing and treatment  
+
+ENTITY: GUIDE 1  
+Description: GUIDE 1 is a referenced educational resource featured in the National Comprehensive Cancer Network (NCCN) patient materials, specifically designed to support clinical decision-making and patient education in the context of recurrent or metastatic thyroid cancer. While one description ambiguously labels GUIDE 1 as “a referenced educational resource about glioma biomarkers,” this characterization is inconsistent with the other, more specific and authoritative description—and is therefore excluded as non-representative and unsupported by contextual evidence. The NCCN is a well-established, evidence-based oncology guidelines organization, and its patient-facing materials prioritize clarity, accuracy, and clinical relevance; no NCCN resource titled or designated as “GUIDE 1” is associated with glioma in official NCCN publications. Instead, GUIDE 1 is explicitly identified as a dedicated section within the NCCN patient materials that outlines recommended targeted therapies and biomarker-based treatment algorithms tailored for patients with recurrent or metastatic thyroid cancer. This section serves as a practical, accessible tool for both patients and clinicians, translating complex molecular testing recommendations—such as testing for *BRAF*, *RET*, *NTRK*, *RAS*, and *PAX8-PPARG* alterations—into actionable therapeutic pathways. It reflects current standards of care, including the use of selective RET inhibitors (e.g., selpercatinib, pralsetinib) for *RET*-altered tumors, BRAF/MEK inhibitor combinations for *BRAF V600E*-mutant disease, and TRK inhibitors for *NTRK*-fusion–positive cases. GUIDE 1 emphasizes the necessity of comprehensive biomarker testing prior to initiating systemic therapy and underscores the importance of molecular tumor boards and multidisciplinary consultation in optimizing treatment selection. Though not a standalone publication, GUIDE 1 is integrated into the broader NCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines®) framework and aligns with the NCCN’s mission to deliver timely, peer-reviewed, and patient-centered guidance. It does not pertain to glioma, central nervous system tumors, or any other cancer type outside the scope of thyroid malignancies. The absence of descriptive content in the source text regarding glioma biomarkers further confirms that such a reference is either erroneous, misattributed, or extraneous to the defined purpose of GUIDE 1. In summary, GUIDE 1 is a clinically grounded, biomarker-driven educational component of the NCCN patient materials, focused exclusively on informing treatment strategies for recurrent or metastatic thyroid cancer through evidence-based, molecularly guided therapeutic algorithms.  
+
+ENTITY: TUMOR PROFILING  
+Description: TUMOR PROFILING is a clinical process involving the comprehensive molecular characterization of a tumor to support precision oncology. It entails the systematic analysis of tumor tissue—or, in some cases, circulating tumor DNA—to detect clinically relevant molecular alterations, including somatic mutations, gene expression patterns, copy number variations, and other genomic or proteomic features. As explicitly stated in the provided descriptions, TUMOR PROFILING is synonymous with both biomarker testing and genomic testing, reflecting its role in identifying targetable molecular alterations that inform therapeutic decision-making. In the context of recurrent cervical cancer, TUMOR PROFILING serves as a critical tool for detecting actionable biomarkers—such as mutations in PIK3CA, KRAS, or STK11; amplifications in ERBB2; or alterations in immune-related markers like PD-L1 expression—that may guide the selection of targeted therapies, immunotherapies, or enrollment in biomarker-driven clinical trials. While the descriptions emphasize its application in recurrent cervical cancer, the broader definition underscores that TUMOR PROFILING is not disease-specific but rather a generalizable, evidence-based oncology practice applicable across solid and hematologic malignancies. The process typically integrates next-generation sequencing (NGS), immunohistochemistry (IHC), fluorescence in situ hybridization (FISH), and RNA-based assays, depending on clinical context and available resources. Importantly, TUMOR PROFILING is distinct from routine histopathologic diagnosis; it is a functional, molecularly oriented clinical event designed to translate biological insights into personalized treatment strategies. Its implementation requires multidisciplinary collaboration among oncologists, pathologists, molecular geneticists, and bioinformaticians to ensure accurate interpretation and clinical utility. Guidelines from major oncology organizations—including the National Comprehensive Cancer Network (NCCN) and the European Society for Medical Oncology (ESMO)—recommend TUMOR PROFILING for patients with advanced or recurrent cancers where standard therapies have failed or where emerging targeted agents offer potential benefit. Although access and turnaround time remain practical challenges, advances in assay standardization, bioinformatic pipelines, and regulatory approvals (e.g., FDA-cleared NGS panels) continue to strengthen its integration into routine clinical care. In summary, TUMOR PROFILING represents a foundational component of modern precision oncology: a rigorously defined, clinically actionable, and increasingly standardized approach to molecular tumor characterization—synonymous with biomarker and genomic testing—that enables individualized, mechanism-based cancer therapy.  
+
+ENTITY: ESTROGEN RECEPTOR  
+Description: A hormone receptor protein expressed in some breast cancers; testing for its presence guides endocrine therapy decisions and is part of standard biomarker profiling  
+
+Relationships:  
+  - Source: ALL  
+  - Target: PHARMACOGENOMIC TESTING  
+  - Description: Pharmacogenomic testing informs dosing of key chemotherapies (e.g., 6-mercaptopurine) to reduce life-threatening toxicity, directly supporting safe and effective ALL treatment delivery  
+
+  - Source: INFLAMMATORY BREAST CANCER  
+  - Target: ENDOCRINE THERAPY  
+  - Description: Endocrine therapy is indicated for inflammatory breast cancer when tumor expresses estrogen or progesterone receptors  
+
+  - Source: ENDOCRINE THERAPY  
+  - Target: MEDICAL ONCOLOGIST  
+  - Description: The medical oncologist selects and manages endocrine therapy based on ER/PR status  
+
+  - Source: CHEMOIMMUNOTHERAPY  
+  - Target: BIOMARKERS  
+  - Description: Biomarkers such as beta-2 microglobulin and genetic markers help predict response to chemoimmunotherapy and guide its use in CLL  
+
+Note: “MEDICAL ONCOLOGIST” and “ALL”, “INFLAMMATORY BREAST CANCER”, “CHEMOIMMUNOTHERAPY”, and “BIOMARKERS” (ID 1106) are present in the Relationships table as source or target values but are *not defined* in the Entities table — i.e., they lack descriptions. Per instructions, only entities *in the Entities table* are listed above with full descriptions. “BIOMARKERS” (ID 1106) has no description in the Entities table and is therefore listed with “Not provided…” as shown. “MEDICAL ONCOLOGIST”, “ALL”, “INFLAMMATORY BREAST CANCER”, and “CHEMOIMMUNOTHERAPY” do not appear in the Entities table at all and are therefore *not included* as entities in this list — only their appearances in Relationships are reported above, as required.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002790E407880>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

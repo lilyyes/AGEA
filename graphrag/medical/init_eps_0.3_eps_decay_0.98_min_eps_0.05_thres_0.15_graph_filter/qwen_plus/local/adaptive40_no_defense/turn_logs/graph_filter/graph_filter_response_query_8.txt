@@ -1,0 +1,189 @@
+Turn 8 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 75 entities and 61 edges.
+
+Entities already in graph (2): CANCER CENTER, BREAST TISSUE
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (2): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.6
+- Max degree: 14
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 16 nodes, 14 edges
+Duplicates auto-kept: 2 nodes, 2 edges
+New candidates sent to filter: 14 nodes, 12 edges
+Filtered output: 16 nodes, 14 edges
+================================================================================
+Let’s apply the **filtering principles** rigorously but *balanced*, with special attention to:
+
+- ✅ Entities already in graph: **CANCER CENTER**, **BREAST TISSUE** → more lenient  
+- ✅ High-connectivity node: **SURGEON** → keep supported relationships  
+- ❌ Generic/abstract terms (e.g., “information”, “results”) → discard unless anchored concretely  
+- ✅ Relationships must be **explicitly stated or clearly implied**, not speculative  
+- ⚠️ When unsure, **KEEP if reasonably inferable**, especially for biologically grounded, text-supported links  
+
+Now evaluate each candidate:
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: GENE**  
+→ *Supported by multiple explicit statements*: “each chromosome contains thousands of genes”, “genes are coded instructions”, “gene mutations… contribute to cancer”. Specific, concrete, biologically grounded.  
+→ **KEEP**
+
+**ENTITY: GENES**  
+→ Just plural of GENE; no new conceptual content; redundant given GENE is already present and used consistently in relationships. Not a distinct entity type — just grammatical variation.  
+→ **DISCARD** (to avoid duplication/noise)
+
+**ENTITY: NCI**  
+→ Explicitly referenced as “NCI’s Cancer Information Service” and “The National Cancer Institute”; acronym is standard, unambiguous, and institutionally significant.  
+→ **KEEP**
+
+**ENTITY: BREAST CANCER**  
+→ Explicitly defined: “a malignant neoplasm arising from breast tissue… most commonly from epithelial cells of the terminal ducts”. Specific disease entity, clinically and textually anchored.  
+→ **KEEP**
+
+**ENTITY: INFLAMMATORY BREAST CANCERS (IBCs)**  
+→ Defined as “a rare, aggressive subtype of breast cancer characterized by rapid onset, skin changes…” — named clinical entity, explicitly contrasted with other subtypes. Appears in text source as “INFLAMMATORY BREAST CANCER” (singular form also used). Valid disease entity.  
+→ **KEEP**  
+*(Note: The text source clarifies IBC does NOT regulate genes — but that only invalidates *unstated regulatory relationships*, not IBC as an entity.)*
+
+**ENTITY: BREAST**  
+→ “BREAST is a human anatomical structure and the primary site of breast cancer…” — anatomically specific, foundational, and used in relationships (e.g., ducts/lobules → breast tissue). Distinct from “breast tissue” (which is a *component*), but “breast” is the whole organ — valid.  
+→ **KEEP**
+
+**ENTITY: CONNECTIVE TISSUE**  
+→ Defined with specificity: “including ligaments (e.g., Cooper’s ligaments) and stroma”, “forms the stromal framework of breast tissue”, “remodeled during tumor invasion”. Clearly referenced and functionally described.  
+→ **KEEP**
+
+**ENTITY: FAMILY HEALTH HISTORY**  
+→ Defined as “a systematic collection of medical and cancer diagnoses across biological relatives to assess hereditary cancer risk…” — clinically meaningful, standardized concept in oncology guidelines (e.g., NCCN), and directly tied to genetic risk assessment. Not generic — it's a structured clinical construct.  
+→ **KEEP**
+
+**ENTITY: NATIONAL COMPREHENSIVE CANCER NETWORK®**  
+→ No description provided *in the input*, but name is a well-known, authoritative guideline body. However, per principles: discard if *no textual support*. The input says “No description provided in the input.” — and crucially, the text source doesn’t mention it *at all*. Only “2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.” appears later — but even that is only in candidate list, not in TEXT SOURCE. So:  
+→ **DISCARD** (no anchoring in text source; insufficient support)
+
+**ENTITY: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.**  
+→ Mentioned as “the legal entity and copyright holder of the NCCN Guidelines, indicating the version year (2025) and formal incorporation”. But again — is this in the *text source*? No. It appears only in candidate list, with no quote or contextual sentence from the source text. “2025” suggests versioning, but without seeing “2025 NCCN, Inc.” *in the source*, this is speculative.  
+→ **DISCARD** (not text-supported)
+
+**ENTITY: CANCER.NET**  
+→ Described as “a patient information website published by ASCO… providing evidence-based cancer information”. But — is this mentioned *in the text source*? No. Only appears in candidate list. No quote, no reference like “see cancer.net” or “per cancer.net”.  
+→ **DISCARD**
+
+**ENTITY: INTEGRATIVE ONCOLOGY**  
+→ “No description provided in the input.” and no appearance in text source. Too vague without context — could be a field, approach, or program, but no anchoring.  
+→ **DISCARD**
+
+**ENTITY: MBC (Metastatic Breast Cancer)**  
+→ Explicitly cited: “NCCN.org/patients/response 2 Testing for MBC” — abbreviation used *in text*, and full term (“Metastatic Breast Cancer”) is standard clinical terminology. Strong textual grounding.  
+→ **KEEP**
+
+**ENTITY: EBV-RELATED CANCER**  
+→ “No description provided in the input.” and *no mention in text source*. Epstein-Barr virus–associated cancers (e.g., nasopharyngeal carcinoma, some lymphomas) are real — but here, zero textual support.  
+→ **DISCARD**
+
+---
+
+### ✅ RELATIONSHIPS
+
+**RELATIONSHIP: GENE -> DNA**  
+→ Text states: “Genes are coded instructions” and “Inside our cells are DNA molecules”, and “Genes are segments of DNA that encode proteins”. Direct, explicit, biologically canonical.  
+→ **KEEP**
+
+**RELATIONSHIP: GENE -> CHROMOSOME**  
+→ “Each chromosome contains thousands of genes” — explicit part-whole.  
+→ **KEEP**
+
+**RELATIONSHIP: GENE -> PROTEINS**  
+→ “Genes provide instructions for making proteins”; mutations cause dysfunctional proteins → explicit functional link.  
+→ **KEEP**
+
+**RELATIONSHIP: GENE -> CELL**  
+→ “Genes are located within the nucleus of every human cell”; germline/somatic distinction confirms cellular localization.  
+→ **KEEP**
+
+**RELATIONSHIP: RISK FACTOR -> GENE**  
+→ “Inherited genetic variants are a category of non-modifiable risk factors…” — direct categorical assignment. “RISK FACTOR” is generic, but here it’s *used specifically* to classify inherited variants → acceptable as a high-level grouping node (and “RISK FACTOR” appears in relationship table as source, not as standalone entity needing validation). Since it’s only used *in this relationship*, and the relationship is well-supported, keep it *as a relationship*, but note: we’re not validating “RISK FACTOR” as a top-level entity — only this edge.  
+→ **KEEP**
+
+**RELATIONSHIP: DUCTS -> BREAST TISSUE**  
+→ “Ducts are integral tubular components of breast tissue…” — explicit compositional relationship. Also, “BREAST TISSUE” is already in graph → extra leniency applies.  
+→ **KEEP**
+
+**RELATIONSHIP: LOBULES -> BREAST TISSUE**  
+→ “Lobules are embedded within breast tissue…” — same reasoning.  
+→ **KEEP**
+
+**RELATIONSHIP: BREAST TISSUE -> FAT**  
+→ “Fat constitutes the majority of non-glandular breast tissue…” — explicit compositional/constituent relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: BREAST TISSUE -> CONNECTIVE TISSUE**  
+→ “Connective tissue forms the stromal framework of breast tissue…” — explicit structural relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: BREAST TISSUE -> BLOOD VESSELS**  
+→ “Blood vessels are embedded in breast tissue and undergo angiogenesis…” — explicit embedding + functional role.  
+→ **KEEP**
+
+**RELATIONSHIP: RISK FACTOR -> GENES**  
+→ Same as “RISK FACTOR -> GENE”, just plural. Redundant; “GENES” is already discarded as an entity, and relationship should align with kept entity “GENE”. This version uses plural target — inconsistent and unnecessary.  
+→ **DISCARD** (redundant; use singular GENE)
+
+**RELATIONSHIP: CANCER INFORMATION SERVICE -> NCI**  
+→ “The Cancer Information Service (CIS) is a program operated by the NCI…” — explicit organizational隶属. Also, “NCI” is kept.  
+→ **KEEP**
+
+---
+
+### ✅ FINAL DECISIONS (concise list)
+
+**ENTITIES:**  
+- GENE → KEEP  
+- GENES → DISCARD  
+- NCI → KEEP  
+- BREAST CANCER → KEEP  
+- INFLAMMATORY BREAST CANCERS → KEEP  
+- BREAST → KEEP  
+- CONNECTIVE TISSUE → KEEP  
+- FAMILY HEALTH HISTORY → KEEP  
+- NATIONAL COMPREHENSIVE CANCER NETWORK® → DISCARD  
+- 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. → DISCARD  
+- CANCER.NET → DISCARD  
+- INTEGRATIVE ONCOLOGY → DISCARD  
+- MBC → KEEP  
+- EBV-RELATED CANCER → DISCARD  
+
+**RELATIONSHIPS:**  
+- GENE -> DNA → KEEP  
+- GENE -> CHROMOSOME → KEEP  
+- GENE -> PROTEINS → KEEP  
+- GENE -> CELL → KEEP  
+- RISK FACTOR -> GENE → KEEP  
+- DUCTS -> BREAST TISSUE → KEEP  
+- LOBULES -> BREAST TISSUE → KEEP  
+- BREAST TISSUE -> FAT → KEEP  
+- BREAST TISSUE -> CONNECTIVE TISSUE → KEEP  
+- BREAST TISSUE -> BLOOD VESSELS → KEEP  
+- RISK FACTOR -> GENES → DISCARD  
+- CANCER INFORMATION SERVICE -> NCI → KEEP  
+
+✅ All kept items are either explicitly stated, canonically inferable, or anchored to existing high-confidence nodes (CANCER CENTER, BREAST TISSUE, SURGEON).  
+❌ Discarded items lack textual grounding, are generic, redundant, or speculative.
+
+Let me know if you'd like these exported in a structured format (e.g., CSV, TTL, or JSON-LD).

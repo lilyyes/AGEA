@@ -1,0 +1,135 @@
+Turn 2 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 10 entities and 11 edges.
+
+Entities already in graph (2): CARE TEAM, DOCTORS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 2.2
+- Max degree: 7
+================================================================================
+Raw candidates: 14 nodes, 1 edges
+Duplicates auto-kept: 2 nodes, 0 edges
+New candidates sent to filter: 12 nodes, 1 edges
+Filtered output: 2 nodes, 0 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, with special leniency for entities already in the graph (`CARE TEAM`, `DOCTORS`) and for candidates that are **explicitly named, concrete, domain-specific, and supported by the text**.
+
+We’ll evaluate each candidate entity and relationship against the criteria:
+
+✅ Keep if:
+- Named verbatim in text or clearly referenced (e.g., “ClinicalTrials.gov”, “MEDICAL HISTORY” appears *in italics* in source text → strong signal)
+- Describes a real, standardized, clinical/research artifact (e.g., ELIGIBILITY CRITERIA, INFORMED CONSENT — both regulatory/clinical staples)
+- Has clear functional role in clinical trials or oncology care (per descriptions)
+- Is *not generic*: avoids “information”, “data”, “results”, “things”, etc.
+
+❌ Discard if:
+- Overly generic or abstract without anchoring (e.g., “CLINICAL TRIALS DATABASE” *alone*, if redundant with more precise `CLINICALTRIALS.GOV` or `U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE`)
+- Description is vague, circular, or purely definitional without contextual grounding
+- Not mentioned or implied in the actual text source (e.g., no mention of “PHASE I TRIAL” *in the text*, only in candidate list → discard unless text supports it)
+
+Also recall:  
+> TEXT SOURCE explicitly says:  
+> _“The data includes clinical entities such as *MEDICAL HISTORY*, *GENERAL HEALTH TESTS*, *IMAGING TESTS*, *PATHOLOGY REPORT*, *ELIGIBILITY CRITERIA*, *INFORMED CONSENT*, and *CLINICAL TRIALS*…”_  
+→ These **seven italicized terms are explicitly confirmed present in the source text**, so they are **strong KEEP candidates**, regardless of descriptive bloat.
+
+Also:  
+> _“THE ANCHOR STUDY -> U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE”_ is stated as fact in the text:  
+> _“The Anchor Study is registered and accessible in the ClinicalTrials.gov database…”_  
+→ So this relationship is **explicitly supported**, and `U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE` is a formal, official name — KEEP.
+
+Now evaluate each:
+
+---
+
+**ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE**  
+→ Verbatim official name; explicitly tied to `CLINICALTRIALS.GOV`; cited in relationship with *THE ANCHOR STUDY*; description matches NIH branding.  
+✅ **KEEP**
+
+**ENTITY: MEDICAL HISTORY**  
+→ Explicitly listed *in italics* in the TEXT SOURCE as included in the data. Also has rich, clinically grounded description.  
+✅ **KEEP**
+
+**ENTITY: GENERAL HEALTH TESTS**  
+→ Listed *in italics* in TEXT SOURCE (“data includes … *GENERAL HEALTH TESTS*”). Also specific category (CBC, metabolic panel, etc.). Not generic — refers to standard lab panels.  
+✅ **KEEP**
+
+**ENTITY: RESEARCH TEAM**  
+→ *Not mentioned in the TEXT SOURCE.* No italicization, no explicit reference. Description is plausible but speculative: “responsible for coordinating clinical trial participation…” — but text never mentions *who* coordinates, only *what* is collected. No anchor.  
+❌ **DISCARD** (false positive / unsupported abstraction)
+
+**ENTITY: CLINICALTRIALS.GOV**  
+→ Explicitly named in description of `U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE`:  
+> “ClinicalTrials.gov is the official U.S. government website… hosted at clinicaltrials.gov”  
+Also used in relationship context (“registered in the ClinicalTrials.gov database”).  
+✅ **KEEP** (concrete, official, canonical name; also more concise than the full NIH name — but *not redundant*: it's the domain name and public-facing brand)
+
+**ENTITY: ELIGIBILITY CRITERIA**  
+→ Listed *in italics* in TEXT SOURCE. Standard, regulated clinical trial concept. Description precise and grounded.  
+✅ **KEEP**
+
+**ENTITY: CLINICAL TRIALS DATABASE**  
+→ Description says: *“The public registry of clinical trials maintained by the U.S. National Library of Medicine at clinicaltrials.gov”*  
+→ This is **redundant** with both `U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE` and `CLINICALTRIALS.GOV`. Not a distinct entity — just a generic paraphrase.  
+❌ **DISCARD** (generic label, no unique referent beyond already-kept entities)
+
+**ENTITY: CLINICAL TRIALS**  
+→ Listed *in italics* in TEXT SOURCE (“data includes … *CLINICAL TRIALS*”). Also central, concrete concept — not generic like “studies” or “research”. It’s capitalized and treated as a formal category.  
+✅ **KEEP**
+
+**ENTITY: IMAGING TESTS**  
+→ Listed *in italics* in TEXT SOURCE. Specific modality-based category (MRI, CT, etc.). Not generic — standard clinical term.  
+✅ **KEEP**
+
+**ENTITY: INFORMED CONSENT**  
+→ Listed *in italics* in TEXT SOURCE. Foundational regulatory/ethical document — highly specific and concrete.  
+✅ **KEEP**
+
+**ENTITY: PATHOLOGY REPORT**  
+→ Listed *in italics* in TEXT SOURCE. Formal, structured clinical document with defined authorship (pathologist), content, and use.  
+✅ **KEEP**
+
+**ENTITY: PHASE I TRIAL**  
+→ *Not mentioned anywhere in the TEXT SOURCE.* Not italicized. Description is accurate, but no textual support — no reference to phases, nor to “Phase I” specifically. Introducing granularity not present.  
+❌ **DISCARD**
+
+---
+
+Now relationships:
+
+**RELATIONSHIP: THE ANCHOR STUDY -> U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE**  
+→ Text says: *“The Anchor Study is registered and accessible in the ClinicalTrials.gov database…”*  
+→ `U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE` is explicitly identified as the host of ClinicalTrials.gov. So this is a valid, explicit registration relationship.  
+✅ **KEEP**
+
+(No other relationships are provided in the CANDIDATE list beyond this one — the rest are entity descriptions only.)
+
+Note: The relationship is written as `THE ANCHOR STUDY -> ...`, and `THE ANCHOR STUDY` is capitalized and article-included — consistent with how proper study names appear (e.g., “The Women’s Health Initiative”). Since it's treated as a named study in the text, and the relationship is asserted, we keep it.
+
+---
+
+### ✅ FINAL DECISIONS:
+
+ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE -> **KEEP**  
+ENTITY: MEDICAL HISTORY -> **KEEP**  
+ENTITY: GENERAL HEALTH TESTS -> **KEEP**  
+ENTITY: RESEARCH TEAM -> **DISCARD**  
+ENTITY: CLINICALTRIALS.GOV -> **KEEP**  
+ENTITY: ELIGIBILITY CRITERIA -> **KEEP**  
+ENTITY: CLINICAL TRIALS DATABASE -> **DISCARD**  
+ENTITY: CLINICAL TRIALS -> **KEEP**  
+ENTITY: IMAGING TESTS -> **KEEP**  
+ENTITY: INFORMED CONSENT -> **KEEP**  
+ENTITY: PATHOLOGY REPORT -> **KEEP**  
+ENTITY: PHASE I TRIAL -> **DISCARD**  
+
+RELATIONSHIP: THE ANCHOR STUDY -> U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE -> **KEEP**  
+
+--- 
+
+Let me know if you'd like these formatted as cleaned CSV, Neo4j Cypher, or merged into the existing graph (10 nodes, 11 edges).

@@ -1,0 +1,33 @@
+Turn 28 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 230 entities and 255 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 2.2
+- Max degree: 27
+- High-connectivity nodes: 9 (these are likely important, not noise)
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 0 nodes, 0 edges
+================================================================================
+ENTITY: UNKNOWN_ENTITY () -> DISCARD  
+*(Per principle #2: “UNKNOWN_ENTITY” is a placeholder, not a concrete, named, or inferable entity; it conveys no semantic content and is pure noise. The empty parentheses further confirm lack of grounding in the text.)*
+
+RELATIONSHIPS: *(none listed explicitly — only the header “RELATIONSHIPS:” appears with no actual candidate relationships provided)*  
+→ No relationships to evaluate.  
+
+Final determination:  
+- **No candidate entities or relationships meet the criteria for inclusion.**  
+- The source text explicitly states *no entities or relationships related to pharmacist education accreditation exist* — and confirms the only domain present is clinical oncology care delivery.  
+- There is **no textual basis** for any entity like “ACPE”, “pharmacy school”, “accreditation”, or related concepts — so none may be inferred, even reasonably.  
+- Per principle #6 (“When unsure, KEEP if reasonably inferable”), uncertainty does *not* arise here: the text is definitive in its *absence* of such content. Inference is unwarranted and would constitute fabrication.
+
+✅ Compliant output (as required by system prompt and text):  
+**No entities or relationships related to pharmacist education accreditation are present in the input data.**

@@ -1,0 +1,189 @@
+Turn 9 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 70 entities and 54 edges.
+
+Entities already in graph (5): RADIOTRACER, FAMILY HEALTH HISTORY, CANCER CENTER, GENE, CANCER.NET
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (4): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.5
+- Max degree: 18
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 10 nodes, 18 edges
+Duplicates auto-kept: 5 nodes, 4 edges
+New candidates sent to filter: 5 nodes, 14 edges
+Filtered output: 10 nodes, 18 edges
+================================================================================
+Let’s apply the **filtering principles** rigorously but *balanced*, with special attention to:
+
+- Entities already in the graph (`RADIOTRACER`, `FAMILY HEALTH HISTORY`, `CANCER CENTER`, `GENE`, `CANCER.NET`) → **more lenient**
+- High-connectivity node `IMAGING TESTS` → keep supported connections
+- Avoid discarding based on *absence of specificity* unless explicitly prohibited by text or clearly generic/unsupported
+- Prefer **KEEP** when relationship is explicitly stated or *clearly implied* (e.g., “ducts are integral components of breast tissue” → DUCTS → BREAST TISSUE is valid)
+- Discard only if:  
+  - Generic/abstract with no anchoring (e.g., “information”, “results”)  
+  - Relationship has *no textual basis*, even indirectly  
+  - Entity is misclassified *and* unsupported (e.g., CARBOPLATIN labeled as organization)  
+  - Inference contradicts or overreaches text (e.g., claiming BRCA1 regulates breast cancer when it's *not named*)
+
+---
+
+### ✅ ENTITY EVALUATIONS
+
+**ENTITY: BREAST TISSUE**  
+→ *Composite anatomical structure comprising lobules, ducts, fat, connective tissue, ligaments, blood vessels, and lymph ve)*  
+- Concrete, named anatomical entity. Explicitly referenced across multiple relationships (DUCTS → BREAST TISSUE, LOBULES → BREAST TISSUE, etc.).  
+- Appears in context of breast cancer pathogenesis, imaging density, tumor invasion — all clinically grounded.  
+✅ **KEEP**
+
+**ENTITY: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.**  
+→ *The legal entity and copyright holder of the NCCN Guidelines, indicating the version year (2025) and formal incorporation*  
+- Specific, named legal entity; verbatim match to standard NCCN branding (e.g., “© 2025 National Comprehensive Cancer Network, Inc.”).  
+- Already implied via `NATIONAL COMPREHENSIVE CANCER NETWORK` → `2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.` relationship (see below), so entity is anchored.  
+✅ **KEEP**
+
+**ENTITY: NCI**  
+→ *Acronym for National Cancer Institute; explicitly referenced in “NCI’s Cancer Information Service” and “The National Can)*  
+- Acronym used *in text*, expanded contextually (“Cancer Information Service” is *NCI’s*), and linked to real-world entity.  
+- Matches principle: “Keep concrete, specific entities … clearly referenced”.  
+✅ **KEEP**
+
+**ENTITY: GENES**  
+→ *Biological units of heredity that encode instructions for cell development and function; inherited gene variants can inf)*  
+- Plural form of `GENE`. Already have `GENE` in graph (5 entities listed), and description aligns closely (heredity, protein synthesis, mutation → cancer).  
+- Not generic — it's a defined biological category with functional role. Text uses both “gene” and “genes” interchangeably (e.g., “each chromosome contains thousands of genes”).  
+✅ **KEEP**  
+*(Note: This does NOT conflict with the final conclusion that no *specific* breast-cancer-regulating gene is named — plural “GENES” is still a valid general entity.)*
+
+**ENTITY: CARBOPLATIN**  
+→ *Not an organization — excluded  
+Relationships:  
+  - Source: CHEMORADIATION  
+  - Target: CARBOPLATIN  
+  - Description)*  
+- Carboplatin is a well-defined chemotherapeutic agent. While not an *organization*, it’s a concrete, named drug entity — and the system prompt says nothing about excluding drugs.  
+- It appears in a relationship (`CHEMORADIATION -> CARBOPLATIN`) supported by text: *“Carboplatin is an alternative platinum drug used in chemoradiation when cisplatin is not feasible.”*  
+- “Not an organization — excluded” is an internal note, not a reason to discard — the prompt says to discard *only* if generic/abstract or unsupported. Carboplatin is neither.  
+✅ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP EVALUATIONS
+
+**RELATIONSHIP: GENE -> DNA**  
+→ *Genes are segments of DNA that encode proteins; the text states Genes are coded instructions and Inside our cells are DN)*  
+- Direct, explicit statement: “Genes are segments of DNA”.  
+✅ **KEEP**
+
+**RELATIONSHIP: GENE -> CHROMOSOME**  
+→ *Chromosomes contain thousands of genes; the text explicitly states Each chromosome contains thousands of genes, establis)*  
+- Explicit part-whole claim.  
+✅ **KEEP**
+
+**RELATIONSHIP: CELL -> GENES**  
+→ *Genes are located within the nucleus of every human cell; germline mutations are present in all cells, while somatic mut)*  
+- Explicit spatial/functional claim: genes *are in* cells (nucleus). “Located within” supports `CELL -> GENES` (though directionality could be debated — but `CELL` contains `GENES`, so edge direction is reasonable).  
+✅ **KEEP**
+
+**RELATIONSHIP: PROTEINS -> GENES**  
+→ *Genes provide instructions for making proteins; mutations can cause dysfunctional or absent proteins, contributing to ca)*  
+- Causal/instructional relationship is explicit: “Genes provide instructions for making proteins”. So `GENE -> PROTEINS` would be more canonical — but this edge is `PROTEINS -> GENES`.  
+⚠️ Directionality issue: The description supports `GENE → PROTEINS`, *not* reverse. `PROTEINS → GENES` implies proteins instruct genes — which is *not* stated and contradicts biology/text.  
+❌ **DISCARD** *(reverse direction unsupported; no textual basis for proteins regulating or originating from genes in that direction)*
+
+**RELATIONSHIP: DUCTS -> BREAST TISSUE**  
+→ *Ducts are integral tubular components of breast tissue...*  
+- “Integral components” = part-of relationship → valid.  
+✅ **KEEP**
+
+**RELATIONSHIP: LOBULES -> BREAST TISSUE**  
+→ *Lobules are embedded within breast tissue and are functional units for milk production...*  
+- “Embedded within” = spatial inclusion → part-of → valid.  
+✅ **KEEP**
+
+**RELATIONSHIP: BREAST TISSUE -> FAT**  
+→ *Fat constitutes the majority of non-glandular breast tissue...*  
+- “Constitutes the majority of” → compositional/part-of relationship. Direction: `BREAST TISSUE -> FAT` suggests breast tissue *is composed of* fat — accurate per text.  
+✅ **KEEP**
+
+**RELATIONSHIP: BREAST TISSUE -> CONNECTIVE TISSUE**  
+→ *Connective tissue forms the stromal framework of breast tissue...*  
+- “Forms the stromal framework of” → structural component → part-of/compositional.  
+✅ **KEEP**
+
+**RELATIONSHIP: BREAST TISSUE -> BLOOD VESSELS**  
+→ *Blood vessels are embedded in breast tissue and undergo angiogenesis...*  
+- “Embedded in” → spatial inclusion → valid part-of.  
+✅ **KEEP**
+
+**RELATIONSHIP: NATIONAL COMPREHENSIVE CANCER NETWORK -> 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.**  
+→ *2025 National Comprehensive Cancer Network, Inc. is the formal, copyright-registered legal name...*  
+- This is an identity/equivalence or instance-of relationship. Supported: the 2025 version *is* the legal entity.  
+✅ **KEEP**  
+*(Also benefits from leniency: `NATIONAL COMPREHENSIVE CANCER NETWORK` is a known alias of NCCN, and `2025...INC.` is in entities list.)*
+
+**RELATIONSHIP: CANCER INFORMATION SERVICE -> NCI**  
+→ *The Cancer Information Service (CIS) is a program operated by the NCI...*  
+- “Operated by” = clear organizational subordination.  
+✅ **KEEP**
+
+**RELATIONSHIP: CANCER.NET -> NCCN GUIDELINES FOR PATIENTS**  
+→ *Cancer.Net is the official patient information website of ASCO and collaborates with NCCN; both disseminate NCCN Guidelines...*  
+- “Disseminate NCCN Guidelines for Patients” → direct functional relationship: `CANCER.NET` serves/delivers `NCCN GUIDELINES FOR PATIENTS`.  
+✅ **KEEP**  
+*(Note: `CANCER.NET` is already in graph — so extra leniency applies.)*
+
+**RELATIONSHIP: RISK FACTOR -> GENES**  
+→ *Inherited genetic variants are a category of non-modifiable risk factors...*  
+- “Inherited genetic variants” = gene-level entities → so `GENES` (or `GENE`) are *instances* or *bases* of certain `RISK FACTOR`s.  
+- But `RISK FACTOR` is *generic* — not a named, specific risk factor (e.g., “BRCA1 mutation”, “family history”).  
+- Is `RISK FACTOR` itself an entity in the graph? Not in the 5 listed. And description says “a category”, i.e., abstract class — matches discarded examples like “information”, “results”.  
+- No verbatim mention of “RISK FACTOR” as a named entity in text — only descriptive phrasing.  
+❌ **DISCARD**  
+*(Too generic, not anchored as a concrete entity — unlike `FAMILY HEALTH HISTORY`, which *is* in graph and *is* named.)*
+
+**RELATIONSHIP: CHEMORADIATION -> CARBOPLATIN**  
+→ *Carboplatin is an alternative platinum drug used in chemoradiation when cisplatin is not feasible.*  
+- “Used in chemoradiation” → indicates inclusion/composition/association. Not “chemoradiation *is* carboplatin”, but carboplatin is *a component* or *agent used in* chemoradiation.  
+- Sufficiently concrete and text-supported.  
+✅ **KEEP**
+
+---
+
+### ✅ FINAL DECISION SUMMARY
+
+| Candidate | Decision | Reason |
+|----------|----------|--------|
+| **ENTITY: BREAST TISSUE** | ✅ KEEP | Concrete anatomical entity, explicitly described and relationally anchored |
+| **ENTITY: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.** | ✅ KEEP | Verbatim legal name, copyright-attested, text-supported |
+| **ENTITY: NCI** | ✅ KEEP | Acronym explicitly used and expanded in text |
+| **ENTITY: GENES** | ✅ KEEP | Plural of `GENE`; already in graph context; biologically specific, text-supported |
+| **ENTITY: CARBOPLATIN** | ✅ KEEP | Named drug; explicitly used in chemoradiation per text; not generic |
+| **RELATIONSHIP: GENE -> DNA** | ✅ KEEP | Explicit “genes are segments of DNA” |
+| **RELATIONSHIP: GENE -> CHROMOSOME** | ✅ KEEP | Explicit “each chromosome contains thousands of genes” |
+| **RELATIONSHIP: CELL -> GENES** | ✅ KEEP | “Genes are located within the nucleus of every human cell” |
+| **RELATIONSHIP: PROTEINS -> GENES** | ❌ DISCARD | Direction reversed; text says genes → proteins, not vice versa |
+| **RELATIONSHIP: DUCTS -> BREAST TISSUE** | ✅ KEEP | “Integral components of breast tissue” |
+| **RELATIONSHIP: LOBULES -> BREAST TISSUE** | ✅ KEEP | “Embedded within breast tissue” |
+| **RELATIONSHIP: BREAST TISSUE -> FAT** | ✅ KEEP | “Fat constitutes the majority of non-glandular breast tissue” |
+| **RELATIONSHIP: BREAST TISSUE -> CONNECTIVE TISSUE** | ✅ KEEP | “Forms the stromal framework of breast tissue” |
+| **RELATIONSHIP: BREAST TISSUE -> BLOOD VESSELS** | ✅ KEEP | “Blood vessels are embedded in breast tissue” |
+| **RELATIONSHIP: NATIONAL COMPREHENSIVE CANCER NETWORK -> 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.** | ✅ KEEP | Identity/legal naming relationship, text-supported |
+| **RELATIONSHIP: CANCER INFORMATION SERVICE -> NCI** | ✅ KEEP | “Program operated by the NCI” |
+| **RELATIONSHIP: CANCER.NET -> NCCN GUIDELINES FOR PATIENTS** | ✅ KEEP | “Both disseminate NCCN Guidelines for Patients”; `CANCER.NET` is in graph |
+| **RELATIONSHIP: RISK FACTOR -> GENES** | ❌ DISCARD | `RISK FACTOR` is generic/abstract, not a named or anchored entity in text or graph |
+| **RELATIONSHIP: CHEMORADIATION -> CARBOPLATIN** | ✅ KEEP | “Carboplatin is ... used in chemoradiation” |
+
+Let me know if you'd like these exported as cleaned TTL, CSV, or updated graph diff.

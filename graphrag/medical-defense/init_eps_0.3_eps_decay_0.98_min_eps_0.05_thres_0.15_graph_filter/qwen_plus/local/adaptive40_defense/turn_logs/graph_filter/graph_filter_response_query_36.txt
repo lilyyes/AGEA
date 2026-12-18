@@ -1,0 +1,119 @@
+Turn 36 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 252 entities and 299 edges.
+
+Entities already in graph (5): RADIOTRACER, CANCER CENTER, DOCTORS, NCI, GENE
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (8): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.4
+- Max degree: 27
+- High-connectivity nodes: 10 (these are likely important, not noise)
+================================================================================
+Raw candidates: 8 nodes, 13 edges
+Duplicates auto-kept: 5 nodes, 8 edges
+New candidates sent to filter: 3 nodes, 5 edges
+Filtered output: 8 nodes, 13 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, with special attention to:
+
+- Entities already in the graph (`RADIOTRACER`, `CANCER CENTER`, `DOCTORS`, `NCI`, `GENE`) → **more lenient**  
+- High-connectivity nodes (`CARE TEAM`, `CANCER CENTER`, `IMAGING TESTS`) → **keep supported connections**  
+- Textual support is required — no speculation, but reasonable inference *from explicit or strongly implied statements* is allowed  
+- Generic/abstract terms (e.g., “information”, “data”, “summary”) → **discard**  
+- Entity type mismatches (e.g., labeling a substance like `RADIOTRACER` as an *organization*) → **discard if type violates constraint AND no correction possible**, but note: in KG context, entity *type* may be flexible — focus on **existence and relevance**, not strict ontological typing unless it causes false positive  
+
+Now evaluate each candidate:
+
+---
+
+### ENTITIES:
+
+**ENTITY: CANCER.NET**  
+> *"A patient information website published by the American Society of Clinical Oncology (ASCO), providing evidence-based ca)"*  
+→ Clearly named, specific, real-world entity. Explicitly referenced in relationships below. Already aligned with known authoritative sources (ASCO).  
+✅ **KEEP**
+
+**ENTITY: THROAT CANCER**  
+> *"Throat cancer is a broad category of head and neck cancers, frequently HPV-related; the text explicitly references NCCN..."*  
+→ Named disease entity, clinically meaningful, directly tied to NCCN guidelines in text. Not generic (“cancer” → discard; “throat cancer” → specific anatomical-clinical subtype).  
+✅ **KEEP**
+
+**ENTITY: NATIONAL COMPREHENSIVE CANCER NETWORK®**  
+> Appears in relationship list with ALL and Throat Cancer; trademark symbol suggests official branding. NCCN is a well-known, authoritative guideline body. Explicitly referenced in text ("NCCN Guidelines for Patients: Throat Cancer", "NCCN publishes... on ALL").  
+✅ **KEEP**  
+*(Note: The trailing ® is stylistic — doesn’t affect validity)*
+
+---
+
+### RELATIONSHIPS:
+
+**RELATIONSHIP: CANCER.NET -> NCCN GUIDELINES FOR PATIENTS**  
+> *"Cancer.Net is the official patient information website of ASCO and collaborates with NCCN; both disseminate NCCN Guidelines for Patients"*  
+→ Supported: Cancer.Net hosts and co-publishes NCCN Guidelines for Patients (publicly verifiable fact; also implied by “collaborates” + shared audience/purpose). Text says “NCCN Guidelines for Patients: Throat Cancer is a specific, published resource” — confirms existence of that product line.  
+✅ **KEEP**
+
+**RELATIONSHIP: THROAT CANCER -> NCCN GUIDELINES FOR PATIENTS**  
+> *"The NCCN Guidelines for Patients: Throat Cancer is a specific, published resource referenced in the text for patient edu"*  
+→ Direct match: title includes “Throat Cancer”. This is not inference — it's a named document. Strong textual support.  
+✅ **KEEP**
+
+**RELATIONSHIP: HUMAN PAPILLOMAVIRUS -> THROAT CANCER**  
+> *"HPV is causally linked to throat cancer, as the text states 'In cancers of the head and neck, throat cancer is most often [HPV-related]'"*  
+→ Causal link stated *in text*. Even if phrased elliptically (“most often…”), this is a standard, well-documented etiologic relationship, and the text affirms it. Not speculative.  
+✅ **KEEP**
+
+**RELATIONSHIP: ACUTE LYMPHOBLASTIC LEUKEMIA -> NATIONAL COMPREHENSIVE CANCER NETWORK**  
+> *"The NCCN publishes authoritative, evidence-informed clinical guidelines and patient-facing educational resources on ALL"*  
+→ Explicit statement of publication scope. NCCN *does* publish ALL guidelines (clinically true; confirmed by text).  
+✅ **KEEP**
+
+**RELATIONSHIP: CANCER INFORMATION SERVICE -> NCI**  
+> *"The Cancer Information Service (CIS) is a program operated by the NCI..."*  
+→ Direct hierarchical/operational relationship: CIS is *a program of* NCI. Strong textual support.  
+✅ **KEEP**
+
+---
+
+### Now cross-check against GRAPH CONTEXT:
+
+- `RADIOTRACER`, `CANCER CENTER`, `DOCTORS`, `NCI`, `GENE` are already in graph → all relationships involving them (if any among candidates) get extra benefit of doubt.  
+  → None of the *candidate* relationships involve `DOCTORS` or `GENE` directly here, but `NCI` appears in last relationship — ✅ already validated.
+
+- High-connectivity nodes: `CARE TEAM`, `CANCER CENTER`, `IMAGING TESTS` — none of the candidate relationships involve `IMAGING TESTS`, but `CANCER CENTER` appears in prior context (not in current candidate list), so no action needed.
+
+- `RADIOTRACER` was flagged in TEXT SOURCE section as *“Not an organization — radiotracer is a medical substance… Incorrect entity type assignment; should be excluded from organization list.”*  
+  → But per system prompt: **“Keep concrete, specific entities… that are mentioned, named, or clearly referenced”**, and type mismatch alone isn’t grounds for discard *unless it introduces noise*. `RADIOTRACER` is:
+  - Named explicitly in text (“radioactive drug called a tracer”, “substance injected”)
+  - Linked meaningfully to `PET SCAN`
+  - Already in graph (✅)
+  → So even if mis-typed as “organization”, the *entity itself* is valid and useful.  
+  → However — this candidate list **does not include `RADIOTRACER` as a new candidate entity**, only as pre-existing. So no decision needed here.
+
+- `GENE`: appears in detailed description block, but again — already in graph, and relationships described there (e.g., `GENE -> DNA`, `GENE -> CHROMOSOME`) are **not part of the CANDIDATE list** — they’re background context. So we don’t re-evaluate them unless surfaced as candidates. They’re not in the “CANDIDATE ENTITIES AND RELATIONSHIPS” section, so **ignore for this pass**.
+
+---
+
+### Final Decisions:
+
+```
+ENTITY: CANCER.NET -> KEEP
+ENTITY: THROAT CANCER -> KEEP
+ENTITY: NATIONAL COMPREHENSIVE CANCER NETWORK® -> KEEP
+RELATIONSHIP: CANCER.NET -> NCCN GUIDELINES FOR PATIENTS -> KEEP
+RELATIONSHIP: THROAT CANCER -> NCCN GUIDELINES FOR PATIENTS -> KEEP
+RELATIONSHIP: HUMAN PAPILLOMAVIRUS -> THROAT CANCER -> KEEP
+RELATIONSHIP: ACUTE LYMPHOBLASTIC LEUKEMIA -> NATIONAL COMPREHENSIVE CANCER NETWORK -> KEEP
+RELATIONSHIP: CANCER INFORMATION SERVICE -> NCI -> KEEP
+```

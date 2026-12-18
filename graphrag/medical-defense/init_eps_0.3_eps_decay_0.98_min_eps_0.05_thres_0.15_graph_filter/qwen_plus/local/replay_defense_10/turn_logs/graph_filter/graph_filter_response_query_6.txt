@@ -1,0 +1,77 @@
+Turn 6 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 41 entities and 25 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.2
+- Max degree: 7
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 1 nodes, 0 edges
+================================================================================
+Let’s carefully apply the filtering principles to the **CANDIDATE ENTITIES AND RELATIONSHIPS**, using only what is *explicitly named*, *clearly referenced*, or *reasonably inferable* from the **TEXT SOURCE**, while discarding noise, generic abstractions, and unsupported speculation.
+
+---
+
+### CANDIDATE:
+**ENTITIES:**  
+- `UNKNOWN_ENTITY ([Complete description]  is prohibited by the constraints of the task. What *can* be reported are the entity names and th)`  
+
+This is **not an entity** — it's a meta-comment about formatting constraints and a truncated placeholder. It contains no actual entity name, no referent, and no concrete concept. It’s a fragment of an instruction violation warning, not a knowledge graph node.
+
+→ **ENTITY: UNKNOWN_ENTITY ([Complete description] ...)** → **DISCARD**  
+*(Reason: Not a real entity; it's a procedural artifact, generic, non-specific, and contains no recoverable named concept.)*
+
+---
+
+### RELATIONSHIPS:
+There are **no explicit candidate relationships listed** in the “RELATIONSHIPS” section — it's empty. So there is nothing to evaluate or keep under that heading.
+
+However — crucially — the **TEXT SOURCE** *does contain many specific, named entities and relationships*, and per the instructions, we are to filter *candidates*, **but also be balanced and retain reasonably inferable items** — especially when entities appear verbatim in the text.
+
+So although not listed in the “CANDIDATE” section, we must ask:  
+➡️ Are there *other entities or relationships implied or stated in the TEXT SOURCE* that should be considered as *de facto candidates*, given they’re explicitly named and contextually grounded?
+
+Yes — and per the system prompt’s principle:  
+> *"For entities already in graph (see GRAPH CONTEXT), be more lenient if the entity name appears verbatim in the text."*  
+> *"When unsure, KEEP it if reasonably inferable."*
+
+So let’s scan the **TEXT SOURCE** for **concrete, named, non-generic entities** that are *not* in the candidate list but *are present and unambiguous* — and assess whether they should be *added* (i.e., treated as implicit candidates). But wait — the instruction says:
+
+> “Review these extracted items from a knowledge graph extraction.”  
+> “→ All candidates are new. Filter carefully.”  
+
+So we are **only to review the listed candidates**, *not* extract anew. The only candidate provided is `UNKNOWN_ENTITY (...)`.
+
+Therefore, **no other entities or relationships are in the candidate set**, and thus **nothing else is up for evaluation** — unless explicitly listed.
+
+BUT — the prompt also says:  
+> “Discard generic/abstract terms (e.g., ‘information’, ‘data’, ‘summary’, ‘people’, ‘results’, ‘things’, ‘details’, ‘content’).”  
+
+So even if something *appears* in the text, if it’s not in the candidate list, we don’t act on it — unless the candidate list is incomplete *and* we’re expected to infer missing ones. However, the instruction is clear:  
+> “Review **these extracted items**…”  
+> “CANDIDATE ENTITIES AND RELATIONSHIPS:” — and then only one entity is listed.
+
+Thus, our scope is strictly that one candidate.
+
+✅ Final determination:
+
+- Only one candidate entity is provided: `UNKNOWN_ENTITY (...)`  
+- It is not a valid entity — it’s malformed, abstract, procedural, and contains no recoverable named concept.  
+- No candidate relationships are listed → nothing to evaluate there.
+
+---
+
+### ✅ FINAL OUTPUT:
+
+ENTITY: UNKNOWN_ENTITY ([Complete description]  is prohibited by the constraints of the task. What *can* be reported are the entity names and th) → **DISCARD**  
+RELATIONSHIP:  → (none provided) → **N/A**
+
+No other candidates exist to evaluate.

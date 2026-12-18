@@ -1,0 +1,40 @@
+Query: What facilities, departments, or services is the CANCER CENTER directly affiliated with (e.g., part of, operates, houses, or collaborates with), excluding CARE TEAM and SURGEON?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No entities or relationships meeting the specified criteria—i.e., facilities, departments, or services *directly affiliated with* the **CANCER CENTER**, *excluding* **CARE TEAM** and **SURGEON**, and *supported by the provided data*—are present in the input tables.
+
+The only relationships explicitly involving **CANCER CENTER** in the Relationships table are:
+
+- `CANCER CENTER → CARE TEAM` [Data: Relationships (1662)]  
+- `CANCER CENTER → SURGEON` [Data: Relationships (1661)]
+
+Both of these are explicitly excluded per the user’s instruction.
+
+No other entity is linked to **CANCER CENTER** in the Relationships table. The Entities table contains no description stating that **CANCER CENTER** is part of, operates, houses, or collaborates with any other listed entity (e.g., **NATIONAL CANCER INSTITUTE**, **NCCN**, **CANCER INFORMATION SERVICE**, etc.). While other entities like **COMPREHENSIVE CANCER CENTER** (id 795) and **CANCER CENTER** (id 1011) share semantic similarity, they are distinct entities in the data—no relationship is asserted between them, and no hierarchical or affiliative link (e.g., “is a type of”, “is accredited by”, “is a member of”) is encoded.
+
+Furthermore, the Sources text repeatedly references “the center where you will receive treatment” and “cancer center where you will receive treatment”, but these are generic, contextually grounded references—not explicit affiliations with named departments, services, or external organizations beyond the **CARE TEAM** and **SURGEON**, which are excluded.
+
+Therefore, per the instruction to *extract only what is present in the data* and *not to create non-existent entities or relations*, there are zero qualifying entries to list in the requested format.
+
+No entities meet the criteria.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x0000018E0D3938E0>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

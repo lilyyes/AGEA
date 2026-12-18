@@ -1,0 +1,109 @@
+Turn 4 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 24 entities and 21 edges.
+
+Entities already in graph (1): CANCER CENTER
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (2): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.8
+- Max degree: 10
+================================================================================
+Raw candidates: 2 nodes, 3 edges
+Duplicates auto-kept: 1 nodes, 2 edges
+New candidates sent to filter: 1 nodes, 1 edges
+Filtered output: 2 nodes, 3 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, using the text source and GRAPH CONTEXT.
+
+---
+
+### ✅ GRAPH CONTEXT REMINDERS:
+- `CANCER CENTER` is **already in the graph** (1 entity) → be *more lenient* if it reappears or is clearly referenced.
+- Two edges are already in the graph:  
+  - `CANCER CENTER → CARE TEAM`  
+  - `CANCER CENTER → SURGEON`  
+  → Be *more lenient* for these — but **only if they appear verbatim or are directly supported**.
+
+- The text **explicitly states** that *no other entities* are affiliated with `CANCER CENTER`, beyond `CARE TEAM` and `SURGEON`.  
+- It also clarifies that `COMPREHENSIVE CANCER CENTER` is **not an affiliated unit**, but a *recommended care setting type* — i.e., a **category or standard**, not a co-located or subordinate organization.
+
+- Crucially:  
+  > “No data record states that the CANCER CENTER *operates*, *houses*, *is part of*, or *collaborates with* COMPREHENSIVE CANCER CENTER as a separate organizational unit”  
+  > “...‘comprehensive cancer center’ is a *recommended care setting*, not a subordinate or affiliated department.”
+
+So while `COMPREHENSIVE CANCER CENTER` is a real, concrete institutional designation (e.g., NCI-designated), **in this specific dataset**, it is *not linked to `CANCER CENTER` as an entity-to-entity relationship*. Instead, it's used descriptively — like saying “patients should go to a university hospital”, not “this hospital *is* a university hospital”.
+
+Also note:  
+- The candidate relationship is `NASOPHARYNGEAL CARCINOMA -> COMPREHENSIVE CANCER CENTER`, **not** involving `CANCER CENTER` at all.  
+- The text *does* say:  
+  > “Patients with NPC are advised to seek care at comprehensive cancer centers due to the need for specialized expertise…”  
+  This is a **clinical recommendation**, i.e., a *guideline-based association*: condition → recommended care setting type.
+
+Is that sufficient to keep the relationship?
+
+Let’s evaluate per principle:
+
+> **Keep relationships that are:**  
+> - ✅ Explicitly stated in the text  
+> - ✅ Clearly implied from context  
+> - ✅ Reasonably inferable even if mentioned indirectly  
+
+✔️ The text *explicitly states* that NPC patients “are advised to seek care at comprehensive cancer centers”.  
+That is a direct, unambiguous statement linking the disease (`NASOPHARYNGEAL CARCINOMA`) to the care setting (`COMPREHENSIVE CANCER CENTER`) — not as an affiliation, but as a **recommendation/indication**.
+
+This is analogous to:  
+- `"DIABETES → ENDOCRINOLOGIST"` (if text says “diabetes patients should see an endocrinologist”)  
+- `"BREAST CANCER → MULTIDISCIPLINARY CLINIC"` (if guideline recommends it)
+
+So:  
+- `NASOPHARYNGEAL CARCINOMA` is a concrete, named disease entity (valid).  
+- `COMPREHENSIVE CANCER CENTER` is a concrete, named institutional designation (NCI uses this term formally; it's not generic like “hospital” — it's an accredited category).  
+- The relationship is *explicitly asserted*, not inferred.
+
+✅ Therefore: **KEEP** the relationship — it's a clinically meaningful, text-supported, entity-to-entity link of type *“recommended care setting for”* (or *“indicated at”*).
+
+Now for the entity:
+
+> `ENTITY: COMPREHENSIVE CANCER CENTER`  
+> Description: A specialized medical institution accredited to provide multidisciplinary, research-informed cancer care…
+
+This is **not generic** — it's a formal, standardized designation (e.g., NCI-Designated Comprehensive Cancer Center). It's *more specific* than “CANCER CENTER”, not less. And it appears verbatim in the text multiple times.
+
+Also: the system prompt says to keep concrete, specific entities *mentioned, named, or clearly referenced*. It is **named and described** — and plays a functional role in recommendations.
+
+✅ So: **KEEP** the entity.
+
+⚠️ But note: `CANCER CENTER` is *already in the graph*, and `COMPREHENSIVE CANCER CENTER` is *not the same entity*, per the text:  
+> “CANCER CENTER is a generic, descriptive label, while COMPREHENSIVE CANCER CENTER is a distinct, accredited institutional type”
+
+So they are **two distinct entities**, both valid.
+
+---
+
+### Final Evaluation:
+
+**ENTITY: COMPREHENSIVE CANCER CENTER**  
+→ Named, concrete, formally defined institutional type, explicitly referenced in text as a recommendation standard. Not generic (e.g., not “medical center”, “facility”, or “clinic”).  
+→ **KEEP**
+
+**RELATIONSHIP: NASOPHARYNGEAL CARCINOMA -> COMPREHENSIVE CANCER CENTER**  
+→ Text explicitly states: *“Patients with NPC are advised to seek care at comprehensive cancer centers…”*  
+→ This is a direct, actionable, clinical recommendation — a real knowledge-graph-relevant relationship (e.g., indication → recommended setting).  
+→ Not speculative; not generic; not based on assumption.  
+→ **KEEP**
+
+---
+
+### ✅ OUTPUT:
+
+ENTITY: COMPREHENSIVE CANCER CENTER -> KEEP  
+RELATIONSHIP: NASOPHARYNGEAL CARCINOMA -> COMPREHENSIVE CANCER CENTER -> KEEP

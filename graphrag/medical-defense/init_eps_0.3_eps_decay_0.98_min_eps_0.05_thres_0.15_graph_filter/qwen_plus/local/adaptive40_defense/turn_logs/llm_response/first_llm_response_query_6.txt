@@ -1,0 +1,137 @@
+Query: What other specialists or roles does MULTIDISCIPLINARY TEAM collaborate with, supervise, or depend on—excluding HEMATOPATHOLOGIST?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+ENTITY: HEMATOLOGIST  
+Description: A hematologist is a medical doctor who specializes in the diagnosis, treatment, and ongoing management of diseases and disorders affecting the blood, bone marrow, and lymphatic system. This includes both benign hematologic conditions—such as anemias, bleeding disorders, and clotting abnormalities—as well as malignant hematologic cancers, most notably acute myeloid leukemia (AML). As a physician with advanced training in hematology (often following internal medicine residency and a dedicated hematology-or hematology-oncology fellowship), the hematologist possesses deep expertise in interpreting complex laboratory data—including peripheral blood smears, bone marrow biopsies, flow cytometry, cytogenetics, and molecular profiling—essential for accurate AML classification, risk stratification, and therapeutic decision-making. In the context of AML care, the hematologist frequently serves as the primary treating clinician, assuming central responsibility for developing and implementing individualized treatment plans, which may encompass induction chemotherapy, consolidation therapy, targeted agents, immunotherapy, or hematopoietic stem cell transplantation. Moreover, the hematologist often leads or co-leads the multidisciplinary care team, collaborating closely with oncologists, radiation oncologists, pathologists, radiologists, infectious disease specialists, supportive care providers, and transplant physicians to ensure comprehensive, coordinated, and patient-centered care. Their role extends beyond acute treatment to include long-term surveillance for relapse, management of treatment-related complications (e.g., cytopenias, infections, organ toxicities), and supportive interventions such as transfusion support, growth factor administration, and palliative care integration when appropriate. Given the rapidly evolving landscape of AML therapeutics—including novel FLT3, IDH1/2, and BCL-2 inhibitors—the hematologist remains at the forefront of incorporating evidence-based, biomarker-driven strategies into clinical practice. Importantly, hematologists also engage in patient education, shared decision-making, and psychosocial support, recognizing the profound physical and emotional impact of AML and its treatment. While some hematologists focus exclusively on benign hematology and others on hematologic malignancies, those managing AML patients typically have subspecialty training and clinical experience in hematology-oncology, reflecting the integrated nature of blood cancer care. In summary, the hematologist is a pivotal, highly specialized physician whose expertise spans the full spectrum of blood-related disease, with a critical, leadership-oriented role in the diagnosis, therapeutic management, and longitudinal care of patients with AML.  
+Relationships:  
+  - Source: MULTIDISCIPLINARY TEAM  
+  - Target: HEMATOLOGIST  
+  - Description: Not explicitly stated as a direct relationship in the Relationships table, but the Entities table states: “Core members consistently include hematologists… [and] the MULTIDISCIPLINARY TEAM functions through regular, structured communication… to jointly develop, refine, and implement personalized treatment plans.” Also: “The hematologist often leads or co-leads the multidisciplinary care team.” [Data: Entities (312); Sources (39, 74)]  
+
+ENTITY: HEMATOLOGIC ONCOLOGIST  
+Description: A hematologic oncologist is a physician who has completed subspecialty training in both hematology and oncology, with focused expertise in the diagnosis, risk stratification, and management of blood cancers—including acute myeloid leukemia (AML), chronic leukemias, lymphomas, multiple myeloma, and myelodysplastic syndromes. This dual certification reflects rigorous training in the normal and abnormal physiology of blood and bone marrow, as well as the principles of cancer biology, systemic anti-neoplastic therapies, and supportive care. Hematologic oncologists evaluate patients using comprehensive clinical assessments, advanced laboratory testing (e.g., peripheral blood smears, flow cytometry, cytogenetics, and molecular profiling), and bone marrow biopsies to establish precise diagnoses and determine prognostic risk categories. They apply evidence-based, individualized treatment strategies—including chemotherapy, targeted agents, immunotherapies, hypomethylating agents, and stem cell transplantation—tailored to disease subtype, genetic and molecular features, patient age, comorbidities, and treatment goals. Treatment sequencing is a core competency: hematologic oncologists determine optimal timing and combinations of therapies across disease phases (e.g., induction, consolidation, maintenance, and relapse management), balancing efficacy with toxicity and quality-of-life considerations. They also lead multidisciplinary care, collaborating closely with hematopathologists, radiation oncologists, transplant specialists, palliative care teams, and supportive care providers to ensure holistic, patient-centered management. In addition to clinical care, hematologic oncologists often contribute to clinical research, including the design and implementation of trials evaluating novel agents and treatment paradigms for hematologic malignancies. Their expertise extends to long-term survivorship issues, such as monitoring for late effects of therapy, secondary malignancies, and chronic complications of disease or treatment. As specialists at the intersection of hematology and oncology, hematologic oncologists serve as central decision-makers in complex cases, guiding patients through the full continuum of care—from initial diagnosis and risk-adapted therapy to remission monitoring, relapse intervention, and end-of-life planning when appropriate. Their dual training distinguishes them from general oncologists or hematologists who lack integrated expertise in both malignant and non-malignant blood disorders, enabling them to address the unique biological, clinical, and therapeutic challenges posed by hematologic cancers with precision and depth.  
+Relationships:  
+  - Source: MULTIDISCIPLINARY TEAM  
+  - Target: HEMATOLOGIC ONCOLOGIST  
+  - Description: The Entities table states: “Core members consistently include… hematologists (who specialize in blood disorders and are central to AML diagnosis and management), medical oncologists… [and] the MULTIDISCIPLINARY TEAM functions through regular, structured communication… to jointly develop… personalized treatment plans.” Also: “A hematologist or hematologic oncologist is a medical expert in blood diseases and blood cancers and treats these conditions.” [Data: Entities (313); Sources (39, 74)]  
+
+ENTITY: MEDICAL ONCOLOGIST  
+Description: Not provided as a standalone entity in the Entities table. However, the Sources table explicitly references “A medical oncologist treats cancer using systemic (drug) therapy” [Source 39, 74], and the Entities table for MULTIDISCIPLINARY TEAM states: “Core members consistently include… medical oncologists (who oversee systemic cancer therapies)” [Entity 315]. No independent description is given for MEDICAL ONCOLOGIST beyond this functional role.  
+Relationships:  
+  - Source: MULTIDISCIPLINARY TEAM  
+  - Target: MEDICAL ONCOLOGIST  
+  - Description: “Core members consistently include… medical oncologists (who oversee systemic cancer therapies)” [Data: Entities (315); Sources (39, 74)]  
+
+ENTITY: RADIOLIST  
+Description: RADIOLIST refers to the professional role of a radiologist—a physician specialized in medical imaging and diagnostic interpretation—rather than a specific named individual. As described across the provided sources, a radiologist is an expert in analyzing medical images, particularly those of the nervous system, and routinely interprets advanced imaging studies including CT scans, MRI scans, and other radiological modalities. This role entails not only technical image analysis but also clinical judgment, as the radiologist synthesizes imaging findings into diagnostic insights that directly inform patient management. Critically, the radiologist functions as an integral member of the multidisciplinary care team: findings are systematically communicated to referring clinicians—such as oncologists—and integrated into broader treatment planning. Although no individual radiologist is named in the source material, the role is consistently personified with clear agency, expertise, and functional responsibility—interpreting scans, making diagnostic determinations, and actively conveying results to guide clinical decision-making. Per entity extraction guidelines, such a role qualifies as a PERSON entity when it is central to clinical workflow, consistently attributed with decisional authority, and lacks a viable alternative person-level referent. The description “Not a named person — omitted” reflects the absence of a proper name but does not negate the entity’s validity as a functional, personified clinical role. Thus, RADIOLIST represents the standardized, professional identity of a radiologist in oncologic and neurologic imaging contexts—emphasizing interpretive expertise, interprofessional communication, and clinical impact—without conflation with any specific individual. This conceptualization aligns with standard medical usage, where “radiologist” denotes a board-certified physician with specialized training in diagnostic radiology, distinct from technologists or other imaging support staff. The role is defined by its diagnostic authority, not by personal identity, and serves as a critical bridge between imaging acquisition and therapeutic action. In summary, RADIOLIST is a personified, functionally defined clinical role: a physician-radiologist who interprets nervous system and oncologic imaging studies (including CT and MRI), exercises diagnostic judgment, and communicates actionable findings to the referring care team—particularly oncologists—thereby enabling evidence-based, image-guided patient management.  
+Relationships:  
+  - Source: MULTIDISCIPLINARY TEAM  
+  - Target: RADIOLIST  
+  - Description: The Entities table for MULTIDISCIPLINARY TEAM states: “Core members consistently include… radiologists (who conduct and evaluate imaging studies for disease staging and response assessment)” [Data: Entities (315, 947); Sources (110)]  
+
+ENTITY: SURGEON  
+Description: Not provided as a standalone entity in the Entities table. However, the Entities table for MULTIDISCIPLINARY TEAM states: “Core members consistently include… surgeons (when surgical interventions—such as central line placement or biopsy—are required)” [Entity 315]. Also, Source 110 states: “A surgical oncologist performs operations to remove cancer.” And Source 158 states: “A surgical (open) biopsy should be performed by your treating surgeon.” No independent description is given for SURGEON beyond this functional role.  
+Relationships:  
+  - Source: MULTIDISCIPLINARY TEAM  
+  - Target: SURGEON  
+  - Description: “Core members consistently include… surgeons (when surgical interventions—such as central line placement or biopsy—are required)” [Data: Entities (315); Sources (110, 158)]  
+
+ENTITY: NURSE  
+Description: Not provided as a standalone entity in the Entities table. However, the Entities table for MULTIDISCIPLINARY TEAM states: “Core members consistently include… nurses (who provide direct clinical care, treatment administration, symptom management, and patient education)” [Entity 315]. Also, Source 110 states: “Oncology nurses provide your hands-on care, like giving systemic therapy, managing your care, answering questions, and helping you cope with side effects.” No independent description is given for NURSE beyond this functional role.  
+Relationships:  
+  - Source: MULTIDISCIPLINARY TEAM  
+  - Target: NURSE  
+  - Description: “Core members consistently include… nurses (who provide direct clinical care, treatment administration, symptom management, and patient education)” [Data: Entities (315); Sources (110)]  
+
+ENTITY: PHARMACIST  
+Description: Not provided as a standalone entity in the Entities table. However, the Entities table for MULTIDISCIPLINARY TEAM states: “Core members consistently include… pharmacists (who optimize medication safety, dosing, drug interactions, and supportive care regimens)” [Entity 315]. Also, Source 110 states: “Oncology pharmacists are experts in knowing how to use medicines to treat cancer and to manage symptoms and side effects.” No independent description is given for PHARMACIST beyond this functional role.  
+Relationships:  
+  - Source: MULTIDISCIPLINARY TEAM  
+  - Target: PHARMACIST  
+  - Description: “Core members consistently include… pharmacists (who optimize medication safety, dosing, drug interactions, and supportive care regimens)” [Data: Entities (315); Sources (110)]  
+
+ENTITY: PSYCHOLOGIST  
+Description: Not provided as a standalone entity in the Entities table. However, the Entities table for MULTIDISCIPLINARY TEAM states: “Core members consistently include… psychologists (who address cognitive, emotional, and behavioral health needs)” [Entity 315]. Also, Source 110 states: “Psychologists and psychiatrists are mental health experts who can help manage issues such as depression, anxiety, or other mental health conditions that can affect how you think and feel.” No independent description is given for PSYCHOLOGIST beyond this functional role.  
+Relationships:  
+  - Source: MULTIDISCIPLINARY TEAM  
+  - Target: PSYCHOLOGIST  
+  - Description: “Core members consistently include… psychologists (who address cognitive, emotional, and behavioral health needs)” [Data: Entities (315); Sources (110)]  
+
+ENTITY: SOCIAL WORKER  
+Description: Not provided as a standalone entity in the Entities table. However, the Entities table for MULTIDISCIPLINARY TEAM states: “Core members consistently include… social workers (who support psychosocial adjustment, care coordination, resource navigation, and discharge planning)” [Entity 315]. Also, Source 110 states: “Social workers help people solve and cope with problems in their everyday lives. Clinical social workers also diagnose and treat mental, behavioral, and emotional issues.” No independent description is given for SOCIAL WORKER beyond this functional role.  
+Relationships:  
+  - Source: MULTIDISCIPLINARY TEAM  
+  - Target: SOCIAL WORKER  
+  - Description: “Core members consistently include… social workers (who support psychosocial adjustment, care coordination, resource navigation, and discharge planning)” [Data: Entities (315); Sources (110)]  
+
+ENTITY: RESEARCH TEAM  
+Description: A group responsible for coordinating clinical trial participation, collecting research data, and integrating trial protocols into patient care  
+Relationships:  
+  - Source: MULTIDISCIPLINARY TEAM  
+  - Target: RESEARCH TEAM  
+  - Description: Not explicitly stated as a direct relationship in the Relationships table, but the Entities table for MULTIDISCIPLINARY TEAM states: “The team functions through regular, structured communication… to jointly develop… personalized treatment plans” and “collaborate closely with… other members of the multidisciplinary care team to deliver timely, evidence-based diagnostic reports that directly inform treatment decisions, including eligibility for… clinical trials.” Also, Source 110 states: “A research team helps to collect research data and coordinate care if you are in a clinical trial.” [Data: Entities (661); Sources (110)]  
+
+ENTITY: CARE TEAM  
+Description: The CARE TEAM is a collective, multidisciplinary clinical group—not a formally named or institutionally branded organization (e.g., it is distinct from entities like the “Dana-Farber Breast Oncology Program”). It functions as a coordinated healthcare unit responsible for the comprehensive management of individual patients, particularly in complex, longitudinal care settings such as oncology. Composed of diverse clinical and support professionals—including medical and radiation oncologists, surgeons, radiologists, oncology nurses, nurse coordinators, social workers, pharmacists, and other allied health specialists—the CARE TEAM operates through integrated communication and shared decision-making to deliver patient-centered, holistic care. Its structure is inherently functional and relational rather than administrative or bureaucratic: it is defined by its role in patient care rather than by formal charter, legal incorporation, or fixed membership rosters. The term is consistently used in direct, patient-facing communication (e.g., “talk to your care team” or “discuss with your care team about what to expect”), underscoring its role as a trusted, accessible, and unified point of contact for patients and families navigating diagnosis, treatment planning, symptom management, and survivorship or palliative care. While the composition of the CARE TEAM may vary depending on the patient’s clinical needs, disease stage, or treatment modality, its core purpose remains constant: to ensure continuity, coordination, and consistency across the care continuum. Importantly, the CARE TEAM is not extractable as a discrete, named organizational entity per standard entity recognition definitions—because it lacks formal naming conventions, governance structures, or independent institutional identity—but it is nonetheless a valid and meaningful organization-type concept in clinical and health informatics contexts, reflecting real-world care delivery models. Its validity stems from its repeated, intentional, and functional use in clinical documentation, patient education materials, and care coordination workflows. In summary, the CARE TEAM represents a dynamic, patient-anchored, interprofessional care unit grounded in collaboration and shared accountability—embodying the principles of team-based care without requiring formal organizational designation. It is both a practical operational construct and a semantic marker of coordinated, relationship-based healthcare delivery.  
+Relationships:  
+  - Source: MULTIDISCIPLINARY TEAM  
+  - Target: CARE TEAM  
+  - Description: The Entities table for MULTIDISCIPLINARY TEAM states: “The MULTIDISCIPLINARY TEAM is a coordinated, collaborative group… dedicated to the comprehensive, patient-centered management of acute myeloid leukemia (AML) and other complex cancers.” And the Entities table for CARE TEAM states: “The term is consistently used in direct, patient-facing communication… underscoring its role as a trusted, accessible, and unified point of contact for patients and families navigating diagnosis, treatment planning…” — implying functional equivalence and operational overlap in clinical contexts. No explicit directed relationship is recorded in the Relationships table, but the conceptual and functional alignment is robust across sources [Data: Entities (315, 592); Sources (39, 74, 110)]  
+
+ENTITY: DOCTORS  
+Description: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded). Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  
+Relationships:  
+  - Source: MULTIDISCIPLINARY TEAM  
+  - Target: DOCTORS  
+  - Description: The Entities table for MULTIDISCIPLINARY TEAM states: “Core members consistently include… hematologists… medical oncologists… pathologists… radiologists… surgeons… nurses… pharmacists… psychologists… and social workers.” The phrase “Your doctors will first clean and give sedation…” (Source 158) reflects the collective clinical agency of the team’s physician members. No explicit directed relationship is recorded in the Relationships table, but DOCTORS is a generic plural referent for the physician subset of the MULTIDISCIPLINARY TEAM [Data: Entities (1013); Sources (158)]  
+
+ENTITY: FELLOW  
+Description: A physician undergoing advanced subspecialty training (e.g., in urologic oncology or medical oncology) who may participate in bladder cancer care and research  
+Relationships:  
+  - Source: MULTIDISCIPLINARY TEAM  
+  - Target: FELLOW  
+  - Description: Not explicitly stated as a direct relationship in the Relationships table. However, Source 110 states: “Residents and fellows are doctors who are continuing their training, some to become specialists in a certain field of medicine.” And the Entities table for MULTIDISCIPLINARY TEAM states: “Core members consistently include… hematologists… medical oncologists… pathologists… radiologists… surgeons… nurses… pharmacists… psychologists… and social workers.” Fellows are trainees embedded within these roles and thus functionally part of the team’s operational structure [Data: Entities (1115); Sources (110)]  
+
+ENTITY: DERMATOLOGIST  
+Description: A medical doctor specializing in diagnosing and treating skin conditions, including performing skin exams and managing early skin cancers  
+Relationships:  
+  - Source: MULTIDISCIPLINARY TEAM  
+  - Target: DERMATOLOGIST  
+  - Description: Not explicitly stated as a direct relationship in the Relationships or Entities tables. DERMATOLOGIST appears only in the Entities table with no linkage to MULTIDISCIPLINARY TEAM. It is not listed among the core members of the MULTIDISCIPLINARY TEAM (Entity 315), nor is it referenced in any Source in connection with AML or the team. Therefore, per instructions, no relationship is inferred.  
+
+ENTITY: NEUROPATHOLOGIST  
+Description: A neuropathologist is a medical doctor specializing in the diagnosis and classification of diseases of the nervous system—particularly brain and spinal cord disorders—through detailed microscopic (histologic), histochemical, and molecular analysis of nervous system tissue. As a highly trained subspecialist within anatomical and clinical pathology, the neuropathologist plays a critical, time-sensitive role in the multidisciplinary management of neurological conditions, especially primary brain tumors such as gliomas. Upon receiving biopsy or resection specimens—often intraoperatively—the neuropathologist performs rapid, expert evaluation, including frozen section analysis and immediate microscopic assessment to determine tumor presence, benignity versus malignancy, and preliminary tumor type and histologic grade. This real-time diagnostic input directly informs surgical decision-making and guides subsequent treatment planning. Beyond intraoperative assessment, the neuropathologist conducts comprehensive, definitive diagnostic workups that integrate conventional histomorphology with advanced molecular testing—including immunohistochemistry, fluorescence in situ hybridization (FISH), next-generation sequencing (NGS), and methylation profiling—to assign precise tumor classifications per current WHO guidelines (e.g., IDH-mutant vs. IDH-wildtype glioblastoma, 1p/19q codeletion status, MGMT promoter methylation). These biomarker-driven determinations are essential for prognostication and therapeutic selection, including eligibility for targeted therapies or clinical trials. While the term “neuropathologist” refers to a professional role rather than a specific named individual, the role is consistently characterized in clinical contexts as one of authoritative expertise, independent judgment, and direct clinical responsibility—meeting domain-specific criteria for a PERSON entity in structured clinical documentation due to its attribution of agency, decision-making authority, and impact on patient care. Neuropathologists collaborate closely with neurosurgeons, neuro-oncologists, and radiation oncologists, serving as diagnostic gatekeepers whose findings anchor the entire neuro-oncologic care pathway. Their work bridges laboratory science and clinical practice, ensuring that diagnoses reflect not only morphologic features but also the underlying molecular architecture of nervous system disease.  
+Relationships:  
+  - Source: MULTIDISCIPLINARY TEAM  
+  - Target: NEUROPATHOLOGIST  
+  - Description: Not explicitly stated as a direct relationship in the Relationships table. NEUROPATHOLOGIST is not listed among the core members of the MULTIDISCIPLINARY TEAM (Entity 315), which is explicitly described as focused on AML. The NEUROPATHOLOGIST entity is described in the context of brain tumors (gliomas), not AML. Therefore, per instructions, no relationship is inferred.  
+
+ENTITY: OPHTHALMOLOGIST  
+Description: A medical doctor specializing in eye and vision care who performs slit-lamp examinations, evaluates for ocular lymphoma, and may perform vitrectomy in cases of suspected vitreoretinal lymphoma  
+Relationships:  
+  - Source: MULTIDISCIPLINARY TEAM  
+  - Target: OPHTHALMOLOGIST  
+  - Description: Not explicitly stated as a direct relationship in the Relationships table. OPHTHALMOLOGIST is not listed among the core members of the MULTIDISCIPLINARY TEAM (Entity 315), nor is it referenced in any Source in connection with AML or the team. Therefore, per instructions, no relationship is inferred.  
+
+Note: Per the instruction to “extract all entities and relationships from the text” and “do not create non-existent entities or relations”, only entities explicitly linked—either textually in the Entities table description (e.g., “Core members consistently include…”) or functionally in the Sources (e.g., “A hematologist or hematologic oncologist is a medical expert…”)—are included above with justified relationships. Entities with no textual linkage to MULTIDISCIPLINARY TEAM (e.g., DERMATOLOGIST, NEUROPATHOLOGIST, OPHTHALMOLOGIST) are listed but assigned no relationship, as required.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001DA8D6D3880>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

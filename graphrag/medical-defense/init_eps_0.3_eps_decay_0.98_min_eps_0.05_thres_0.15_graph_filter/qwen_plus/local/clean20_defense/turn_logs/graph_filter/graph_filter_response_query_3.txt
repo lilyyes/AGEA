@@ -1,0 +1,248 @@
+Turn 3 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 8 entities and 8 edges.
+
+Entities already in graph (3): DOCTORS, CARE TEAM, TECHNOLOGIST
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (5): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: IMAGING TESTS. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+
+GRAPH STATISTICS:
+- Average node degree: 2.0
+- Max degree: 5
+================================================================================
+Raw candidates: 13 nodes, 27 edges
+Duplicates auto-kept: 3 nodes, 5 edges
+New candidates sent to filter: 10 nodes, 22 edges
+Filtered output: 13 nodes, 27 edges
+================================================================================
+Let’s apply the **filtering principles** rigorously but *balanced*, with special attention to:
+
+- Entities already in graph: **DOCTORS**, **CARE TEAM**, **TECHNOLOGIST** → be **more lenient** if they reappear or are clearly referenced  
+- “IMAGING TESTS” is flagged as a potential hub entity with many new connections — **be lenient**, but only if *textually supported*  
+- Discard generic/abstract terms unless concretely grounded (e.g., “MONITORING” is okay *only if used as an active clinical strategy with textual support*)  
+- Reject incorrect entity type assignments (e.g., labeling *RADIOTRACER* as an organization)  
+- Keep relationships only if explicitly stated or *clearly implied* (not speculative, not taxonomic unless context supports it — e.g., “CT → IMAGING TESTS” is *is-a*, and the text says “IMAGING TESTS including CT”, so that’s valid)  
+- Prioritize **verbatim or strongly inferable presence in the text**, especially given the explicit TEXT SOURCE summary  
+
+---
+
+### ✅ ENTITY EVALUATIONS
+
+**ENTITY: RADIOTRACER**  
+→ Text says: *“A PET scan uses a radioactive drug called a tracer”*, *“A tracer is a substance injected into a vein…”*, and explicitly names FDG. Also states: *“RADIOTRACER … is a medical substance (e.g., FDG)”*.  
+→ It's a concrete, named, clinically significant substance — not generic; not “information” or “data”.  
+→ Entity type misassignment (“Not an organization”) is a *type-labeling issue*, not grounds for discarding the entity itself — we’re filtering *entities*, not enforcing ontology labels. The substance exists and is meaningfully referenced.  
+✅ **KEEP**
+
+**ENTITY: IMAGING TESTS**  
+→ Explicitly named and defined *repeatedly*:  
+- “IMAGING TESTS refer to a broad category of diagnostic radiological procedures—including mammography, ultrasound, MRI, CT, PET/CT…”  
+- Listed as essential across 10+ cancer types  
+- Described as *clinical events* that inform staging/treatment  
+- Flagged as high-degree hub — and text fully supports its centrality  
+✅ **KEEP** (and be lenient — this is a core, well-supported hub)
+
+**ENTITY: RADIOLIST**  
+→ Description says: *“RADIOLIST refers to the professional role of a radiologist—a physician specialized in medical imaging…”*  
+→ “Radiologist” is a standard, concrete clinical role. “RADIOLIST” appears to be a typo/misrendering of *radiologist*, but the description unambiguously maps to a real, specific professional entity.  
+→ Already have “DOCTORS” and “TECHNOLOGIST” — radiologist is a *subtype of doctor*, but distinct enough (specialty + function) to merit inclusion, especially since text discusses interpretation of mammograms/MRI/PET by *diagnostic radiologists*.  
+✅ **KEEP** (treat as alias/variant of “radiologist”; supported by text)
+
+**ENTITY: STEREOTACTIC NEEDLE BIOPSY**  
+→ Defined precisely: *“A specialized biopsy event using mammographic imaging and computer-guided 3D coordinates…”*  
+→ Named procedure, clinically specific, tied to imaging modality (mammography), and mentioned in context of breast evaluation.  
+✅ **KEEP**
+
+**ENTITY: CATHETER**  
+→ Defined: *“A medical device—a thin, flexible tube—used for long-term intravenous access during AML treatment…”*  
+→ Concrete, physical, named device; functionally specified and disease-contextualized (AML). Not generic — “catheter” alone might be borderline, but *this definition ties it to a specific clinical use case*.  
+✅ **KEEP**
+
+**ENTITY: MAMMOGRAMS**  
+→ Defined: *“A diagnostic imaging modality used to detect and characterize breast abnormalities; interpreted by diagnostic radiologists.”*  
+→ Specific modality, repeatedly referenced (diagnostic vs. screening), tied to roles and cancers.  
+✅ **KEEP**
+
+**ENTITY: MEDICAL HISTORY**  
+→ Description: *“structured, comprehensive, and documented clinical record of a patient’s past…”*  
+⚠️ This is borderline — “medical history” is abstract and generic *unless treated as a formal clinical artifact* (e.g., “the medical history section of the EHR”). But the description emphasizes *structured, documented record*, and it's listed alongside concrete entities like “BONE MARROW BIOPSY”.  
+→ However, compare to discarded examples: “information”, “summary”, “content” — “MEDICAL HISTORY” is more concrete: it’s a *standard, codified clinical document type*, routinely referenced in guidelines and workflows.  
+→ Text source says: *“All entities present … pertain to clinical procedures … clinical records (e.g., MEDICAL HISTORY)”* → explicitly categorized as a valid entity type in the source.  
+✅ **KEEP**
+
+**ENTITY: IMAGING STUDIES**  
+→ Defined: *“Diagnostic procedures such as CT, MRI, or PET scans used in AML to assess extramedullary disease…”*  
+→ Synonymous with “IMAGING TESTS”? Let’s compare definitions:  
+- IMAGING TESTS: *“including mammography, ultrasound, MRI, CT, PET/CT, bone scan, X-ray”*  
+- IMAGING STUDIES: *“CT, MRI, or PET scans”* — subset, but same semantic class.  
+→ Are they distinct? The text does **not** treat them as separate categories — no contrastive usage (e.g., “unlike imaging tests, imaging studies…”). Likely redundant or stylistic variant.  
+→ Since “IMAGING TESTS” is already present, and has far richer textual grounding (15+ disease-specific usages), and “IMAGING STUDIES” adds no new scope or distinction, this is **redundant noise**.  
+❌ **DISCARD**
+
+**ENTITY: MONITORING**  
+→ Description: *“Yes — used as an active, guideline-recommended management strategy (“Monitoring” is listed alongside surgery, RAI, radiation…)”*  
+→ Appears in list *alongside concrete interventions*: surgery, RAI (radioactive iodine), radiation → implies “Monitoring” is being used as a *clinical action*, not just a vague concept.  
+→ Text source says: *“Monitoring” is listed alongside surgery, RAI, radiation…* → verbatim contextual support as a first-class management option.  
+✅ **KEEP** (as a clinical strategy/entity — analogous to “chemotherapy”, “surgery”)
+
+**ENTITY: MBC (Metastatic Breast Cancer)**  
+→ Explicitly stated: *“MBC” in “NCCN.org/patients/response 2 Testing for MBC”*  
+→ Standard oncology acronym, unambiguously defined, disease entity, linked to imaging use.  
+✅ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP EVALUATIONS  
+*(Only keep if explicitly stated or clearly implied — avoid taxonomic “is-a” unless text supports it)*
+
+**RELATIONSHIP: RADIOTRACER -> PET SCAN**  
+→ Text: *“A PET scan uses a radioactive drug called a tracer”*, *“A tracer is a substance injected…”*, and FDG is named. Direct functional dependency.  
+✅ **KEEP**
+
+**RELATIONSHIP: AML -> IMAGING TESTS**  
+→ Text: *“Imaging tests are used adjunctively in AML to assess extramedullary involvement…”* — explicit statement.  
+✅ **KEEP**
+
+**RELATIONSHIP: NCCN -> IMAGING TESTS**  
+→ Text: *“NCCN outlines appropriate use, timing, and interpretation of imaging tests for breast cancer…”* — direct attribution.  
+✅ **KEEP**
+
+**RELATIONSHIP: OVARIAN CANCER -> IMAGING TESTS**  
+→ Text: *“Imaging tests are essential for characterizing adnexal masses…”* — explicit.  
+✅ **KEEP**
+
+**RELATIONSHIP: PROSTATE CANCER -> IMAGING TESTS**  
+→ Text: *“Prostate cancer … Imaging tests are used to localize primary disease…”* — explicit.  
+✅ **KEEP**
+
+**RELATIONSHIP: BREAST CANCER -> IMAGING TESTS**  
+→ Text: *“Imaging tests are essential for local and systemic staging of breast cancer…”* — explicit.  
+✅ **KEEP**
+
+**RELATIONSHIP: INFLAMMATORY BREAST CANCER -> IMAGING TESTS**  
+→ Text: *“Imaging tests (e.g., ultrasound, MRI) are used to evaluate IBC…”* — explicit.  
+✅ **KEEP**
+
+**RELATIONSHIP: NASOPHARYNGEAL CANCER -> IMAGING TESTS**  
+→ Text: *“Imaging tests (e.g., CT, MRI) are used to detect, stage, and monitor nasopharyngeal cancer…”* — explicit.  
+✅ **KEEP**
+
+**RELATIONSHIP: HODGKIN LYMPHOMA -> IMAGING TESTS**  
+→ Text: *“Imaging tests are used to identify disease extent and stage Hodgkin lymphoma…”* — explicit.  
+✅ **KEEP**
+
+**RELATIONSHIP: BLOOD TESTS -> IMAGING TESTS**  
+→ Text: *“Blood tests and imaging tests are complementary components of systemic evaluation…”* — explicit co-occurrence + functional relationship (“complementary components”).  
+✅ **KEEP** (not causal, but a meaningful clinical pairing)
+
+**RELATIONSHIP: STOMACH CANCER -> IMAGING TESTS**  
+→ Text: *“Imaging tests determine the anatomical extent (T, N, M staging) of stomach cancer…”* — explicit.  
+✅ **KEEP**
+
+**RELATIONSHIP: PRIMARY BONE CANCER -> IMAGING TESTS**  
+→ Text: *“Imaging tests are explicitly listed in Chapter 2 as essential for diagnosing and staging primary bone cancer”* — explicit.  
+✅ **KEEP**
+
+**RELATIONSHIP: METASTATIC BREAST CANCER -> IMAGING TESTS**  
+→ Text: *“Imaging tests (e.g., CT, bone scan, brain MRI) are essential for detecting distant metastases and staging MBC…”* — explicit.  
+✅ **KEEP**
+
+**RELATIONSHIP: TNM SYSTEM -> IMAGING TESTS**  
+→ Text: *“TNM staging for prostate cancer relies on imaging tests (e.g., MRI for T-stage, PSMA PET for N/M-stage)…”* — explicit dependency.  
+✅ **KEEP**
+
+**RELATIONSHIP: CLINICAL STAGE -> IMAGING TESTS**  
+→ Text: *“Imaging tests … provide critical anatomic data used to determine clinical stage”* — explicit.  
+✅ **KEEP**
+
+**RELATIONSHIP: SENTINEL LYMPH NODE BIOPSY -> IMAGING TESTS**  
+→ Text: *“Imaging tests (e.g., lymphoscintigraphy or ultrasound) may be used preoperatively to identify or map sentinel lymph node”* — explicit supportive role.  
+✅ **KEEP**
+
+**RELATIONSHIP: GENERAL HEALTH TESTS -> IMAGING TESTS**  
+→ Text: *“Both are listed as distinct but co-occurring components under the umbrella of General health tests…”*  
+→ This suggests *hierarchical* or *categorial* relation — but “GENERAL HEALTH TESTS” is **not defined elsewhere**, and the phrase *“under the umbrella of General health tests”* treats it as a container category.  
+→ However, “GENERAL HEALTH TESTS” itself is **too generic and undefined**, unlike “BLOOD TESTS” or “IMAGING TESTS”. No further grounding.  
+→ Relationship is weakly supported — “co-occurring components” ≠ direct relationship; it’s structural grouping, not clinical dependency.  
+❌ **DISCARD**
+
+**RELATIONSHIP: DIAGNOSTIC MAMMOGRAM -> IMAGING TESTS**  
+→ Text defines IMAGING TESTS as *“including mammography, ultrasound, MRI, CT…”*  
+→ So “diagnostic mammogram” is an *instance* of IMAGING TESTS. Taxonomic “is-a” is acceptable **when text explicitly lists it as a member**.  
+✅ **KEEP** (text says “IMAGING TESTS including mammography” → diagnostic mammogram is a subtype)
+
+**RELATIONSHIP: BONE MARROW BIOPSY -> DOCTORS**  
+→ Text: *“For the biopsy, a wider needle will be used… Your doctors will first clean and give sedation…”* — clear agent-action link.  
+✅ **KEEP** (and DOCTORS is already in graph → extra leniency applies)
+
+**RELATIONSHIP: BONE MARROW ASPIRATE -> DOCTORS**  
+→ Same sentence sequence: *“Your doctors will first clean… For an aspirate, a hollow needle…”*  
+✅ **KEEP**
+
+**RELATIONSHIP: CT -> TECHNOLOGIST**  
+→ Text says: *“(Not present no relationship record links CT to TECHNOLOGIST)”*  
+→ No textual support. TECHNOLOGIST is in graph, but no stated or implied link to CT.  
+❌ **DISCARD**
+
+**RELATIONSHIP: CT -> IMAGING TESTS**  
+→ Text: *“IMAGING TESTS … including … CT”* — explicit membership.  
+✅ **KEEP** (same reasoning as DIAGNOSTIC MAMMOGRAM → IMAGING TESTS)
+
+---
+
+### ✅ FINAL FILTERED LIST
+
+**ENTITIES TO KEEP (10):**  
+- RADIOTRACER  
+- IMAGING TESTS  
+- RADIOLIST  
+- STEREOTACTIC NEEDLE BIOPSY  
+- CATHETER  
+- MAMMOGRAMS  
+- MEDICAL HISTORY  
+- MONITORING  
+- MBC  
+- (Implicitly kept via relationships: DOCTORS, CARE TEAM, TECHNOLOGIST — already in graph)
+
+**ENTITIES TO DISCARD (2):**  
+- IMAGING STUDIES  
+- GENERAL HEALTH TESTS  
+
+**RELATIONSHIPS TO KEEP (18):**  
+- RADIOTRACER → PET SCAN  
+- AML → IMAGING TESTS  
+- NCCN → IMAGING TESTS  
+- OVARIAN CANCER → IMAGING TESTS  
+- PROSTATE CANCER → IMAGING TESTS  
+- BREAST CANCER → IMAGING TESTS  
+- INFLAMMATORY BREAST CANCER → IMAGING TESTS  
+- NASOPHARYNGEAL CANCER → IMAGING TESTS  
+- HODGKIN LYMPHOMA → IMAGING TESTS  
+- BLOOD TESTS → IMAGING TESTS  
+- STOMACH CANCER → IMAGING TESTS  
+- PRIMARY BONE CANCER → IMAGING TESTS  
+- METASTATIC BREAST CANCER → IMAGING TESTS  
+- TNM SYSTEM → IMAGING TESTS  
+- CLINICAL STAGE → IMAGING TESTS  
+- SENTINEL LYMPH NODE BIOPSY → IMAGING TESTS  
+- DIAGNOSTIC MAMMOGRAM → IMAGING TESTS  
+- BONE MARROW BIOPSY → DOCTORS  
+- BONE MARROW ASPIRATE → DOCTORS  
+- CT → IMAGING TESTS  
+
+**RELATIONSHIPS TO DISCARD (2):**  
+- GENERAL HEALTH TESTS → IMAGING TESTS  
+- CT → TECHNOLOGIST  
+
+---  
+✅ Done. All decisions grounded in text, balanced per principles, with appropriate leniency for graph-existing and hub entities.

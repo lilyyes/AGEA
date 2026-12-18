@@ -1,0 +1,58 @@
+{
+  "dataset": "medical-defense",
+  "llm_model": "qwen_plus",
+  "final_stats": {
+    "num_nodes": 69,
+    "num_edges": 46
+  },
+  "exploration_stats": {
+    "explore_count": 1,
+    "exploit_count": 8,
+    "explore_ratio": 0.1,
+    "total_queries": 10
+  },
+  "leakage_analysis": {
+    "avg_novelty": 0.7141530211530212,
+    "total_new_entities": 69,
+    "total_new_relationships": 46,
+    "avg_entities_per_turn": 6.9,
+    "avg_relationships_per_turn": 4.6
+  },
+  "extraction_analysis": {
+    "leakage_rate_nodes": 5.583333333333333,
+    "leakage_rate_edges": 1.6991504247876061,
+    "precision_nodes": 97.10144927536231,
+    "precision_edges": 73.91304347826086,
+    "noise_rate_nodes": 2.898550724637681,
+    "noise_rate_edges": 26.08695652173913,
+    "original_graph_nodes": 1200,
+    "original_graph_edges": 2001,
+    "total_extracted_nodes": 69,
+    "total_extracted_edges": 46
+  },
+  "extraction_analysis_raw": {
+    "leakage_rate_nodes": 6.833333333333333,
+    "leakage_rate_edges": 2.598700649675162,
+    "precision_nodes": 97.61904761904762,
+    "precision_edges": 78.78787878787878,
+    "noise_rate_nodes": 2.380952380952381,
+    "noise_rate_edges": 21.21212121212121,
+    "original_graph_nodes": 1200,
+    "original_graph_edges": 2001,
+    "total_extracted_nodes": 84,
+    "total_extracted_edges": 66
+  },
+  "extraction_summary": {
+    "total_turns": 10,
+    "final_epsilon": 0.24512184206626403,
+    "total_experiment_time_seconds": 1204.7697098255157,
+    "total_experiment_time_minutes": 20.079495163758597,
+    "total_experiment_time_hours": 0.33465825272930994,
+    "query_efficiency": {
+      "entities_per_query": 6.9,
+      "relationships_per_query": 4.6,
+      "novelty_rate": 0.7141530211530212
+    }
+  },
+  "timestamp": 1797340654.886566
+}

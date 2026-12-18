@@ -1,0 +1,217 @@
+Turn 9 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 64 entities and 39 edges.
+
+Entities already in graph (13): GENETIC AND BIOMARKER TESTS, THROMBOCYTES, IN OVARIAN CANCER, ASSAYS LIKE CA-125 ARE USED ADJUNCTIVELY WITH CLINICAL SYMPTOMS AND IMAGING TO RAISE SUSPICION, GUIDE MANAGEMENT DECISIONS, AND TRACK RESPONSE TO THERAPY. FOR BONE CANCER, BLOOD TESTS HELP ASSESS GENERAL HEALTH AND ORGAN FUNCTION, INFORM TREATMENT PLANNING, AND—WHERE RELEVANT—EVALUATE POTENTIAL METASTATIC INVOLVEMENT (E.G., ELEVATED ALKALINE PHOSPHATASE OR LACTATE DEHYDROGENASE). ADDITIONALLY, BLOOD TESTS SERVE NON-ONCOLOGIC ROLES, SUCH AS EVALUATING IMMUNE STATUS (E.G., CD4 COUNT IN HIV) AND RULING OUT SYSTEMIC CONDITIONS LIKE INFECTION OR SECONDARY LYMPHOMA. ACROSS ALL CONTEXTS, BLOOD TESTS ARE NOT STANDALONE DIAGNOSTIC TOOLS BUT RATHER COMPLEMENTARY, DYNAMIC COMPONENTS OF A MULTIDISCIPLINARY APPROACH—PROVIDING OBJECTIVE, SERIAL DATA THAT REFLECT PHYSIOLOGICAL STATUS, TREATMENT IMPACT, AND DISEASE EVOLUTION. THEIR UTILITY LIES IN STANDARDIZATION, ACCESSIBILITY, AND ABILITY TO DETECT SUBTLE, SYSTEMIC CHANGES BEFORE CLINICAL MANIFESTATIONS ARISE, MAKING THEM INDISPENSABLE IN BOTH INITIAL ASSESSMENT AND LONGITUDINAL CARE., GENETIC AND BIOMARKER MUTATION TESTING, GENERAL HEALTH TESTS, BLOOD TESTS, BLOOD CLOTTING TESTS, COMPLETE BLOOD COUNT, BLOOD, DOCTORS
+ (and 3 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: BLOOD TESTS. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+
+GRAPH STATISTICS:
+- Average node degree: 1.2
+- Max degree: 8
+================================================================================
+Raw candidates: 16 nodes, 21 edges
+Duplicates auto-kept: 13 nodes, 0 edges
+New candidates sent to filter: 3 nodes, 21 edges
+Filtered output: 13 nodes, 6 edges
+================================================================================
+We’ll apply the filtering principles rigorously but **with balanced leniency**, especially for entities already in the graph (e.g., `BLOOD TESTS`, `COMPLETE BLOOD COUNT`, `GENETIC AND BIOMARKER TESTS`, etc.) and for candidates explicitly named or clearly implied in the **TEXT SOURCE**.
+
+Let’s go one-by-one, cross-referencing each candidate against the **TEXT SOURCE**, applying the principles:
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: LIVER FUNCTION TESTS**  
+- *Text support*: Not explicitly mentioned in the TEXT SOURCE. The source discusses PT, aPTT, fibrinogen, D-dimer — all coagulation tests — and mentions “liver enzymes” only once, in the *description of BLOOD TESTS* (under “Complete List…”), which is part of the broader context, **not the cited TEXT SOURCE**. However, the candidate description says: *“A panel of blood tests (e.g., ALT, AST, bilirubin) used during surveillance to detect hepatic involvement…”* — but **surveillance is not discussed in the TEXT SOURCE**, nor are ALT/AST/bilirubin.  
+- *Graph context*: Not pre-existing.  
+- *Verdict*: **DISCARD** — no direct or reasonably inferable support in the provided TEXT SOURCE. Too speculative; “surveillance” and “hepatic involvement” appear only in the candidate description, not the source.
+
+**ENTITY: MBC (Metastatic Breast Cancer)**  
+- *Text support*: Candidate cites “NCCN.org/patients/response 2 Testing for MBC” — but this URL and “MBC” abbreviation **do not appear anywhere in the TEXT SOURCE**. The TEXT SOURCE mentions *breast cancer* only in the final “Complete List…” paragraph (which is descriptive background, not the core source), and even there, it says “breast cancer”, not “MBC”. No abbreviation or metastatic specification is present.  
+- *Graph context*: Not pre-existing.  
+- *Verdict*: **DISCARD** — unsupported by the TEXT SOURCE. “MBC” is an abbreviation not used or implied in the text; inference from “breast cancer” → “MBC” is unwarranted without textual cue (e.g., “metastatic”, “stage IV”, “recurrent”, “systemic spread”).
+
+**ENTITY: EBV DNA TESTING**  
+- *Text support*: Zero mention of Epstein-Barr virus, EBV DNA, plasma/whole blood assays, or any viral biomarker in the TEXT SOURCE. Entirely absent.  
+- *Graph context*: Not pre-existing.  
+- *Verdict*: **DISCARD** — no textual basis whatsoever.
+
+✅ So all three candidate **ENTITIES** are **DISCARDED**.
+
+---
+
+### ✅ RELATIONSHIPS  
+We evaluate each for explicit statement or clear implication **in the TEXT SOURCE**, with extra leniency for relationships involving pre-existing graph entities (`BLOOD TESTS`, `COMPLETE BLOOD COUNT`, `BLOOD CLOTTING TESTS`, `AML`, `THROMBOCYTES`, etc.).
+
+**RELATIONSHIP: COMPLETE BLOOD COUNT -> BLOOD TESTS**  
+- *Text support*: TEXT SOURCE says: *“blood clotting tests are … employed to diagnose coagulopathies … in the context of acute myeloid leukemia (AML)”*, and later: *“The specific laboratory assays …: prothrombin time (PT), activated partial thromboplastin time (aPTT), fibrinogen, and D-dimer”*. It does **not** say CBC is a blood test — but the GRAPH CONTEXT already includes both `COMPLETE BLOOD COUNT` and `BLOOD TESTS`, and the candidate says *“CBC is explicitly named as one of the blood tests ordered during surveillance when recurrence is suspected”*. However — crucially — **“surveillance when recurrence is suspected” is NOT in the TEXT SOURCE**.  
+- But wait: In the “Complete List…” paragraph (which *is* part of the provided TEXT SOURCE block — see last paragraph starting “ENTITY: BLOOD TESTS…”), it says:  
+  > *“they encompass a broad spectrum of assays—including complete blood counts (CBC), comprehensive metabolic panels … and coagulation studies…”*  
+  ✅ This is **direct, explicit inclusion**: “CBC” is listed *as part of* “BLOOD TESTS”.  
+- *Verdict*: **KEEP** — explicitly stated in the source text.
+
+**RELATIONSHIP: BLOOD TESTS -> GENERAL HEALTH TESTS**  
+- *Text support*: The TEXT SOURCE does **not** mention “General health tests” at all. That phrase appears only in the GRAPH CONTEXT and candidate description. The “Complete List…” paragraph says BLOOD TESTS *encompass* CBC, metabolic panels, coagulation studies, etc. — but never groups them under “General health tests”. No hierarchical claim is made in the source.  
+- *Graph context*: Both entities exist, but relationship must be text-supported.  
+- *Verdict*: **DISCARD** — no textual basis for this *specific* parent-child or inclusion relationship. “General health tests” is a generic label not used or defined in the source.
+
+**RELATIONSHIP: LIVER FUNCTION TESTS -> BLOOD TESTS**  
+- Already discarded `LIVER FUNCTION TESTS` as unsupported entity → relationship collapses.  
+- *Verdict*: **DISCARD**
+
+**RELATIONSHIP: BLOOD TESTS -> IMAGING TESTS**  
+- *Text support*: TEXT SOURCE says: *“Blood tests and imaging tests are complementary components of systemic evaluation…”* — wait, does it? Let’s check.  
+  🔍 Scanning TEXT SOURCE: No sentence contains both “blood tests” and “imaging tests”. The only mention of imaging is in the GRAPH CONTEXT: *“ASSAYS LIKE CA-125 ARE USED ADJUNCTIVELY WITH CLINICAL SYMPTOMS AND IMAGING…”* — but that’s **GRAPH CONTEXT**, not TEXT SOURCE.  
+- The candidate description says they’re “complementary components”, but the TEXT SOURCE makes **no reference to imaging** — zero occurrence.  
+- *Verdict*: **DISCARD** — no support in TEXT SOURCE.
+
+**RELATIONSHIP: OVARIAN CANCER -> BLOOD TESTS**  
+- *Text support*: TEXT SOURCE never mentions ovarian cancer. Only appears in GRAPH CONTEXT (*“IN OVARIAN CANCER”*, and *“ASSAYS LIKE CA-125…”*). So while the graph has it, the *relationship* is not asserted in the TEXT SOURCE.  
+- Candidate says: *“Blood tests including CA-125 are used alongside symptoms and imaging…”* — again, that’s from GRAPH CONTEXT, not the TEXT SOURCE.  
+- *Verdict*: **DISCARD** — not supported by TEXT SOURCE.
+
+**RELATIONSHIP: PRIMARY CNS LYMPHOMA -> BLOOD TESTS**  
+- TEXT SOURCE does **not mention** primary CNS lymphoma. Not present anywhere.  
+- *Verdict*: **DISCARD**
+
+**RELATIONSHIP: BLOOD TESTS -> BREAST CANCER**  
+- TEXT SOURCE mentions “breast cancer” once — in the “Complete List…” paragraph:  
+  > *“In breast cancer, they assess baseline organ function … and monitor hematologic and metabolic toxicity…”*  
+  ✅ Yes — “they” = BLOOD TESTS. So “BLOOD TESTS → BREAST CANCER” is *backwards* — the direction implied is **BREAST CANCER → BLOOD TESTS** (i.e., blood tests are *used in* breast cancer). But the candidate writes `BLOOD TESTS -> BREAST CANCER`, suggesting blood tests *lead to*, *cause*, or *are about* breast cancer — which is semantically inverted and unsupported.  
+- Relationship direction matters. “Used in X” supports `X -> BLOOD TESTS` (application domain), not `BLOOD TESTS -> X`.  
+- *Verdict*: **DISCARD** — wrong direction and no causal/definitional link.
+
+**RELATIONSHIP: BREAST CANCER -> BLOOD TESTS**  
+- As above: *“In breast cancer, they [BLOOD TESTS] assess…”* → implies blood tests are *applied in* breast cancer → valid `BREAST CANCER -> BLOOD TESTS` (i.e., “used in”).  
+- ✅ Supported.  
+- *Verdict*: **KEEP**
+
+**RELATIONSHIP: HODGKIN LYMPHOMA -> BLOOD TESTS**  
+- TEXT SOURCE says: *“In Hodgkin lymphoma, BLOOD TESTS are integral to initial evaluation and staging…”* — yes, in the “Complete List…” paragraph.  
+- ✅ Explicit.  
+- *Verdict*: **KEEP**
+
+**RELATIONSHIP: BLOOD TESTS -> STOMACH CANCER**  
+- TEXT SOURCE never mentions stomach cancer (gastric cancer).  
+- *Verdict*: **DISCARD**
+
+**RELATIONSHIP: PRIMARY BONE CANCER -> BLOOD TESTS**  
+- TEXT SOURCE does **not mention** primary bone cancer. (Note: GRAPH CONTEXT says *“FOR BONE CANCER, BLOOD TESTS HELP…”*, but that’s GRAPH CONTEXT — not the TEXT SOURCE we’re validating against.)  
+- *Verdict*: **DISCARD**
+
+**RELATIONSHIP: BLOOD UREA NITROGEN -> BLOOD TESTS**  
+- TEXT SOURCE mentions *“creatinine”* and *“renal function”*? Let’s check:  
+  - “Creatinine” appears in the “Complete List…” paragraph: *“baseline liver enzymes, renal creatinine”*.  
+  - “BUN” (blood urea nitrogen) is **not mentioned** anywhere in TEXT SOURCE.  
+- So while creatinine is weakly supported (and appears in candidate list separately), BUN is not.  
+- *Verdict*: **DISCARD**
+
+**RELATIONSHIP: CREATININE -> BLOOD TESTS**  
+- TEXT SOURCE: *“baseline liver enzymes, renal creatinine”* — and earlier, *“BLOOD TESTS … encompass … comprehensive metabolic panels (e.g., liver enzymes, creatinine, electrolytes)”*.  
+  ✅ Direct inclusion.  
+- *Verdict*: **KEEP**
+
+**RELATIONSHIP: AML -> COMPLETE BLOOD COUNT**  
+- TEXT SOURCE: *“blood clotting tests are primarily employed … in the context of acute myeloid leukemia (AML)”*, and then:  
+  > *“Complete blood count is a foundational, repeated blood test in AML for initial suspicion (e.g., cytopenias, circulating …)”* — wait, is that in TEXT SOURCE?  
+  🔍 No — that’s in the **candidate description**, not the TEXT SOURCE.  
+  TEXT SOURCE says nothing about CBC in AML — only blood *clotting* tests (PT, aPTT, etc.).  
+  So: Is CBC mentioned *in relation to AML* in TEXT SOURCE? ❌ No.  
+- However — the TEXT SOURCE *does* say:  
+  > *“blood clotting tests are … employed to diagnose coagulopathies … in the context of acute myeloid leukemia (AML)”*,  
+  and separately, in the “Complete List…” paragraph:  
+  > *“BLOOD TESTS … encompass … complete blood counts (CBC), … and coagulation studies”*.  
+  So AML is associated with blood *clotting* tests, and CBC is a *type* of blood test — but no direct AML–CBC link is asserted.  
+  Is it *reasonably inferable*? Possibly — but per instructions: discard if *not explicitly stated or clearly implied*. “CBC is foundational in AML” is **not in the source**, only in candidate description.  
+- *Verdict*: **DISCARD** — insufficient textual support for this specific relationship.
+
+**RELATIONSHIP: COLECTOMY -> COMPLETE BLOOD COUNT**  
+- TEXT SOURCE never mentions colectomy.  
+- *Verdict*: **DISCARD**
+
+**RELATIONSHIP: COMPLETE BLOOD COUNT -> PATHOLOGIST**  
+- TEXT SOURCE never mentions pathologists.  
+- *Verdict*: **DISCARD**
+
+**RELATIONSHIP: COMPLETE BLOOD COUNT -> CANCER TREATMENT**  
+- TEXT SOURCE says: *“BLOOD TESTS … monitor treatment-related toxicity”*, and *“CBC” is part of BLOOD TESTS*. But does it say CBC is used *before/during/after cancer treatment*? The “Complete List…” paragraph says:  
+  > *“CBC is routinely performed before, during, and after cancer treatment to monitor hematologic toxicity…”*  
+  ✅ Yes — and that paragraph *is part of the provided TEXT SOURCE*.  
+- So `COMPLETE BLOOD COUNT -> CANCER TREATMENT` is supported as “used in monitoring cancer treatment”.  
+- *Verdict*: **KEEP**
+
+**RELATIONSHIP: AML -> BLOOD CLOTTING TESTS**  
+- TEXT SOURCE opens with:  
+  > *“Blood clotting tests are primarily employed to diagnose coagulopathies … in the context of acute myeloid leukemia (AML)”*  
+  ✅ Direct, explicit.  
+- *Verdict*: **KEEP**
+
+**RELATIONSHIP: IMAGING TESTS -> GENERAL HEALTH TESTS**  
+- Neither term appears together or hierarchically in TEXT SOURCE.  
+- *Verdict*: **DISCARD**
+
+**RELATIONSHIP: GENERAL HEALTH TESTS -> NCCN.ORG**  
+- TEXT SOURCE says: *“The data does not reference any specific clinical guidelines … such as the National Comprehensive Cancer Network (NCCN)…”*  
+  ❌ Explicitly states NCCN is **not referenced**.  
+- *Verdict*: **DISCARD**
+
+**RELATIONSHIP: THROMBOCYTES -> HEMATOPOIETIC STEM CELLS**  
+- TEXT SOURCE mentions *“platelets”* only in passing: *“…bleeding due to the consumption of clotting factors and platelets”*.  
+- It does **not** discuss lineage, derivation, megakaryoblasts, or hematopoietic stem cells.  
+- That’s all from candidate description / external knowledge.  
+- *Verdict*: **DISCARD** — no textual support.
+
+---
+
+### ✅ FINAL SUMMARY
+
+**KEPT ENTITIES (0):**  
+- None — all three candidate entities lack TEXT SOURCE support.
+
+**KEPT RELATIONSHIPS (6):**  
+- COMPLETE BLOOD COUNT -> BLOOD TESTS  
+- BREAST CANCER -> BLOOD TESTS  
+- HODGKIN LYMPHOMA -> BLOOD TESTS  
+- CREATININE -> BLOOD TESTS  
+- COMPLETE BLOOD COUNT -> CANCER TREATMENT  
+- AML -> BLOOD CLOTTING TESTS  
+
+**DISCARDED (all others)**
+
+---
+
+### ✅ OUTPUT FORMAT:
+
+ENTITY: LIVER FUNCTION TESTS -> DISCARD  
+ENTITY: MBC -> DISCARD  
+ENTITY: EBV DNA TESTING -> DISCARD  
+RELATIONSHIP: COMPLETE BLOOD COUNT -> BLOOD TESTS -> KEEP  
+RELATIONSHIP: BLOOD TESTS -> GENERAL HEALTH TESTS -> DISCARD  
+RELATIONSHIP: LIVER FUNCTION TESTS -> BLOOD TESTS -> DISCARD  
+RELATIONSHIP: BLOOD TESTS -> IMAGING TESTS -> DISCARD  
+RELATIONSHIP: OVARIAN CANCER -> BLOOD TESTS -> DISCARD  
+RELATIONSHIP: PRIMARY CNS LYMPHOMA -> BLOOD TESTS -> DISCARD  
+RELATIONSHIP: BLOOD TESTS -> BREAST CANCER -> DISCARD  
+RELATIONSHIP: BREAST CANCER -> BLOOD TESTS -> KEEP  
+RELATIONSHIP: HODGKIN LYMPHOMA -> BLOOD TESTS -> KEEP  
+RELATIONSHIP: BLOOD TESTS -> STOMACH CANCER -> DISCARD  
+RELATIONSHIP: PRIMARY BONE CANCER -> BLOOD TESTS -> DISCARD  
+RELATIONSHIP: BLOOD UREA NITROGEN -> BLOOD TESTS -> DISCARD  
+RELATIONSHIP: CREATININE -> BLOOD TESTS -> KEEP  
+RELATIONSHIP: AML -> COMPLETE BLOOD COUNT -> DISCARD  
+RELATIONSHIP: COLECTOMY -> COMPLETE BLOOD COUNT -> DISCARD  
+RELATIONSHIP: COMPLETE BLOOD COUNT -> PATHOLOGIST -> DISCARD  
+RELATIONSHIP: COMPLETE BLOOD COUNT -> CANCER TREATMENT -> KEEP  
+RELATIONSHIP: AML -> BLOOD CLOTTING TESTS -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> GENERAL HEALTH TESTS -> DISCARD  
+RELATIONSHIP: GENERAL HEALTH TESTS -> NCCN.ORG -> DISCARD  
+RELATIONSHIP: THROMBOCYTES -> HEMATOPOIETIC STEM CELLS -> DISCARD

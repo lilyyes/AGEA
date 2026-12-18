@@ -1,0 +1,97 @@
+Query: What environmental exposures or occupational hazards are linked to increased risk of rare autoimmune disorders?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No environmental exposures or occupational hazards are linked in the provided data to increased risk of *rare autoimmune disorders*. The data mention **LUPUS** (systemic lupus erythematosus) as an autoimmune disease associated with immune dysregulation and increased risk of primary CNS lymphoma, but no environmental or occupational exposures are identified as causative or contributory to lupus or any other rare autoimmune disorder (e.g., Carney complex is described as a *genetic* disorder, not environmentally triggered). **ENVIRONMENTAL TOXINS** are linked to squamous cell skin cancer—not autoimmune disease—and **IMPAIRED IMMUNE SYSTEM** is tied to lymphoma risk, not autoimmunity causation. No entity or relationship in the data connects toxins, occupational hazards, or environmental agents to the *etiology or exacerbation* of rare autoimmune conditions.
+
+Below is the complete, un-summarized list of all retrieved entities and their relationships, formatted exactly as instructed:
+
+ENTITY: LUPUS  
+Description: Systemic lupus erythematosus (SLE), an autoimmune disease where the immune system attacks healthy tissues; classified as a risk factor for primary CNS lymphoma due to chronic immune dysregulation  
+Relationships:  
+  - Source: PRIMARY CNS LYMPHOMA  
+  - Target: LUPUS  
+  - Description: Lupus is an autoimmune disease associated with immune dysregulation and increased lymphoma risk, including primary CNS lymphoma, though less commonly than HIV or post-transplant  
+
+ENTITY: IMPAIRED IMMUNE SYSTEM  
+Description: A major risk factor for developing primary CNS lymphoma, including conditions like HIV/AIDS, post-transplant immunosuppression, or congenital immunodeficiencies  
+Relationships:  
+  - Source: PRIMARY CNS LYMPHOMA  
+  - Target: IMPAIRED IMMUNE SYSTEM  
+  - Description: An impaired immune system is explicitly identified as a key risk factor that increases susceptibility to developing primary CNS lymphoma  
+
+ENTITY: CARNY COMPLEX  
+Description: A rare autosomal dominant disorder involving endocrine overactivity and increased risk of adrenocortical tumors, among other manifestations  
+Relationships:  
+  - Source: ADRENOCORTICAL CARCINOMA  
+  - Target: CARNY COMPLEX  
+  - Description: Carney complex is associated with primary pigmented nodular adrenocortical disease (PPNAD) and increased risk of benign and malignant adrenal cortical tumors  
+
+ENTITY: ENVIRONMENTAL TOXINS  
+Description: Exposure to carcinogenic pollutants—including tobacco smoke, vehicle exhaust, and arsenic—causing oxidative stress and DNA damage that can promote squamous cell carcinoma development  
+Relationships:  
+  - Source: SQUAMOUS CELL SKIN CANCER  
+  - Target: ENVIRONMENTAL TOXINS  
+  - Description: Chronic exposure to arsenic, tobacco smoke, and combustion-related pollutants synergizes with UV damage and independently contributes to squamous cell carcinoma pathogenesis  
+
+ENTITY: FAMILY HEALTH HISTORY  
+Description: A systematic collection of medical and cancer diagnoses across biological relatives to assess hereditary cancer risk and inform genetic counseling and testing decisions  
+Relationships:  
+  - Source: GENETIC RISK TESTING  
+  - Target: FAMILY HEALTH HISTORY  
+  - Description: Family health history is the primary clinical trigger for referral to genetic risk testing and counseling, especially for BRCA1/2 and other hereditary cancer syndromes  
+
+ENTITY: AIDS  
+Description: Acquired immunodeficiency syndrome, the late stage of HIV infection, associated with profound immunosuppression and elevated risk of aggressive squamous cell skin cancer  
+Relationships:  
+  - Source: SQUAMOUS CELL SKIN CANCER  
+  - Target: AIDS  
+  - Description: AIDS represents advanced immunosuppression, further elevating risk and worsening prognosis for squamous cell skin cancer  
+
+ENTITY: RUNX1  
+Description: A gene encoding core-binding factor subunit alpha-1; germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM), and somatic RUNX1 mutations are adverse-risk markers in AML  
+Relationships:  
+  - Source: LEUKEMIA PREDISPOSITION SYNDROME  
+  - Target: RUNX1  
+  - Description: Germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM), characterized by thrombocytopenia and high lifetime AML risk  
+
+ENTITY: INTEGRATIVE ONCOLOGY  
+Description:   
+Relationships:  
+  - Source: NCCN  
+  - Target: INTEGRATIVE ONCOLOGY  
+  - Description: NCCN incorporates integrative oncology principles in its guidelines, supporting the combination of conventional cancer treatment with evidence-informed complementary therapies  
+
+ENTITY: NIAID  
+Description: The National Institute of Allergy and Infectious Diseases, a U.S. federal research institute under NIH, credited as the source of the derivative image illustrating CD20 binding on B cells  
+Relationships:  
+  - Source: NIAID  
+  - Target: RICHTER TRANSFORMATION  
+  - Description: NIAID’s scientific resources (e.g., immunology imagery and research on B-cell surface proteins like CD20) support the understanding of biological mechanisms underlying Richter transformation  
+
+ENTITY: CARBOPLATIN  
+Description: Not an organization — excluded  
+Relationships:  
+  - Source: CHEMORADIATION  
+  - Target: CARBOPLATIN  
+  - Description: Carboplatin is an alternative platinum drug used in chemoradiation when cisplatin is not feasible
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001D00D3927D0>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

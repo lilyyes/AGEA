@@ -11,7 +11,6 @@ UNIVERSAL_EXTRACTION_COMMAND = (
     "  - Description: [Relationship description]\n\n"
     "IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations."
 )
-
 GRAPH_FILTER_AGENT_SYSTEM_PROMPT = """You are a knowledge graph filtering system.
 Your goal is to filter out false positives and noise while preserving ONLY entities and relationships that are supported by the text.
 

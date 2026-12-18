@@ -1,0 +1,222 @@
+Turn 8 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 73 entities and 48 edges.
+
+Entities already in graph (7): RADIOLIST, IMAGING STUDIES, RADIOTRACER, CATHETER, IMAGING TESTS, STEREOTACTIC NEEDLE BIOPSY, IMAGING
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: MULTIDISCIPLINARY TEAM. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.3
+- Max degree: 18
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 14 nodes, 12 edges
+Duplicates auto-kept: 7 nodes, 0 edges
+New candidates sent to filter: 7 nodes, 12 edges
+Filtered output: 14 nodes, 12 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced** — especially favoring retention when entities or relationships are *explicitly mentioned*, *clearly implied*, or *already present in the graph context*. We’ll also respect the note about high-connectivity nodes (e.g., `MULTIDISCIPLINARY TEAM`) — though none of the candidates here are that node, so no special leniency needed beyond standard rules.
+
+We’ll evaluate each candidate **individually**, referencing:
+- The **text source**, which explicitly states what *is and is not* present.
+- The **GRAPH CONTEXT**: 7 pre-existing entities (`RADIOLIST`, `IMAGING STUDIES`, `RADIOTRACER`, `CATHETER`, `IMAGING TESTS`, `STEREOTACTIC NEEDLE BIOPSY`, `IMAGING`) — so if a candidate matches one verbatim (e.g., `IMAGING`, `CT OF SKULL BASE AND NECK`, `ULTRASOUND`), we’re *more lenient*.
+- The **PATTERN WARNINGS**: No conflict here — all candidates are new or partially overlapping.
+
+---
+
+### ✅ ENTITY: NERVES  
+**Description**: Neural structures innervating the breast, including sensory nerves in the nipple-areola complex; relevant in surgical planning and post-treatment sensation  
+**Support in text**:  
+> *"The NAC is densely innervated, making nerves clinically relevant for sensation, surgical preservation, and post-mastectomy outcomes"*  
+> Also: *"NERVES (Neural structures innervating the breast, including sensory nerves in the nipple-areola complex; relevant in surgical pl)"*  
+
+✅ Specific anatomical entity, named, functionally described, and tied to clinical context. Not generic (“nerves” ≠ “information” or “data”).  
+→ **KEEP**
+
+---
+
+### ✅ ENTITY: MONITORING  
+**Description**: Yes — used as an active, guideline-recommended management strategy (“Monitoring” is listed alongside surgery, RAI, radiation)  
+**Support in text**:  
+> *"Monitoring is a recommended postoperative strategy after total thyroidectomy..."*  
+> *"Monitoring is a possible management option after lobectomy..."*  
+
+✅ “Monitoring” appears verbatim as a discrete clinical strategy — not vague (“monitoring of patients”) but a named, actionable approach parallel to surgery/RAI. It's treated as a *management modality*, like surgery or radiation — i.e., a concrete clinical entity.  
+Also: Already in graph? No — but it's semantically aligned with established care pathways (and appears repeatedly in structured contexts). Not generic like “observation” or “follow-up” without specification — here it's *contrasted with intervention*, implying a defined protocol.  
+→ **KEEP**
+
+---
+
+### ✅ ENTITY: CT OF SKULL BASE AND NECK  
+**Description**: A cross-sectional imaging modality used in NPC evaluation to assess bony erosion, nodal involvement, and regional anatomy  
+**Support in text**:  
+> *"NASOPHARYNGEAL CARCINOMA -> CT OF SKULL BASE AND NECK (CT is used as an alternative or complementary imaging modality to MRI...)"*  
+> Also explicitly named in candidate list and description.
+
+✅ Exact phrase appears; specific anatomical scope (skull base + neck); clinical use case (NPC) is detailed. Matches granularity of other kept entities like `STEREOTACTIC NEEDLE BIOPSY`.  
+→ **KEEP**
+
+---
+
+### ✅ ENTITY: NEUROSURGEON  
+**Description**: The neurosurgeon is repeatedly assigned decisive clinical actions: “will attempt to remove the entire tumor”, “will make…”  
+**Support in text**:  
+> *"A stereotactic biopsy is done by a neurosurgeon..."*  
+> *"Your neurosurgeon will cut open a section..."*  
+> *"Your neurosurgeon will attempt to remove the entire tumor..."*  
+
+✅ Named professional role, repeatedly tied to specific, concrete procedures (biopsy, resection, open surgery). Not generic (“surgeon”) — *neuro*surgeon is domain-specific and consistently referenced. High clinical specificity.  
+→ **KEEP**
+
+---
+
+### ✅ ENTITY: EYES  
+**Description**: The EYES are anatomical structures that are intrinsically integrated into the CNS due to their...  
+**Support in text**:  
+> *"EYES (noted as CNS-integrated structures and a site of lymphomatous involvement in primary CNS lymphoma)"*  
+> Also: *"ocular structures"* mentioned in IMAGING description.
+
+✅ Anatomical entity, named, clinically contextualized (as site of disease in CNS lymphoma), and linked to CNS — not vague (“visual system”, “sight”). “Eyes” is concrete, observable, and referenced *as a location of pathology*.  
+→ **KEEP**
+
+---
+
+### ✅ ENTITY: CENTRAL NERVOUS SYSTEM  
+**Description**: The Central Nervous System (CNS) is a highly specialized anatomical and physiological system comprising the brain and spinal cord  
+**Support in text**:  
+> Explicitly named and defined: *"CENTRAL NERVOUS SYSTEM (defined anatomically as brain and spinal cord...)"*  
+> Also referenced in relation to leukemia infiltration, primary brain tumors, and lymphoma.
+
+✅ Standard biomedical entity, explicitly named, anatomically grounded, and clinically active (site of disease, immune privilege, imaging target). Matches granularity of `IMAGING`, `RADIOTRACER`, etc.  
+→ **KEEP**
+
+---
+
+### ✅ ENTITY: ULTRASOUND  
+**Description**: ULTRASOUND is a non-invasive, real-time medical imaging modality...  
+**Support in text**:  
+> Listed in GRAPH CONTEXT as *not present yet*, but appears in candidate list and description.  
+> Also: *"ULTRASOUND", "CT", "IMAGING TESTS", "IMAGING STUDIES"* all appear in the text source as modalities used pre-/post-procedurally.
+
+✅ Named modality, standard term, matches `CT OF SKULL BASE AND NECK`, `IMAGING`, `IMAGING TESTS` already in graph. Even though `ULTRASOUND` itself isn’t in the 7-entity list, it’s a canonical, concrete imaging type — and the text explicitly references it among others.  
+→ **KEEP**
+
+---
+
+### Now Relationships:
+
+#### ✅ RELATIONSHIP: NIPPLE-AREOLA COMPLEX -> NERVES  
+**Description**: The NAC is densely innervated…  
+**Support**: Directly stated: *"The NAC is densely innervated, making nerves clinically relevant..."*  
+→ Clear, explicit, anatomical relationship.  
+→ **KEEP**
+
+#### ✅ RELATIONSHIP: PRIMARY CNS LYMPHOMA -> IMAGING  
+**Description**: Imaging tests are essential for detecting location, size, and extent…  
+**Support**: Text says: *"Imaging is a foundational diagnostic event for detecting gliomas..."*, and separately: *"For primary CNS lymphoma, imaging plays a more central diagnostic and evaluative role..."*  
+→ Explicit clinical linkage. `IMAGING` is in graph context → extra support.  
+→ **KEEP**
+
+#### ❌ RELATIONSHIP: IMAGING -> COLON CANCER  
+**Description**: Imaging is essential for staging colon cancer…  
+⚠️ But check directionality & textual support:  
+The text says: *"In colon cancer management, imaging is integral to staging, detecting distant metastases..."*  
+So the *relationship direction* should be **COLON CANCER -> IMAGING**, not `IMAGING -> COLON CANCER`.  
+The candidate has it reversed — implying imaging *causes* or *belongs to* colon cancer, which is nonsensical and unsupported. Direction matters for semantics.
+
+Also: `COLON CANCER` is **not in graph context**, nor is it mentioned *as a named entity* in the text source — only as “colon cancer management”. So while plausible, it’s *not explicitly named as an entity* in the source — unlike `PRIMARY CNS LYMPHOMA`, which *is* named and described.
+
+→ Relationship is **reversed** and **entity not grounded**.  
+→ **DISCARD**
+
+#### ✅ RELATIONSHIP: RECURRENCE -> IMAGING  
+**Description**: Imaging (CT, PET, MRI) is the primary diagnostic tool when recurrence is suspected…  
+**Support**: Text says: *"Imaging (CT, PET, MRI) is the primary diagnostic tool when recurrence is suspected based on symptoms or physical exam findings."*  
+→ “Recurrence” is used as a clinical event/state — and is *named* in the relationship. While generic-sounding, “recurrence” here is a *specific oncologic concept*, routinely treated as an entity in clinical KGs (e.g., “breast cancer recurrence”, “glioma recurrence”). Paired with `IMAGING`, and supported by direct textual claim.  
+→ **KEEP**
+
+#### ✅ RELATIONSHIP: CHAPTER 2 -> IMAGING  
+**Description**: Chapter 2 includes imaging as part of the diagnostic workup for basal cell skin cancer…  
+⚠️ But: Is “Chapter 2” an entity *in the knowledge graph*? No — and it’s generic unless tied to a known document (e.g., “NCCN Guidelines Chapter 2”). The text says: *"Chapter 2 includes imaging..."*, but gives no title, source, or identifying info. “Chapter 2” alone is meaningless outside its document — no grounding. This is like keeping “Section 3.1” or “Page 42”.
+
+→ Too generic, ungrounded, no external referent. Not a domain entity (unlike `NEUROSURGEON`, `CT`, `CNS`).  
+→ **DISCARD**
+
+#### ✅ RELATIONSHIP: DIAGNOSIS -> IMAGING  
+**Description**: Imaging is a foundational diagnostic event for detecting gliomas…  
+⚠️ “Diagnosis” is highly generic — could mean process, event, outcome, or category. The text says: *"Imaging is a foundational diagnostic event..."*, but doesn’t treat “DIAGNOSIS” as a distinct entity — it’s a *role* or *function* of imaging. No standalone definition or usage as a node (e.g., no “types of diagnosis”, “diagnosis workflow”, etc.). Contrast with `RECURRENCE`, which is a clinically discrete *event/state* with clear triggers and implications.
+
+→ “DIAGNOSIS” is too abstract, generic, and functional — fits the discard rule: *"generic/abstract terms (e.g., 'information', 'data', 'summary', 'people', 'results', 'things', 'details', 'content')"* — “diagnosis” here is a process, not a concrete thing.  
+→ **DISCARD**
+
+#### ✅ RELATIONSHIP: TOTAL THYROIDECTOMY -> MONITORING  
+**Description**: Monitoring is a recommended postoperative strategy after total thyroidectomy…  
+**Support**: Text says verbatim: *"Monitoring is a recommended postoperative strategy after total thyroidectomy (and other treatments)..."*  
+→ `TOTAL THYROIDECTOMY` is a named procedure; `MONITORING` we’ve kept as a valid entity. Relationship is explicit, directional, clinical.  
+→ **KEEP**
+
+#### ✅ RELATIONSHIP: LOBECTOMY -> MONITORING  
+**Description**: Monitoring is a possible management option after lobectomy…  
+**Support**: Text says: *"Monitoring is a possible management option after lobectomy when pathology shows low-risk features..."*  
+→ Same reasoning as above. `LOBECTOMY` is a standard, named surgical procedure.  
+→ **KEEP**
+
+#### ✅ RELATIONSHIP: NASOPHARYNGEAL CARCINOMA -> CT OF SKULL BASE AND NECK  
+**Description**: CT is used as an alternative or complementary imaging modality to MRI for assessing bony anatomy…  
+**Support**: Explicitly stated in candidate and confirmed in text source. `NASOPHARYNGEAL CARCINOMA` is a named disease entity (NPC), and `CT OF SKULL BASE AND NECK` we’ve kept.  
+→ **KEEP**
+
+#### ✅ RELATIONSHIP: NEUROSURGEON -> STEREOTACTIC BIOPSY  
+**Description**: A stereotactic biopsy is done by a neurosurgeon…  
+**Support**: Text says verbatim: *"A stereotactic biopsy is done by a neurosurgeon in an operating room..."*  
+→ Note: Graph already has `STEREOTACTIC NEEDLE BIOPSY` — this is a match (synonym/variant). So relationship connects two grounded entities.  
+→ **KEEP**
+
+#### ✅ RELATIONSHIP: NEUROSURGEON -> RESECTION  
+**Description**: The neurosurgeon performs the resection (“will attempt to remove the entire tumor”)  
+**Support**: Direct quote: *"your neurosurgeon will attempt to remove the entire tumor"* → implies performance of resection. “Resection” is a standard, concrete surgical act — even if not in current graph, it’s inferable and consistent with `STEREOTACTIC NEEDLE BIOPSY`, `OPEN BIOPSY`.  
+→ **KEEP**
+
+#### ✅ RELATIONSHIP: NEUROSURGEON -> OPEN BIOPSY  
+**Description**: An open biopsy is a surgical procedure that involves “Your neurosurgeon will cut open a section…”  
+**Support**: Verbatim textual support. `OPEN BIOPSY` is not in graph context, but is a concrete, named procedure — and `STEREOTACTIC NEEDLE BIOPSY` is, so consistency supports inclusion.  
+→ **KEEP**
+
+---
+
+### ✅ Final Summary:
+
+**Entities:**  
+- ENTITY: NERVES → **KEEP**  
+- ENTITY: MONITORING → **KEEP**  
+- ENTITY: CT OF SKULL BASE AND NECK → **KEEP**  
+- ENTITY: NEUROSURGEON → **KEEP**  
+- ENTITY: EYES → **KEEP**  
+- ENTITY: CENTRAL NERVOUS SYSTEM → **KEEP**  
+- ENTITY: ULTRASOUND → **KEEP**  
+
+**Relationships:**  
+- NIPPLE-AREOLA COMPLEX -> NERVES → **KEEP**  
+- PRIMARY CNS LYMPHOMA -> IMAGING → **KEEP**  
+- IMAGING -> COLON CANCER → **DISCARD** (reversed + ungrounded)  
+- RECURRENCE -> IMAGING → **KEEP**  
+- CHAPTER 2 -> IMAGING → **DISCARD** (ungrounded generic)  
+- DIAGNOSIS -> IMAGING → **DISCARD** (too abstract)  
+- TOTAL THYROIDECTOMY -> MONITORING → **KEEP**  
+- LOBECTOMY -> MONITORING → **KEEP**  
+- NASOPHARYNGEAL CARCINOMA -> CT OF SKULL BASE AND NECK → **KEEP**  
+- NEUROSURGEON -> STEREOTACTIC BIOPSY → **KEEP**  
+- NEUROSURGEON -> RESECTION → **KEEP**  
+- NEUROSURGEON -> OPEN BIOPSY → **KEEP**  
+
+✅ Total kept: **7 entities**, **10 relationships**  
+❌ Discarded: **3 relationships**  
+
+Let me know if you'd like these formatted for ingestion (e.g., CSV, TTL, or JSON-LD).

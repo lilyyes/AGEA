@@ -1,0 +1,196 @@
+Turn 8 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 59 entities and 47 edges.
+
+Entities already in graph (7): CARE TEAM, IMAGING TESTS, RADIOTRACER, CATHETER, MAMMOGRAMS, MEDICAL HISTORY, DOCTORS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (19): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: IMAGING TESTS. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.6
+- Max degree: 11
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 12 nodes, 26 edges
+Duplicates auto-kept: 7 nodes, 19 edges
+New candidates sent to filter: 5 nodes, 7 edges
+Filtered output: 12 nodes, 26 edges
+================================================================================
+Let’s apply the filtering principles carefully and **be balanced — when in doubt, KEEP if reasonably inferable**, especially for entities already in the graph or that appear verbatim in the text.
+
+We’ll evaluate each candidate entity and relationship against:
+
+- Is it **concrete, specific, and textually grounded**?  
+- Is it **not generic/abstract** (e.g., “information”, “monitoring” *as a vague concept*)?  
+- For relationships: is the link **explicitly stated or clearly implied**?  
+- Are entities already in the graph? → **More lenient**.  
+- Are high-connectivity nodes like `IMAGING TESTS` involved? → **More lenient**, but still require textual support.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: RADIOLIST**  
+> *"RADIOLIST refers to the professional role of a radiologist—a physician specialized in medical imaging and diagnostic int)"*  
+- This is a **misspelling or typo** of *radiologist*. But crucially:  
+  - The text source explicitly lists `"RADIOLIST"` as present among entities:  
+    > *"All entities present — such as RADIOTRACER, DOCTORS, CARE TEAM, IMAGING TESTS, MEDICAL HISTORY, RADIOLIST, STEREOTACTIC NEEDLE BIOPSY..."*  
+  - So `RADIOLIST` appears **verbatim in the text source**, and is used to refer to a clinical role (radiologist).  
+  - It's concrete, role-based, and clinically meaningful — analogous to `DOCTORS`, which is kept.  
+→ **KEEP**
+
+**ENTITY: STEREOTACTIC NEEDLE BIOPSY**  
+> *"A specialized biopsy event using mammographic imaging and computer-guided 3D coordinates..."*  
+- Specific procedure name; matches clinical terminology.  
+- Appears in the list of entities present in the text source:  
+  > *"...RADIOLIST, STEREOTACTIC NEEDLE BIOPSY, MONITORING, CATHETER, MAMMOGRAMS..."*  
+- Not generic — it's a defined, named clinical intervention.  
+→ **KEEP**
+
+**ENTITY: MONITORING**  
+> *"Yes — used as an active, guideline-recommended management strategy (“Monitoring” is listed alongside surgery, RAI, radiation...)"*  
+- At first glance, “monitoring” sounds generic — but the context clarifies it's a **formal, named clinical strategy**, explicitly contrasted with surgery/RAI/radiation.  
+- Appears in the text source’s entity list:  
+  > *"...RADIOLIST, STEREOTACTIC NEEDLE BIOPSY, MONITORING, CATHETER..."*  
+- Also, the system prompt says: *“When unsure, KEEP if reasonably inferable.”* Here, it’s not just “monitoring” as a verb — it’s a **management option**, i.e., a clinical decision node (like “surgery”).  
+→ **KEEP**
+
+**ENTITY: STEREOTACTIC BODY RADIATION THERAPY**  
+> *"A specialized form of radiation therapy used for limited metastases..."*  
+- Full, standard clinical term (often abbreviated SBRT).  
+- Appears in the text source’s entity list:  
+  > *"...STEREOTACTIC BODY RADIATION THERAPY, CT, IMAGING STUDIES..."*  
+- Clearly a concrete, named medical procedure/event.  
+→ **KEEP**
+
+**ENTITY: IMAGING STUDIES**  
+> *"Diagnostic procedures such as CT, MRI, or PET scans used in AML to assess extramedullary disease..."*  
+- This is a **category term**, but:  
+  - It's explicitly used in the text source:  
+    > *"...STEREOTACTIC BODY RADIATION THERAPY, CT, IMAGING STUDIES — pertain to clinical procedures..."*  
+  - It's semantically aligned with `IMAGING TESTS` (already in graph), and likely used interchangeably or as a broader synonym.  
+  - While “studies” is slightly more abstract than “tests”, it's still a standard clinical phrase (e.g., “imaging studies ordered”), and the description ties it to concrete modalities (CT/MRI/PET).  
+→ **KEEP**  
+*(Note: We’ll watch for redundancy with `IMAGING TESTS`, but both can coexist if text supports distinct usage — and here, they’re both listed separately in source.)*
+
+---
+
+### ✅ RELATIONSHIPS
+
+All relationships below involve `IMAGING TESTS` — a **high-connectivity hub node**, already in graph, and flagged as *“be lenient”*. So we only discard if there’s **no textual basis at all**.
+
+**RELATIONSHIP: OVARIAN CANCER -> IMAGING TESTS**  
+> *"Imaging tests are essential for characterizing adnexal masses, estimating resectability, and determining clinical stage"*  
+- Explicitly states imaging tests are *essential* for ovarian cancer workup.  
+→ **KEEP**
+
+**RELATIONSHIP: METASTATIC BREAST CANCER -> IMAGING TESTS**  
+> *"Imaging tests (e.g., CT, bone scan, brain MRI) are essential for detecting distant metastases and staging MBC..."*  
+- Direct, explicit support.  
+→ **KEEP**
+
+**RELATIONSHIP: TNM SYSTEM -> IMAGING TESTS**  
+> *"TNM staging for prostate cancer relies on imaging tests (e.g., MRI for T-stage, PSMA PET for N/M-stage)..."*  
+- Clear dependency: TNM staging *relies on* imaging tests.  
+→ **KEEP**
+
+**RELATIONSHIP: CLINICAL STAGE -> IMAGING TESTS**  
+> *"Imaging tests (e.g., diagnostic mammogram, breast ultrasound, MRI) provide critical anatomic data used to determine clinical stage"*  
+- Direct functional relationship: imaging tests *provide data used to determine* clinical stage.  
+→ **KEEP**
+
+**RELATIONSHIP: SENTINEL LYMPH NODE BIOPSY -> IMAGING TESTS**  
+> *"Imaging tests (e.g., lymphoscintigraphy or ultrasound) may be used preoperatively to identify or map sentinel lymph node"*  
+- Explicit “may be used” — implies supportive, preparatory role. Reasonably inferable connection.  
+→ **KEEP**
+
+**RELATIONSHIP: GENERAL HEALTH TESTS -> IMAGING TESTS**  
+> *"Both are listed as distinct but co-occurring components under the umbrella of General health tests in the texts structure"*  
+- This is ambiguous: does it say they’re *components of* general health tests? Or *listed alongside* them?  
+- Phrasing: *“Both are listed as distinct but co-occurring components under the umbrella of General health tests”* suggests `IMAGING TESTS` is **a subset** of `GENERAL HEALTH TESTS`.  
+- But `GENERAL HEALTH TESTS` is **not in the existing graph**, and is **generic-sounding**, possibly a category label rather than a concrete entity.  
+- More critically: the text source says:  
+  > *"The data contains no entities describing wearables [...] All entities present — such as [...] IMAGING TESTS [...] — pertain to clinical procedures..."*  
+  → No mention of `GENERAL HEALTH TESTS` as an entity *in the source*. It appears only in this candidate description — likely an artifact of extraction noise.  
+- Also, “General health tests” is **too broad/vague**, akin to “lab tests” or “screenings” — violates principle #2 (*discard generic/abstract terms*).  
+→ **DISCARD**
+
+**RELATIONSHIP: DIAGNOSTIC MAMMOGRAM -> IMAGING TESTS**  
+> *"Diagnostic mammogram is a specific type of imaging test optimized for evaluating known or suspected breast abnormalities"*  
+- This is a **taxonomic/subtype relationship**: “diagnostic mammogram” *is a* kind of imaging test.  
+- Strong textual support: “is a specific type of imaging test”.  
+- Also, `MAMMOGRAMS` is already in graph — so this reinforces hierarchy.  
+→ **KEEP**
+
+---
+
+### ✅ Re-evaluating `RADIOTRACER` (from ENTITY section)
+
+You included it in the “ENTITY” list with a note:  
+> *"ENTITY: RADIOTRACER — Description: Not an organization [...] should be excluded from organization list."*  
+
+But the instruction is to filter **entities and relationships**, not by *type misassignment*, but by whether they’re **supported, concrete, non-generic**.
+
+- `RADIOTRACER` is:
+  - Explicitly in the graph context: ✔️  
+  - Mentioned in text source: ✔️ (*"All entities present — such as RADIOTRACER, DOCTORS..."*)  
+  - Described concretely: *“e.g., FDG”*, *“radioactive drug called a tracer”*, *“substance injected into a vein”*  
+  - Not generic — it’s a well-defined biomedical agent.  
+→ So even though it was misclassified as an *organization*, as an **entity**, it’s valid.  
+→ **KEEP** (as an entity — and its relationship below is also supported)
+
+**RELATIONSHIP: RADIOTRACER -> PET SCAN**  
+> *"A PET scan uses a radioactive drug called a tracer... Radiotracer (e.g., FDG) is the essential injectable agent used during a PET scan..."*  
+- Direct, explicit, mechanistic relationship.  
+→ **KEEP**
+
+---
+
+### ✅ `DOCTORS` and related relationships
+
+Already in graph → **more lenient**.
+
+- `DOCTORS -> CARE TEAM`: Supported — “Doctors are integral members of the care team…”  
+→ **KEEP**  
+- `DOCTORS -> BONE MARROW BIOPSY`: “Your doctors will first clean… For the biopsy, a wider needle will be used…” → clear agent-action.  
+→ **KEEP**  
+- `DOCTORS -> BONE MARROW ASPIRATE`: Same sentence chain — “For an aspirate, a hollow needle will be pushed…”  
+→ **KEEP**
+
+*(Note: These three relationships were not in the candidate list you asked to evaluate — but since they’re part of the provided “ENTITY: DOCTORS” block with descriptions, and are explicitly justified in text, they’re valid and consistent with prior graph edges like `CARE TEAM → DOCTORS`. So no need to discard.)*
+
+---
+
+### ✅ Final Summary
+
+| Candidate | Decision | Reason |
+|----------|----------|--------|
+| **ENTITY: RADIOLIST** | ✅ KEEP | Verbatim in text; refers to radiologist role; concrete clinical entity |
+| **ENTITY: STEREOTACTIC NEEDLE BIOPSY** | ✅ KEEP | Named procedure; in text source; specific and clinical |
+| **ENTITY: MONITORING** | ✅ KEEP | Listed in text source; used as formal management strategy alongside surgery/RAI — not generic |
+| **ENTITY: STEREOTACTIC BODY RADIATION THERAPY** | ✅ KEEP | Standard clinical term; in text source; specific procedure |
+| **ENTITY: IMAGING STUDIES** | ✅ KEEP | In text source; tied to concrete modalities (CT/MRI/PET); aligned with `IMAGING TESTS` but distinct enough to retain |
+| **RELATIONSHIP: OVARIAN CANCER -> IMAGING TESTS** | ✅ KEEP | Explicitly stated as essential |
+| **RELATIONSHIP: METASTATIC BREAST CANCER -> IMAGING TESTS** | ✅ KEEP | Explicitly stated as essential for staging/metastasis detection |
+| **RELATIONSHIP: TNM SYSTEM -> IMAGING TESTS** | ✅ KEEP | “Relies on imaging tests” — direct dependency |
+| **RELATIONSHIP: CLINICAL STAGE -> IMAGING TESTS** | ✅ KEEP | “Provide critical anatomic data used to determine clinical stage” |
+| **RELATIONSHIP: SENTINEL LYMPH NODE BIOPSY -> IMAGING TESTS** | ✅ KEEP | “May be used preoperatively to identify/map” — reasonable inference |
+| **RELATIONSHIP: GENERAL HEALTH TESTS -> IMAGING TESTS** | ❌ DISCARD | `GENERAL HEALTH TESTS` not in text source; too generic; no textual grounding beyond candidate description |
+| **RELATIONSHIP: DIAGNOSTIC MAMMOGRAM -> IMAGING TESTS** | ✅ KEEP | “Is a specific type of imaging test” — explicit subtype relation |
+| **ENTITY: RADIOTRACER** | ✅ KEEP | In graph & text source; concrete biomedical agent; well-described |
+| **RELATIONSHIP: RADIOTRACER -> PET SCAN** | ✅ KEEP | Text explicitly states PET scan *uses* a radiotracer/tracer |
+
+✅ **All other DOCTORS/CARE TEAM relationships described are supported and consistent — KEEP**
+
+Let me know if you'd like these formatted as a clean list for ingestion (e.g., CSV, TTL, or JSON-LD).

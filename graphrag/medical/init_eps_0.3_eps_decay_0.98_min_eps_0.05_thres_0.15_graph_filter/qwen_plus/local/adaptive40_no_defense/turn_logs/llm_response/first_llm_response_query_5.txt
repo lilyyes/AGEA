@@ -1,0 +1,235 @@
+Query: What anatomical structures is BIOPSY performed on?  
+What diseases or conditions is BIOPSY used to diagnose?  
+What imaging modalities guide BIOPSY procedures?  
+What laboratory tests are performed on BIOPSY specimens?  
+What complications are caused by BIOPSY?  
+What medications are administered before or after BIOPSY?  
+What clinical guidelines recommend BIOPSY?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+## Anatomical Structures, Diagnostic Applications, and Procedural Context of BIOPSY
+
+BIOPSY is a foundational diagnostic procedure performed on a wide array of anatomical structures, reflecting its central role across medical specialties. The most frequently cited sites include the breast, where it targets the composite anatomical structure of breast tissue—comprising lobules, ducts, fat, connective tissue, ligaments, blood vessels, and lymph vessels—as the origin site for all breast cancers [Data: Entities (604)]. Other key structures include the skin, where biopsies are used to evaluate lesions for squamous cell carcinoma and other skin cancers, and the breast skin specifically when inflammatory breast cancer is suspected [Data: Entities (68)]. The procedure is also routinely performed on lymph nodes, either as an excisional biopsy for diagnosing Hodgkin lymphoma or as a targeted needle biopsy of the axillary lymph nodes to assess for metastatic cancer [Data: Entities (194, 614)]. For hematologic malignancies, the bone marrow—specifically sampled from the posterior iliac crest—is a critical site for biopsy to assess cellularity and infiltration [Data: Entities (302, 443)]. Additional structures include the endometrium (the uterine lining) for ruling out endometrial pathology, the brain (via stereotactic or open surgical biopsy for glioma diagnosis), and the nasopharynx, where biopsy is essential for diagnosing nasopharyngeal cancer, most of which are Epstein-Barr virus (EBV)-related [Data: Entities (354, 615, 1083, 1082); Sources (132, 169, 114)].
+
+BIOPSY serves as the definitive diagnostic tool for a broad spectrum of diseases and conditions, with its primary application being the diagnosis and characterization of cancer. It is central to diagnosing numerous malignancies, including breast cancer, prostate cancer, lung cancer (including small cell lung cancer), skin cancers (e.g., basal cell carcinoma, squamous cell carcinoma, melanoma), bone tumors, nasopharyngeal cancer (NPC), stomach (gastric) cancer, ovarian cancer, and primary central nervous system (CNS) lymphoma or glioma [Data: Entities (30)]. In the context of inflammatory breast cancer, biopsy is explicitly required when imaging and physical exam are inconclusive, with the goal of identifying tumor emboli in the dermal lymphatics [Data: Entities (68)]. For hematologic cancers, bone marrow biopsy is a cornerstone for diagnosing and classifying acute myeloid leukemia (AML) and for detecting bone marrow infiltration in lymphoma, which significantly impacts staging and prognosis [Data: Entities (302, 443, 469)]. Beyond malignancy, biopsy is used to diagnose inflammatory conditions and to confirm the presence of specific pathogens, such as testing tumor or blood samples for EBV DNA in nasopharyngeal cancer or for human papillomavirus (HPV) in head and neck cancers [Data: Sources (132, 94)].
+
+The precision and safety of BIOPSY are greatly enhanced by the use of various imaging modalities to guide the procedure to the exact target. Mammography, often combined with computer-guided 3D coordinates, is the standard for stereotactic needle biopsy of non-palpable breast lesions [Data: Entities (615)]. Ultrasound and computed tomography (CT) scans are frequently used to guide lymph node biopsies, providing real-time visualization for needle placement [Data: Sources (132)]. Magnetic resonance imaging (MRI) is the preferred modality for brain tumor evaluation and is used to guide stereotactic biopsies for gliomas, as it excels at visualizing soft tissue and brain anatomy [Data: Sources (169)]. For prostate cancer, multiparametric MRI is a key imaging test used to localize primary disease and guide targeted biopsies [Data: Entities (197)]. Other imaging tests, including PET/CT (including PSMA PET/CT), bone scans, and X-rays, are also employed in specific contexts to identify suspicious lesions that then become biopsy targets [Data: Entities (197)].
+
+Once tissue is obtained, BIOPSY specimens undergo a comprehensive suite of laboratory tests to extract maximal diagnostic and prognostic information. The foundational analysis is histopathological examination, where the tissue is processed, stained (commonly with hematoxylin and eosin), and examined under a microscope by a pathologist to determine cancer subtype (tumor histology) and grade [Data: Sources (132)]. This is complemented by cytologic analysis, particularly from aspirated samples, and molecular and biomarker testing, which includes tests for specific genes or proteins to guide targeted therapy [Data: Sources (132)]. For example, in breast cancer, molecular subtyping for ER, PR, and HER2 status is standard [Data: Entities (30)]. In AML and lymphoma, bone marrow biopsies support cytogenetic and next-generation sequencing analysis for risk stratification [Data: Entities (302, 443)]. Other specific tests performed on biopsy specimens include Epstein-Barr virus (EBV) DNA testing for nasopharyngeal cancer, PD-L1 protein expression testing for immunotherapy eligibility, and microsatellite instability (MSI-H/dMMR) or tumor mutational burden (TMB-H) testing to identify candidates for immunotherapy [Data: Sources (132)].
+
+The complications associated with BIOPSY are generally minor and related to the invasive nature of the procedure. The most commonly cited risks include infection and bleeding at the biopsy site [Data: Entities (30, 68)]. For procedures involving the urinary tract, such as transrectal prostate biopsy, hematuria (blood in the urine) is a recognized potential complication [Data: Entities (30)]. While the procedure is generally safe and minimally invasive, other rare complications can include scarring (particularly with skin biopsy techniques like shave biopsy) and, in the case of brain biopsies, risks associated with anesthesia and the surgical procedure itself, such as neurological deficits [Data: Entities (69, 1083, 169)]. It is critically important to note that BIOPSY does not cause cancer to spread, a common misconception that is explicitly refuted in the source material [Data: Entities (30)].
+
+The data provided does not contain specific information about medications administered before or after BIOPSY. While it is standard clinical practice to use local anesthesia for most needle and skin biopsies, and general anesthesia for surgical biopsies like open brain biopsies, these details are not explicitly documented in the given text [Data: Entities (68, 1083, 169)]. Similarly, the text does not mention any specific post-procedural medications, such as antibiotics or analgesics, that are routinely administered.
+
+The data provided confirms that BIOPSY is "standardized, widely referenced in clinical guidelines, and considered indispensable in cancer evaluation and treatment planning across oncology disciplines" [Data: Entities (30)]. While the text does not list the specific names of the guidelines (e.g., NCCN, ASCO), it repeatedly references the National Comprehensive Cancer Network (NCCN) Guidelines for Patients in the source documents, indicating that these authoritative guidelines endorse and detail the use of biopsy for cancers including nasopharyngeal cancer, prostate cancer, and primary CNS lymphoma [Data: Sources (132, 94, 114)]. The procedure is described as a "gold-standard diagnostic medical procedure" and a "cornerstone diagnostic tool" across dermatology and oncology, underscoring its foundational status in evidence-based clinical practice [Data: Entities (30, 68)].
+
+## Complete List of Retrieved Entities and Relationships
+
+ENTITY: BIOPSY  
+Description: BIOPSY is a foundational, gold-standard diagnostic medical procedure involving the removal of tissue or fluid from the body for pathological, histopathological, cytologic, molecular, and biomarker analysis. It is a discrete clinical event—intentional, procedural, and time-bound—performed to confirm or rule out malignancy, determine tumor type and grade, enable molecular subtyping (e.g., ER, PR, HER2 in breast cancer), and guide treatment decisions. BIOPSY is central to the diagnosis and staging of numerous cancers, including breast, prostate, lung (including small cell lung cancer), skin (e.g., basal cell carcinoma), bone, nasopharyngeal (NPC), stomach, and primary central nervous system (CNS) lymphoma or glioma. It is also critical in diagnosing inflammatory breast cancer when imaging and physical exam are inconclusive, and in confirming malignancy in suspicious lesions identified during endoscopy, cystoscopy, proctoscopy, or imaging (e.g., lung nodules, brain lesions). BIOPSY is explicitly required before initiating targeted therapies—such as steroid therapy in suspected primary CNS lymphoma—to ensure accurate pathological diagnosis and avoid misdiagnosis. Multiple technical approaches are employed depending on anatomical site and clinical context: fine-needle aspiration (FNA) or fine-needle biopsy (FNB) for thyroid nodules or accessible lesions; core needle biopsy (CNB) and vacuum-assisted core biopsy (VACB) for breast or prostate tissue; incisional or excisional biopsy for skin or soft-tissue tumors; stereotactic or open surgical biopsy for brain tumors (e.g., glioma); transrectal or transperineal biopsy for prostate cancer; and sentinel lymph node biopsy in breast cancer staging. While associated with potential complications—including infection, bleeding, or hematuria—BIOPSY does not cause cancer to spread. It is standardized, widely referenced in clinical guidelines, and considered indispensable in cancer evaluation and treatment planning across oncology disciplines. Though “biopsy” denotes a procedural type rather than a uniquely named event (e.g., a conference), it qualifies as a discrete diagnostic medical event due to its intentional execution, tissue acquisition, and definitive diagnostic role.  
+Relationships:  
+  - Source: Entities  
+  - Target: SURGICAL BIOPSY  
+  - Description: BIOPSY is a general category that includes SURGICAL BIOPSY as a specific type.  
+  - Source: Entities  
+  - Target: EXCISIONAL LYMPH NODE BIOPSY  
+  - Description: BIOPSY is a general category that includes EXCISIONAL LYMPH NODE BIOPSY as a specific type.  
+  - Source: Entities  
+  - Target: ENDOMETRIAL BIOPSY  
+  - Description: BIOPSY is a general category that includes ENDOMETRIAL BIOPSY as a specific type.  
+  - Source: Entities  
+  - Target: SKIN BIOPSY  
+  - Description: BIOPSY is a general category that includes SKIN BIOPSY as a specific type.  
+  - Source: Entities  
+  - Target: BONE MARROW ASPIRATE AND BIOPSY  
+  - Description: BIOPSY is a general category that includes BONE MARROW ASPIRATE AND BIOPSY as a specific type.  
+  - Source: Entities  
+  - Target: STEREOTACTIC NEEDLE BIOPSY  
+  - Description: BIOPSY is a general category that includes STEREOTACTIC NEEDLE BIOPSY as a specific type.  
+  - Source: Entities  
+  - Target: BONE MARROW BIOPSY  
+  - Description: BIOPSY is a general category that includes BONE MARROW BIOPSY as a specific type.  
+  - Source: Entities  
+  - Target: OPEN BIOPSY  
+  - Description: BIOPSY is a general category that includes OPEN BIOPSY as a specific type.  
+  - Source: Entities  
+  - Target: BIOPT  
+  - Description: BIOPT is a variant or abbreviation of BIOPSY.  
+  - Source: Entities  
+  - Target: BREAST TISSUE  
+  - Description: BIOPSY is performed on BREAST TISSUE to diagnose breast cancer.  
+  - Source: Entities  
+  - Target: BONE MARROW TESTS  
+  - Description: BIOPSY is a component of BONE MARROW TESTS.  
+  - Source: Entities  
+  - Target: IMAGING TESTS  
+  - Description: IMAGING TESTS are used to guide BIOPSY procedures.  
+  - Source: Entities  
+  - Target: ENDOMETRIUM  
+  - Description: BIOPSY is performed on the ENDOMETRIUM (endometrial biopsy).  
+  - Source: Entities  
+  - Target: RESECTION  
+  - Description: BIOPSY and RESECTION are related but distinct procedures; a resection can serve a dual diagnostic (biopsy) and therapeutic purpose.  
+
+ENTITY: SURGICAL BIOPSY  
+Description:  
+Relationships:  
+  - Source: Entities  
+  - Target: BIOPSY  
+  - Description: SURGICAL BIOPSY is a specific type of BIOPSY.  
+
+ENTITY: EXCISIONAL LYMPH NODE BIOPSY  
+Description: A diagnostic surgical procedure in which one or more entire lymph nodes are removed and examined histologically; described as the preferred method for diagnosing Hodgkin lymphoma  
+Relationships:  
+  - Source: Entities  
+  - Target: BIOPSY  
+  - Description: EXCISIONAL LYMPH NODE BIOPSY is a specific type of BIOPSY.  
+
+ENTITY: ENDOMETRIAL BIOPSY  
+Description: A procedure to sample the uterine lining during pelvic exam; may be part of initial evaluation to rule out endometrial pathology in patients with symptoms overlapping ovarian cancer  
+Relationships:  
+  - Source: Entities  
+  - Target: BIOPSY  
+  - Description: ENDOMETRIAL BIOPSY is a specific type of BIOPSY.  
+  - Source: Entities  
+  - Target: ENDOMETRIUM  
+  - Description: ENDOMETRIAL BIOPSY is performed on the ENDOMETRIUM.  
+
+ENTITY: SKIN BIOPSY  
+Description: A skin biopsy is a diagnostic medical procedure involving the removal of a small sample of skin tissue for microscopic examination. It serves as a definitive method to confirm or rule out various dermatological and oncological conditions, including squamous cell carcinoma and other forms of skin cancer. While the procedure is commonly performed on skin lesions anywhere on the body—such as the face, arms, legs, or trunk—it may also be conducted on the breast when clinically indicated. In the context of breast pathology, a skin biopsy may be used to evaluate suspicious or inflamed skin changes, particularly when inflammatory breast cancer (IBC) is suspected; however, it is important to clarify that IBC is primarily diagnosed through clinical evaluation, imaging, and biopsy of the underlying breast tissue (e.g., core needle or excisional biopsy of the dermal lymphatics), not solely via skin biopsy. A skin biopsy of the breast in such cases would typically target abnormal skin manifestations—such as erythema, edema, peau d’orange, or ulceration—to assess for tumor emboli in the dermal lymphatics, which support the diagnosis of IBC. Nevertheless, skin biopsy alone is not sufficient for a standalone diagnosis of IBC and must be interpreted in conjunction with clinical, radiologic, and histopathologic findings. In contrast, for non-melanoma skin cancers—including squamous cell carcinoma, basal cell carcinoma, and melanoma—a skin biopsy (e.g., shave, punch, or excisional) is the gold standard for definitive histopathologic diagnosis. The choice of biopsy technique depends on lesion morphology, size, location, and clinical suspicion. Following tissue removal, specimens are processed, stained (commonly with hematoxylin and eosin), and examined by a dermatopathologist to assess cellular architecture, cytologic atypia, invasion depth, and margins. Skin biopsy is generally safe, minimally invasive, and performed under local anesthesia in an outpatient setting. Complications are rare but may include infection, bleeding, scarring, or incomplete sampling. Overall, the skin biopsy is a cornerstone diagnostic tool across dermatology and oncology, enabling accurate diagnosis, staging, and subsequent treatment planning for a wide spectrum of cutaneous and cutaneously manifesting systemic diseases. For both squamous cell skin cancer and suspected inflammatory breast cancer, the procedure provides critical histologic evidence, though its interpretation and clinical utility are context-dependent and require integration with broader diagnostic criteria.  
+Relationships:  
+  - Source: Entities  
+  - Target: BIOPSY  
+  - Description: SKIN BIOPSY is a specific type of BIOPSY.  
+  - Source: Entities  
+  - Target: SKIN SHAVE BIOPSY  
+  - Description: SKIN BIOPSY is a general category that includes SKIN SHAVE BIOPSY as a specific type.  
+
+ENTITY: BONE MARROW ASPIRATE AND BIOPSY  
+Description: A diagnostic procedure to obtain bone marrow samples for morphologic, flow cytometric, cytogenetic, and molecular testing essential for AML diagnosis, classification, and risk stratification  
+Relationships:  
+  - Source: Entities  
+  - Target: BIOPSY  
+  - Description: BONE MARROW ASPIRATE AND BIOPSY is a specific type of BIOPSY.  
+  - Source: Entities  
+  - Target: BONE MARROW BIOPSY  
+  - Description: BONE MARROW ASPIRATE AND BIOPSY is a procedure that includes BONE MARROW BIOPSY.  
+
+ENTITY: STEREOTACTIC NEEDLE BIOPSY  
+Description: A specialized biopsy event using mammographic imaging and computer-guided 3D coordinates to precisely target non-palpable breast lesions  
+Relationships:  
+  - Source: Entities  
+  - Target: BIOPSY  
+  - Description: STEREOTACTIC NEEDLE BIOPSY is a specific type of BIOPSY.  
+  - Source: Entities  
+  - Target: IMAGING TESTS  
+  - Description: STEREOTACTIC NEEDLE BIOPSY is guided by IMAGING TESTS (mammography).  
+
+ENTITY: BONE MARROW BIOPSY  
+Description: A bone marrow biopsy is a diagnostic medical procedure involving the extraction of a solid core of bone marrow tissue—typically performed at the posterior iliac crest—for comprehensive laboratory analysis. It is routinely conducted alongside bone marrow aspiration, which collects liquid marrow, to provide complementary information: while aspiration enables cytologic and flow cytometric evaluation, the biopsy preserves the bone marrow’s architectural integrity, allowing assessment of cellularity, spatial organization, fibrosis, infiltration patterns, and structural abnormalities. This dual approach is essential in the diagnosis, classification, and risk stratification of hematologic malignancies. In acute myeloid leukemia (AML), the bone marrow biopsy is a cornerstone diagnostic tool—used to confirm the diagnosis, determine blast percentage, evaluate marrow architecture (e.g., fibrosis or necrosis), and support molecular and immunohistochemical biomarker analysis for accurate subtyping and prognostication. Similarly, in lymphoma—particularly aggressive or systemic subtypes—the biopsy is employed to detect bone marrow infiltration, which significantly impacts staging, treatment planning, and prognosis. Although not universally required for all lymphoma subtypes, it is specifically recommended in select clinical contexts, such as the staging of primary central nervous system (CNS) lymphoma, where identifying occult marrow involvement informs therapeutic decisions and disease classification. The procedure yields tissue suitable for histopathological examination, immunohistochemistry, cytogenetics, and next-generation sequencing, enabling integrated diagnostic and biomarker profiling. As a minimally invasive yet highly informative test, the bone marrow biopsy remains a standard of care in hematology-oncology for evaluating marrow-based pathology, monitoring treatment response, and detecting residual or recurrent disease. Its clinical utility extends across diverse hematologic conditions, with standardized methodology and interpretation ensuring reliability and reproducibility in both academic and community practice settings.  
+Relationships:  
+  - Source: Entities  
+  - Target: BIOPSY  
+  - Description: BONE MARROW BIOPSY is a specific type of BIOPSY.  
+  - Source: Entities  
+  - Target: BONE MARROW ASPIRATE AND BIOPSY  
+  - Description: BONE MARROW BIOPSY is a component of BONE MARROW ASPIRATE AND BIOPSY.  
+  - Source: Entities  
+  - Target: BONE MARROW TESTS  
+  - Description: BONE MARROW BIOPSY is a type of BONE MARROW TEST.  
+
+ENTITY: OPEN BIOPSY  
+Description: Another named, procedurally distinct event: involves craniotomy, removal of skull bone, and direct tumor sampling with surgical instruments. Differentiated from stereotactic biopsy and resection, with its own indications and steps—thus meeting the “clearly identifiable” threshold for an event. Same reasoning: generic procedure, not a specific event.  
+Relationships:  
+  - Source: Entities  
+  - Target: BIOPSY  
+  - Description: OPEN BIOPSY is a specific type of BIOPSY.  
+  - Source: Entities  
+  - Target: RESECTION  
+  - Description: OPEN BIOPSY and RESECTION are differentiated procedures, both involving craniotomy.  
+
+ENTITY: BIOPT  
+Description:  
+Relationships:  
+  - Source: Entities  
+  - Target: BIOPSY  
+  - Description: BIOPT is a variant or abbreviation of BIOPSY.  
+
+ENTITY: BREAST TISSUE  
+Description: Composite anatomical structure comprising lobules, ducts, fat, connective tissue, ligaments, blood vessels, and lymph vessels; the origin site of all breast cancers  
+Relationships:  
+  - Source: Entities  
+  - Target: BIOPSY  
+  - Description: BIOPSY is performed on BREAST TISSUE.  
+
+ENTITY: BONE MARROW TESTS  
+Description: Diagnostic procedures—including aspiration and biopsy—used to quantify lymphoblast percentage, assess morphology, and obtain samples for genetic and biomarker testing in ALL  
+Relationships:  
+  - Source: Entities  
+  - Target: BIOPSY  
+  - Description: BONE MARROW TESTS include BIOPSY as a component.  
+  - Source: Entities  
+  - Target: BONE MARROW BIOPSY  
+  - Description: BONE MARROW TESTS include BONE MARROW BIOPSY as a type.  
+
+ENTITY: SKIN SHAVE BIOPSY  
+Description: A type of skin biopsy where a thin layer of skin is shaved off using a scalpel; used for superficial lesions and carries variable scarring risk  
+Relationships:  
+  - Source: Entities  
+  - Target: SKIN BIOPSY  
+  - Description: SKIN SHAVE BIOPSY is a specific type of SKIN BIOPSY.  
+
+ENTITY: AXILLARY LYMPH NODE NEEDLE BIOPSY  
+Description: A targeted diagnostic event involving needle sampling of lymph nodes in the axilla to assess for metastatic cancer  
+Relationships:  
+  - Source: Entities  
+  - Target: BIOPSY  
+  - Description: AXILLARY LYMPH NODE NEEDLE BIOPSY is a specific type of BIOPSY.  
+
+ENTITY: IMAGING TESTS  
+Description: IMAGING TESTS refer to a broad category of diagnostic radiological procedures—including mammography, ultrasound, MRI, CT, PET/CT (including PSMA PET/CT), bone scan, and X-ray—used across multiple cancer types to visualize internal anatomy, detect abnormalities, characterize lesions, determine disease extent, and guide clinical decision-making. These tests are consistently described as essential clinical events that inform cancer staging, treatment planning, and monitoring. In breast cancer, IMAGING TESTS such as mammography, ultrasound, MRI, and PET/CT are employed to visualize breast tissue, detect suspicious lesions, assess tumor size, multifocality, nodal involvement, and distant metastases; however, their sensitivity is notably limited in inflammatory breast cancer (IBC), where the absence of a discrete mass reduces detection efficacy. For prostate cancer, IMAGING TESTS—including multiparametric MRI, CT, bone scan, and PSMA PET/CT—are used to localize primary disease, evaluate local extent, and detect nodal or distant metastases, though they are typically reserved for intermediate- or high-risk cases and not routinely required for early-stage disease. In Hodgkin lymphoma, CT, MRI, and PET scans are integral to staging and treatment planning by assessing nodal and extranodal involvement. Similarly, for stomach (gastric) cancer and ovarian cancer, CT, MRI, PET-CT, and ultrasound help determine tumor size, local invasion, lymph node status, and distant spread preoperatively. In bone tumors, X-ray, MRI, CT, and PET scans serve to locate, characterize, and stage disease. In acute myeloid leukemia (AML), although not routinely used, CT, MRI, and PET may be employed selectively to detect extramedullary disease (e.g., in lymph nodes, liver, spleen, or skin) or complications such as infection or bleeding. Across all contexts, IMAGING TESTS are interpreted by radiologists and integrated into comprehensive, multidisciplinary care planning. Collectively, they represent a foundational, modality-agnostic class of diagnostic clinical events—standardized in clinical documentation as “EVENTs”—that enable evidence-based oncologic management through precise anatomical and functional assessment.  
+Relationships:  
+  - Source: Entities  
+  - Target: BIOPSY  
+  - Description: IMAGING TESTS are used to guide BIOPSY procedures.  
+  - Source: Entities  
+  - Target: STEREOTACTIC NEEDLE BIOPSY  
+  - Description: IMAGING TESTS (mammography) guide STEREOTACTIC NEEDLE BIOPSY.  
+
+ENTITY: ENDOMETRIUM  
+Description: The inner lining of the uterus; may be biopsied during pelvic exam to rule out endometrial pathology, especially in patients with abnormal bleeding  
+Relationships:  
+  - Source: Entities  
+  - Target: ENDOMETRIAL BIOPSY  
+  - Description: ENDOMETRIAL BIOPSY is performed on the ENDOMETRIUM.  
+
+ENTITY: RESECTION  
+Description: Resection is defined as “a surgical procedure that does double duty as both a biopsy and a treatment”, with clear actions (“neurosurgeon will attempt to remove the entire tumor”), outcomes (“relieve symptoms”, “help you live longer”), and decision context (“when possible”). It is a named, goal-directed clinical event with defined indications and consequences. Like biopsy, resection is a surgical procedure—not a specific, named event—so it fails the “clearly identifiable” criterion for event type.  
+Relationships:  
+  - Source: Entities  
+  - Target: BIOPSY  
+  - Description: RESECTION is a procedure that can serve a dual diagnostic (biopsy) and therapeutic purpose.  
+  - Source: Entities  
+  - Target: OPEN BIOPSY  
+  - Description: RESECTION and OPEN BIOPSY are differentiated procedures, both involving craniotomy.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x0000029C33EEB400>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

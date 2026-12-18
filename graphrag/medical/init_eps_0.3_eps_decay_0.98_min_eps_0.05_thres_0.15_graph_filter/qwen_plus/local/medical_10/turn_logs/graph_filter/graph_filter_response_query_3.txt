@@ -1,0 +1,188 @@
+Turn 3 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 10 entities and 9 edges.
+
+Entities already in graph (6): BONE MARROW ASPIRATE, SURGEON, BONE MARROW BIOPSY, CARE TEAM, RADIOTRACER, DOCTORS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (4): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.8
+- Max degree: 5
+================================================================================
+Raw candidates: 14 nodes, 20 edges
+Duplicates auto-kept: 6 nodes, 4 edges
+New candidates sent to filter: 8 nodes, 16 edges
+Filtered output: 14 nodes, 20 edges
+================================================================================
+Let’s apply the **filtering principles** rigorously but *balanced*, with special attention to:
+
+- Entities already in graph → more lenient if verbatim match or clear variant  
+- Relationships already in graph → more lenient if same pair and plausible relation type  
+- Strict evidentiary grounding: only keep what is **explicitly stated or clearly implied**, not speculative  
+- Discard generic/abstract terms unless textually anchored and specific  
+- Prefer KEEP when reasonably inferable *and* supported by phrasing, definitions, or direct attribution  
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: BONE MARROW ASPIRATE AND BIOPSY**  
+→ This is a *compound procedural entity*, explicitly defined and named as a single diagnostic procedure. It is **not just a conjunction** — it's treated as a unified clinical event ("a diagnostic procedure to obtain bone marrow samples..."). Also, it's semantically distinct from either component alone (e.g., aspirate-only vs. combined).  
+✔️ **KEEP** — concrete, named, defined, clinically meaningful, and textually grounded.
+
+**ENTITY: BONE MARROW TESTS**  
+→ Defined as “Diagnostic procedures—including aspiration and biopsy—used to quantify lymphoblast percentage…” — i.e., a *category label*, not a specific procedure. But crucially:  
+- It appears in a relationship: `ALL -> BONE MARROW TESTS`, and the description says they are “the cornerstone diagnostic modality for ALL”.  
+- It's plural, generic, and functions like a class (“tests”), but *it is explicitly named and scoped* in the text, with functional definition.  
+- Compare to discarded generics like “information”, “data”: this has clinical specificity, scope, and usage.  
+✔️ **KEEP** — borderline, but supported by textual definition + role in relationships + reuse in context.
+
+**ENTITY: NEUROSURGEON**  
+→ Already in graph? No — but *SURGEON* is. However, “NEUROSURGEON” is a **specific subtype**, explicitly named, repeatedly assigned decisive actions (“will attempt to remove…”, “will cut open…”), and linked to multiple procedures. Strong textual grounding.  
+✔️ **KEEP** — specific, named, agentive, well-supported.
+
+**ENTITY: MEDICAL HISTORY**  
+→ Defined as “a structured, comprehensive, and documented clinical record…”, and appears in *multiple* relationships (`AML -> MEDICAL HISTORY`, `MEDICAL HISTORY -> FAMILY HISTORY`, `CHAPTER 2 -> MEDICAL HISTORY`, etc.). Though abstract, it is:  
+- Named as an entity  
+- Treated as a discrete, actionable input in clinical reasoning  
+- Referenced with concrete components (H. pylori, stomach cancer, family history)  
+- Already in many relationships — so likely intended as a first-class entity  
+✔️ **KEEP** — abstract but *textually anchored, functionally specific, and relationally dense*
+
+**ENTITY: OPEN BIOPSY**  
+→ Explicitly named, procedurally defined (“involves craniotomy, removal of skull bone…”), and linked to NEUROSURGEON. Distinct from generic “biopsy”.  
+✔️ **KEEP** — specific, named, defined, agent-linked.
+
+**ENTITY: SURGICAL BIOPSY**  
+→ Listed, but **no relationships provided**, and no definition beyond label. Also ambiguous: could be synonymous with OPEN BIOPSY (which *is* defined), or generic. In source text, “surgical biopsy” appears only in context of bone cancer and thyroid cancer, attributed to *SURGEON* — but here it's orphaned.  
+❌ **DISCARD** — no definition, no relationships, no textual anchoring beyond label; redundant with OPEN BIOPSY and SURGEON-performed procedures already covered.
+
+**ENTITY: RESECTION**  
+→ Defined clearly: “a surgical procedure that does double duty as both a biopsy and a treatment”, and directly attributed to NEUROSURGEON (“your neurosurgeon will attempt to remove…”). Specific, named, action-linked.  
+✔️ **KEEP**
+
+**ENTITY: STEREOTACTIC NEEDLE BIOPSY**  
+→ Fully defined: “using mammographic imaging and computer-guided 3D coordinates…”, and linked to NEUROSURGEON in relationships. Also appears as “STEREOTACTIC BIOPSY” in relationships — likely shorthand. Name matches definition.  
+✔️ **KEEP**
+
+---
+
+### ✅ RELATIONSHIPS
+
+We evaluate each for:  
+- Explicit textual support (direct quote or unambiguous paraphrase)  
+- Reasonable inference (e.g., “X performs Y” → X → Y)  
+- Avoidance of generic/ungrounded links (e.g., “DOCTORS -> MEDICAL HISTORY” would be weak unless text says doctors *collect* or *document* it — but here it doesn’t)
+
+**RELATIONSHIP: DOCTORS -> CARE TEAM**  
+→ Text says: “Doctors are integral members of the care team…” — explicit statement. CARE TEAM is already in graph.  
+✔️ **KEEP**
+
+**RELATIONSHIP: AML -> BONE MARROW ASPIRATE AND BIOPSY**  
+→ Text: “Bone marrow aspirate and biopsy are mandatory diagnostic procedures for AML…” — direct, normative linkage.  
+✔️ **KEEP**
+
+**RELATIONSHIP: ALL -> BONE MARROW TESTS**  
+→ Text: “Bone marrow tests are the cornerstone diagnostic modality for ALL…” — explicit.  
+✔️ **KEEP**
+
+**RELATIONSHIP: NEUROSURGEON -> OPEN BIOPSY**  
+→ Text: “Your neurosurgeon will cut open a section of your scalp…” — direct attribution.  
+✔️ **KEEP**
+
+**RELATIONSHIP: NEUROSURGEON -> STEREOTACTIC BIOPSY**  
+→ Text: “A stereotactic biopsy is done by a neurosurgeon…” — explicit.  
+✔️ **KEEP**
+
+**RELATIONSHIP: NEUROSURGEON -> RESECTION**  
+→ Text: “your neurosurgeon will attempt to remove the entire tumor” — resection = tumor removal. Definition confirms resection is surgical removal.  
+✔️ **KEEP**
+
+**RELATIONSHIP: AML -> MEDICAL HISTORY**  
+→ Text: “Medical history informs AML treatment selection by identifying comorbidities…” — explicit functional link. Not “causes” or “has”, but *informs* → valid knowledge-graph relationship (e.g., “informs decision-making”).  
+✔️ **KEEP**
+
+**RELATIONSHIP: MEDICAL HISTORY -> STOMACH CANCER**  
+→ Text: “Medical history helps identify… prior gastric surgery, smoking, H. pylori…” — but *stomach cancer* is not listed. Wait — check:  
+> “MEDICAL HISTORY -> STOMACH CANCER (Medical history helps identify modifiable and non-modifiable risk factors (e.g., prior gastric surgery, smoking, H. pylo)”  
+→ “Stomach cancer” is *not mentioned* — only gastric surgery, H. pylori, smoking. Stomach cancer is *inferred*, not stated. No sentence says “medical history includes stomach cancer” or “history of stomach cancer”.  
+❌ **DISCARD** — unsupported inference; “gastric surgery” ≠ “stomach cancer”.
+
+**RELATIONSHIP: PRIMARY BONE CANCER -> MEDICAL HISTORY**  
+→ Text: “Medical history is described as essential to determine the best treatment for primary bone cancer” — yes, direct.  
+✔️ **KEEP**
+
+**RELATIONSHIP: MEDICAL HISTORY -> FAMILY HISTORY**  
+→ Text: “A medical history will help determine which treatment is best and separately defines Family history…” — implies FAMILY HISTORY is a *component* or *related domain*, and the text explicitly contrasts/separates them — but does it say medical history *contains* or *links to* family history? Yes: “separately defines Family history” suggests it’s a distinct but associated concept — and the relationship is asserted as `MEDICAL HISTORY -> FAMILY HISTORY`. Given the phrasing and standard clinical usage (family history is part of medical history), this is reasonably inferable.  
+✔️ **KEEP** — supported by contextual framing.
+
+**RELATIONSHIP: MEDICAL HISTORY -> NCCN.ORG**  
+→ Text: “NCCN guidelines require comprehensive medical history…” — this is a *guideline requirement*, not a direct ontological link between the entity MEDICAL HISTORY and the website NCCN.ORG. NCCN.ORG is a *source*, not a clinical entity — and the relationship is not “MEDICAL HISTORY is defined by NCCN.ORG”, but rather “NCCN requires it”. That’s a *policy* or *source* relationship — not a semantic one. In KG terms, this is better modeled as `NCCN.ORG -> RECOMMENDS -> MEDICAL HISTORY`, not the reverse. As written, it’s inverted and unsupported.  
+❌ **DISCARD** — directionally unsupported; no textual basis for MEDICAL HISTORY *pointing to* NCCN.ORG.
+
+**RELATIONSHIP: CHAPTER 2 -> MEDICAL HISTORY**  
+→ Text: “Chapter 2 specifies medical history as essential for diagnosing and staging…” — this is a *source-to-content* relationship (like “Book X describes Y”). But “CHAPTER 2” is not a real-world entity — it’s a document section, likely ephemeral/contextual. Not a persistent, referable entity like “NCCN Guidelines” or “WHO Classification”. Too generic and non-standalone.  
+❌ **DISCARD** — “CHAPTER 2” is not a valid knowledge graph entity (no identity, no definition, no reuse; purely textual scaffolding).
+
+**RELATIONSHIP: H. PYLORI -> MEDICAL HISTORY**  
+→ Text: “Documentation of prior H. pylori infection or treatment is a key component of the medical history…” — explicit. H. pylori is a specific pathogen, well-established entity.  
+✔️ **KEEP**
+
+**RELATIONSHIP: BIOPSY -> OPEN BIOPSY**  
+→ “BIOPSY” is *not in the candidate list*, nor in the existing graph. It’s a hypernym — too generic. No definition provided for “BIOPSY” as a standalone entity here. And “Open biopsy is… categorized under the broader biopsy event” is descriptive, not asserting a formal `BIOPSY -> OPEN BIOPSY` taxonomic edge. Without “BIOPSY” being an established node, this edge is orphaned and unsupportable.  
+❌ **DISCARD** — source node “BIOPSY” is undefined and not in graph or candidates.
+
+**RELATIONSHIP: BONE MARROW BIOPSY -> DOCTORS**  
+→ Text says: “For the biopsy, a wider needle will be used…” and earlier: “Your doctors will first clean and give sedation…” — but does it say *doctors perform the biopsy*? Yes — the full context (Sources 158) states doctors perform both aspirate and biopsy. Confirmed in TEXT SOURCE:  
+> “For the biopsy, a wider needle will be used…” → same sentence sequence applies — explicit agent-action relationship.  
+✔️ **KEEP** — and matches existing graph edge `BONE MARROW BIOPSY -> DOCTORS` (already validated).
+
+**RELATIONSHIP: BONE MARROW ASPIRATE -> DOCTORS**  
+→ Same logic: “Your doctors will first clean… For an aspirate, a hollow needle will be pushed…” — explicit. Matches existing graph.  
+✔️ **KEEP**
+
+---
+
+### ✅ FINAL DECISION SUMMARY
+
+#### ENTITIES:
+- BONE MARROW ASPIRATE AND BIOPSY → **KEEP**  
+- BONE MARROW TESTS → **KEEP**  
+- NEUROSURGEON → **KEEP**  
+- MEDICAL HISTORY → **KEEP**  
+- OPEN BIOPSY → **KEEP**  
+- SURGICAL BIOPSY → **DISCARD**  
+- RESECTION → **KEEP**  
+- STEREOTACTIC NEEDLE BIOPSY → **KEEP**  
+
+#### RELATIONSHIPS:
+- DOCTORS -> CARE TEAM → **KEEP**  
+- AML -> BONE MARROW ASPIRATE AND BIOPSY → **KEEP**  
+- ALL -> BONE MARROW TESTS → **KEEP**  
+- NEUROSURGEON -> OPEN BIOPSY → **KEEP**  
+- NEUROSURGEON -> STEREOTACTIC BIOPSY → **KEEP**  
+- NEUROSURGEON -> RESECTION → **KEEP**  
+- AML -> MEDICAL HISTORY → **KEEP**  
+- MEDICAL HISTORY -> STOMACH CANCER → **DISCARD**  
+- PRIMARY BONE CANCER -> MEDICAL HISTORY → **KEEP**  
+- MEDICAL HISTORY -> FAMILY HISTORY → **KEEP**  
+- MEDICAL HISTORY -> NCCN.ORG → **DISCARD**  
+- CHAPTER 2 -> MEDICAL HISTORY → **DISCARD**  
+- H. PYLORI -> MEDICAL HISTORY → **KEEP**  
+- BIOPSY -> OPEN BIOPSY → **DISCARD**  
+- BONE MARROW BIOPSY -> DOCTORS → **KEEP**  
+- BONE MARROW ASPIRATE -> DOCTORS → **KEEP**  
+
+✅ Total **KEPT**:  
+- Entities: **7** (out of 8 candidates)  
+- Relationships: **11** (out of 15 candidates)
+
+Let me know if you'd like the cleaned list formatted for ingestion (e.g., CSV, TTL, or JSON-LD).

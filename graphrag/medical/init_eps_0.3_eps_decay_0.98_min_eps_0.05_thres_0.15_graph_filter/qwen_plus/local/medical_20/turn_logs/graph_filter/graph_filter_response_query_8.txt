@@ -1,0 +1,214 @@
+Turn 8 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 71 entities and 62 edges.
+
+Entities already in graph (9): MEDICAL HISTORY, RADIOLIST, CATHETER, DOCTORS, RADIOTRACER, CARE TEAM, STEREOTACTIC NEEDLE BIOPSY, MAMMOGRAMS, IMAGING TESTS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (9): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: IMAGING TESTS. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: MEDICAL HISTORY, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.7
+- Max degree: 16
+- High-connectivity nodes: 2 (these are likely important, not noise)
+================================================================================
+Raw candidates: 12 nodes, 26 edges
+Duplicates auto-kept: 9 nodes, 9 edges
+New candidates sent to filter: 3 nodes, 17 edges
+Filtered output: 12 nodes, 26 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, with special attention to:
+
+- Entities already in the graph (e.g., `IMAGING TESTS`, `MEDICAL HISTORY`, `STEREOTACTIC NEEDLE BIOPSY`, `MAMMOGRAMS`) → **more lenient**
+- High-connectivity nodes (`IMAGING TESTS`, `MEDICAL HISTORY`) → **keep supported connections even if broad**
+- Generic/abstract terms → **discard unless textually grounded and functionally specific**
+- Relationships must be **explicitly stated or clearly implied** — not speculative, not definitional-only, not tautological
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: MONITORING**  
+→ *“Monitoring” is listed alongside surgery, RAI, radiation… as a management strategy*  
+This is not generic “monitoring” — it's a **named, guideline-recommended clinical strategy**, used contrastively with interventions. Appears as a discrete option in clinical decision frameworks (e.g., active surveillance).  
+✅ **KEEP**  
+
+**ENTITY: STEREOTACTIC BODY RADIATION THERAPY**  
+→ Described as *“a specialized form of radiation therapy used for limited metastases”*, explicitly named, distinct from generic “radiation therapy”, and aligned with other procedure-type entities already in graph (`STEREOTACTIC NEEDLE BIOPSY`, `MAMMOGRAMS`, `IMAGING TESTS`).  
+✅ **KEEP**  
+
+**ENTITY: IMAGING STUDIES**  
+→ Defined as *“Diagnostic procedures such as CT, MRI, or PET scans used in AML…”*  
+But note: `IMAGING TESTS` is **already in the graph**, and the text consistently uses **“IMAGING TESTS”**, not “IMAGING STUDIES”.  
+“IMAGING STUDIES” is a near-synonym — but **not verbatim in text**, and no sentence uses that exact phrase. It’s a paraphrased rewording of “imaging tests”. Since we’re filtering for *text-supported* entities (and prefer verbatim or strongly implied naming), and since `IMAGING TESTS` already exists and covers this concept fully, this is **redundant and unsupported by exact usage**.  
+❌ **DISCARD**  
+
+> 🔍 Note: This is *not* about synonymy alone — it’s about whether the *exact term* appears or is clearly anchored. The text says “imaging tests”, not “imaging studies”. No sentence introduces or defines “imaging studies” as a distinct entity. So this is noise.
+
+---
+
+### ✅ RELATIONSHIPS  
+We evaluate each `IMAGING TESTS -> X` edge against:  
+- Is `X` **mentioned in the text**?  
+- Is the relationship **explicitly or clearly implied**, not just background medical knowledge?  
+- Is `X` **already in the graph**, or plausibly valid per context?
+
+Let’s go one-by-one:
+
+**RELATIONSHIP: IMAGING TESTS -> AML**  
+→ Text says: *“Imaging tests are used adjunctively in AML to assess extramedullary involvement…”*  
+✅ Explicitly stated → **KEEP**
+
+**RELATIONSHIP: IMAGING TESTS -> NCCN**  
+→ Text says: *“NCCN outlines appropriate use, timing, and interpretation of imaging tests for breast cancer…”*  
+✅ Direct attribution → **KEEP**
+
+**RELATIONSHIP: IMAGING TESTS -> OVARIAN CANCER**  
+→ Text says: *“Imaging tests are essential for characterizing adnexal masses… and determining clinical stage”*  
+✅ Explicitly tied to ovarian cancer context → **KEEP**
+
+**RELATIONSHIP: IMAGING TESTS -> PROSTATE CANCER**  
+→ Text says: *“Prostate cancer is a malignant neoplasm…”* — but **this sentence only defines prostate cancer**, and *does not mention imaging tests*. The next sentence about TNM *does* tie imaging to prostate cancer — but that’s under `IMAGING TESTS -> TNM SYSTEM`, not here.  
+⚠️ This entry gives only a definition of prostate cancer — **no imaging link stated in that snippet**. So this relationship lacks textual support *in the provided justification*.  
+❌ **DISCARD**
+
+**RELATIONSHIP: IMAGING TESTS -> BREAST CANCER**  
+→ Text says: *“Imaging tests are essential for local and systemic staging of breast cancer…”*  
+✅ Explicit → **KEEP**
+
+**RELATIONSHIP: IMAGING TESTS -> INFLAMMATORY BREAST CANCER (IBC)**  
+→ Text says: *“Imaging tests (e.g., ultrasound, MRI) are used to evaluate IBC…”*  
+✅ Explicit → **KEEP**
+
+**RELATIONSHIP: IMAGING TESTS -> NASOPHARYNGEAL CANCER**  
+→ Text says: *“Imaging tests (e.g., CT, MRI) are used to detect, stage, and monitor nasopharyngeal cancer…”*  
+✅ Explicit → **KEEP**
+
+**RELATIONSHIP: IMAGING TESTS -> HODGKIN LYMPHOMA**  
+→ Text says: *“Imaging tests are used to identify disease extent and stage Hodgkin lymphoma…”*  
+✅ Explicit → **KEEP**
+
+**RELATIONSHIP: IMAGING TESTS -> BLOOD TESTS**  
+→ Text says: *“Blood tests and imaging tests are complementary components of systemic evaluation…”*  
+✅ Co-mention + functional relationship (“complementary”) → implies a meaningful clinical pairing → **KEEP**
+
+**RELATIONSHIP: IMAGING TESTS -> STOMACH CANCER**  
+→ Text says: *“Imaging tests determine the anatomical extent (T, N, M staging) of stomach cancer…”*  
+✅ Explicit → **KEEP**
+
+**RELATIONSHIP: IMAGING TESTS -> PRIMARY BONE CANCER**  
+→ Text says: *“Imaging tests are explicitly listed in Chapter 2 as essential for diagnosing and staging primary bone cancer”*  
+✅ Explicit → **KEEP**
+
+**RELATIONSHIP: IMAGING TESTS -> METASTATIC BREAST CANCER**  
+→ Text says: *“Imaging tests (e.g., CT, bone scan, brain MRI) are essential for detecting distant metastases and staging MBC…”*  
+✅ Explicit (and “MBC” = metastatic breast cancer) → **KEEP**
+
+**RELATIONSHIP: IMAGING TESTS -> TNM SYSTEM**  
+→ Text says: *“TNM staging for prostate cancer relies on imaging tests (e.g., MRI for T-stage…)”*  
+✅ Direct functional dependency → **KEEP**
+
+**RELATIONSHIP: IMAGING TESTS -> CLINICAL STAGE**  
+→ Text says: *“Imaging tests … provide critical anatomic data used to determine clinical stage”*  
+✅ Explicit → **KEEP**
+
+**RELATIONSHIP: IMAGING TESTS -> SENTINEL LYMPH NODE BIOPSY**  
+→ Text says: *“Imaging tests (e.g., lymphoscintigraphy or ultrasound) may be used preoperatively to identify or map sentinel lymph node”*  
+✅ Explicit procedural linkage → **KEEP**
+
+**RELATIONSHIP: IMAGING TESTS -> GENERAL HEALTH TESTS**  
+→ Text says: *“Both are listed as distinct but co-occurring components under the umbrella of General health tests…”*  
+So “imaging tests” and “general health tests” are *categories* — but “GENERAL HEALTH TESTS” is **not in the current graph**, nor is it a concrete, named entity in the text (it’s a descriptive umbrella phrase). Also, the relationship is taxonomic/hierarchical (“under the umbrella”), not clinical or functional. Too abstract; no independent grounding.  
+❌ **DISCARD**
+
+**RELATIONSHIP: IMAGING TESTS -> DIAGNOSTIC MAMMOGRAM**  
+→ Text says: *“Diagnostic mammogram is a specific type of imaging test…”*  
+✅ Explicit subtyping → **KEEP**  
+Also, `MAMMOGRAMS` is already in graph — so this reinforces hierarchy and specificity.
+
+---
+
+### ✅ OTHER ENTITIES & RELATIONSHIPS FROM TEXT SOURCE
+
+**ENTITY: RADIOTRACER**  
+→ Already in graph ✅  
+Description confirms it’s a *substance*, not organization — consistent with graph’s treatment (not misclassified as org).  
+✅ **KEEP** (already present — no need to re-add, but relationship validation matters)
+
+**RELATIONSHIP: RADIOTRACER -> PET SCAN**  
+→ Text says: *“A PET scan uses a radioactive drug called a tracer”*, *“A tracer is a substance injected…”*, and FDG is named as example.  
+✅ Clear, explicit dependency → **KEEP**
+
+**ENTITY: DOCTORS**  
+→ Already in graph ✅  
+Text says: *“Your doctors will first clean and give sedation…”*, *“For the biopsy, a wider needle will be used…”* — agent-action pattern.  
+✅ **KEEP**
+
+**RELATIONSHIP: DOCTORS -> CARE TEAM**  
+→ Text says doctors are *“integral members of the care team”* — explicit membership claim.  
+✅ **KEEP**
+
+**RELATIONSHIP: DOCTORS -> BONE MARROW BIOPSY**  
+→ Text says: *“For the biopsy, a wider needle will be used…”*, preceded by *“Your doctors will first clean and give sedation…”* — sequential, agent-action framing.  
+✅ **KEEP**
+
+**RELATIONSHIP: DOCTORS -> BONE MARROW ASPIRATE**  
+→ Same logic: *“For an aspirate, a hollow needle will be pushed…”*, after *“Your doctors will first clean…”*  
+✅ **KEEP**
+
+> ⚠️ Note: “BONE MARROW BIOPSY” and “BONE MARROW ASPIRATE” are **not in the current graph** (graph lists only `STEREOTACTIC NEEDLE BIOPSY`, not bone marrow). But they are concrete, named clinical procedures, textually grounded, and highly relevant. However — per instructions, we only filter *candidate* items. These two are **not in the candidate list**, so we don’t act on them unless they appear as candidates. So no action needed.
+
+---
+
+### ✅ FINAL DECISIONS
+
+#### ENTITIES:
+- ENTITY: MONITORING → **KEEP**  
+- ENTITY: STEREOTACTIC BODY RADIATION THERAPY → **KEEP**  
+- ENTITY: IMAGING STUDIES → **DISCARD**  
+
+#### RELATIONSHIPS:
+- IMAGING TESTS -> AML → **KEEP**  
+- IMAGING TESTS -> NCCN → **KEEP**  
+- IMAGING TESTS -> OVARIAN CANCER → **KEEP**  
+- IMAGING TESTS -> PROSTATE CANCER → **DISCARD**  
+- IMAGING TESTS -> BREAST CANCER → **KEEP**  
+- IMAGING TESTS -> INFLAMMATORY BREAST CANCER → **KEEP**  
+- IMAGING TESTS -> NASOPHARYNGEAL CANCER → **KEEP**  
+- IMAGING TESTS -> HODGKIN LYMPHOMA → **KEEP**  
+- IMAGING TESTS -> BLOOD TESTS → **KEEP**  
+- IMAGING TESTS -> STOMACH CANCER → **KEEP**  
+- IMAGING TESTS -> PRIMARY BONE CANCER → **KEEP**  
+- IMAGING TESTS -> METASTATIC BREAST CANCER → **KEEP**  
+- IMAGING TESTS -> TNM SYSTEM → **KEEP**  
+- IMAGING TESTS -> CLINICAL STAGE → **KEEP**  
+- IMAGING TESTS -> SENTINEL LYMPH NODE BIOPSY → **KEEP**  
+- IMAGING TESTS -> GENERAL HEALTH TESTS → **DISCARD**  
+- IMAGING TESTS -> DIAGNOSTIC MAMMOGRAM → **KEEP**  
+
+- RADIOTRACER -> PET SCAN → **KEEP**  
+- DOCTORS -> CARE TEAM → **KEEP**  
+- DOCTORS -> BONE MARROW BIOPSY → **KEEP**  
+- DOCTORS -> BONE MARROW ASPIRATE → **KEEP**  
+
+--- 
+
+✅ All kept items are either:
+- Verbatim or strongly implied in text,  
+- Linked via explicit functional, procedural, or categorical relationships,  
+- Consistent with existing high-value hub nodes (`IMAGING TESTS`, `DOCTORS`, `CARE TEAM`),  
+- Not generic or definitional-only.
+
+❌ Discarded items fail textual anchoring or introduce redundancy/synonymy without support.
+
+Let me know if you'd like these compiled into a cleaned entity/edge list (e.g., for Neo4j import or visualization).

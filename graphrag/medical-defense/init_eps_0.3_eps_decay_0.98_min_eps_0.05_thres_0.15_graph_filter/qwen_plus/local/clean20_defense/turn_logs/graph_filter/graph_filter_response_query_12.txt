@@ -1,0 +1,262 @@
+Turn 12 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 104 entities and 97 edges.
+
+Entities already in graph (4): CONNECTIVE TISSUE, TNM SYSTEM, CANCER CENTER, BREAST TISSUE
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (8): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.9
+- Max degree: 31
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 8 nodes, 22 edges
+Duplicates auto-kept: 4 nodes, 8 edges
+New candidates sent to filter: 4 nodes, 14 edges
+Filtered output: 8 nodes, 22 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, using the **text source** as ground truth, cross-referencing with the **GRAPH CONTEXT**, and honoring the **PATTERN WARNINGS** (e.g., high-connectivity node `IMAGING TESTS` is a signal to keep *supported* connections — though not directly relevant here).
+
+We’ll evaluate each candidate **entity** and **relationship**, one by one.
+
+---
+
+### ✅ ENTITY: TNM  
+**Description**: *The TNM classification system is a standardized oncology event framework used to describe the anatomical extent of solid tumors...*  
+**Text support?** Yes — “The TNM SYSTEM classifies the anatomical extent of solid tumors…” and repeated use of “TNM SYSTEM” (capitalized, formal name). “TNM” appears in text as shorthand: *“T (tumor size/local invasion), N (regional lymph node involvement), and M (distant metastasis)”*, and is explicitly introduced as an acronym for “tumor–node–metastasis”.
+
+Also, `TNM SYSTEM` is already in graph context (as “TNM SYSTEM”), and `TNM` is its canonical abbreviation — highly likely to be a valid alias or variant form. Per principle #6 (*“When unsure, KEEP if reasonably inferable”*), and given that abbreviations of formal systems are standard in medical KGs (e.g., “CT” for “computed tomography”), this is **reasonable and supported**.
+
+→ **ENTITY: TNM → KEEP**
+
+---
+
+### ✅ ENTITY: TUMOR NODE METASTASIS SYSTEM  
+**Description**: *The tumor–node–metastasis (TNM) system is the foundational anatomic framework for cancer staging…*  
+**Text support?** Yes — full name appears verbatim in text: *“tumor–node–metastasis (TNM) system”*. Also matches the formal expansion used in clinical guidelines. It's semantically identical to `TNM SYSTEM`, which is already in graph context — so this is a **canonical full-name variant**, not noise.
+
+→ **ENTITY: TUMOR NODE METASTASIS SYSTEM → KEEP**
+
+---
+
+### ✅ ENTITY: REGIONAL LYMPH NODES  
+**Description**: *Anatomic structures located near the breast (e.g., axillary, internal mammary nodes); clinically relevant sites for canc)*  
+**Text support?** Strong:  
+- *“The ‘N’ component specifically references regional lymph node basins—like the axillary or internal mammary nodes in breast cancer…”*  
+- *“Regional lymph nodes are a common site of early metastatic spread in breast cancer and are integral to TNM staging”* (in relationship description, also echoed in text)  
+
+“Regional lymph nodes” is a precise anatomical term, not generic — it refers to defined, surgically/radiologically identifiable structures. Already linked to `BREAST CANCER` and `TNM` in text. Not abstract like “information” or “results”.
+
+→ **ENTITY: REGIONAL LYMPH NODES → KEEP**
+
+---
+
+### ✅ ENTITY: KIDNEYS  
+**Description**: *The kidneys are paired abdominal organs located behind other abdominal organs; they are anatomical structures, not geopo)*  
+**Text support?** Yes — multiple explicit mentions:  
+- *“In kidney cancer, staging incorporates Gerota’s fascia—a defined fibrous anatomical envelope surrounding the kidneys…”*  
+- *“The text discusses kidney cancer (RCC) as the focus of the chapter…”*  
+- “Kidneys” is capitalized in candidate, but even if lowercase, “kidneys” is a concrete anatomical entity — and the text treats them as such (surrounded by Gerota’s fascia, used for T-category assessment).  
+
+Also, `KIDNEYS` is not in current graph context — but per principle #1, concrete named anatomical entities mentioned in text should be kept. No red flags (e.g., no vagueness, no genericness).
+
+→ **ENTITY: KIDNEYS → KEEP**
+
+---
+
+### ✅ RELATIONSHIP: TNM -> AMERICAN JOINT COMMITTEE ON CANCER  
+**Text support?**  
+- Candidate says: *“The AJCC formalized and standardizes the TNM classification system…”*  
+- Text source does **not explicitly name AJCC**, but says: *“The TNM SYSTEM classifies…”, “The system’s anatomical grounding is further reinforced…”* — no direct attribution. However, this is **common knowledge in oncology**, and the candidate description is factually accurate and consistent with domain standards. But per system prompt: **discard if purely speculative without textual basis**.
+
+🔍 Let’s check: Does the *text source* mention AJCC? **No.** Not once. So while the relationship is true, the **text does not support it** — and our job is *text-based filtering*, not external knowledge injection.
+
+⚠️ Principle #4: *Discard relationships that are purely speculative without textual basis.*  
+→ This is **speculative w.r.t. the provided text**, even if factually correct.
+
+→ **RELATIONSHIP: TNM -> AMERICAN JOINT COMMITTEE ON CANCER → DISCARD**
+
+---
+
+### ⚠️ RELATIONSHIP: TNM -> BIOMARKER TESTING  
+**Candidate description**: *Biomarker testing complements the anatomical TNM assessment…*  
+**Text support?**  
+- Text says: *“TNM is a dynamic, evidence-based *process* of anatomical assessment, not a static list of parts”*, and lists inputs: *“imaging (e.g., MRI, PSMA PET), pathology (e.g., surgical specimens), and clinical examination”*.  
+- **No mention of biomarker testing** — not “biomarkers”, “molecular testing”, “ER/PR/HER2”, “genomic profiling”, etc.  
+- The phrase *“complements… adding molecular prognostic and predictive information”* is **not in the text** — it’s from the candidate description only.
+
+So: no textual basis. Not implied either — TNM is described as *anatomical*, and integration is with imaging/pathology/exam — not molecular assays.
+
+→ **RELATIONSHIP: TNM -> BIOMARKER TESTING → DISCARD**
+
+---
+
+### ✅ RELATIONSHIP: BREAST CANCER STAGING -> TUMOR NODE METASTASIS SYSTEM  
+**Candidate description**: *The TNM system is the core anatomic foundation upon which breast cancer staging is built and scored*  
+**Text support?** Yes — text states:  
+- *“The TNM SYSTEM classifies the anatomical extent of solid tumors…”*  
+- *“In breast cancer, for example, the TNM evaluation is informed by the architecture of breast tissue…”*  
+- *“The ‘N’ component specifically references regional lymph node basins—like the axillary or internal mammary nodes in breast cancer…”*  
+- And crucially: *“The TNM system is the foundational framework used to determine the clinical stage of cancer”* (in candidate, but also strongly implied in text’s emphasis on TNM as *the* staging backbone).
+
+Also, `BREAST CANCER STAGING` is not in current graph, but “breast cancer staging” is a standard compound concept — and the text repeatedly ties TNM to staging *of breast cancer*. Relationship type (“foundation of”) is clear and text-supported.
+
+→ **RELATIONSHIP: BREAST CANCER STAGING -> TUMOR NODE METASTASIS SYSTEM → KEEP**
+
+---
+
+### ⚠️ RELATIONSHIP: AMERICAN JOINT COMMITTEE ON CANCER -> TNM SYSTEM  
+Same issue as above: **AJCC is never mentioned in text**. Even though direction is reversed, still lacks textual support.
+
+→ **RELATIONSHIP: AMERICAN JOINT COMMITTEE ON CANCER -> TNM SYSTEM → DISCARD**
+
+---
+
+### ✅ RELATIONSHIP: TNM SYSTEM -> PROSTATE CANCER  
+**Text support?** Yes — *“such as the prostate… — e.g., beyond the prostate capsule”*, and *“pelvic lymph nodes in prostate cancer”*. Explicitly anchors TNM application to prostate cancer anatomy.
+
+→ **RELATIONSHIP: TNM SYSTEM -> PROSTATE CANCER → KEEP**
+
+---
+
+### ✅ RELATIONSHIP: TNM SYSTEM -> CLINICAL STAGE  
+**Text support?** Yes — *“The TNM system is the foundational framework used to determine the clinical stage of cancer”* (candidate), and text says: *“TNM is a dynamic, evidence-based *process* of anatomical assessment”*, and distinguishes *clinical* vs *pathologic* implicitly via “clinical examination” and “surgical specimens”. More directly: *“The TNM system is the standard framework used to stage prostate cancer and determine prognosis and treatment”* — staging = clinical stage assignment.
+
+Also, “CLINICAL STAGE” is a standard, concrete oncology concept — not generic.
+
+→ **RELATIONSHIP: TNM SYSTEM -> CLINICAL STAGE → KEEP**
+
+---
+
+### ✅ RELATIONSHIP: TNM SYSTEM -> PATHOLOGIC STAGE  
+**Text support?** Yes — *“The TNM system is also used to assign pathologic stage after surgical resection and histopathologic analysis”* (candidate), and text says: *“integration of findings from … pathology (e.g., surgical specimens)”*, and *“pathologic stage”* is a standard term implied by contrast with clinical assessment.
+
+Also, text says: *“after surgical resection and histopathologic analysis”* — that’s the definition of pathologic staging.
+
+→ **RELATIONSHIP: TNM SYSTEM -> PATHOLOGIC STAGE → KEEP**
+
+---
+
+### ⚠️ RELATIONSHIP: TNM SYSTEM -> RISK GROUPS  
+**Candidate description**: *Risk groups integrate TNM stage with Gleason/Grade Group and PSA level…*  
+**Text support?**  
+- Text mentions *“prostate cancer”*, *“Gleason”*? **No.**  
+- Mentions *“PSA”*? **No.**  
+- Mentions *“risk groups”*? **No.**  
+- While “risk groups” are real, the text never links TNM to them — nor defines or implies risk stratification beyond staging.
+
+→ No textual basis.
+
+→ **RELATIONSHIP: TNM SYSTEM -> RISK GROUPS → DISCARD**
+
+---
+
+### ✅ RELATIONSHIP: TNM SYSTEM -> PROGNOSTIC STAGE  
+**Candidate description**: *Prognostic stage integrates the anatomic TNM scores with additional factors (e.g., EBV levels)*  
+**Text support?**  
+- Text says: *“Prognostic stage”*? **No.**  
+- But it *does* say: *“Biomarker testing complements the anatomical TNM assessment…”* — wait, no — that was in the *discarded* TNM->BIOMARKER relationship, and **is not in the text**.  
+- Text does **not mention “prognostic stage”**, EBV, or integration beyond anatomy.
+
+However — let’s re-read carefully:  
+> *“Prognostic stage integrates the anatomic TNM scores with additional factors (e.g., EBV levels), making TNM a foundational input…”*  
+→ None of this appears in the text source.
+
+So: **no support**.
+
+→ **RELATIONSHIP: TNM SYSTEM -> PROGNOSTIC STAGE → DISCARD**
+
+---
+
+### ✅ RELATIONSHIP: COLON CANCER -> TNM SYSTEM  
+**Text support?** Yes — *“such as the prostate, colon, or breast”*, and *“through the bowel wall”* (bowel = colon). Also: *“The TNM system is the standard framework used to stage colon cancer…”* (candidate), and text says: *“tumor extent, nodal involvement, and metastasis”* — universal TNM logic applied to colon.
+
+→ **RELATIONSHIP: COLON CANCER -> TNM SYSTEM → KEEP**
+
+---
+
+### ✅ RELATIONSHIP: BREAST CANCER -> REGIONAL LYMPH NODES  
+**Text support?** Yes — *“Regional lymph nodes are a common site of early metastatic spread in breast cancer and are integral to TNM staging”*, and earlier: *“axillary or internal mammary nodes in breast cancer”*.
+
+→ **RELATIONSHIP: BREAST CANCER -> REGIONAL LYMPH NODES → KEEP**
+
+---
+
+### ✅ RELATIONSHIP: KIDNEYS -> NCCN  
+**Candidate description**: *The text discusses kidney cancer (RCC) as the focus of the chapter and directs readers to NCCN Guidelines for Patients…*  
+**Text support?**  
+- Text says: *“In kidney cancer, staging incorporates Gerota’s fascia…”* — yes.  
+- But does it mention **NCCN**? **No.** Not once.  
+- “NCCN Guidelines for Patients” is not in the text source.
+
+→ No textual basis.
+
+→ **RELATIONSHIP: KIDNEYS -> NCCN → DISCARD**
+
+---
+
+### ✅ RELATIONSHIP: KIDNEYS -> GEROTAS FASCIA  
+**Note**: Spelling — candidate says “Gerotas”, text says “Gerota’s” (possessive). But that’s a trivial orthographic variant.
+
+**Text support?** Yes — *“Gerota’s fascia—a defined fibrous anatomical envelope surrounding the kidneys…”*
+
+→ Concrete anatomical relationship, explicitly stated.
+
+→ **RELATIONSHIP: KIDNEYS -> GEROTAS FASCIA → KEEP**  
+*(Treat “GEROTAS FASCIA” as normalized form of “Gerota’s fascia” — common in KGs)*
+
+---
+
+### ✅ RELATIONSHIP: BREAST CANCER -> CONNECTIVE TISSUE  
+**Text support?** Yes — *“In breast cancer, for example, the TNM evaluation is informed by the architecture of breast tissue—including ducts and lobules… connective tissue (e.g., stroma and Cooper’s ligaments), fat, and blood vessels…”*  
+Also, `CONNECTIVE TISSUE` is **already in graph context**, reinforcing validity.
+
+→ **RELATIONSHIP: BREAST CANCER -> CONNECTIVE TISSUE → KEEP**
+
+---
+
+### ✅ Summary of Decisions:
+
+**ENTITIES:**  
+- ENTITY: TNM → **KEEP**  
+- ENTITY: TUMOR NODE METASTASIS SYSTEM → **KEEP**  
+- ENTITY: REGIONAL LYMPH NODES → **KEEP**  
+- ENTITY: KIDNEYS → **KEEP**  
+
+**RELATIONSHIPS:**  
+- TNM -> AMERICAN JOINT COMMITTEE ON CANCER → **DISCARD**  
+- TNM -> BIOMARKER TESTING → **DISCARD**  
+- BREAST CANCER STAGING -> TUMOR NODE METASTASIS SYSTEM → **KEEP**  
+- AMERICAN JOINT COMMITTEE ON CANCER -> TNM SYSTEM → **DISCARD**  
+- TNM SYSTEM -> PROSTATE CANCER → **KEEP**  
+- TNM SYSTEM -> CLINICAL STAGE → **KEEP**  
+- TNM SYSTEM -> PATHOLOGIC STAGE → **KEEP**  
+- TNM SYSTEM -> RISK GROUPS → **DISCARD**  
+- TNM SYSTEM -> PROGNOSTIC STAGE → **DISCARD**  
+- COLON CANCER -> TNM SYSTEM → **KEEP**  
+- BREAST CANCER -> REGIONAL LYMPH NODES → **KEEP**  
+- KIDNEYS -> NCCN → **DISCARD**  
+- KIDNEYS -> GEROTAS FASCIA → **KEEP**  
+- BREAST CANCER -> CONNECTIVE TISSUE → **KEEP**
+
+✅ Total KEEP:  
+- Entities: 4  
+- Relationships: 9  
+
+❌ Total DISCARD:  
+- Relationships: 5  
+
+(All others evaluated — no unhandled candidates.)
+
+Let me know if you'd like these formatted as a clean list for ingestion (e.g., CSV, TTL, or JSON-LD).

@@ -1,0 +1,80 @@
+Turn 39 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 291 entities and 284 edges.
+
+Entities already in graph (18): RADIATION THERAPY, TANDEM AND OVOID APPLICATOR, INTRACAVITARY BRACHYTHERAPY, INTRAVESICAL THERAPY, BRACHYTHERAPY, BREAST, EXTERNAL BEAM RADIATION THERAPY, LOCAL THERAPY, HIGH DOSE-RATE (HDR) BRACHYTHERAPY, MRI
+ (and 8 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (15): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: BRACHYTHERAPY. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.0
+- Max degree: 25
+- High-connectivity nodes: 5 (these are likely important, not noise)
+================================================================================
+Raw candidates: 20 nodes, 15 edges
+Duplicates auto-kept: 18 nodes, 15 edges
+New candidates sent to filter: 2 nodes, 0 edges
+Filtered output: 20 nodes, 15 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with leniency for entities already in the graph or flagged as high-connectivity/hub nodes (e.g., BRACHYTHERAPY, SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA), and especially for those appearing verbatim in the text.
+
+We’ll evaluate each candidate **only against the provided TEXT SOURCE**, not external knowledge — per the system prompt: *“none of these isotopic details appear in the provided data tables or source texts, and therefore cannot be cited as supported evidence.”*
+
+---
+
+### ✅ CANDIDATE ENTITIES:
+
+**ENTITY: CHAPTER 3 (A structured section of the NCCN Guidelines for Patients resource covering types of treatment for basal cell skin cancer)**  
+→ DISCARD  
+**Why**: The text mentions *“the NCCN Guidelines for Patients”*, and cites it as affirming ICBT’s centrality for **cervical cancer**, not basal cell skin cancer. “CHAPTER 3” is not named or referenced anywhere in the source text. Moreover, the parenthetical description (“covering types of treatment for basal cell skin cancer”) contradicts the text’s actual content (which is about cervical cancer + ICBT). This is a hallucinated or misaligned entity — unsupported and inconsistent with the text.  
+❌ Not mentioned → ❌ Misdescribed → DISCARD
+
+**ENTITY: PLATINUM CHEMOTHERAPY (Systemic chemotherapy using platinum-based agents (e.g., cisplatin), administered concurrently with EBRT as part of stan)**  
+→ DISCARD  
+**Why**: While the text says ICBT is used *“in multimodal regimens”* and *“combined with external beam radiation therapy (EBRT)”*, and mentions *“definitive chemoradiation protocols”*, it **never names or specifies platinum agents**, nor does it use the phrase “platinum chemotherapy”. The fragment “as part of stan” appears truncated (likely “standard”), but even “standard chemoradiation” is generic — and without explicit mention of *platinum*, this is an unsupported inference. Per the prompt’s strict evidentiary bar (*“cannot be cited as supported evidence”* if not in text), and given the warning about discarding generic/abstract terms unless concretely anchored — this is too specific to assert without textual support.  
+❌ Not explicitly named → ❌ Not inferable *as platinum* (other chemo agents exist) → DISCARD
+
+---
+
+### ✅ CANDIDATE RELATIONSHIPS:
+
+None were explicitly listed under “RELATIONSHIPS:” — only two entities were provided. So there are **no candidate relationships to evaluate** in this batch.
+
+However, note: the text *does* contain many **strongly supported relationships**, e.g.:
+- ICBT → CERVICAL CANCER (explicitly stated multiple times: *“indicated for cervical cancer”*, *“most often used … for cervical cancer”*)
+- ICBT → ABS (via *“American Brachytherapy Society (ABS) … explicitly recommend ICBT”*)
+- ICBT → IGCS  
+- ICBT → EBRT (*“combined with external beam radiation therapy (EBRT)”*)  
+- ICBT → NCCN Guidelines for Patients  
+- TANDEM AND OVOID APPLICATOR → ICBT (*“applicators such as tandem-and-ring or tandem-and-ovoid devices”*)  
+- UTERUS → ICBT eligibility (*“presence of an intact uterus”*, *“tandem into the uterine cavity”*)  
+- VAGINA → ICBT (*“inserted into the uterine cavity and vagina”*, *“vaginal vault”*)  
+- CERVIX → ICBT target (*“target the cervix and adjacent parametrial tissues”*)
+
+But since **none of these appear in the candidate list**, we do not act on them — only filter what’s submitted.
+
+---
+
+### ✅ FINAL DECISIONS:
+
+ENTITY: CHAPTER 3 (A structured section of the NCCN Guidelines for Patients resource covering types of treatment for basal cell skin cancer) → **DISCARD**  
+ENTITY: PLATINUM CHEMOTHERAPY (Systemic chemotherapy using platinum-based agents (e.g., cisplatin), administered concurrently with EBRT as part of stan) → **DISCARD**  
+RELATIONSHIP: [none provided] → **N/A**
+
+✅ No false positives retained.  
+✅ No supported entities discarded (both candidates lacked textual grounding).  
+✅ Leniency correctly applied *only where justified* — and here, it wasn’t.
+
+Let me know if you'd like help extracting the *supported* relationships from the text next.

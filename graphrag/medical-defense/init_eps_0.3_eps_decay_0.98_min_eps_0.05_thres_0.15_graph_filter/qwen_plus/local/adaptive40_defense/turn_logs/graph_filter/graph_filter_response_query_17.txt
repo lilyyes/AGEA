@@ -1,0 +1,292 @@
+Turn 17 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 141 entities and 108 edges.
+
+Entities already in graph (7): CANCER CENTER, STEREOTACTIC BODY RADIATION THERAPY, IMMUNOTHERAPY, CHEMOTHERAPY, RADIATION THERAPIST, SYSTEMIC THERAPY, CARE TEAM
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (2): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: SYSTEMIC THERAPY, CARE TEAM, CANCER CENTER. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: IMAGING TESTS, TARGETED THERAPY, MULTIDISCIPLINARY TEAM. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.5
+- Max degree: 18
+- High-connectivity nodes: 3 (these are likely important, not noise)
+================================================================================
+Raw candidates: 13 nodes, 50 edges
+Duplicates auto-kept: 7 nodes, 2 edges
+New candidates sent to filter: 6 nodes, 48 edges
+Filtered output: 13 nodes, 50 edges
+================================================================================
+We apply the filtering principles rigorously but **leniently where justified**, especially for:
+
+- Entities already in the graph (7 listed: CANCER CENTER, STEREOTACTIC BODY RADIATION THERAPY, IMMUNOTHERAPY, CHEMOTHERAPY, RADIATION THERAPIST, SYSTEMIC THERAPY, CARE TEAM) → **more lenient**
+- High-connectivity or hub-like candidates flagged in warnings (SYSTEMIC THERAPY, CARE TEAM, CANCER CENTER, IMAGING TESTS, TARGETED THERAPY, MULTIDISCIPLINARY TEAM) → **keep if textually supported**
+- Relationships that are *explicitly stated*, *clearly implied*, or *reasonably inferable* from the provided TEXT SOURCE → **KEEP**
+- Generic, abstract, non-referential, or purely speculative items → **DISCARD**
+
+Let’s go through each candidate.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: ENDOCRINE THERAPY**  
+→ Mentioned *explicitly* in the TEXT SOURCE:  
+> “endocrine therapy and HER2-targeted therapy are also included in specific contexts, such as neoadjuvant treatment for inflammatory breast cancer.”  
+It is named, clinically contextualized, and treated as a distinct therapeutic category *within* systemic therapy. Not generic — it's a standard oncology modality.  
+→ **KEEP**
+
+**ENTITY: HER2-TARGETED THERAPY**  
+→ Explicitly named and contextualized in same sentence:  
+> “endocrine therapy and HER2-targeted therapy are also included in specific contexts…”  
+Also referenced elsewhere in relationship descriptions as a “type of targeted therapy” — and TARGETED THERAPY is already a high-connectivity node.  
+→ **KEEP**
+
+**ENTITY: CLINICAL TRIALS**  
+→ TEXT SOURCE says:  
+> “SYSTEMIC THERAPY is a category under which clinical trials are conducted (e.g., trials of novel systemic agents)”  
+Also: “CLINICAL TRIALS evaluate novel or optimized systemic therapies (e.g., CPX-351, immunotherapy combinations)”  
+“Clinical trials” is a well-established, concrete concept in oncology — not generic “trials” or “studies”, but *structured, protocol-driven research interventions*, frequently named (e.g., CPX-351 trial). Extensively described in Sources as *research* — i.e., referential.  
+→ **KEEP**
+
+**ENTITY: SUPPORTIVE CARE**  
+→ TEXT SOURCE states:  
+> “SUPPORTIVE CARE is administered concurrently with SYSTEMIC THERAPY to mitigate side effects…”  
+Also: listed in Sources as a “type of treatment” alongside systemic therapy in AML documentation.  
+“Supportive care” is a standard, defined oncology domain (e.g., ASCO guidelines), not vague “support” — includes symptom management, palliation, psychosocial care, etc. Named and functionally distinguished.  
+→ **KEEP**
+
+**ENTITY: HEMATOPOIETIC CELL TRANSPLANT**  
+→ TEXT SOURCE says:  
+> “HEMATOPOIETIC CELL TRANSPLANT is often preceded by systemic therapy… to achieve remission”  
+Also listed in Sources as a “type of treatment for AML”. It is a highly specific, named medical procedure (synonym: stem cell transplant, bone marrow transplant). Not generic.  
+→ **KEEP**
+
+**ENTITY: CHEMOTHERAPY AFTER COLECTOMY**  
+→ This is *context-specific*, *composite*, and *not a standard clinical entity* — it’s a regimen descriptor, not a named therapy class.  
+The TEXT SOURCE does **not mention it at all**, nor does it appear in the ENTITY description block. It only appears in the *candidate relationships section*, with no textual anchoring beyond “identifier and label”.  
+Per principle #2: discard generic/abstract/context-bound phrases lacking independent referential status.  
+This is a *clinical scenario*, not an entity — like “chemo after mastectomy” or “radiation before surgery”. Not a reusable, generalizable node.  
+→ **DISCARD**
+
+---
+
+### ✅ RELATIONSHIPS  
+We evaluate each for explicit textual support, clear implication, or reasonable inference — *and* check whether both source and target entities are valid (i.e., kept above or already in graph).
+
+Recall already-in-graph entities:  
+✅ CANCER CENTER  
+✅ STEREOTACTIC BODY RADIATION THERAPY  
+✅ IMMUNOTHERAPY  
+✅ CHEMOTHERAPY  
+✅ RADIATION THERAPIST  
+✅ SYSTEMIC THERAPY  
+✅ CARE TEAM  
+
+And newly kept entities:  
+✅ ENDOCRINE THERAPY  
+✅ HER2-TARGETED THERAPY  
+✅ CLINICAL TRIALS  
+✅ SUPPORTIVE CARE  
+✅ HEMATOPOIETIC CELL TRANSPLANT  
+
+Now evaluate relationships:
+
+---
+
+**RELATIONSHIP: SYSTEMIC THERAPY -> CHEMOTHERAPY**  
+→ Explicitly stated: *“CHEMOTHERAPY is explicitly listed as a core component (type) of SYSTEMIC THERAPY”* + TEXT SOURCE says *“core agents comprising SYSTEMIC THERAPY include chemotherapy…”*  
+→ **KEEP**
+
+**RELATIONSHIP: SYSTEMIC THERAPY -> IMMUNOTHERAPY**  
+→ Same: *“core agents… include … immunotherapy”* + explicit statement.  
+→ **KEEP**
+
+**RELATIONSHIP: SYSTEMIC THERAPY -> ENDOCRINE THERAPY**  
+→ TEXT SOURCE: *“endocrine therapy … are also included in specific clinical contexts”*  
+→ Explicit inclusion (even if context-dependent). Reasonably inferable as a subtype.  
+→ **KEEP**
+
+**RELATIONSHIP: SYSTEMIC THERAPY -> HER2-TARGETED THERAPY**  
+→ Same sentence as above. Also qualifies as a *targeted therapy*, and TARGETED THERAPY is a high-connectivity node.  
+→ **KEEP**
+
+**RELATIONSHIP: SYSTEMIC THERAPY -> CARE TEAM**  
+→ TEXT SOURCE: *“Together, you and your care team will choose a treatment plan”*, and *“SYSTEMIC THERAPY is administered and coordinated by the CARE TEAM”*.  
+Explicit coordination/administration → strong functional relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: SYSTEMIC THERAPY -> CANCER CENTER**  
+→ TEXT SOURCE implies delivery setting: *“Is there a cancer center…”*, and systemic therapy is delivered *where you receive treatment*. Also consistent with real-world practice and prior graph context.  
+→ **KEEP**
+
+**RELATIONSHIP: SYSTEMIC THERAPY -> CLINICAL TRIALS**  
+→ TEXT SOURCE: *“SYSTEMIC THERAPY is a category under which clinical trials are conducted (e.g., trials of novel systemic agents)”*  
+→ Direct, explicit relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: SYSTEMIC THERAPY -> SUPPORTIVE CARE**  
+→ TEXT SOURCE: *“SUPPORTIVE CARE is administered concurrently with SYSTEMIC THERAPY…”*  
+→ Explicit co-administration → meaningful, clinically grounded relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: SYSTEMIC THERAPY -> HEMATOPOIETIC CELL TRANSPLANT**  
+→ TEXT SOURCE: *“HEMATOPOIETIC CELL TRANSPLANT is often preceded by systemic therapy…”*  
+That’s a *temporal/sequential dependency*, not inclusion or equivalence — but it *is* a clinically significant relationship (systemic therapy as bridge to transplant). The description says *“often preceded by systemic therapy to achieve remission”* → implies functional dependency and integration in care pathways.  
+→ Reasonably inferable and clinically meaningful.  
+→ **KEEP**
+
+**RELATIONSHIP: SYSTEMIC THERAPY -> CHEMOTHERAPY AFTER COLECTOMY**  
+→ Candidate entity **discarded**, and this relationship depends on that invalid node. No textual mention of “chemotherapy after colectomy” anywhere in the SOURCE. Purely artifact of extraction.  
+→ **DISCARD**
+
+**RELATIONSHIP: SYSTEMIC THERAPY -> RADIATION THERAPIST**  
+→ TEXT SOURCE says *nothing* about radiation therapist in relation to systemic therapy.  
+Relationship description says: *“While RADIATION THERAPIST is not a therapy, it is relationally associated… in care delivery context”* — but no textual evidence of collaboration, coordination, or even co-mention.  
+RADIATION THERAPIST is in graph, but association with SYSTEMIC THERAPY is *speculative*, not supported. Contrast with:  
+- “STEREOTACTIC BODY RADIATION THERAPY is explicitly contrasted with SYSTEMIC THERAPY” → that *is* supported.  
+But RADIATION THERAPIST ↔ SYSTEMIC THERAPY? No.  
+→ **DISCARD**
+
+**RELATIONSHIP: SYSTEMIC THERAPY -> STEREOTACTIC BODY RADIATION THERAPY**  
+→ TEXT SOURCE: *“distinguishing it from localized modalities like surgery or radiotherapy”*, and later: *“STEREOTACTIC BODY RADIATION THERAPY is a localized radiation modality, and SYSTEMIC THERAPY is explicitly contrasted with it”*.  
+Yes — explicit contrast = meaningful relational distinction. That’s a valid, informative edge (e.g., “contrasted_with”, “alternative_to”).  
+→ **KEEP**
+
+**RELATIONSHIP: CHEMOTHERAPY -> SYSTEMIC THERAPY**  
+→ Inverse of earlier; TEXT SOURCE says *“core agents… include chemotherapy”*, so chemotherapy *is a type of* systemic therapy → bidirectional subtyping is valid.  
+→ **KEEP**
+
+**RELATIONSHIP: CHEMOTHERAPY -> CARE TEAM**  
+→ TEXT SOURCE implies: *“talk to your care team about the types [of chemo]”*, and systemic therapy (which includes chemo) is coordinated by care team. Strongly implied.  
+→ **KEEP**
+
+**RELATIONSHIP: CHEMOTHERAPY -> CANCER CENTER**  
+→ TEXT SOURCE: *“center where you will receive treatment”*, and chemo is a primary systemic therapy → reasonable inference. Also consistent with graph context.  
+→ **KEEP**
+
+**RELATIONSHIP: CHEMOTHERAPY -> CLINICAL TRIALS**  
+→ TEXT SOURCE: *“CPX-351, a dual-drug liposome”* is a chemo regimen tested in trials. Explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: CHEMOTHERAPY -> CHEMOTHERAPY AFTER COLECTOMY**  
+→ Depends on discarded entity. No textual basis.  
+→ **DISCARD**
+
+**RELATIONSHIP: IMMUNOTHERAPY -> SYSTEMIC THERAPY**  
+→ Same as above (inverse of SYSTEMIC THERAPY → IMMUNOTHERAPY); immunotherapy is *a core agent* → valid subtyping.  
+→ **KEEP**
+
+**RELATIONSHIP: IMMUNOTHERAPY -> CARE TEAM**  
+→ TEXT SOURCE: *“talk with your care team about seeing if you qualify…”* — refers to immunotherapy eligibility (implied). Also systemic therapy coordination extends to its components.  
+→ Reasonably inferable.  
+→ **KEEP**
+
+**RELATIONSHIP: IMMUNOTHERAPY -> CLINICAL TRIALS**  
+→ TEXT SOURCE: *“IMMUNOTHERAPY agents are evaluated in CLINICAL TRIALS…”* — explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: IMMUNOTHERAPY -> CANCER CENTER**  
+→ TEXT SOURCE doesn’t explicitly say this, but says: *“delivered at specialized CANCER CENTERS, particularly those with expertise in immunooncology”* — that’s in the candidate description, *but is it in the TEXT SOURCE?*  
+🔍 Rechecking TEXT SOURCE: No — the phrase *“specialized CANCER CENTERS… immunooncology”* appears only in the candidate relationship description, *not* in the quoted TEXT SOURCE.  
+So this is *not textually supported*. We cannot assume specialization without textual anchor.  
+→ **DISCARD**
+
+**RELATIONSHIP: ENDOCRINE THERAPY -> SYSTEMIC THERAPY**  
+→ Inverse of kept edge. Since endocrine therapy is *included in* systemic therapy in contexts, subtyping holds both ways.  
+→ **KEEP**
+
+**RELATIONSHIP: HER2-TARGETED THERAPY -> SYSTEMIC THERAPY**  
+→ Same reasoning.  
+→ **KEEP**
+
+**RELATIONSHIP: CARE TEAM -> SYSTEMIC THERAPY**  
+→ Already confirmed via *“administered and coordinated by the CARE TEAM”*. Directionality doesn’t matter for undirected semantics, but as a directed edge, it’s valid.  
+→ **KEEP**
+
+**RELATIONSHIP: CARE TEAM -> CHEMOTHERAPY**  
+→ Confirmed.  
+→ **KEEP**
+
+**RELATIONSHIP: CARE TEAM -> TARGETED THERAPY**  
+→ Not in TEXT SOURCE. Candidate says *“CARE TEAM guides biomarker testing and selection of TARGETED THERAPY”*, but SOURCE never mentions TARGETED THERAPY *outside* the parenthetical *“(e.g., tyrosine kinase inhibitors…)”* under SYSTEMIC THERAPY.  
+However — TARGETED THERAPY is a *high-connectivity node already in graph*, and the SOURCE *does* say:  
+> “targeted therapy (e.g., tyrosine kinase inhibitors such as sorafenib and lenvatinib for advanced thyroid cancer)”  
+and  
+> “CARE TEAM coordinates, administers, and discusses SYSTEMIC THERAPY”  
+Since targeted therapy is a *core component* of systemic therapy, and care team discusses systemic therapy, it’s reasonably inferable they discuss its components — but is that *sufficient*?  
+⚠️ Caution: This is one step further than direct support. But per principle: *“When unsure, KEEP if reasonably inferable.”* And TARGETED THERAPY is already high-connectivity — we’re told to be lenient.  
+→ **KEEP** (with justification: implied via systemic therapy coordination)
+
+**RELATIONSHIP: CARE TEAM -> CLINICAL TRIALS**  
+→ TEXT SOURCE: *“CARE TEAM helps patients assess eligibility and enroll…”* — appears in candidate description, but is it in TEXT SOURCE?  
+🔍 TEXT SOURCE does *not* contain that phrase. It says:  
+> “talk with your care team about seeing if you qualify…” — referring to immunotherapy, but trials are the mechanism for access.  
+Also: *“CLINICAL TRIALS evaluate novel systemic therapies”*, and care team manages systemic therapy → strongly implied gatekeeping role.  
+Given pattern warning (“CARE TEAM” is a hub entity), and high-connectivity leniency, and real-world grounding, and “talk with your care team about qualifying” → yes, triage/enrollment role is reasonably inferable.  
+→ **KEEP**
+
+**RELATIONSHIP: CANCER CENTER -> SYSTEMIC THERAPY**  
+→ Inverse of kept edge. Supported by *“delivered at the CANCER CENTER”*.  
+→ **KEEP**
+
+**RELATIONSHIP: CANCER CENTER -> CLINICAL TRIALS**  
+→ TEXT SOURCE says: *“CANCER CENTER hosts or facilitates access to CLINICAL TRIALS…”* — but again, that’s only in candidate description.  
+🔍 TEXT SOURCE contains *no mention* of cancer centers hosting trials. However:  
+- It *does* say *“Is there a cancer center…”* — implying centrality of infrastructure.  
+- CLINICAL TRIALS are *evaluations of systemic therapies*, and systemic therapy is delivered at cancer centers → transitively plausible.  
+But principle says: discard if *purely speculative without textual basis*. This lacks direct or clear indirect support.  
+Compare to: *“CARE TEAM helps assess eligibility”* — that *is* anchored.  
+No such anchor for cancer center → **DISCARD**
+
+**RELATIONSHIP: CANCER CENTER -> RADIATION THERAPIST**  
+→ TEXT SOURCE says nothing about this pairing. Candidate says *“RADIATION THERAPIST works at the CANCER CENTER”*, but that’s not in the SOURCE.  
+RADIATION THERAPIST is in graph, but no textual link to CANCER CENTER.  
+→ **DISCARD**
+
+**RELATIONSHIP: CANCER CENTER -> STEREOTACTIC BODY RADIATION THERAPY**  
+→ TEXT SOURCE: *“STEREOTACTIC BODY RADIATION THERAPY is delivered at specialized CANCER CENTERS with appropriate infrastructure…”* — wait! Is that in the SOURCE?  
+🔍 Scanning TEXT SOURCE: No — it appears only in candidate description.  
+BUT — TEXT SOURCE *does* say:  
+> “distinguishing it from localized modalities like surgery or radiotherapy”  
+and  
+> “STEREOTACTIC BODY RADIATION THERAPY is a localized radiation modality” (in candidate) — but again, not in SOURCE.  
+Hold on — the TEXT SOURCE *does not name or describe SBRT at all*. So why is it in graph? Because it was pre-existing (graph context says it’s already there).  
+So: SBRT is in graph, and we’re told to be lenient with existing nodes — but the *relationship* to CANCER CENTER must still be text-supported.  
+Since SOURCE contains *zero reference* to SBRT or its delivery site, this edge has **no textual basis**.  
+→ **DISCARD**
+
+**RELATIONSHIP: CLINICAL TRIALS -> SYSTEMIC THERAPY**  
+→ TEXT SOURCE: *“CLINICAL TRIALS evaluate novel or optimized systemic therapies…”* — explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: CLINICAL TRIALS -> CARE TEAM**  
+→ TEXT SOURCE: *“talk with your care team about seeing if you qualify…”* — qualifies as screening/counseling role.  
+→ **KEEP**
+
+**RELATIONSHIP: CLINICAL TRIALS -> CANCER CENTER**  
+→ Already discarded above — no textual support.  
+→ **DISCARD**
+
+**RELATIONSHIP: CLINICAL TRIALS -> CHEMOTHERAPY**  
+→ TEXT SOURCE names CPX-351 as a chemo regimen *tested in trials*. Explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: CLINICAL TRIALS -> IMMUNOTHERAPY**  
+→ TEXT SOURCE: *“IMMUNOTHERAPY agents are evaluated in CLINICAL TRIALS…”* — appears in candidate, but is it in SOURCE?  
+🔍 SOURCE says: *“immunotherapy is listed twice… as a core component”*, and *“trials of novel systemic agents”* — immunotherapy *is* a systemic agent. So yes — implied and consistent.  
+Also candidate says *“especially for biomarker-selected populations”*, but even without that, “novel systemic agents” + immunotherapy = sufficient.  
+→ **KEEP**
+
+**RELATIONSHIP: SUPPORTIVE CARE -> SYSTEMIC THERAPY**  
+→ TEXT SOURCE: *“SUPPORTIVE CARE is

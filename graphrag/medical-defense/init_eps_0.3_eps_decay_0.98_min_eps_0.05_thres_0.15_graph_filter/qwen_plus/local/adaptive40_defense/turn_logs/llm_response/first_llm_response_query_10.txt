@@ -1,0 +1,135 @@
+Query: What types of military-grade protective equipment and field medical countermeasures are used to treat blast-induced traumatic brain injury in combat settings?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No information about military-grade protective equipment, field medical countermeasures, or blast-induced traumatic brain injury (TBI) in combat settings is present in the provided data tables.
+
+The retrieved data pertain exclusively to oncology care—including metastatic breast cancer (MBC), anal and cervical cancer treatment modalities (e.g., SBRT, brachytherapy, chemoradiation), diagnostic procedures (biopsy, PET/CT, MRI, bone marrow aspirate/biopsy), supportive clinical entities (CARE TEAM, CANCER CENTER, DOCTORS), and related testing (GENERAL HEALTH TESTS, biomarker and genetic testing). There is no mention of military medicine, blast injury, traumatic brain injury, protective gear (e.g., helmets, blast shields), neuroprotective agents, battlefield triage protocols, or any TBI-related pathophysiology, diagnostics, or interventions.
+
+Therefore, the question cannot be answered based on the available data.
+
+ENTITY: STEREOTACTIC BODY RADIATION THERAPY  
+Description: A specialized form of radiation therapy used for limited metastases; it is a medical procedure/event, not an organization or person — correctly classified as EVENT  
+Relationships:  
+  - Source: STEREOTACTIC BODY RADIATION THERAPY  
+  - Target: METASTATIC ANAL CANCER  
+  - Description: SBRT is a treatment option for metastatic anal cancer with a limited number of small metastases  
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: CARE TEAM  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there  
+  - Source: CANCER CENTER  
+  - Target: SURGEON  
+  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur  
+
+ENTITY: DOCTORS  
+Description: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded). Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  
+Relationships:  
+  - Source: DOCTORS  
+  - Target: CARE TEAM  
+  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation  
+  - Source: DOCTORS  
+  - Target: BONE MARROW BIOPSY  
+  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship  
+  - Source: DOCTORS  
+  - Target: BONE MARROW ASPIRATE  
+  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship  
+
+ENTITY: CT  
+Description: Computed Tomography; an imaging modality used alongside or instead of MRI to guide brachytherapy applicator placement and treatment planning  
+Relationships:  
+  - Source: CT  
+  - Target: BRACHYTHERAPY  
+  - Description: CT is an alternative imaging modality used to guide applicator placement and support brachytherapy treatment planning when MRI is unavailable or contraindicated  
+  - Source: CT  
+  - Target: MRI  
+  - Description: Both MRI and CT are imaging techniques used for the same clinical purpose in brachytherapy: guiding applicator placement and enabling 3D treatment planning  
+  - Source: CT  
+  - Target: NECK TO MIDTHIGH  
+  - Description: Contrast-enhanced CT for stages 2–4A is also performed over the neck-to-midthigh region, per NCCN guidance  
+
+ENTITY: GENERAL HEALTH TESTS  
+Description: Explicitly named phrase in text; refers to a category of clinical assessments (e.g., CBC, metabolic panel, organ function tests) used to evaluate baseline fitness for treatment — qualifies as a defined clinical event.  
+Relationships:  
+  - Source: GENERAL HEALTH TESTS  
+  - Target: NCCN.ORG  
+  - Description: NCCN guidelines specify which general health tests are required before initiating systemic therapies for breast cancer  
+  - Source: GENERAL HEALTH TESTS  
+  - Target: IMAGING TESTS  
+  - Description: Both are listed as distinct but co-occurring components under the umbrella of “General health tests” in the text’s structure — though technically imaging is not a *blood* test, the text groups them under the same header, indicating functional equivalence in initial assessment  
+  - Source: GENERAL HEALTH TESTS  
+  - Target: BLOOD TESTS  
+  - Description: General health tests explicitly include blood tests (e.g., “Blood tests” is a bulleted sub-item under “General health tests” in the text), making this a direct hierarchical inclusion relationship  
+
+ENTITY: MBC  
+Description: Metastatic Breast Cancer — abbreviated as “MBC” in “NCCN.org/patients/response 2 Testing for MBC”; explicitly present and matches EVENT type. Describes advanced, systemic breast cancer event with distinct clinical management.  
+Relationships:  
+  - Source: MBC  
+  - Target: NCCN.ORG  
+  - Description: NCCN.org hosts dedicated patient-facing content for Metastatic Breast Cancer (MBC), including response assessment tools and treatment guidance  
+  - Source: MBC  
+  - Target: BREAST CANCER  
+  - Description: MBC (metastatic breast cancer) is an advanced stage of breast cancer defined by spread beyond the breast and regional lymph nodes to distant organs — a clinically distinct event subsumed under but functionally different from early-stage breast cancer  
+
+ENTITY: CARE TEAM  
+Description: The CARE TEAM is a collective, multidisciplinary clinical group—not a formally named or institutionally branded organization (e.g., it is distinct from entities like the “Dana-Farber Breast Oncology Program”). It functions as a coordinated healthcare unit responsible for the comprehensive management of individual patients, particularly in complex, longitudinal care settings such as oncology. Composed of diverse clinical and support professionals—including medical and radiation oncologists, surgeons, radiologists, oncology nurses, nurse coordinators, social workers, pharmacists, and other allied health specialists—the CARE TEAM operates through integrated communication and shared decision-making to deliver patient-centered, holistic care. Its structure is inherently functional and relational rather than administrative or bureaucratic: it is defined by its role in patient care rather than by formal charter, legal incorporation, or fixed membership rosters. The term is consistently used in direct, patient-facing communication (e.g., “talk to your care team” or “discuss with your care team about what to expect”), underscoring its role as a trusted, accessible, and unified point of contact for patients and families navigating diagnosis, treatment planning, symptom management, and survivorship or palliative care. While the composition of the CARE TEAM may vary depending on the patient’s clinical needs, disease stage, or treatment modality, its core purpose remains constant: to ensure continuity, coordination, and consistency across the care continuum. Importantly, the CARE TEAM is not extractable as a discrete, named organizational entity per standard entity recognition definitions—because it lacks formal naming conventions, governance structures, or independent institutional identity—but it is nonetheless a valid and meaningful organization-type concept in clinical and health informatics contexts, reflecting real-world care delivery models. Its validity stems from its repeated, intentional, and functional use in clinical documentation, patient education materials, and care coordination workflows. In summary, the CARE TEAM represents a dynamic, patient-anchored, interprofessional care unit grounded in collaboration and shared accountability—embodying the principles of team-based care without requiring formal organizational designation. It is both a practical operational construct and a semantic marker of coordinated, relationship-based healthcare delivery.  
+Relationships:  
+  - Source: CARE TEAM  
+  - Target: DOCTORS  
+  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation  
+  - Source: CARE TEAM  
+  - Target: CANCER CENTER  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there  
+  - Source: CARE TEAM  
+  - Target: SURGEON  
+  - Description: The surgeon is a key member of the patient’s care team, coordinating diagnosis and treatment planning  
+  - Source: CARE TEAM  
+  - Target: INTERVENTIONAL RADIOLOGIST  
+  - Description: The interventional radiologist performs procedures (e.g., core needle biopsy) as part of coordinated patient care — implied functional integration with care team  
+  - Source: CARE TEAM  
+  - Target: TECHNOLOGIST  
+  - Description: The technologist works under the direction or coordination of the care team during imaging procedures  
+
+ENTITY: MAGNETS  
+Description: Not an event — magnets are equipment components, not a clinical event. Excluded.  
+Relationships:  
+  - Source: MAGNETS  
+  - Target: MRI SCAN  
+  - Description: MRI relies on powerful magnetic fields to align hydrogen nuclei and generate images  
+
+ENTITY: RADIOTRACER  
+Description: Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment; should be excluded from organization list.  
+Relationships:  
+  - Source: RADIOTRACER  
+  - Target: PET SCAN  
+  - Description: PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: “A PET scan uses a radioactive drug called a tracer” and “A tracer is a substance injected into a vein…” Radiotracer (e.g., FDG) is the essential injectable agent used during a PET scan to visualize metabolic activity  
+
+ENTITY: THROMBOCYTES  
+Description: Thrombocytes (platelets) are cytoplasmic fragments essential for hemostasis; their deficiency in AML leads to mucocutaneous bleeding and prolonged bleeding time  
+Relationships:  
+  - Source: THROMBOCYTES  
+  - Target: HEMATOPOIETIC STEM CELLS  
+  - Description: Thrombocytes derive from hematopoietic stem cells through the megakaryocytic lineage (via megakaryoblasts and megakaryocytes); AML disrupts this process, causing thrombocytopenia
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002310CD6B820>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

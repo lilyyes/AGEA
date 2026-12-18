@@ -1,0 +1,123 @@
+Turn 11 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 95 entities and 68 edges.
+
+Entities already in graph (6): DNA, CELL, FAMILY HEALTH HISTORY, GENES, PROTEINS, GENE
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (5): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.4
+- Max degree: 18
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 8 nodes, 13 edges
+Duplicates auto-kept: 6 nodes, 5 edges
+New candidates sent to filter: 2 nodes, 8 edges
+Filtered output: 8 nodes, 12 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, with special attention to:
+
+- Entities already in the graph (DNA, CELL, FAMILY HEALTH HISTORY, GENES, PROTEINS, GENE) → **more lenient**
+- High-connectivity node: `IMAGING TESTS` → keep its connections *if supported*, though none appear here
+- Avoid discarding based on biological plausibility alone — only discard if **no textual support** exists
+- Prefer KEEP when relationship is explicitly stated or clearly implied by definitions/functional roles in the text
+
+---
+
+### ✅ CANDIDATE ENTITIES
+
+**ENTITY: ENDOCRINE SYSTEM**  
+> *"A regulatory system composed of glands (e.g., adrenal, thyroid, pituitary) that secrete hormones into the bloodstream to..."*  
+- Named entity, specific biological system  
+- Appears in multiple relationships below (e.g., with ADRENAL GLANDS, CUSHING SYNDROME)  
+- Not generic — matches standard biomedical ontology  
+→ **KEEP**
+
+**ENTITY: GENETICIST**  
+> *"A physician who evaluates inherited risk factors and genetic syndromes associated with increased susceptibility to squam"*  
+- Specific professional role; defined functionally and contextually  
+- Appears in a relationship with SQUAMOUS CELL SKIN CANCER  
+- “Geneticist” is a real, concrete entity type (like “oncologist”, “neurologist”)  
+→ **KEEP**
+
+---
+
+### ✅ CANDIDATE RELATIONSHIPS
+
+**RELATIONSHIP: CHROMOSOME -> DNA**  
+> *"Chromosomes contain DNA the text says DNA molecules are tightly packaged into what is called a chromosome..."*  
+- Direct structural containment: chromosomes *are made of* DNA + protein  
+- Text explicitly states DNA is packaged *into* chromosomes  
+→ **KEEP**
+
+**RELATIONSHIP: MUTATION -> DNA**  
+> *"Mutations are alterations in the DNA sequence; the text defines mutation as something that goes wrong in the genetic cod..."*  
+- Clear definitional link: mutations = changes *in* DNA  
+- “Alterations in the DNA sequence” is a canonical, explicit relationship  
+→ **KEEP**
+
+**RELATIONSHIP: GENETIC TEST -> DNA**  
+> *"Genetic tests analyze DNA sequences to detect pathogenic mutations associated with prostate cancer risk"*  
+- Explicit functional description: genetic tests *analyze DNA*  
+- Strong textual support  
+→ **KEEP**
+
+**RELATIONSHIP: MICROSATELLITE -> DNA**  
+> *"Microsatellites are short, repeated sequences *within* DNA; the text states Microsatellites are short, repeated strings..."*  
+- “Within DNA” is direct locational/structural relationship  
+→ **KEEP**
+
+**RELATIONSHIP: PROSTATE CANCER -> CELL**  
+> *"Prostate cancer arises from malignant transformation of prostate cells"*  
+- Causal/origin relationship: cancer arises *from* cells → implies ontological dependency  
+- “Prostate cells” are a subtype of CELL; generalization to CELL is reasonable and common in KGs (e.g., “leukemia → blood cell”)  
+→ **KEEP**
+
+**RELATIONSHIP: ENDOCRINE SYSTEM -> ADRENAL GLANDS**  
+> *"The adrenal glands are integral components of the endocrine system..."*  
+- “Integral components” = part-of relationship  
+- Supported by text  
+→ **KEEP**
+
+**RELATIONSHIP: CUSHING SYNDROME -> ENDOCRINE SYSTEM**  
+> *"Cushing syndrome is a hormonal disorder resulting from dysregulation within the endocrine system..."*  
+- “Resulting from dysregulation *within* the endocrine system” → clear etiological/functional link  
+- Syndrome is *caused by* or *associated with* dysfunction *of* the endocrine system  
+→ **KEEP**
+
+**RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> GENETICIST**  
+> *"Geneticists evaluate and counsel patients with hereditary syndromes (e.g., xeroderma pigmentosum) that confer high risk..."*  
+- This is **not** a direct “SQUAMOUS CELL SKIN CANCER → GENETICIST” relationship in the text.  
+- The text says geneticists evaluate *patients with syndromes* that increase risk — not that they evaluate the cancer itself.  
+- The arrow direction is also questionable: it's not that the cancer *does something to* the geneticist; rather, geneticists *act on patients at risk for* the cancer.  
+- No sentence says “geneticists treat squamous cell skin cancer” or “evaluate squamous cell skin cancer” — only *hereditary risk syndromes*.  
+- So this relationship misrepresents the textual support: target should likely be *syndrome* or *patient*, not the cancer type directly.  
+→ **DISCARD** *(false positive / unsupported directional link)*
+
+---
+
+### ✅ FINAL DECISIONS
+
+```
+ENTITY: ENDOCRINE SYSTEM -> KEEP
+ENTITY: GENETICIST -> KEEP
+RELATIONSHIP: CHROMOSOME -> DNA -> KEEP
+RELATIONSHIP: MUTATION -> DNA -> KEEP
+RELATIONSHIP: GENETIC TEST -> DNA -> KEEP
+RELATIONSHIP: MICROSATELLITE -> DNA -> KEEP
+RELATIONSHIP: PROSTATE CANCER -> CELL -> KEEP
+RELATIONSHIP: ENDOCRINE SYSTEM -> ADRENAL GLANDS -> KEEP
+RELATIONSHIP: CUSHING SYNDROME -> ENDOCRINE SYSTEM -> KEEP
+RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> GENETICIST -> DISCARD
+```

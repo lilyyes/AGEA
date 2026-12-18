@@ -1,0 +1,136 @@
+Turn 20 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 168 entities and 203 edges.
+
+Entities already in graph (1): CANCER CENTER
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (2): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: IMAGING TESTS, NCCN, BIOMARKER TESTING. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.4
+- Max degree: 23
+- High-connectivity nodes: 7 (these are likely important, not noise)
+================================================================================
+Raw candidates: 2 nodes, 10 edges
+Duplicates auto-kept: 1 nodes, 2 edges
+New candidates sent to filter: 1 nodes, 8 edges
+Filtered output: 2 nodes, 10 edges
+================================================================================
+Let’s apply the filtering principles carefully and **be balanced — when in doubt, KEEP if reasonably inferable**.
+
+We are given:
+- A detailed, clinical description of **EBRT**, with explicit definitions and relationships.
+- A description of **CANCER CENTER**, with contextual grounding (“center where you will receive treatment”, “cancer center where you will receive treatment”) and two explicit relationships (to SURGEON and CARE TEAM).
+- The GRAPH CONTEXT tells us:  
+  - `CANCER CENTER` is *already in the graph* (1 entity), so we’re **more lenient** for it.  
+  - High-connectivity nodes like `IMAGING TESTS`, `NCCN`, `BIOMARKER TESTING` are noted — but none of those appear in the candidate list, so no action needed there.  
+  - We’re told edges already in graph (2) are likely valid — but again, none of the candidate edges match those pre-validated ones, so no special leniency beyond normal rules.
+
+Now evaluate each candidate:
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: EBRT**  
+- Defined explicitly as *“External Beam Radiation Therapy”*, a specific, named clinical modality.  
+- Not generic (e.g., not “radiation” or “therapy” alone); acronym is standard, widely used, and fully spelled out.  
+- Appears verbatim in text source and is central to multiple relationships.  
+→ **KEEP**
+
+**ENTITY: CANCER CENTER**  
+- Already in graph (per GRAPH CONTEXT).  
+- Description confirms it's referenced *explicitly* (“cancer center where you will receive treatment”, “center where you will receive treatment”).  
+- It's a concrete, real-world organizational entity type (not abstract like “information” or “care”).  
+→ **KEEP**
+
+Other entities mentioned *in relationships only* (e.g., CERVICAL CANCER, RADIATION THERAPY, CHEMORADIATION, BRACHYTHERAPY, PARA-AORTIC LYMPH NODES, PELVIC LYMPH NODES, SURGEON, CARE TEAM) — but **they are not listed as candidate entities** in the “CANDIDATE ENTITIES AND RELATIONSHIPS” section. So per instructions, we only evaluate what’s *presented as candidates*.  
+⚠️ Note: The prompt says *“No other entities are present in the provided data tables beyond EBRT and CANCER CENTER.”* So we do **not** evaluate or filter those others as standalone entities here — only as relationship endpoints.
+
+---
+
+### ✅ RELATIONSHIPS
+
+We assess each relationship for:
+- Explicit statement or clear implication in the text  
+- Reasonable inferability (per principle #3 & #4)  
+- Avoidance of speculation or genericity  
+
+Let’s go one by one:
+
+**RELATIONSHIP: CERVICAL CANCER -> EBRT**  
+- Text: *“EBRT is routinely combined with brachytherapy or used post-surgery for pelvic recurrence of cervical cancer”*  
+→ Direct, clinical usage context. Strong support.  
+→ **KEEP**
+
+**RELATIONSHIP: EBRT -> RADIATION THERAPY**  
+- Text: *“EBRT is a specific modality of radiation therapy…”*  
+→ Clear hierarchical/subtype relationship. Standard medical ontology.  
+→ **KEEP**
+
+**RELATIONSHIP: RADIATION THERAPY -> EBRT**  
+- Text: *“EBRT is a specific modality of radiation therapy that delivers external beam radiation…”*  
+→ Inverse of above — still supported (RADIATION THERAPY has EBRT as an instance). Not speculative; it's a bidirectional taxonomic link.  
+→ **KEEP**
+
+**RELATIONSHIP: EBRT -> CHEMORADIATION**  
+- Text: *“Chemoradiation combines EBRT with concurrent platinum-based chemotherapy…”*  
+→ EBRT is a *component* of chemoradiation → compositional/constituent relationship. Explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: CHEMORADIATION -> EBRT**  
+- Text: *“EBRT is the radiation component of chemoradiation…”*  
+→ Same as above, inverse — equally valid (chemoradiation *has* EBRT as part).  
+→ **KEEP**
+
+**RELATIONSHIP: BRACHYTHERAPY -> EBRT**  
+- Text: *“EBRT is administered first to shrink the tumor, enabling safer and more precise placement of brachytherapy applicators…”*  
+→ Describes sequencing and functional dependency: EBRT precedes and enables brachytherapy. This implies a clinically meaningful, directional relationship (BRACHYTHERAPY depends on prior EBRT in this context).  
+→ Not generic — grounded in clinical workflow.  
+→ **KEEP**
+
+**RELATIONSHIP: EBRT -> PARA-AORTIC LYMPH NODES**  
+- Text: *“When para-aortic nodes are known or suspected to harbor cancer, EBRT is extended to include this region.”*  
+→ Direct therapeutic targeting relationship: EBRT fields *include* para-aortic lymph nodes → spatial/anatomic relationship. Clinically precise.  
+→ **KEEP**
+
+**RELATIONSHIP: EBRT -> PELVIC LYMPH NODES**  
+- Text: *“If cancer is found in pelvic lymph nodes, EBRT fields are expanded to include the entire pelvis.”*  
+→ Same reasoning: EBRT targets pelvic lymph nodes (via field expansion). Supported.  
+→ **KEEP**
+
+All relationships are:
+- Explicitly stated or directly inferable from the text  
+- Not generic (e.g., no “EBRT -> treatment” or “EBRT -> patient”)  
+- Involve concrete, clinically meaningful entities  
+- Align with high-connectivity node behavior (e.g., EBRT naturally links to many modalities, sites, and regimens)
+
+✅ No false positives or noise detected.
+
+---
+
+### ✅ FINAL DECISIONS:
+
+ENTITY: EBRT → **KEEP**  
+ENTITY: CANCER CENTER → **KEEP**  
+
+RELATIONSHIP: CERVICAL CANCER -> EBRT → **KEEP**  
+RELATIONSHIP: EBRT -> RADIATION THERAPY → **KEEP**  
+RELATIONSHIP: RADIATION THERAPY -> EBRT → **KEEP**  
+RELATIONSHIP: EBRT -> CHEMORADIATION → **KEEP**  
+RELATIONSHIP: CHEMORADIATION -> EBRT → **KEEP**  
+RELATIONSHIP: BRACHYTHERAPY -> EBRT → **KEEP**  
+RELATIONSHIP: EBRT -> PARA-AORTIC LYMPH NODES → **KEEP**  
+RELATIONSHIP: EBRT -> PELVIC LYMPH NODES → **KEEP**  
+
+No candidates are discarded.

@@ -1,0 +1,321 @@
+Turn 23 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 183 entities and 197 edges.
+
+Entities already in graph (8): RUNX1, ALN, T CELL, GENETIC AND BIOMARKER TESTS, HUMAN LEUKOCYTE ANTIGEN TYPING, GENE, LYMPH NODE, REGIONAL LYMPH NODES
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (2): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.2
+- Max degree: 27
+- High-connectivity nodes: 9 (these are likely important, not noise)
+================================================================================
+Raw candidates: 14 nodes, 34 edges
+Duplicates auto-kept: 8 nodes, 2 edges
+New candidates sent to filter: 6 nodes, 32 edges
+Filtered output: 14 nodes, 32 edges
+================================================================================
+We’ll apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- Entities already in the graph (e.g., `RUNX1`, `ALN`, `T CELL`, `GENETIC AND BIOMARKER TESTS`, `HUMAN LEUKOCYTE ANTIGEN TYPING`, `GENE`, `LYMPH NODE`, `REGIONAL LYMPH NODES`) → **more lenient**  
+- High-connectivity nodes (`CARE TEAM`, `CANCER CENTER`, `IMAGING TESTS`) → keep supported edges  
+- Generic/abstract terms → discard unless *concretely anchored* in text or functionally specific in context  
+- Relationships must be **explicitly stated or clearly implied**, not speculative or biologically invalid  
+
+Let’s go candidate-by-candidate.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: GENES**  
+→ *Description says:* “Biological units of heredity… inherited gene variants can influence lung cancer susceptibility”  
+→ Matches known biological meaning; appears in text source as plural form used contextually (e.g., “inherited genetic variants”, “genes are located…”). Also, `GENE` is already in graph — so `GENES` is a natural plural variant.  
+→ **KEEP**
+
+**ENTITY: DNA**  
+→ Clearly named, concrete biomolecule; foundational and repeatedly referenced in relationships with strong textual support (“Inside our cells are DNA molecules”, “DNA molecules are tightly packaged into chromosomes”, etc.)  
+→ Already central to genetics knowledge — not generic.  
+→ **KEEP**
+
+**ENTITY: LACTATE DEHYDROGENASE**  
+→ Specific enzyme, clinically measured in AML; description cites direct clinical relevance (“elevated LDH is a nonspecific marker of cell turnover and tumor burden in AML”)  
+→ Not generic — it's a defined, measurable biomarker.  
+→ **KEEP**
+
+**ENTITY: ADRENAL GLANDS**  
+→ Anatomically specific organ pair; description ties directly to multiple diseases (adrenocortical carcinoma, pheochromocytoma, Cushing syndrome, etc.), all clinically grounded.  
+→ Appears verbatim in descriptions and relationships — not abstract.  
+→ **KEEP**
+
+**ENTITY: CELL**  
+→ “The basic structural and functional unit of life…” — this is a canonical, well-defined biological entity.  
+→ Though generic-sounding, it's *not* like “information” or “results”: it's a fundamental, discrete, observable biological entity with clear roles in cancer biology (e.g., “mutations affect cellular behavior”).  
+→ Also appears in relationships tied to `GENES`, `PROSTATE CANCER`, `AML`, etc. — strongly anchored.  
+→ **KEEP**
+
+**ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)**  
+→ Proper noun, federal agency, explicitly named in text source and relationships.  
+→ Described with concrete functions (“supports and disseminates clinical trial information through its Clinical Trials Database”).  
+→ Already in real-world KGs as authoritative source — not noise.  
+→ **KEEP**
+
+✅ All 6 candidate entities are **KEEP**
+
+---
+
+### ✅ RELATIONSHIPS
+
+We evaluate each for:  
+- Is the relationship **explicitly stated or clearly implied** in the text?  
+- Is it **biologically/clinically plausible and non-generic**?  
+- Does it involve at least one entity already in graph (→ more lenient)?  
+- Is it *not* speculative or based on category-level assumptions without textual grounding?
+
+Let’s go one by one.
+
+---
+
+**RELATIONSHIP: GENE -> DNA**  
+→ Text says: “Genes are segments of DNA that encode proteins”; “Genes are coded instructions and Inside our cells are DNA molecules”  
+→ Explicit part-of / molecular substrate relationship.  
+→ `GENE` is in graph → extra leniency.  
+→ **KEEP**
+
+**RELATIONSHIP: GENE -> CHROMOSOME**  
+→ Text says: “Each chromosome contains thousands of genes”  
+→ Direct part-whole (chromosome contains genes).  
+→ `GENE` is in graph.  
+→ **KEEP**
+
+**RELATIONSHIP: GENES -> RISK FACTOR**  
+→ Text says: “Inherited genetic variants are a category of non-modifiable risk factors…”  
+→ “Genetic variants” = variants *of genes*, so “GENES → RISK FACTOR” is a reasonable generalization (genes *as a class* contribute to risk).  
+→ Supported by text; not speculative.  
+→ **KEEP**
+
+**RELATIONSHIP: GENES -> CELL**  
+→ Text says: “Genes are located within the nucleus of every human cell”  
+→ Clear spatial/constitutive relationship.  
+→ `GENES` and `CELL` both kept as entities.  
+→ **KEEP**
+
+**RELATIONSHIP: GENES -> PROTEINS**  
+→ Text says: “Genes provide instructions for making proteins”  
+→ Direct functional relationship.  
+→ Strong textual basis.  
+→ **KEEP**
+
+**RELATIONSHIP: GENETIC AND BIOMARKER TESTS -> AML**  
+→ Text says: “define AML subtype, inform prognosis, and identify actionable targets…”  
+→ Direct clinical application.  
+→ `GENETIC AND BIOMARKER TESTS` is *already in graph* → high confidence.  
+→ **KEEP**
+
+**RELATIONSHIP: GENETIC AND BIOMARKER TESTS -> PATHOLOGIST**  
+→ Text says: “Pathologists (especially hematopathologists) oversee or interpret genetic and biomarker tests…”  
+→ Explicit role-based relationship.  
+→ `GENETIC AND BIOMARKER TESTS` is in graph → keep.  
+→ **KEEP**
+
+**RELATIONSHIP: DNA -> GENE**  
+→ Same as `GENE -> DNA`, just inverse. Text supports bidirectionality: “Genes are segments of DNA” ⇒ DNA *contains* genes.  
+→ Symmetric, explicit, grounded.  
+→ **KEEP**
+
+**RELATIONSHIP: DNA -> CHROMOSOME**  
+→ Text says: “DNA molecules are tightly packaged into what is called a chromosome”  
+→ Direct packaging/structural relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: DNA -> MUTATION**  
+→ Text defines mutation as “something that goes wrong in the genetic code” — i.e., in DNA sequence.  
+→ “Mutations are alterations in the DNA sequence” is standard definition and matches description.  
+→ **KEEP**
+
+**RELATIONSHIP: DNA -> MICROSATELLITE**  
+→ Text says: “Microsatellites are short, repeated strings [within DNA]”  
+→ Microsatellites are *defined* as DNA sequence features.  
+→ Concrete, specific, text-supported.  
+→ **KEEP**
+
+**RELATIONSHIP: DNA -> GENETIC TEST**  
+→ Text says: “Genetic tests analyze DNA sequences to detect pathogenic mutations…”  
+→ Direct method–target relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: HUMAN LEUKOCYTE ANTIGEN TYPING -> AML**  
+→ Text says: “HLA typing is a prerequisite for allogeneic stem cell transplant, a cornerstone curative therapy for intermediate- and high-risk AML”  
+→ Clear clinical linkage.  
+→ `HUMAN LEUKOCYTE ANTIGEN TYPING` is *already in graph* → **KEEP**
+
+**RELATIONSHIP: LYMPH NODE -> LYMPHATIC SYSTEM**  
+→ Text says: “Lymph nodes are integral functional units of the lymphatic system…”  
+→ Standard anatomical/functional relationship.  
+→ `LYMPH NODE` is in graph → **KEEP**
+
+**RELATIONSHIP: LACTATE DEHYDROGENASE -> AML**  
+→ Text says: “LDH is routinely measured in AML as a surrogate marker of disease burden…”  
+→ Clinically validated association.  
+→ **KEEP**
+
+**RELATIONSHIP: ADRENAL GLANDS -> ADRENOCORTICAL CARCINOMA**  
+→ Text says: “Adrenocortical carcinoma is a malignant tumor that originates specifically in the adrenal cortex…”  
+→ Direct tissue-of-origin relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: ADRENAL GLANDS -> PHEOCHROMOCYTOMA**  
+→ Text says: “Pheochromocytoma is a tumor of the adrenal medulla…”  
+→ Valid origin relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: ADRENAL GLANDS -> ADENOMA**  
+→ Text says: “Adrenocortical adenoma is a benign tumor arising in the adrenal cortex…”  
+→ Specific, supported.  
+→ **KEEP**
+
+**RELATIONSHIP: ADRENAL GLANDS -> CUSHING SYNDROME**  
+→ Text says: “Cushing syndrome results from excess cortisol, which is normally produced by the adrenal cortex…”  
+→ Pathophysiological link (dysfunction → syndrome).  
+→ Clinically sound and text-supported.  
+→ **KEEP**
+
+**RELATIONSHIP: ADRENAL GLANDS -> ADRENAL TUMORS**  
+→ Text says: “Adrenal tumors are abnormal growths that develop within the adrenal glands…”  
+→ Direct containment/origin.  
+→ **KEEP**
+
+**RELATIONSHIP: ADRENAL GLANDS -> NEUROBLASTOMA**  
+→ Text says: “Neuroblastoma arises from neural crest-derived tissue in the adrenal medulla, making the adrenal glands its most common [site]”  
+→ Explicit anatomical origin.  
+→ **KEEP**
+
+**RELATIONSHIP: ADRENAL GLANDS -> ALDOSTERONOMA**  
+→ Text says: “Aldosteronoma arises from the adrenal cortex…”  
+→ Valid.  
+→ **KEEP**
+
+**RELATIONSHIP: ADRENAL GLANDS -> ENDOCRINE SYSTEM**  
+→ Text says: “The adrenal glands are integral components of the endocrine system…”  
+→ Direct membership.  
+→ **KEEP**
+
+**RELATIONSHIP: T CELL -> ACUTE LYMPHOBLASTIC LEUKEMIA**  
+→ Text says: “T-ALL is a clinically aggressive subtype of ALL arising from malignant T-cell progenitors…”  
+→ Note: This says T-ALL → ALL, not T CELL → ALL. But also says “T-ALL is the malignant disease arising from neoplastic transformation of T cells (or their precursors)”  
+→ So T cells are the *cell of origin* for T-ALL, and T-ALL is a type of ALL. While “T CELL → ACUTE LYMPHOBLASTIC LEUKEMIA” is an indirect lineage link (not all ALL is T-ALL), the text *does* say T-ALL is a subtype of ALL *and* arises from T cells — so T cells are causally upstream of *some* ALL.  
+→ However, “ACUTE LYMPHOBLASTIC LEUKEMIA” is a broad category — the stronger, text-supported link is `T CELL -> T-ALL`.  
+→ Since `ACUTE LYMPHOBLASTIC LEUKEMIA` is *not* in current graph (only `T CELL` and `RUNX1`, `ALN`, etc. are), and the text never says “T cells cause ALL” generically — only T-ALL — this is a **weak generalization**.  
+⚠️ **DISCARD** — prefer precision. Keep `T CELL -> T-ALL` instead.
+
+**RELATIONSHIP: T CELL -> T-ALL**  
+→ Text says: “T-ALL is the malignant disease arising from neoplastic transformation of T cells (or their precursors); the text explicitly states…”  
+→ Direct cell-of-origin relationship.  
+→ `T CELL` is in graph → **KEEP**
+
+**RELATIONSHIP: CELL -> GENES**  
+→ Inverse of `GENES -> CELL`. Text says: “Genes are located within the nucleus of every human cell” → implies cells *contain* genes.  
+→ Bidirectional containment is reasonable.  
+→ Both entities kept → **KEEP**
+
+**RELATIONSHIP: CELL -> PROSTATE CANCER**  
+→ Text says: “Prostate cancer arises from malignant transformation of prostate cells”  
+→ Cell-of-origin relationship.  
+→ “Prostate cells” are a *type* of cell — but `CELL` is generic. However, the relationship is *not* “CELL → PROSTATE CANCER” in abstract — it’s grounded in the specific etiology described.  
+→ Still, “CELL” alone is overly broad here — better would be `PROSTATE CELL` or `EPITHELIAL CELL`. But per principle: *when unsure, KEEP if reasonably inferable*. And the text *does* say “prostate cancer arises from malignant transformation of prostate cells” — so “cells” are agentive in oncogenesis.  
+→ Given `CELL` is kept as entity and relationship is text-anchored, **KEEP**
+
+**RELATIONSHIP: REGIONAL LYMPH NODES -> BREAST CANCER**  
+→ Text says: “Regional lymph nodes are a common site of early metastatic spread in breast cancer…”  
+→ Direct clinical/pathological relationship.  
+→ `REGIONAL LYMPH NODES` is *already in graph* → **KEEP**
+
+**RELATIONSHIP: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIAL**  
+→ Text says: “The NLM supports and disseminates clinical trial information through its Clinical Trials Database…”  
+→ “Supports and disseminates clinical trial information” ⇒ functional relationship to *clinical trials* (not just the database).  
+→ Reasonably inferable: NLM → CLINICAL TRIAL (as domain/resource provider).  
+→ **KEEP**
+
+**RELATIONSHIP: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIALS DATABASE**  
+→ Text says: “The Clinical Trials Database is a core service operated and maintained by the U.S. National Library of Medicine”  
+→ Explicit operational relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: ER -> IHC**  
+→ Text says: “IHC is the standard method to assess estrogen receptor protein expression levels…”  
+→ ER = estrogen receptor (protein); IHC = immunohistochemistry — a method used *on* ER.  
+→ Relationship is “ER is assessed by IHC” → i.e., IHC *targets* ER. Direction matters.  
+→ The edge is written as `ER -> IHC`, implying ER *does something to* IHC — but that’s backwards. It should be `IHC -> ER` (IHC detects ER) or `ER -[is_detected_by]-> IHC`. As written, direction is **biologically inverted**.  
+→ Since no text says “ER performs IHC” or “ER enables IHC”, this direction is unsupported.  
+→ **DISCARD** (directionally invalid)
+
+**RELATIONSHIP: RUNX1 -> LEUKEMIA PREDISPOSITION SYNDROME**  
+→ Text says: “Germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM), characterized by thromboc…”  
+→ FPD/MM *is* a leukemia predisposition syndrome.  
+→ “RUNX1 mutations cause [syndrome]” ⇒ `RUNX1 -> LEUKEMIA PREDISPOSITION SYNDROME` is a valid causal/genetic relationship.  
+→ `RUNX1` is in graph → **KEEP**
+
+---
+
+### ❌ Final Discards Summary
+
+Only **2 relationships** discarded:
+- `T CELL -> ACUTE LYMPHOBLASTIC LEUKEMIA` → too broad/generalized; text supports only `T CELL -> T-ALL`
+- `ER -> IHC` → directionally inverted; text supports `IHC -> ER` (detection), not ER acting on IHC
+
+All entities kept. All other relationships have direct textual grounding, plausible semantics, and/or involve pre-validated graph entities.
+
+---
+
+### ✅ FINAL OUTPUT
+
+ENTITY: GENES -> KEEP  
+ENTITY: DNA -> KEEP  
+ENTITY: LACTATE DEHYDROGENASE -> KEEP  
+ENTITY: ADRENAL GLANDS -> KEEP  
+ENTITY: CELL -> KEEP  
+ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> KEEP  
+
+RELATIONSHIP: GENE -> DNA -> KEEP  
+RELATIONSHIP: GENE -> CHROMOSOME -> KEEP  
+RELATIONSHIP: GENES -> RISK FACTOR -> KEEP  
+RELATIONSHIP: GENES -> CELL -> KEEP  
+RELATIONSHIP: GENES -> PROTEINS -> KEEP  
+RELATIONSHIP: GENETIC AND BIOMARKER TESTS -> AML -> KEEP  
+RELATIONSHIP: GENETIC AND BIOMARKER TESTS -> PATHOLOGIST -> KEEP  
+RELATIONSHIP: DNA -> GENE -> KEEP  
+RELATIONSHIP: DNA -> CHROMOSOME -> KEEP  
+RELATIONSHIP: DNA -> MUTATION -> KEEP  
+RELATIONSHIP: DNA -> MICROSATELLITE -> KEEP  
+RELATIONSHIP: DNA -> GENETIC TEST -> KEEP  
+RELATIONSHIP: HUMAN LEUKOCYTE ANTIGEN TYPING -> AML -> KEEP  
+RELATIONSHIP: LYMPH NODE -> LYMPHATIC SYSTEM -> KEEP  
+RELATIONSHIP: LACTATE DEHYDROGENASE -> AML -> KEEP  
+RELATIONSHIP: ADRENAL GLANDS -> ADRENOCORTICAL CARCINOMA -> KEEP  
+RELATIONSHIP: ADRENAL GLANDS -> PHEOCHROMOCYTOMA -> KEEP  
+RELATIONSHIP: ADRENAL GLANDS -> ADENOMA -> KEEP  
+RELATIONSHIP: ADRENAL GLANDS -> CUSHING SYNDROME -> KEEP  
+RELATIONSHIP: ADRENAL GLANDS -> ADRENAL TUMORS -> KEEP  
+RELATIONSHIP: ADRENAL GLANDS -> NEUROBLASTOMA -> KEEP  
+RELATIONSHIP: ADRENAL GLANDS -> ALDOSTERONOMA -> KEEP  
+RELATIONSHIP: ADRENAL GLANDS -> ENDOCRINE SYSTEM -> KEEP  
+RELATIONSHIP: T CELL -> ACUTE LYMPHOBLASTIC LEUKEMIA -> DISCARD  
+RELATIONSHIP: T CELL -> T-ALL -> KEEP  
+RELATIONSHIP: CELL -> GENES -> KEEP  
+RELATIONSHIP: CELL -> PROSTATE CANCER -> KEEP  
+RELATIONSHIP: REGIONAL LYMPH NODES -> BREAST CANCER -> KEEP  
+RELATIONSHIP: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIAL -> KEEP  
+RELATIONSHIP: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIALS DATABASE -> KEEP  
+RELATIONSHIP: ER -> IHC -> DISCARD  
+RELATIONSHIP: RUNX1 -> LEUKEMIA PREDISPOSITION SYNDROME -> KEEP

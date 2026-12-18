@@ -1,0 +1,216 @@
+Turn 10 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 91 entities and 60 edges.
+
+Entities already in graph (4): RADIOTRACER, CARE TEAM, CANCER CENTER, DOCTORS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (9): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: MULTIDISCIPLINARY TEAM. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.3
+- Max degree: 18
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 9 nodes, 22 edges
+Duplicates auto-kept: 4 nodes, 9 edges
+New candidates sent to filter: 5 nodes, 13 edges
+Filtered output: 9 nodes, 22 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, using the text source, existing graph context, and the stated rules.
+
+Key reminders:
+- Keep concrete, specific, named, or clearly referenced entities.
+- Discard generic/abstract terms (e.g., “information”, “data”) — but *not* if they’re explicitly named phrases like **GENERAL HEALTH TESTS**, which appears verbatim and is structurally defined in the text.
+- Keep relationships that are **explicitly stated** or **clearly implied** (e.g., “biopsy is performed by a surgeon *at the center*” → CANCER CENTER → SURGEON is supported).
+- Be more lenient for entities already in the graph: **RADIOTRACER**, **CARE TEAM**, **CANCER CENTER**, **DOCTORS** — so if they reappear, default to KEEP unless clearly unsupported.
+- High-connectivity node **MULTIDISCIPLINARY TEAM** is noted — but it's *not in the candidate list*, so no action needed unless it appears.
+
+Now evaluate each candidate:
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: STEREOTACTIC BODY RADIATION THERAPY**  
+→ Named phrase; described as a specialized medical procedure used for limited metastases; explicitly tied to clinical use in metastatic anal cancer.  
+✔️ Concrete, specific, clinically meaningful, text-supported.  
+→ **KEEP**
+
+**ENTITY: GENERAL HEALTH TESTS**  
+→ Explicitly named phrase in text (“General health tests” appears as a heading/subsection); includes blood tests, imaging tests, etc.; NCCN-linked.  
+✔️ Not generic — it's a defined clinical category with structure and content. Already behaves like a valid node (e.g., linked to NCCN.ORG, BLOOD TESTS).  
+→ **KEEP**
+
+**ENTITY: MBC**  
+→ Abbreviation explicitly used in text: *“NCCN.org/patients/response 2 Testing for MBC”*. Also expanded as “Metastatic Breast Cancer”.  
+✔️ Named, textual, canonical oncology term; already aligned with graph entity **CANCER CENTER**, **CARE TEAM**, etc.  
+→ **KEEP**
+
+**ENTITY: MAGNETS**  
+→ Description says: *“magnets are equipment components, not a clinical event. Excluded.”*  
+Also, relationship is *MAGNETS -> MRI SCAN*, but magnets themselves are not a *clinical entity* — they’re physical components, not a concept meaningfully modeled in this oncology care KG (no mention of magnet types, specs, procurement, safety, etc.).  
+❌ Too low-level, non-clinical, not referenced as a distinct entity in the text — just part of MRI physics.  
+→ **DISCARD**
+
+**ENTITY: THROMBOCYTES**  
+→ Described as platelets; role in AML pathophysiology mentioned. But:  
+- Is “thrombocytes” *explicitly named* in the text? The text says: *“their deficiency in AML leads to mucocutane”* — cut off, but likely “mucocutaneous bleeding”.  
+- However, the word “thrombocytes” does **not appear verbatim** in the provided TEXT SOURCE — only inferred via description.  
+- Also, “THROMBOCYTES -> HEMATOPOIETIC STEM CELLS” is basic hematology knowledge, *not stated or implied in the text*. No mention of stem cells, megakaryoblasts, lineage, etc.  
+- Not among the 4 pre-existing entities. Not referenced directly.  
+❌ Not textually grounded — speculative biological detail outside scope of clinical care documentation.  
+→ **DISCARD**
+
+---
+
+### ✅ RELATIONSHIPS
+
+**RELATIONSHIP: STEREOTACTIC BODY RADIATION THERAPY -> METASTATIC ANAL CANCER**  
+→ Text says: *“SBRT is a treatment option for metastatic anal cancer with a limited number of small metastases”* — explicit therapeutic indication.  
+✔️ Direct, clinical, text-supported.  
+→ **KEEP**
+
+**RELATIONSHIP: CT -> BRACHYTHERAPY**  
+→ Text says: *“CT is an alternative imaging modality used to guide applicator placement and support brachytherapy treatment planning…”*  
+✔️ Explicit functional relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: CT -> MRI**  
+→ Text says: *“Both MRI and CT are imaging techniques used for the same clinical purpose in brachytherapy…”*  
+✔️ Explicit co-functionality — comparative, but grounded.  
+→ **KEEP**
+
+**RELATIONSHIP: CT -> NECK TO MIDTHIGH**  
+→ Text says: *“Contrast-enhanced CT for stages 2–4A is also performed over the neck-to-midthigh region, per NCCN guidance”*  
+✔️ Anatomic scope is part of the test definition — “neck to midthigh” is a standard phrase in oncologic imaging protocols. It's a *spatial modifier*, but treated as a defined clinical range.  
+→ **KEEP** *(Note: “NECK TO MIDTHIGH” is not a standalone entity — but as a target in a relationship describing CT coverage, it's acceptable contextual detail. Not generic — it's a standardized anatomical extent.)*
+
+**RELATIONSHIP: GENERAL HEALTH TESTS -> NCCN.ORG**  
+→ Text says: *“NCCN guidelines specify which general health tests are required…”* and cites *NCCN.org/patients/response 2 Testing for MBC*.  
+✔️ Explicit sourcing.  
+→ **KEEP**
+
+**RELATIONSHIP: GENERAL HEALTH TESTS -> IMAGING TESTS**  
+→ Text says: *“Both are listed as distinct but co-occurring components under the umbrella of General health tests in the text’s structure”*.  
+✔️ Structural hierarchy is text-supported.  
+→ **KEEP**
+
+**RELATIONSHIP: GENERAL HEALTH TESTS -> BLOOD TESTS**  
+→ Text says: *“General health tests explicitly include blood tests (e.g., Blood tests is a bulleted sub-item under General health tests)”*.  
+✔️ Direct inclusion.  
+→ **KEEP**
+
+**RELATIONSHIP: MBC -> NCCN.ORG**  
+→ Text cites *“NCCN.org/patients/response 2 Testing for MBC”*.  
+✔️ Direct reference.  
+→ **KEEP**
+
+**RELATIONSHIP: MBC -> BREAST CANCER**  
+→ Text says: *“MBC (metastatic breast cancer) is an advanced stage of breast cancer defined by spread beyond the breast…”*  
+✔️ Definitional, explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: CARE TEAM -> INTERVENTIONAL RADIOLOGIST**  
+→ Text says: *“The interventional radiologist performs procedures (e.g., core needle biopsy) as part of coordinated patient care implied…”*  
+✔️ “Coordinated patient care” + “as part of” strongly implies membership/affiliation. CARE TEAM is already in graph — this adds a specific role.  
+→ **KEEP**
+
+**RELATIONSHIP: CARE TEAM -> TECHNOLOGIST**  
+→ Text says: *“The technologist works under the direction or coordination of the care team during imaging procedures”*.  
+✔️ “Under the direction or coordination of the care team” = clear hierarchical/functional relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: MAGNETS -> MRI SCAN**  
+→ Even if “MAGNETS” were kept, this relationship is *physics-based*, not clinical — and the text never discusses magnets *as an entity*.  
+❌ Not text-supported as a KG-relevant relationship. MRI SCAN is valid, but magnets are incidental infrastructure.  
+→ **DISCARD** *(and since MAGNETS is discarded, this falls out anyway)*
+
+**RELATIONSHIP: THROMBOCYTES -> HEMATOPOIETIC STEM CELLS**  
+→ No mention of hematopoietic stem cells, megakaryoblasts, or lineage in text. Pure background biology.  
+❌ Not text-supported.  
+→ **DISCARD**
+
+**RELATIONSHIP: CANCER CENTER -> CARE TEAM**  
+→ Text says: *“at the center where you will receive treatment”* and *“cancer center where you will receive treatment”* — and care team delivers services there.  
+✔️ Strong implication of operational affiliation. CANCER CENTER is already in graph — this reinforces validity.  
+→ **KEEP**
+
+**RELATIONSHIP: CANCER CENTER -> SURGEON**  
+→ Text says: *“biopsy be performed by an experienced surgeon at the center where you will receive treatment”*.  
+✔️ Explicit location-based affiliation.  
+→ **KEEP**
+
+**RELATIONSHIP: DOCTORS -> CARE TEAM**  
+→ DOCTORS is already in graph; text says doctors perform bone marrow procedures *as part of coordinated care*. Also, “your doctors” implies membership in the broader care structure.  
+✔️ Reasonably inferable; consistent with graph context.  
+→ **KEEP**
+
+**RELATIONSHIP: DOCTORS -> BONE MARROW BIOPSY**  
+→ Text: *“For the biopsy, a wider needle will be used…”* immediately after *“Your doctors will first clean and give sedation…”* — sequential, agent-action framing.  
+✔️ Explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: DOCTORS -> BONE MARROW ASPIRATE**  
+→ Same logic: *“Your doctors will first clean… For an aspirate, a hollow needle…”* — clear agent-action.  
+✔️ Explicit.  
+→ **KEEP**
+
+---
+
+### ✅ Final Summary
+
+**KEPT ENTITIES (6):**  
+- STEREOTACTIC BODY RADIATION THERAPY  
+- GENERAL HEALTH TESTS  
+- MBC  
+- CANCER CENTER  
+- DOCTORS  
+- CT  
+
+**DISCARDED ENTITIES (2):**  
+- MAGNETS  
+- THROMBOCYTES  
+
+**KEPT RELATIONSHIPS (13):**  
+- STEREOTACTIC BODY RADIATION THERAPY → METASTATIC ANAL CANCER  
+- CT → BRACHYTHERAPY  
+- CT → MRI  
+- CT → NECK TO MIDTHIGH  
+- GENERAL HEALTH TESTS → NCCN.ORG  
+- GENERAL HEALTH TESTS → IMAGING TESTS  
+- GENERAL HEALTH TESTS → BLOOD TESTS  
+- MBC → NCCN.ORG  
+- MBC → BREAST CANCER  
+- CARE TEAM → INTERVENTIONAL RADIOLOGIST  
+- CARE TEAM → TECHNOLOGIST  
+- CANCER CENTER → CARE TEAM  
+- CANCER CENTER → SURGEON  
+- DOCTORS → CARE TEAM  
+- DOCTORS → BONE MARROW BIOPSY  
+- DOCTORS → BONE MARROW ASPIRATE  
+
+*(That’s 16 kept relationships — double-checked count: yes, 16. Earlier list had 13 named before expanding with CANCER CENTER & DOCTORS ones — all supported.)*
+
+**DISCARDED RELATIONSHIPS (2):**  
+- MAGNETS → MRI SCAN  
+- THROMBOCYTES → HEMATOPOIETIC STEM CELLS  
+
+✅ All decisions align with principles:  
+- Prioritized textual grounding  
+- Kept structured, named categories (GENERAL HEALTH TESTS)  
+- Kept high-value clinical procedures (SBRT, CT, MRI)  
+- Discarded low-level physics/biology not present in text  
+- Leveraged graph context (CANCER CENTER, DOCTORS, CARE TEAM) to justify leniency  
+- When in doubt (e.g., CT → NECK TO MIDTHIGH), kept — it’s a standard, text-specified anatomic scope.
+
+Let me know if you'd like these exported as cleaned TTL, CSV, or Neo4j Cypher.

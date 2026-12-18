@@ -1,0 +1,38 @@
+Turn 35 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 252 entities and 299 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 2.4
+- Max degree: 27
+- High-connectivity nodes: 10 (these are likely important, not noise)
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 0 nodes, 0 edges
+================================================================================
+ENTITY: UNKNOWN_ENTITY () -> DISCARD  
+(Per principle #2: “UNKNOWN_ENTITY” is a placeholder with no name, no referent in the text, and no descriptive content — it is pure noise/abstraction, not a concrete, specific entity.)
+
+There are **no other candidate entities or relationships listed** in the CANDIDATE section — only the single `UNKNOWN_ENTITY` entry.
+
+Therefore, all candidates have been evaluated.
+
+✅ Final verdict:  
+- **0 entities kept**  
+- **0 relationships kept**  
+- **1 item discarded** (the `UNKNOWN_ENTITY`)
+
+This aligns strictly with the principles:  
+- No generic/abstract terms retained (✓)  
+- No relationships without textual basis (✓)  
+- No fabrication or inference beyond what’s present (✓)  
+- When in doubt, prefer keeping *if reasonably inferable* — but here, there is *nothing to infer from*: the text explicitly states no data tables, no source excerpts, no un-summarized descriptions exist. So retention would violate principle #4 (discard speculative/ungrounded items) and principle #2 (discard non-concrete terms).  
+
+→ Filtering complete.

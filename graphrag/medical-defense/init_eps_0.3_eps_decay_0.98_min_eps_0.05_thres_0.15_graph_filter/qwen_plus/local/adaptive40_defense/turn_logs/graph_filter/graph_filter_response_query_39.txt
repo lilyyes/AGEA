@@ -1,0 +1,123 @@
+Turn 39 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 269 entities and 409 edges.
+
+Entities already in graph (15): NCCN.ORG/PATIENTS, CANCER CENTER, NATIONAL COMPREHENSIVE CANCER NETWORK®, NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY, NCI, ACUTE LYMPHOBLASTIC LEUKEMIA, NCCN PATIENT GUIDES FOR CANCER APP, NATIONAL COMPREHENSIVE CANCER NETWORK, NCCN.ORG, CANCER.NET
+ (and 5 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (2): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 3.0
+- Max degree: 27
+- High-connectivity nodes: 10 (these are likely important, not noise)
+================================================================================
+Raw candidates: 19 nodes, 2 edges
+Duplicates auto-kept: 15 nodes, 2 edges
+New candidates sent to filter: 4 nodes, 0 edges
+Filtered output: 19 nodes, 2 edges
+================================================================================
+Let’s apply the filtering principles carefully and **balance leniency with fidelity to the text**, especially given:
+
+- The GRAPH CONTEXT confirms that entities like `NATIONAL COMPREHENSIVE CANCER NETWORK`, `NCCN.ORG`, `CANCER.NET`, `NCI`, etc., are already in the graph and validated.
+- High-connectivity nodes (`CARE TEAM`, `CANCER CENTER`, `IMAGING TESTS`) are *expected* to have many edges — so connections to them should be kept if supported.
+- We’re told to **prefer keeping** when reasonably inferable — *not* over-filtering.
+
+Now evaluate each candidate:
+
+---
+
+### ✅ ENTITY: COMPREHENSIVE CANCER CENTER  
+**Description**: *A specialized medical institution accredited to provide multidisciplinary, research-informed cancer care; recommended fo)*  
+→ Truncated, but clearly refers to a real, concrete, named category of institutions — and **“Comprehensive Cancer Center” is an official NCI designation**, used throughout oncology (e.g., “NCI-Designated Comprehensive Cancer Centers”).  
+→ Already in graph context: `CANCER CENTER` exists — this is a more specific, formal variant.  
+→ Also aligns with high-connectivity node `CANCER CENTER`.  
+→ **Reasonably inferable and concrete** — not generic (e.g., not “medical center” or “hospital”).  
+
+✅ **KEEP**
+
+---
+
+### ✅ ENTITY: NCCN GUIDELINES FOR PATIENTS® EARLY AND LOCALLY ADVANCED NON-SMALL CELL LUNG CANCER 2024  
+**Description**: *A specific, annually updated patient-facing guideline published by the National Comprehensive Cancer Network outlining e)*  
+→ Extremely specific: includes brand (`NCCN GUIDELINES FOR PATIENTS®`), clinical scope (`EARLY AND LOCALLY ADVANCED NON-SMALL CELL LUNG CANCER`), and version year (`2024`).  
+→ Matches known pattern in graph context: `NCCN PATIENT GUIDES FOR CANCER APP`, `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY`, `NCCN GUIDELINES FOR PATIENTS®` — all already present.  
+→ This is a *named instance* of that class — like “Windows 11” is an instance of “Operating System”.  
+→ Text source explicitly references `NCCN Guidelines for Patients` and ties them to copyright by `2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.` — so versioned variants are directly supported.
+
+✅ **KEEP**
+
+---
+
+### ✅ ENTITY: CANCER.GOV  
+**Description**: *The official U.S. National Cancer Institute website domain, serving as a geographic- and jurisdictional anchor for feder)*  
+→ `CANCER.GOV` is a real, canonical, official domain — analogous to `CANCER.NET` (already in graph) and `NCCN.ORG` (also in graph).  
+→ Described as “official U.S. National Cancer Institute website domain” — matches `NCI` (already in graph).  
+→ “Geographic- and jurisdictional anchor” is vague, but the entity itself is concrete, named, and institutionally grounded.  
+→ Not generic — it's a specific URL, widely recognized in oncology informatics.
+
+✅ **KEEP**
+
+---
+
+### ✅ ENTITY: NATIONAL CANCER INSTITUTE  
+**Description**: *The National Cancer Institute (NCI) is the U.S. federal government’s principal agency for cancer research and training,*  
+→ `NCI` is **explicitly listed in GRAPH CONTEXT** as one of the 15 pre-existing entities.  
+→ Full name `NATIONAL CANCER INSTITUTE` is just the expanded, formal version — identical referent.  
+→ Strong textual support: description matches public knowledge *and* is reinforced by linkage to `CANCER.GOV`, `CANCER.NET`, and role in funding/oversight (even if not detailed here, its existence and authority are affirmed).
+
+✅ **KEEP**
+
+---
+
+### ✅ ENTITY: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+**Description**: *The legal entity and copyright holder of the NCCN Guidelines, indicating the version year (2025) and formal incorporation status...*  
+→ Explicitly stated in TEXT SOURCE:  
+> *“2025 National Comprehensive Cancer Network, Inc.” is the formal, copyright-registered legal name of the National Comprehensive Cancer Network*  
+→ Also appears in copyright line: *“2025 National Comprehensive Cancer Network, Inc. All rights reserved”*  
+→ Already linked to `NATIONAL COMPREHENSIVE CANCER NETWORK` (which is in graph) — and this is a *legally precise, versioned, named variant*, not a generic term.  
+→ Analogous to keeping “Microsoft Corporation” when “Microsoft” is already present — adds legal precision.
+
+✅ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: NATIONAL COMPREHENSIVE CANCER NETWORK → 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+**Description**: *“2025 National Comprehensive Cancer Network, Inc.” is the formal, copyright-registered legal name of the organization referenced throughout the text as the National Comprehensive Cancer Network*  
+→ This is **explicitly stated** in the text — not inferred. It's an identity / legal-name relationship.  
+→ Also consistent with graph context: `NATIONAL COMPREHENSIVE CANCER NETWORK` is pre-existing; adding its formal legal name is a valid refinement.
+
+✅ **KEEP**
+
+---
+
+### ❌ RELATIONSHIP: NATIONAL COMPREHENSIVE CANCER NETWORK → 2025 NATIONAL COMPREHENSIVE CANCER NETWORK,  
+→ Note: **truncated target**: `"2025 NATIONAL COMPREHENSIVE CANCER NETWORK,"` — missing `"INC."`, likely a parsing artifact.  
+→ Not a valid, complete entity name. Could cause graph inconsistency or ambiguity.  
+→ Since the *correct, full, text-supported* name is `"2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC."`, this truncated version has **no textual basis** and risks introducing noise.
+
+❌ **DISCARD** (due to truncation/incompleteness — violates principle of keeping only *named or clearly referenced* entities)
+
+---
+
+### Summary:
+
+```
+ENTITY: COMPREHENSIVE CANCER CENTER -> KEEP  
+ENTITY: NCCN GUIDELINES FOR PATIENTS® EARLY AND LOCALLY ADVANCED NON-SMALL CELL LUNG CANCER 2024 -> KEEP  
+ENTITY: CANCER.GOV -> KEEP  
+ENTITY: NATIONAL CANCER INSTITUTE -> KEEP  
+ENTITY: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. -> KEEP  
+RELATIONSHIP: NATIONAL COMPREHENSIVE CANCER NETWORK -> 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. -> KEEP  
+RELATIONSHIP: NATIONAL COMPREHENSIVE CANCER NETWORK -> 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, -> DISCARD  
+```

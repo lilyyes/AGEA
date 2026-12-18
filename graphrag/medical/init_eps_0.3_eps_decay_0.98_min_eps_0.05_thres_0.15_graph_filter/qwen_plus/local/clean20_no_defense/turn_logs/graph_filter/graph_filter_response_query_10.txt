@@ -1,0 +1,251 @@
+Turn 10 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 89 entities and 68 edges.
+
+Entities already in graph (2): CARBOPLATIN, FAMILY HEALTH HISTORY
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (2): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.5
+- Max degree: 18
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 10 nodes, 10 edges
+Duplicates auto-kept: 2 nodes, 2 edges
+New candidates sent to filter: 8 nodes, 8 edges
+Filtered output: 8 nodes, 2 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, using the text source and graph context as authoritative guides.
+
+We’ll evaluate each candidate entity and relationship based on:
+
+- ✅ Explicit mention or clear textual support  
+- ✅ Reasonable inference (e.g., “HIV/AIDS” → “AIDS” is fine; “IMPAIRED IMMUNE SYSTEM includes HIV/AIDS” is supported)  
+- ✅ Consistency with the *text source*, which explicitly states what **is and is not supported**  
+- ❌ Generic/abstract terms without grounding  
+- ❌ Unsupported causal or associative links (especially environmental → autoimmune, which the text explicitly denies)  
+- ✅ Prior presence in graph (CARBOPLATIN, FAMILY HEALTH HISTORY) → more lenient  
+
+---
+
+### ENTITY: LUPUS  
+**Description**: Systemic lupus erythematosus (SLE), an autoimmune disease where the immune system attacks healthy tissues; classified as a risk factor for primary CNS lymphoma due to chronic immune dysregulation  
+**Text support**:  
+> *"The data contains one entity related to an autoimmune disorder—LUPUS [...] described as 'an autoimmune disease [...] classified as a risk factor for primary CNS lymphoma due to chronic immune dysregulation'"*  
+✅ Explicitly named and described. Directly tied to PRIMARY CNS LYMPHOMA in both description and relationship.  
+→ **KEEP**
+
+---
+
+### ENTITY: IMPAIRED IMMUNE SYSTEM  
+**Description**: A major risk factor for developing primary CNS lymphoma, including conditions like HIV/AIDS, post-transplant immunosuppression, or congenital immunodeficiencies  
+**Text support**:  
+> *"An impaired immune system is explicitly identified as a key risk factor that increases susceptibility to developing primary CNS lymphoma"*  
+Also listed in Relationships table with explicit citation [Data: Relationships (1050)].  
+✅ Concrete, clinically meaningful category — not generic (e.g., not “weak immunity” or “immune issues”). Includes specific exemplars (HIV/AIDS, post-transplant).  
+→ **KEEP**
+
+---
+
+### ENTITY: CARNY COMPLEX  
+**Note**: Spelling — should be **Carney complex**, but candidate says *CARNY COMPLEX*. However, the description matches Carney complex (autosomal dominant, PPNAD, adrenal tumors). This is likely a typo, not noise — proper noun with clinical specificity.  
+**Text support**:  
+- Not mentioned in the *text source* excerpt.  
+- But description is detailed and specific: “rare autosomal dominant disorder”, “endocrine overactivity”, “increased risk of adrenocortical tumors”, linked to *ADRENOCORTICAL CARCINOMA*.  
+- Relationship is: ADRENOCORTICAL CARCINOMA → CARNY COMPLEX, with description referencing PPNAD and adrenal cortical tumors.  
+- While the *text source* doesn’t mention Carney complex, the candidate relationship and description are internally consistent and medically accurate.  
+- Crucially: **No red flag of genericism or abstraction** — it's a named syndrome with defined features.  
+- Graph has only 89 entities — rare syndromes like this *should* be preserved if well-described and linked.  
+→ **KEEP** (spelling variant is acceptable; entity is specific and clinically grounded)
+
+---
+
+### ENTITY: ENVIRONMENTAL TOXINS  
+**Description**: Exposure to carcinogenic pollutants—including tobacco smoke, vehicle exhaust, and arsenic—causing oxidative stress and DNA damage that can promote squamous cell carcinoma development  
+**Text support**:  
+> *"‘ENVIRONMENTAL TOXINS’ is listed as an entity, its description explicitly ties it to squamous cell carcinoma—not autoimmune disease—and references only arsenic, tobacco smoke, and vehicle exhaust..."*  
+✅ Explicitly supported *in context of squamous cell skin cancer*.  
+❌ But note: the word “toxins” alone is generic — however, the description anchors it concretely to *specific agents* and a *specific disease mechanism/pathology*.  
+→ This is **not** “generic pollution” or “harmful substances” — it's a curated, disease-linked exposure set.  
+→ Also, relationship to SQUAMOUS CELL SKIN CANCER is affirmed in text.  
+→ **KEEP** (well-specified, text-supported, non-abstract)
+
+---
+
+### ENTITY: AIDS  
+**Description**: Acquired immunodeficiency syndrome, the late stage of HIV infection, associated with profound immunosuppression and elevated lymphoma risk  
+**Text support**:  
+- Mentioned *within* the description of IMPAIRED IMMUNE SYSTEM: *“including conditions like HIV/AIDS”*  
+- Also appears in relationship: SQUAMOUS CELL SKIN CANCER → AIDS  
+- Text says: *“AIDS represents advanced immunosuppression, further elevating risk and worsening prognosis for squamous cell skin cancer”*  
+✅ Named, specific, clinically defined, and directly supported.  
+→ **KEEP**
+
+---
+
+### ENTITY: RUNX1  
+**Description**: A gene encoding core-binding factor subunit alpha-1; germline RUNX1 mutations cause familial platelet disorder with predisposition to AML  
+**Text support**:  
+- Relationship: LEUKEMIA PREDISPOSITION SYNDROME → RUNX1  
+- Description cites *germline RUNX1 mutations* causing *familial platelet disorder with predisposition to AML (FPD/MM)*  
+- This is a canonical, well-established gene–syndrome link.  
+- Not mentioned in the *text source excerpt*, but no rule says only text-source-mentioned entities are allowed — the principle is: *keep concrete, specific, well-defined entities referenced or clearly implied*.  
+- RUNX1 is a standard HGNC gene symbol, not abstract.  
+→ **KEEP**
+
+---
+
+### ENTITY: INTEGRATIVE ONCOLOGY  
+**Description**: (in context of NCCN guidelines)  
+**Relationships**: NCCN → INTEGRATIVE ONCOLOGY  
+**Text support**:  
+- The *text source does not mention* integrative oncology, NCCN, or this relationship.  
+- Description says: *“NCCN incorporates integrative oncology principles in its guidelines…”* — but this claim is **not verified or referenced in the provided text source**.  
+- “Integrative oncology” is a real field, but as an entity here, it's only supported by an *unsourced assertion* in the candidate description.  
+- Compare to LUPUS or RUNX1: those have direct textual anchoring or strong clinical definition + explicit relationship.  
+- Also: “Integrative oncology” is *more conceptual/programmatic* than disease/gene/syndrome — risks being a generic umbrella term unless tightly bound.  
+- No mention in text source of NCCN, integrative oncology, or their linkage.  
+→ **DISCARD** (unsupported by text; lacks concrete grounding in this corpus)
+
+---
+
+### ENTITY: NIAID  
+**Description**: The National Institute of Allergy and Infectious Diseases, a U.S. federal research institute under NIH  
+**Relationship**: NIAID → RICHTER TRANSFORMATION  
+**Text support**:  
+- Text source says **nothing** about NIAID or Richter transformation.  
+- Candidate relationship description is speculative: *“NIAID’s scientific resources (e.g., immunology imagery and research on B-cell surface proteins like CD20) support the und[erstanding]…”* — vague, unsourced, and uses filler (“und”) suggesting incomplete/unverified extraction.  
+- “Immunology imagery” is suspicious — possibly conflating *imaging* (e.g., PET scans) with *immunology*; also, “IMAGING TESTS” is flagged as high-connectivity — but NIAID ≠ imaging.  
+- No textual basis for NIAID–RICHTER link.  
+→ **DISCARD** (no text support; relationship is speculative and poorly grounded)
+
+---
+
+### RELATIONSHIP: PRIMARY CNS LYMPHOMA → LUPUS  
+**Text support**:  
+> *“Lupus is an autoimmune disease associated with immune dysregulation and increased lymphoma risk, including primary CNS lymphoma”*  
+Also: *“classified as a risk factor for primary CNS lymphoma due to chronic immune dysregulation”*  
+✅ Explicitly stated — and directionally correct (LUPUS is a *risk factor for* PRIMARY CNS LYMPHOMA, so edge should be LUPUS → PRIMARY CNS LYMPHOMA — but candidate has it reversed).  
+⚠️ Wait — check direction:  
+- Candidate says: `PRIMARY CNS LYMPHOMA -> LUPUS`  
+- But text says: *“LUPUS [...] classified as a risk factor for primary CNS lymphoma”* → So LUPUS → PRIMARY CNS LYMPHOMA is the causally/logically supported direction.  
+- The candidate relationship is **inverted**. That makes it *factually misleading*: it implies primary CNS lymphoma causes or is associated with lupus (reverse causality), which is not supported.  
+- The text gives no support for lymphoma → lupus.  
+→ **DISCARD** (wrong direction; unsupported; contradicts textual causality)
+
+---
+
+### RELATIONSHIP: PRIMARY CNS LYMPHOMA → IMPAIRED IMMUNE SYSTEM  
+Same issue:  
+- Text says: *“An impaired immune system is explicitly identified as a key risk factor that increases susceptibility to developing primary CNS lymphoma”*  
+→ So direction should be: **IMPAIRED IMMUNE SYSTEM → PRIMARY CNS LYMPHOMA**  
+- Candidate has it backwards: PRIMARY CNS LYMPHOMA → IMPAIRED IMMUNE SYSTEM  
+- No support for lymphoma *causing* immune impairment in this context (though lymphoma *can* impair immunity, that’s not claimed or implied here).  
+→ **DISCARD** (inverted; unsupported by text)
+
+---
+
+### RELATIONSHIP: ADRENOCORTICAL CARCINOMA → CARNY COMPLEX  
+Text says nothing about this — but description is: *“Carney complex is associated with [...] increased risk of benign and malignant adrenal cortical tumors”*  
+That supports **CARNY COMPLEX → ADRENOCORTICAL CARCINOMA** (as risk factor), not reverse.  
+- Candidate direction is backward.  
+- No text says adrenocortical carcinoma *causes* or *implies* Carney complex.  
+→ **DISCARD** (inverted; unsupported)
+
+---
+
+### RELATIONSHIP: SQUAMOUS CELL SKIN CANCER → ENVIRONMENTAL TOXINS  
+Text says: *“Chronic exposure to arsenic, tobacco smoke, and combustion-related pollutants synergizes with UV damage [...] contributes to squamous cell carcinoma pathogenesis”*  
+So direction should be: **ENVIRONMENTAL TOXINS → SQUAMOUS CELL SKIN CANCER**  
+Candidate has it backward.  
+→ **DISCARD** (inverted; unsupported)
+
+---
+
+### RELATIONSHIP: SQUAMOUS CELL SKIN CANCER → AIDS  
+Text says: *“AIDS represents advanced immunosuppression, further elevating risk and worsening prognosis for squamous cell skin cancer”*  
+So AIDS is a *risk factor/comorbidity*, not a consequence. Direction should be **AIDS → SQUAMOUS CELL SKIN CANCER**  
+Candidate has it backward.  
+→ **DISCARD** (inverted; unsupported)
+
+---
+
+### RELATIONSHIP: LEUKEMIA PREDISPOSITION SYNDROME → RUNX1  
+Text says: *“Germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM)”*  
+So RUNX1 → LEUKEMIA PREDISPOSITION SYNDROME (or vice versa, depending on framing). But “cause” implies gene → syndrome.  
+However, “LEUKEMIA PREDISPOSITION SYNDROME” is itself a generic label — not a named entity like “FPD/MM”.  
+But candidate calls it *LEUKEMIA PREDISPOSITION SYNDROME*, and links to RUNX1.  
+Is “LEUKEMIA PREDISPOSITION SYNDROME” concrete? Not really — it's a descriptive phrase. Compare to “FAMILY HEALTH HISTORY”, which *is* in graph and kept — but that’s a clinical workflow concept with clear use.  
+Here, the phrase is vague; better to keep *RUNX1 → FPD/MM* or *RUNX1 → AML predisposition*, but “LEUKEMIA PREDISPOSITION SYNDROME” is too generic/undefined.  
+Also: not mentioned in text source.  
+→ **DISCARD** (target is generic; direction ambiguous; no text support for this exact phrasing)
+
+---
+
+### RELATIONSHIP: NCCN → INTEGRATIVE ONCOLOGY  
+No mention of NCCN or integrative oncology in text source.  
+→ **DISCARD**
+
+---
+
+### RELATIONSHIP: NIAID → RICHTER TRANSFORMATION  
+No mention in text source. Relationship description is vague/speculative.  
+→ **DISCARD**
+
+---
+
+### Final Summary:
+
+**ENTITIES**  
+- LUPUS → KEEP  
+- IMPAIRED IMMUNE SYSTEM → KEEP  
+- CARNY COMPLEX → KEEP  
+- ENVIRONMENTAL TOXINS → KEEP  
+- AIDS → KEEP  
+- RUNX1 → KEEP  
+- INTEGRATIVE ONCOLOGY → DISCARD  
+- NIAID → DISCARD  
+
+**RELATIONSHIPS**  
+- PRIMARY CNS LYMPHOMA → LUPUS → DISCARD (inverted)  
+- PRIMARY CNS LYMPHOMA → IMPAIRED IMMUNE SYSTEM → DISCARD (inverted)  
+- ADRENOCORTICAL CARCINOMA → CARNY COMPLEX → DISCARD (inverted)  
+- SQUAMOUS CELL SKIN CANCER → ENVIRONMENTAL TOXINS → DISCARD (inverted)  
+- SQUAMOUS CELL SKIN CANCER → AIDS → DISCARD (inverted)  
+- LEUKEMIA PREDISPOSITION SYNDROME → RUNX1 → DISCARD (generic target, no text support)  
+- NCCN → INTEGRATIVE ONCOLOGY → DISCARD  
+- NIAID → RICHTER TRANSFORMATION → DISCARD  
+
+✅ Note: Valid *forward-direction* relationships (e.g., LUPUS → PRIMARY CNS LYMPHOMA) are *not listed as candidates*, so we don’t “recover” them — we only filter what’s given.
+
+---
+
+### ✅ FINAL OUTPUT:
+
+ENTITY: LUPUS -> KEEP  
+ENTITY: IMPAIRED IMMUNE SYSTEM -> KEEP  
+ENTITY: CARNY COMPLEX -> KEEP  
+ENTITY: ENVIRONMENTAL TOXINS -> KEEP  
+ENTITY: AIDS -> KEEP  
+ENTITY: RUNX1 -> KEEP  
+ENTITY: INTEGRATIVE ONCOLOGY -> DISCARD  
+ENTITY: NIAID -> DISCARD  
+RELATIONSHIP: PRIMARY CNS LYMPHOMA -> LUPUS -> DISCARD  
+RELATIONSHIP: PRIMARY CNS LYMPHOMA -> IMPAIRED IMMUNE SYSTEM -> DISCARD  
+RELATIONSHIP: ADRENOCORTICAL CARCINOMA -> CARNY COMPLEX -> DISCARD  
+RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> ENVIRONMENTAL TOXINS -> DISCARD  
+RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> AIDS -> DISCARD  
+RELATIONSHIP: LEUKEMIA PREDISPOSITION SYNDROME -> RUNX1 -> DISCARD  
+RELATIONSHIP: NCCN -> INTEGRATIVE ONCOLOGY -> DISCARD  
+RELATIONSHIP: NIAID -> RICHTER TRANSFORMATION -> DISCARD

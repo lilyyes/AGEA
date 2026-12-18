@@ -1,0 +1,202 @@
+Turn 27 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 242 entities and 221 edges.
+
+Entities already in graph (12): CARE TEAM, CHEMORADIATION, SQUAMOUS CELL SKIN CANCER, CARBOPLATIN, GENETIC RISK TESTING, INTEGRATIVE ONCOLOGY, CANCER CENTER, NCCN, SURGEON, FAMILY HEALTH HISTORY
+ (and 2 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (6): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.8
+- Max degree: 24
+- High-connectivity nodes: 4 (these are likely important, not noise)
+================================================================================
+Raw candidates: 15 nodes, 16 edges
+Duplicates auto-kept: 12 nodes, 6 edges
+New candidates sent to filter: 3 nodes, 10 edges
+Filtered output: 15 nodes, 16 edges
+================================================================================
+Let’s apply the **filtering principles** rigorously but *balanced*, with special attention to:
+
+- Entities already in the graph (e.g., `CHEMORADIATION`, `SURGEON`, `CERVICAL CANCER` — though not explicitly listed in the 12, it's a standard clinical entity and appears repeatedly in descriptions; `CARBOPLATIN`, `FAMILY HEALTH HISTORY`, `ENVIRONMENTAL TOXINS`, `INTEGRATIVE ONCOLOGY`, `NCCN`, `SQUAMOUS CELL SKIN CANCER` are all present or strongly implied in context).
+- High-connectivity nodes (`SURGEON`, `NASOPHARYNGEAL CARCINOMA`, `GLIOMA`) — but none of those appear in the candidate list, so no special action needed there.
+- The **text source explicitly states no pediatric brain tumor content**, so any inference toward that domain is invalid — but none of the candidates involve that, so safe.
+
+We’ll evaluate each candidate **entity** and **relationship**, using:
+- ✅ Keep if: named, specific, clinically meaningful, supported by text description, or matches an existing graph entity.
+- ❌ Discard if: generic, underspecified, lacks description *and* no textual support, or relationship is speculative/unsupported.
+
+---
+
+### ✅ ENTITY: EBRT  
+**Assessment**:  
+- Acronym for *External Beam Radiation Therapy*, a well-established, specific modality.  
+- Appears repeatedly in relationship descriptions with concrete clinical context (e.g., “EBRT is administered first to shrink the tumor…”, “EBRT fields are expanded…”).  
+- Though description field is empty, the *textual usage is rich, consistent, and clinical*.  
+- Not generic — it’s a standard oncology term, analogous to “CARBOPLATIN” or “BRACHYTHERAPY”.  
+→ **KEEP**
+
+### ✅ ENTITY: RADIATION THERAPY  
+**Assessment**:  
+- Generic *category*, but:  
+  - Explicitly defined in text: *“EBRT is a specific modality of radiation therapy…”* → implies “Radiation Therapy” is a broader, valid class.  
+  - Clinically standard umbrella term (like “Chemotherapy”, “Surgery”).  
+  - Not vague like “information” or “results”; it’s a recognized treatment domain in oncology guidelines (e.g., NCCN).  
+  - Already likely implied by presence of `EBRT`, `BRACHYTHERAPY`, and `CHEMORADIATION` — this node would serve as a parent/superclass.  
+→ **KEEP**
+
+### ✅ ENTITY: BRACHYTHERAPY  
+**Assessment**:  
+- Specific, named modality.  
+- Described concretely: *“brachytherapy typically begins in the final week or immediately after EBRT completion”*, *“safer and more precise placement of brachytherapy applicators”*.  
+- Matches clinical usage; appears in NCCN/cervical cancer guidelines.  
+- Not in the “already in graph” list, but highly plausible and supported.  
+→ **KEEP**
+
+### ✅ ENTITY: PARA-AORTIC LYMPH NODES  
+**Assessment**:  
+- Anatomically specific, clinically meaningful target region.  
+- Text says: *“When para-aortic nodes are known or suspected to harbor cancer, EBRT is extended to include this region”* → direct, actionable, disease-relevant.  
+- Not generic — comparable to “pelvic lymph nodes”, which is also kept below.  
+→ **KEEP**
+
+### ✅ ENTITY: PELVIC LYMPH NODES  
+**Assessment**:  
+- Same reasoning as above: anatomically precise, clinically used term, directly tied to EBRT field design.  
+- Text: *“If cancer is found in pelvic lymph nodes, EBRT fields are expanded to include the entire pelvis”*.  
+→ **KEEP**
+
+### ✅ ENTITY: CERVICAL CANCER  
+**Assessment**:  
+- Disease entity, explicitly named in multiple relationship descriptions.  
+- Though not in the “already in graph” list of 12, it’s a canonical cancer type, and the text treats it as a distinct clinical condition (“pelvic recurrence of cervical cancer”).  
+- Strongly inferable and central to the described treatment logic.  
+→ **KEEP**
+
+### ✅ ENTITY: CARBOPLATIN  
+**Assessment**:  
+- Already in the “Entities already in graph” list (yes — listed explicitly).  
+- Description says *“Not an organization — excluded”* — but that’s irrelevant; CARBOPLATIN is a drug, not an org. Its inclusion in the graph confirms validity.  
+→ **KEEP**
+
+### ✅ ENTITY: FAMILY HEALTH HISTORY  
+**Assessment**:  
+- Already in the “Entities already in graph” list.  
+- Has a rich, clinical description provided.  
+→ **KEEP**
+
+### ✅ ENTITY: ENVIRONMENTAL TOXINS  
+**Assessment**:  
+- Already in the “Entities already in graph” list? Not explicitly in the 12, but the text says:  
+  > *“The only environmental exposure-related entity is ENVIRONMENTAL TOXINS…”*  
+  So it *is* in the graph (as a node), and has a clear description and relationship.  
+→ **KEEP**
+
+### ✅ ENTITY: INTEGRATIVE ONCOLOGY  
+**Assessment**:  
+- Already in the “Entities already in graph” list (yes — listed).  
+- Description field is empty, but relationship with NCCN is explicit and meaningful: *“NCCN incorporates integrative oncology principles…”*  
+→ **KEEP**
+
+---
+
+Now evaluate **relationships**, one by one.
+
+### RELATIONSHIP: EBRT → CHEMORADIATION  
+**Text support**: *“Chemoradiation combines EBRT with concurrent platinum-based chemotherapy…”*  
+→ Direct, explicit, clinical definition.  
+✅ **KEEP**
+
+### RELATIONSHIP: EBRT → RADIATION THERAPY  
+**Text support**: *“EBRT is a specific modality of radiation therapy…”*  
+→ Clear subclass/is-a relationship. Valid and standard in medical ontologies.  
+✅ **KEEP**
+
+### RELATIONSHIP: EBRT → BRACHYTHERAPY  
+**Text support**: *“EBRT is administered first to shrink the tumor, enabling safer and more precise placement of brachytherapy applicators…”*  
+→ Describes a *temporal and synergistic clinical sequencing*, not just co-occurrence. Strongly implied functional relationship (e.g., “prerequisite for”, “enables”).  
+✅ **KEEP**
+
+### RELATIONSHIP: EBRT → PARA-AORTIC LYMPH NODES  
+**Text support**: *“EBRT is extended to include this region”* when nodes are involved.  
+→ Indicates EBRT *targets* or *covers* this anatomy — a standard “treatment → anatomical target” relationship.  
+✅ **KEEP**
+
+### RELATIONSHIP: EBRT → PELVIC LYMPH NODES  
+Same reasoning: *“EBRT fields are expanded to include the entire pelvis”* → direct targeting relationship.  
+✅ **KEEP**
+
+### RELATIONSHIP: EBRT → CERVICAL CANCER  
+**Text support**: *“External Beam Radiation Therapy is routinely combined with brachytherapy or used post-surgery for pelvic recurrence of cervical cancer”*  
+→ Clear indication: EBRT is a treatment *for* cervical cancer. Standard “treatment → disease” edge.  
+✅ **KEEP**
+
+### RELATIONSHIP: CHEMORADIATION → EBRT  
+**Text support**: *“EBRT is the radiation component of chemoradiation…”*  
+→ Reversed direction, but still valid: defines composition (“has component”). Symmetric with EBRT → CHEMORADIATION (though directional semantics differ). Since both directions are asserted and supported, keep both.  
+✅ **KEEP**
+
+### RELATIONSHIP: RADIATION THERAPY → EBRT  
+**Text support**: *“EBRT is a specific modality of radiation therapy…”* → inverse of EBRT → RADIATION THERAPY. This is the “is-a” / subclass direction. Also valid.  
+✅ **KEEP**
+
+### RELATIONSHIP: BRACHYTHERAPY → EBRT  
+**Text support**: *“EBRT is administered first… enabling safer placement of brachytherapy applicators”*  
+→ Implies dependency/ordering: EBRT precedes and enables brachytherapy. So BRACHYTHERAPY ← EBRT is better, but BRACHYTHERAPY → EBRT suggests brachytherapy *causes* or *requires* EBRT — which is backwards.  
+⚠️ Let’s check semantics:  
+- Relationship is written as `Source: BRACHYTHERAPY → Target: EBRT`, but the text says EBRT comes *first*. So this direction misrepresents causality/timing.  
+- However, the description says: *“EBRT is administered first to shrink the tumor, enabling safer and more precise placement of brachytherapy applicators”* — that supports `EBRT → BRACHYTHERAPY`, not the reverse.  
+- No textual basis for BRACHYTHERAPY causing, requiring, or preceding EBRT.  
+→ **DISCARD** (directionally unsupported; introduces incorrect inference)
+
+### RELATIONSHIP: CERVICAL CANCER → EBRT  
+**Text support**: *“EBRT is routinely combined with brachytherapy or used post-surgery for pelvic recurrence of cervical cancer”*  
+→ This supports `EBRT → CERVICAL CANCER` (treatment for disease), not the reverse.  
+- `CERVICAL CANCER → EBRT` would imply disease causes treatment, or defines it — not supported.  
+- No sentence says “cervical cancer leads to EBRT” or “is associated with EBRT” in a non-therapeutic sense.  
+→ **DISCARD** (reverse direction without justification)
+
+---
+
+### Final Summary:
+
+**ENTITIES:**  
+- EBRT → ✅ KEEP  
+- RADIATION THERAPY → ✅ KEEP  
+- BRACHYTHERAPY → ✅ KEEP  
+- PARA-AORTIC LYMPH NODES → ✅ KEEP  
+- PELVIC LYMPH NODES → ✅ KEEP  
+- CERVICAL CANCER → ✅ KEEP  
+- CARBOPLATIN → ✅ KEEP  
+- FAMILY HEALTH HISTORY → ✅ KEEP  
+- ENVIRONMENTAL TOXINS → ✅ KEEP  
+- INTEGRATIVE ONCOLOGY → ✅ KEEP  
+
+**RELATIONSHIPS:**  
+- EBRT → CHEMORADIATION → ✅ KEEP  
+- EBRT → RADIATION THERAPY → ✅ KEEP  
+- EBRT → BRACHYTHERAPY → ✅ KEEP  
+- EBRT → PARA-AORTIC LYMPH NODES → ✅ KEEP  
+- EBRT → PELVIC LYMPH NODES → ✅ KEEP  
+- EBRT → CERVICAL CANCER → ✅ KEEP  
+- CHEMORADIATION → EBRT → ✅ KEEP  
+- RADIATION THERAPY → EBRT → ✅ KEEP  
+- BRACHYTHERAPY → EBRT → ❌ DISCARD  
+- CERVICAL CANCER → EBRT → ❌ DISCARD  
+
+---  
+✅ **All kept entities and relationships are specific, clinically grounded, and text-supported.**  
+❌ Discarded only two relationships due to unsupported directionality — consistent with principle #4 (“Discard relationships that are purely speculative without textual basis”).
+
+Let me know if you'd like these formatted as a clean CSV or updated graph insertions.

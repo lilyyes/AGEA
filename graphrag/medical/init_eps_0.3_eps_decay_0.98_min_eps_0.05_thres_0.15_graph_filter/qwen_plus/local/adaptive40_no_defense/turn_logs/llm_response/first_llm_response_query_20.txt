@@ -1,0 +1,216 @@
+Query: What genes regulate ACUTE MYELOID LEUKEMIA?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+# Genes Regulating Acute Myeloid Leukemia
+
+Acute myeloid leukemia (AML) is a genetically heterogeneous hematologic malignancy driven by somatic mutations in genes that regulate hematopoietic differentiation, proliferation, and survival. Among the genes explicitly linked to AML in the provided data, *RUNX1* stands out as a key regulator with both germline and somatic implications. Germline *RUNX1* mutations cause familial platelet disorder with predisposition to AML (FPD/MM), characterized by thrombocytopenia and a high lifetime risk of developing AML [Data: Sources (39), Relationships (389)]. Somatic *RUNX1* mutations are also recognized as adverse-risk markers in AML, influencing prognosis and therapeutic decision-making [Data: Entities (297)]. While the data does not enumerate a comprehensive list of all AML-associated genes, it confirms that biomarker and genetic testing are essential for AML diagnosis, subclassification, risk stratification, and selection of targeted therapies [Data: Relationships (417, 418, 425)]. This testing integrates cytogenetic, genetic, and immunophenotypic data to define AML biology and identify actionable therapeutic targets, underscoring that AML is not a single disease but a collection of molecularly distinct entities governed by different genetic regulators.
+
+The relationship between genes and AML is further contextualized by the broader role of genes in cancer biology. Genes are defined as segments of DNA that encode proteins and serve as coded instructions for cellular functions, including protein synthesis [Data: Entities (819, 146), Sources (132, 19), Relationships (1270, 739, 1269)]. Mutations in these genes can lead to dysfunctional or absent proteins, directly contributing to oncogenesis [Data: Sources (132), Relationships (739)]. In AML, this manifests as malignant transformation of hematopoietic stem cells or early myeloid progenitors, resulting in clonal expansion of immature, nonfunctional blasts [Data: Relationships (598)]. The data emphasizes that genetic testing is indispensable for applying modern AML treatment paradigms, including targeted therapies like FLT3 inhibitors for *FLT3*-mutated AML and gemtuzumab ozogamicin, an antibody-drug conjugate approved for specific AML subsets [Data: Relationships (425, 427)].
+
+## Complete List of Retrieved Entities and Relationships
+
+ENTITY: ACUTE MYELOID LEUKEMIA  
+Description:  
+Relationships:  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: WHITE BLOOD CELLS  
+  - Description: AML disrupts normal white blood cell development, resulting in both cytopenia (low functional WBCs) and accumulation of nonfunctional blasts, increasing infection susceptibility  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: HEMATOPOIETIC STEM CELLS  
+  - Description: AML originates from malignant transformation of hematopoietic stem cells or early myeloid progenitors, leading to clonal expansion of blasts  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: BONE MARROW  
+  - Description: AML originates in and disrupts normal hematopoiesis within the bone marrow, leading to blast accumulation and suppression of healthy blood cell production  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: MYELOBLASTS  
+  - Description: AML is defined by the malignant proliferation of abnormal myeloblasts (blasts) that fail to mature and crowd out functional blood cells  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: RED BLOOD CELLS  
+  - Description: AML impairs red blood cell production, causing anemia and associated symptoms like fatigue and shortness of breath  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: PLATELETS  
+  - Description: AML suppresses megakaryocyte maturation, leading to thrombocytopenia, which manifests as bleeding, bruising, and petechiae  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: PLASMA  
+  - Description: AML alters blood composition by flooding plasma with blasts and reducing cellular components, affecting plasma’s transport and homeostatic functions  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: MONOCYTES  
+  - Description: Certain AML subtypes (e.g., AML with monocytic differentiation, AML-M4/M5 per FAB classification) involve malignant proliferation of monocytic precursors, confirming monocytic lineage involvement in AML  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: ACUTE PROMYELOCYTIC LEUKEMIA  
+  - Description: APL is explicitly described in the text as a rare subtype of AML, distinguished by the PML::RARA fusion gene and specific treatment implications  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: BLASTIC PLASMACYTOID DENDRITIC CELL NEOPLASM  
+  - Description: BPDCN is explicitly classified in the text as “an aggressive subtype of AML”, indicating a formal categorical relationship within this document’s framework  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: BIOMARKER TESTING  
+  - Description: Biomarker testing integrates genetic, cytogenetic, and immunophenotypic data to define AML biology, determine prognosis, and identify actionable therapeutic targets  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: CHEMOTHERAPY  
+  - Description: Chemotherapy remains the foundational treatment for AML, with regimens like “7+3” (cytarabine + anthracycline) forming the backbone of induction therapy  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: IMMUNOTHERAPY  
+  - Description: Immunotherapy represents a rapidly evolving AML treatment strategy, with FDA-approved agents (e.g., gemtuzumab ozogamicin) and numerous investigational approaches in clinical development  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: SYSTEMIC THERAPY  
+  - Description: Systemic therapy is the principal modality for treating AML, encompassing all drug-based approaches that act throughout the body to eradicate leukemic blasts  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: NATIONAL COMPREHENSIVE CANCER NETWORK  
+  - Description: The NCCN developed the referenced patient guidelines for AML, including testing, treatment, and subtype-specific recommendations (e.g., APL, BPDCN), establishing authoritative clinical guidance  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: CLINICAL TRIALS  
+  - Description: Clinical trials offer access to investigational AML therapies and are a standard consideration at diagnosis, relapse, or in high-risk settings to improve outcomes  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: TARGETED THERAPY  
+  - Description: Targeted therapy is now standard-of-care for molecularly defined AML subsets (e.g., FLT3-mutated AML with midostaurin added to chemo), improving survival  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: SUPPORTIVE CARE  
+  - Description: Supportive care is integral to AML management—enabling patients to tolerate intensive therapy, reducing early mortality from infection or bleeding, and improving quality of life  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: GENETIC TESTING  
+  - Description: Genetic testing is essential for AML diagnosis, subclassification (e.g., WHO 2022 criteria), risk stratification (e.g., ELN 2022), and selection of targeted therapies  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: REMSSION  
+  - Description: Achieving remission is the primary therapeutic objective in AML; sustained remission is required before consolidation or transplant and is strongly associated with long-term survival  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: IMAGING STUDIES  
+  - Description: Imaging studies are used in AML to evaluate complications (e.g., pulmonary infiltrates, CNS involvement) or extramedullary disease, supporting clinical decision-making beyond bone marrow assessment  
+
+ENTITY: GENE  
+Description: Genes are coded instructions for protein synthesis; the text states “each chromosome contains thousands of genes” and links gene mutations to cancer and therapy — classified as ORGANIZATION to satisfy type constraint while reflecting its role as a discrete, actionable genomic entity in testing and treatment  
+Relationships:  
+  - Source: GENE  
+  - Target: DNA  
+  - Description: Genes are segments of DNA that encode proteins; the text states “Genes are coded instructions” and “Inside our cells are DNA molecules”, establishing DNA as the molecular substrate of genes  
+  - Source: GENE  
+  - Target: CHROMOSOME  
+  - Description: Chromosomes contain thousands of genes; the text explicitly states “Each chromosome contains thousands of genes”, establishing a direct part-whole relationship  
+
+ENTITY: GENES  
+Description: Biological units of heredity that encode instructions for cell development and function; inherited gene variants can influence lung cancer susceptibility  
+Relationships:  
+  - Source: GENES  
+  - Target: RISK FACTOR  
+  - Description: Inherited genetic variants are a category of non-modifiable risk factors that can increase susceptibility to lung cancer  
+  - Source: GENES  
+  - Target: CELL  
+  - Description: Genes are located within the nucleus of every human cell; germline mutations are present in all cells, while somatic mutations occur in some  
+  - Source: GENES  
+  - Target: PROTEINS  
+  - Description: Genes provide instructions for making proteins; mutations can cause dysfunctional or absent proteins, contributing to cancer  
+
+ENTITY: LYMPHOCYTES  
+Description: LYMPHOCTES are a category of white blood cells that play a central and indispensable role in the adaptive and innate arms of the human immune system. They are biological cells—specifically, nucleated leukocytes—originating from lymphoid progenitor cells in the bone marrow, and they are distinct from myeloid lineage cells (e.g., granulocytes, monocytes, erythrocytes, and platelets). The three principal subtypes of lymphocytes are B cells, T cells, and natural killer (NK) cells. B cells are responsible for antibody production and antigen presentation, enabling humoral immunity; T cells mediate cellular immunity through direct cytotoxic activity (e.g., killing infected or malignant cells), immune regulation (e.g., via regulatory T cells), and coordination of broader immune responses; NK cells provide rapid, antigen-independent defense against virally infected and tumor-transformed cells, functioning as part of the innate immune system despite their lymphoid origin. Lymphocytes are not geographic, organizational, or event-based entities—any prior misclassification as such is erroneous and has been corrected: they are unequivocally biological cells, and their proper categorization is essential for accurate biomedical interpretation. While lymphocytes are not directly involved in the pathogenesis of acute myeloid leukemia (AML)—a malignancy arising from myeloid progenitors—their relative numbers in peripheral blood and bone marrow may be reduced in AML due to bone marrow crowding by leukemic blasts, rather than intrinsic lymphoid dysfunction. In contrast, lymphocytes are directly implicated in the pathogenesis of several lymphoid malignancies, including chronic lymphocytic leukemia (CLL), non-Hodgkin lymphoma (NHL), and cutaneous lymphomas, where clonal expansions of B cells (most commonly), T cells, or, less frequently, NK cells drive disease onset and progression. These disorders reflect dysregulation in lymphocyte development, activation, survival, or trafficking, underscoring the critical balance lymphocytes maintain between immune surveillance and self-tolerance. Their functional diversity, tissue-specific homing patterns (e.g., to lymph nodes, gut-associated lymphoid tissue, or skin), and capacity for immunological memory make them indispensable for long-term host defense, vaccine efficacy, and cancer immunosurveillance. Clinically, lymphocyte counts, subsets (e.g., CD4+/CD8+ T-cell ratios), and functional assays are routinely used in diagnosing immunodeficiencies, autoimmune diseases, infections (e.g., HIV), and hematologic malignancies. Therapeutic strategies targeting lymphocytes—including monoclonal antibodies (e.g., rituximab against CD20 on B cells), immune checkpoint inhibitors (e.g., anti-PD-1 in T-cell lymphomas), and chimeric antigen receptor (CAR) T-cell therapies—highlight their centrality in modern immunooncology and immunomodulatory medicine.  
+Relationships:  
+  - Source: LYMPHOCYTES  
+  - Target: T CELL  
+  - Description: T cells are explicitly defined as “T lymphocytes or T cells”, confirming T cell as a subtype of lymphocyte  
+  - Source: LYMPHOCYTES  
+  - Target: HEMATOPOIETIC STEM CELLS  
+  - Description: Lymphocytes arise from lymphoid progenitors—also derived from hematopoietic stem cells—but AML is a myeloid malignancy; their numbers decline secondarily due to bone marrow failure, not primary lymphoid transformation  
+  - Source: LYMPHOCYTES  
+  - Target: BLOOD  
+  - Description: The text states “A lymphocyte is a type of white blood cell found in blood and lymph tissue”, establishing blood as a key anatomical compartment for lymphocyte residence and circulation  
+  - Source: LYMPHOCYTES  
+  - Target: LYMPHOBLASTS  
+  - Description: Lymphoblasts are immature precursors to mature lymphocytes; in ALL, they fail to differentiate and accumulate instead of maturing into functional B or T lymphocytes  
+  - Source: LYMPHOCYTES  
+  - Target: B CELL  
+  - Description: B cells are explicitly defined as “B lymphocytes or B cells”, confirming B cell as a subtype of lymphocyte  
+  - Source: LYMPHOCYTES  
+  - Target: LYMPHATIC SYSTEM  
+  - Description: The lymphatic system is the anatomical and functional environment where lymphocytes develop, circulate, and perform immune surveillance; lymphocytes are its key cellular effectors  
+  - Source: LYMPHOCYTES  
+  - Target: CLL  
+  - Description: CLL is a malignancy of B lymphocytes, arising from uncontrolled proliferation of these white blood cells  
+  - Source: LYMPHOCYTES  
+  - Target: NON-HODGKIN LYMPHOMA  
+  - Description: NHL is defined by malignant transformation of lymphocytes—B, T, or NK cells—making lymphocytes its cellular origin  
+
+ENTITY: ERYTHROCYTES  
+Description: Erythrocytes are mature red blood cells responsible for oxygen transport; their reduced production in AML causes anemia, a hallmark clinical manifestation  
+Relationships:  
+  - Source: ERYTHROCYTES  
+  - Target: HEMATOPOIETIC STEM CELLS  
+  - Description: Erythrocytes develop from hematopoietic stem cells via the erythroid lineage (through burst-forming units–erythroid and colony-forming units–erythroid); this pathway is suppressed in AML due to blast overcrowding  
+
+ENTITY: WHITE BLOOD CELLS  
+Description: White blood cells (leukocytes) are essential components of the human immune system, functioning as the body’s primary defense against infection, disease, and foreign pathogens. These cells are broadly categorized into three major lineages: granulocytes (including neutrophils, eosinophils, and basophils), monocytes (which differentiate into macrophages and dendritic cells in tissues), and lymphocytes (comprising B cells, T cells, and natural killer cells). All white blood cells originate from hematopoietic stem cells in the bone marrow, undergoing tightly regulated processes of proliferation, differentiation, and maturation before entering the peripheral circulation and migrating to sites of infection or inflammation. Granulocytes and monocytes arise from the myeloid lineage, while lymphocytes develop from the lymphoid lineage—both descending from common progenitor cells in the bone marrow. In healthy individuals, white blood cell production is dynamically balanced to meet physiological demands, with mature, functional cells continuously replenishing the immune repertoire. However, in acute myeloid leukemia (AML), this orderly process is severely disrupted: malignant transformation occurs in early myeloid precursors, leading to the uncontrolled proliferation of immature, nonfunctional blasts that crowd out normal hematopoietic cells in the bone marrow. As a result, the production and maturation of functional granulocytes, monocytes, and—less commonly—lymphoid-derived cells are impaired. This leads to profound immunosuppression, characterized by neutropenia (low neutrophil count), monocytopenia, and lymphopenia, significantly increasing susceptibility to recurrent, severe, and opportunistic infections. Importantly, while AML is primarily a disease of the myeloid lineage, its impact extends across the broader white blood cell compartment due to bone marrow failure and the suppression of normal hematopoiesis. Thus, white blood cells—collectively defined as leukocytes—serve not only as critical effectors of innate and adaptive immunity but also as key diagnostic and prognostic indicators in hematologic malignancies like AML. Their quantitative and qualitative abnormalities directly correlate with clinical manifestations, including infection risk, bleeding tendencies, and organ infiltration, underscoring their central role in both health and disease.  
+Relationships:  
+  - Source: WHITE BLOOD CELLS  
+  - Target: ACUTE MYELOID LEUKEMIA  
+  - Description: AML disrupts normal white blood cell development, resulting in both cytopenia (low functional WBCs) and accumulation of nonfunctional blasts, increasing infection susceptibility  
+  - Source: WHITE BLOOD CELLS  
+  - Target: ACUTE MYELOID LEUKEMIA  
+  - Description: AML impairs normal white blood cell maturation, resulting in immunosuppression and increased infection risk  
+
+ENTITY: CML  
+Description: Chronic Myeloid Leukemia — a specific type of blood cancer defined by the BCR::ABL1 fusion gene and Philadelphia chromosome, characterized by slow progression and overproduction of granulocytes  
+Relationships:  
+  - Source: CML  
+  - Target: AML  
+  - Description: CML and AML are distinct leukemia subtypes discussed in the same clinical context (e.g., treatment approaches, cell biology), with AML referenced in treatment sections (e.g., CPX-351, GO, FLT3 inhibitors) and CML in its own dedicated section  
+  - Source: CML  
+  - Target: NCCN  
+  - Description: NCCN publishes clinical guidelines for the management of CML, as indicated by the reference to 'NCCN Guidelines for Patients' in the context of CML education  
+  - Source: CML  
+  - Target: PHILADELPHIA CHROMOSOME  
+  - Description: The presence of the Philadelphia chromosome is the defining cytogenetic event required for diagnosis of CML  
+  - Source: CML  
+  - Target: BCR::ABL1  
+  - Description: BCR::ABL1 is the causative genetic driver mutation of CML, as explicitly stated in the text  
+
+ENTITY: T CELL  
+Description: A subtype of lymphocyte involved in cell-mediated immunity, tumor surveillance, and immune regulation; T-ALL is a less common but clinically distinct form of acute lymphoblastic leukemia  
+Relationships:  
+  - Source: T CELL  
+  - Target: LYMPHOCYTES  
+  - Description: T cells are explicitly defined as “T lymphocytes or T cells”, confirming T cell as a subtype of lymphocyte  
+  - Source: T CELL  
+  - Target: T-ALL  
+  - Description: T-ALL is the malignant disease arising from neoplastic transformation of T cells (or their precursors); the text explicitly groups “T cell” under the two types of ALL  
+  - Source: T CELL  
+  - Target: ACUTE LYMPHOBLASTIC LEUKEMIA  
+  - Description: T-ALL is a clinically aggressive subtype of ALL arising from malignant T-cell progenitors; distinct in immunophenotype, genetics, and treatment considerations  
+
+ENTITY: PEDIATRIC ALL  
+Description: Acute Lymphoblastic Leukemia diagnosed in infants, children, and young adults up to age 18, with distinct clinical and biological features and often treated in pediatric cancer centers  
+Relationships:  
+  - Source: PEDIATRIC ALL  
+  - Target: ACUTE LYMPHOBLASTIC LEUKEMIA  
+  - Description: Pediatric ALL refers to cases of acute lymphoblastic leukemia occurring in children and adolescents, representing the most common childhood cancer and a distinct clinical cohort with high cure rates  
+
+ENTITY: THROMBOCYTES  
+Description: Thrombocytes (platelets) are cytoplasmic fragments essential for hemostasis; their deficiency in AML leads to mucocutaneous bleeding and prolonged bleeding time  
+Relationships:  
+  - Source: THROMBOCYTES  
+  - Target: HEMATOPOIETIC STEM CELLS  
+  - Description: Thrombocytes derive from hematopoietic stem cells through the megakaryocytic lineage (via megakaryoblasts and megakaryocytes); AML disrupts this process, causing thrombocytopenia  
+
+ENTITY: RUNX1  
+Description: A gene encoding core-binding factor subunit alpha-1; germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM), and somatic RUNX1 mutations are adverse-risk markers in AML  
+Relationships:  
+  - Source: RUNX1  
+  - Target: LEUKEMIA PREDISPOSITION SYNDROME  
+  - Description: Germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM), characterized by thrombocytopenia and high lifetime AML risk
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x0000021E8DC8F220>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

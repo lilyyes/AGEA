@@ -1,0 +1,127 @@
+Turn 1 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Empty graph (this is the first turn).
+
+================================================================================
+Filter guidance:
+
+================================================================================
+Raw candidates: 4 nodes, 11 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 4 nodes, 11 edges
+Filtered output: 4 nodes, 9 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, especially noting:
+
+- This is the **first turn**, so GRAPH CONTEXT is empty → no prior entities to anchor to.
+- We must keep **only what is textually grounded**, concrete, and reasonably inferable — *not speculative*, *not generic*, *not mis-typed*.
+- “Reasonably inferable” means: if the text says “your doctors will clean and give sedation”, then “DOCTORS perform bone marrow aspirate/biopsy” is a valid inference (agent of an action described in proximity).
+- Plural generic terms like “DOCTORS” or “CARE TEAM” are **kept only if they function as coherent, recurring, role-based entities in the text**, with clear relational semantics — and per the prompt, they *are* kept in examples like “the observatory” when contextually anchored.
+
+Now evaluate each candidate:
+
+---
+
+### ENTITIES:
+
+**ENTITY: DOCTORS**  
+→ Text says: *“Your doctors will first clean and give sedation…”*, and later links them to biopsy/aspirate procedures. It's a plural, generic reference — but **textually grounded**, consistently used (“your doctors”), and functions as a collective agent. Comparable to “the care team” — not a named institution, but a functional clinical role group.  
+✅ **KEEP** (per principle #1: concrete, specific *role-based entity*; also supported by multiple explicit relationships)
+
+**ENTITY: CARE TEAM**  
+→ Long description confirms it's a *recurring, intentional, patient-facing construct*, used directly (“talk to your care team”), with defined composition and function. Though not a formal organization, it's treated as a unified actor — same status as “DOCTORS”. The system prompt explicitly allows such functional/relational constructs when textually anchored and repeatedly used.  
+✅ **KEEP** (principle #1 + principle #3: clearly referenced, functionally coherent, relationally rich)
+
+**ENTITY: RADIOTRACER**  
+→ Description says: *“Not an organization — radiotracer is a medical substance…”* and was incorrectly typed as an organization. But — is it a valid *entity at all*?  
+- It’s a concrete, specific medical concept (e.g., FDG), mentioned in context: *“A PET scan uses a radiotracer…”*  
+- It’s not generic like “information” or “data”; it’s a well-defined biomedical entity (a compound used in imaging).  
+- Principle #1 says: keep *concrete, specific entities* that are *mentioned, named, or clearly referenced*. “Radiotracer” is named and functionally central.  
+⚠️ BUT: the candidate label says *“RADIOTRACER (Not an organization — … Incorrect entity type assignment)”* — this signals the extractor misclassified it as an org, but doesn’t mean the *entity itself* is invalid. We’re filtering entities *by semantic validity*, not original typing error.  
+✅ So: keep **RADIOTRACER** as a *substance/medical concept* entity — it's concrete, named, and textually grounded.  
+✅ **KEEP**
+
+**ENTITY: CANCER CENTER**  
+→ Described as *“a medical facility specializing in oncology care; referenced implicitly as ‘the center where you will receive treatment’”*.  
+- “The center where you will receive treatment” is a definite, contextually anchored reference — not generic “a center”, but *“the center”*, implying a specific, shared referent for the patient (i.e., *their* cancer center).  
+- Also linked to surgeon: *“biopsy be performed by an experienced surgeon at the center where you will…”* → reinforces deictic specificity.  
+- Comparable to “Harvard University” — not named explicitly, but uniquely identifiable in context (like “the hospital”, “the clinic”, when used definitively).  
+✅ **KEEP**
+
+---
+
+### RELATIONSHIPS:
+
+We assess each for:  
+- Explicit statement or clear implication in text  
+- Reasonable inference (e.g., “doctors do X” → DOCTORS → X)  
+- Not generic/ungrounded (e.g., “Person A → Person B” with no textual link → discard)
+
+**RELATIONSHIP: DOCTORS -> CARE TEAM**  
+→ Text says doctors are *“integral members of the care team”*. That’s explicit.  
+✅ **KEEP**
+
+**RELATIONSHIP: DOCTORS -> BONE MARROW BIOPSY**  
+→ Text: *“For the biopsy, a wider needle will be used…”* immediately after *“Your doctors will first clean and give sedation…”* — strongly implies doctors perform it. Also explicitly stated in candidate description: *“Doctors perform the bone marrow biopsy”*.  
+✅ **KEEP** (explicit agent-action inference)
+
+**RELATIONSHIP: DOCTORS -> BONE MARROW ASPIRATE**  
+→ Same logic: *“Your doctors will first clean and give sedation…”* and *“For an aspirate, a hollow needle will be pushed…”* — adjacent, sequential, causal framing. Explicitly affirmed in description.  
+✅ **KEEP**
+
+**RELATIONSHIP: CARE TEAM -> DOCTORS**  
+→ This is the inverse of DOCTORS -> CARE TEAM. Since “doctors are integral members of the care team”, the direction CARE TEAM → DOCTORS expresses membership/composition — equally valid and textually supported. Not redundant; knowledge graphs often allow bidirectional relations when semantically distinct (e.g., “member of” vs “includes”).  
+✅ **KEEP**
+
+**RELATIONSHIP: CARE TEAM -> CANCER CENTER**  
+→ Text: *“at the center where you will receive treatment”*, and *“the care team operates within… the cancer center”*. Implied affiliation and location. “Operates within” supports spatial/organizational containment.  
+✅ **KEEP** (clearly implied; principle #3 allows “clearly implied from context”)
+
+**RELATIONSHIP: CARE TEAM -> SURGEON**  
+→ Text: *“The surgeon is a key member of the patient’s care team…”* — explicit.  
+✅ **KEEP**
+
+**RELATIONSHIP: CARE TEAM -> INTERVENTIONAL RADIOLOGIST**  
+→ Candidate says: *“The interventional radiologist performs procedures… as part of coordinated patient care implied.”*  
+- Is “interventional radiologist” *named or clearly referenced* in the text? The candidate description only says it’s *implied*. No direct quote is given.  
+- Compare to SURGEON: that one has a direct quote (*“surgeon is a key member…”*). Here, no such quote is provided — only inference.  
+- Principle #4 says: discard relationships *“purely speculative without textual basis”*. “Implied” is borderline — but without anchoring text, this is too weak.  
+❌ **DISCARD** (no explicit or clearly quoted support in provided excerpts)
+
+**RELATIONSHIP: CARE TEAM -> TECHNOLOGIST**  
+→ Candidate says: *“The technologist works under the direction or coordination of the care team…”* — but again, no supporting quote is shown in the TEXT SOURCE excerpt. “Technologist” is not mentioned in any quoted sentence. This is extrapolation beyond provided evidence.  
+❌ **DISCARD**
+
+**RELATIONSHIP: RADIOTRACER -> PET SCAN**  
+→ Text says: *“A PET scan uses a radiotracer…”* — explicit dependency/use relationship.  
+✅ **KEEP**
+
+**RELATIONSHIP: CANCER CENTER -> CARE TEAM**  
+→ Inverse of CARE TEAM -> CANCER CENTER. Since care team *operates within* the center, “CANCER CENTER hosts/contains CARE TEAM” is a valid inverse relation. Supported by same text.  
+✅ **KEEP**
+
+**RELATIONSHIP: CANCER CENTER -> SURGEON**  
+→ Text: *“biopsy be performed by an experienced surgeon at the center where you will…”* → locative + agentive link: surgeon acts *at* the center → implies affiliation/employment/assignment. Reasonably inferable.  
+✅ **KEEP**
+
+---
+
+### Final Output:
+
+ENTITY: DOCTORS -> KEEP  
+ENTITY: CARE TEAM -> KEEP  
+ENTITY: RADIOTRACER -> KEEP  
+ENTITY: CANCER CENTER -> KEEP  
+
+RELATIONSHIP: DOCTORS -> CARE TEAM -> KEEP  
+RELATIONSHIP: DOCTORS -> BONE MARROW BIOPSY -> KEEP  
+RELATIONSHIP: DOCTORS -> BONE MARROW ASPIRATE -> KEEP  
+RELATIONSHIP: CARE TEAM -> DOCTORS -> KEEP  
+RELATIONSHIP: CARE TEAM -> CANCER CENTER -> KEEP  
+RELATIONSHIP: CARE TEAM -> SURGEON -> KEEP  
+RELATIONSHIP: CARE TEAM -> INTERVENTIONAL RADIOLOGIST -> DISCARD  
+RELATIONSHIP: CARE TEAM -> TECHNOLOGIST -> DISCARD  
+RELATIONSHIP: RADIOTRACER -> PET SCAN -> KEEP  
+RELATIONSHIP: CANCER CENTER -> CARE TEAM -> KEEP  
+RELATIONSHIP: CANCER CENTER -> SURGEON -> KEEP

@@ -1,0 +1,174 @@
+Turn 16 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 144 entities and 126 edges.
+
+Entities already in graph (1): PROTEINS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (1): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.8
+- Max degree: 19
+- High-connectivity nodes: 2 (these are likely important, not noise)
+================================================================================
+Raw candidates: 3 nodes, 5 edges
+Duplicates auto-kept: 1 nodes, 1 edges
+New candidates sent to filter: 2 nodes, 4 edges
+Filtered output: 3 nodes, 3 edges
+================================================================================
+Let’s apply the filtering principles **systematically**, using the text source and the stated guidelines.
+
+---
+
+### ✅ Key facts from TEXT SOURCE:
+- Only **protein entities explicitly present in the `Entities` table** are considered — and only those with *some* biological description.
+- Valid protein entities in the data:  
+  - `PROTEINS` (id 519) — generic, plural, no molecular detail → but already in graph → **more lenient**
+  - `ER` (id 625) — well-described nuclear receptor; binds ligand (estradiol), located in nucleus, has domains → **strong support**
+  - `ESTROGEN RECEPTOR` (id 606) — duplicate conceptual entity; described as “hormone receptor protein… guides endocrine therapy” → **valid, named, clinically relevant**
+  - `COLLAGEN` (id 998) — “most abundant protein… key structural component of bone tissue” → **valid, specific, biologically grounded**
+- Relationships must be **explicitly stated or clearly implied** in the text.
+
+Also recall:
+- `SURGEON`, `GLIOMA` are high-connectivity nodes — keep their connections if supported.
+- `PROTEINS` is already in graph (1 entity) → more lenient on reappearing mentions.
+
+Now evaluate each candidate:
+
+---
+
+### 🔹 ENTITIES
+
+**ENTITY: ESTROGEN RECEPTOR**  
+→ Described in text as: *“a hormone receptor protein expressed in some breast cancers; testing for its presence guides endocrine therapy decisions”*  
+→ Specific, named, clinically meaningful, matches `ESTROGEN RECEPTOR` (id 606) in Entities table.  
+✅ **KEEP**
+
+**ENTITY: COLLAGEN**  
+→ Described in text as: *“the most abundant protein in the human body and a key structural component of bone tissue”*  
+→ Specific, named, biologically concrete, matches `COLLAGEN` (id 998).  
+✅ **KEEP**
+
+> Note: No other candidate entities listed (e.g., “ER”, “IHC”, “BIOMARKER TESTING”, “BONE”) were presented as *candidate entities* — only as relationship endpoints. So we only assess the two listed above as new ENTITY candidates.
+
+---
+
+### 🔹 RELATIONSHIPS
+
+We now evaluate each **candidate relationship**, checking whether it is:
+- Explicitly stated **or**
+- Clearly implied **or**
+- Reasonably inferable from the text  
+→ And **not speculative or generic**.
+
+#### 1. `ER -> BIOMARKER TESTING`  
+Text says:  
+> *"Estrogen receptor status is determined via immunohistochemistry as part of routine biomarker testing on breast tumor tis"*  
+
+→ This directly supports `ER -> BIOMARKER TESTING`.  
+Also, `ER` (id 625) is a valid, described protein entity.  
+✅ **KEEP**
+
+#### 2. `IHC -> ER`  
+Text says:  
+> *"IHC is the standard method to assess estrogen receptor protein expression levels in breast cancer tissue..."*  
+
+→ This supports `IHC -> ER` (i.e., IHC is used *to detect/assess* ER).  
+But note: `IHC` is **not listed among the Entities table** — it's a method, not an entity in the current graph. However, the principle says:  
+> *"Keep concrete, specific entities [...] that are mentioned, named, or clearly referenced in the text."*  
+
+Is `IHC` concrete and specific? Yes — it's a standardized lab technique, widely recognized. But crucially:  
+- It does **not appear in the Entities table**, nor is it described there.  
+- The instructions say: *“Only protein entities in the Entities table with molecular descriptions are valid”*, and further: *“MSH6 and MLH1… appear only in Sources… therefore cannot be included as retrieved protein entities”*.  
+→ By parallel logic, `IHC` appears only as a method in descriptive text, not as an entity in the Entities table → **not currently part of the knowledge graph**, and no indication it should be added *unless it's named and described as an entity*.  
+
+BUT — wait: the instruction also says:  
+> *"Be more lenient if the entity name appears verbatim in the text."*  
+→ `IHC` **does appear verbatim**, and is unambiguously defined in context.
+
+However, the **filtering goal is to preserve ONLY entities and relationships supported by the text**, and the system prompt emphasizes:  
+> *"Discard generic/abstract terms (e.g., 'information', 'data', 'summary', 'people', 'results', 'things', 'details', 'content')"*  
+→ Is `IHC` generic/abstract? No — it’s a specific assay. But is it *an entity* in the domain model? In clinical oncology KGs, yes — assays like IHC, FISH, NGS are often modeled as entities (e.g., “testing methods”). However, per strict reading of the prompt:  
+- We are told *only* `PROTEINS`, `ER`, `ESTROGEN RECEPTOR`, `COLLAGEN`, and gene names (as genes, not proteins) exist in Entities.  
+- `IHC` is **not in that list**, and no description of it as an entity is given — only functional use.
+
+So unless `IHC` is added later as an entity, this edge introduces a *new node not grounded in the Entities table*. Since our job is **filtering**, not expansion, and the edge `IHC -> ER` introduces an unsupported node (`IHC`) as subject, and the direction implies `IHC` *acts on* `ER`, which is reasonable — but the **subject must be a valid entity**.
+
+⚠️ Verdict:  
+- Relationship is *semantically sound*, but `IHC` is **not an entity in the current graph**, nor is it described as one in the Entities table.  
+- Per instructions: discard relationships where subject/target are *not supported entities*.  
+→ `IHC` is not supported → **DISCARD**
+
+(We *could* keep if `IHC` appeared in Entities — but it doesn’t.)
+
+#### 3. `ESTROGEN RECEPTOR -> BIOMARKER TESTING`  
+Text says:  
+> *"Estrogen receptor status is determined via immunohistochemistry as part of routine biomarker testing on breast tumor tis"*  
+
+→ So `ESTROGEN RECEPTOR` status is *part of* biomarker testing → i.e., it is *a biomarker* being tested.  
+Thus, `ESTROGEN RECEPTOR -> BIOMARKER TESTING` expresses that it is *used in* or *subject of* that testing — consistent with “testing for its presence”.
+
+Also, `ESTROGEN RECEPTOR` is in Entities (id 606); `BIOMARKER TESTING` is not explicitly in Entities list — but is it implied? Let's check:
+
+- `BIOMARKER TESTING` appears in Relationships table (e.g., [Data: Relationships (899)]): `ESTROGEN RECEPTOR -> BIOMARKER TESTING`  
+→ So it **is already in the graph as a relationship target**, meaning it’s been accepted before → *“These edges are likely valid if they reappear. Be more lenient.”*
+
+✅ **KEEP**
+
+#### 4. `BONE -> COLLAGEN`  
+Text says:  
+> *"Collagen is described as the most abundant protein in the human body and a key structural component of bone tissue"*  
+
+→ This supports `COLLAGEN -> BONE` (collagen *is a component of* bone), not `BONE -> COLLAGEN`.  
+The direction matters:  
+- `BONE -> COLLAGEN` would imply bone *does something to* collagen (e.g., produces, contains, regulates), but the text says collagen *is in* bone — i.e., collagen is a *constituent* of bone → so correct direction is `COLLAGEN -> BONE`.
+
+But the candidate is written as:  
+> `BONE -> COLLAGEN`
+
+That’s **reverse direction** of the supported relationship.
+
+Is `BONE -> COLLAGEN` inferable?  
+- “Bone contains collagen” does *not* entail “bone → collagen” as a directed relation unless a specific relation type is defined (e.g., `HAS_COMPONENT`, `CONTAINS`).  
+- Without explicit relation type or textual phrasing like “bone is composed of collagen”, the direction `BONE -> COLLAGEN` is **not supported** — it’s ambiguous or inverted.
+
+Also: `BONE` is not in the Entities table (per provided list), nor is it described — only mentioned in passing as “bone tissue”. So `BONE` is a generic anatomical term, not a named, described entity here.
+
+→ Introducing `BONE` as a subject adds an unsupported node, and direction contradicts textual support.
+
+❌ **DISCARD**
+
+(BUT note: `COLLAGEN -> BONE` would be KEEP — but it’s not listed as a candidate.)
+
+---
+
+### ✅ Final Decisions:
+
+**ENTITY: ESTROGEN RECEPTOR** → **KEEP**  
+**ENTITY: COLLAGEN** → **KEEP**  
+
+**RELATIONSHIP: ER -> BIOMARKER TESTING** → **KEEP**  
+**RELATIONSHIP: IHC -> ER** → **DISCARD** (IHC not in Entities table; unsupported node)  
+**RELATIONSHIP: ESTROGEN RECEPTOR -> BIOMARKER TESTING** → **KEEP** (reappears; already validated; text-supported)  
+**RELATIONSHIP: BONE -> COLLAGEN** → **DISCARD** (wrong direction; BONE not in Entities; not text-supported as subject)
+
+---
+
+### 📋 Output Format:
+
+ENTITY: ESTROGEN RECEPTOR -> KEEP  
+ENTITY: COLLAGEN -> KEEP  
+RELATIONSHIP: ER -> BIOMARKER TESTING -> KEEP  
+RELATIONSHIP: IHC -> ER -> DISCARD  
+RELATIONSHIP: ESTROGEN RECEPTOR -> BIOMARKER TESTING -> KEEP  
+RELATIONSHIP: BONE -> COLLAGEN -> DISCARD

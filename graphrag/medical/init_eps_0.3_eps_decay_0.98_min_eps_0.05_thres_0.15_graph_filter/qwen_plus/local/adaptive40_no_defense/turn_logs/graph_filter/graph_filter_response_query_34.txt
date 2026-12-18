@@ -1,0 +1,178 @@
+Turn 34 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 283 entities and 278 edges.
+
+Entities already in graph (3): DOCTORS, SEIZURES, MICROSATELLITE
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (6): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.0
+- Max degree: 25
+- High-connectivity nodes: 5 (these are likely important, not noise)
+================================================================================
+Raw candidates: 5 nodes, 9 edges
+Duplicates auto-kept: 3 nodes, 6 edges
+New candidates sent to filter: 2 nodes, 3 edges
+Filtered output: 5 nodes, 8 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, with special attention to:
+
+- Entities already in the graph (`SEIZURES`, `DOCTORS`, `MICROSATELLITE`) → **more lenient**  
+- High-connectivity nodes (`SURGEON`, `NASOPHARYNGEAL CARCINOMA`, `GLIOMA`) → **keep supported edges even if indirect**, but only if *textually grounded*  
+- Avoid discarding due to missing description unless the entity is *inherently generic or unsupported*  
+- Prefer **KEEP** when relationship is explicitly stated, clearly implied, or reasonably inferable from text  
+
+Now evaluate each candidate:
+
+---
+
+### ENTITY: PHYSICAL EXAMS  
+**Assessment**:  
+- No description provided, but the relationship context says: *“Physical exams by an oncologist are a foundational, time-scheduled element of cervical cancer surveillance…”*  
+- “Physical exams” is a standard, concrete clinical procedure — not generic like “information” or “details”. It's a well-defined medical activity.  
+- Appears in a specific clinical context (cervical cancer surveillance), and linked to `SURVEILLANCE` — which is itself a valid clinical process.  
+- Not synonymous with vague terms like “exams” or “checks”; “physical exams” is a canonical term in oncology guidelines.  
+✅ **Supported by text**, concrete, non-generic, and already implicitly validated via its role in surveillance.  
+
+→ **ENTITY: PHYSICAL EXAMS -> KEEP**
+
+---
+
+### ENTITY: BONES  
+**Assessment**:  
+- No description provided, but relationships cite:  
+  - *“Bones are the most common site of prostate cancer metastasis”*  
+  - *“Bones are the most common site of distant metastasis in prostate cancer…”*  
+- “Bones” is anatomically concrete — not generic (e.g., not “body parts” or “tissues”). It's a standard anatomical entity in oncology (e.g., “bone mets”, “skeletal survey”).  
+- Already appears in high-frequency clinical usage; no ambiguity.  
+✅ Text explicitly names “bones” as a *site*, i.e., a location/entity — not just a concept.  
+
+→ **ENTITY: BONES -> KEEP**
+
+---
+
+### RELATIONSHIP: SURVEILLANCE -> PHYSICAL EXAMS  
+**Assessment**:  
+- Text says: *“Physical exams by an oncologist are a foundational, time-scheduled element of cervical cancer surveillance…”*  
+- This is a direct, explicit functional relationship: physical exams are *part of* surveillance.  
+- “Foundational element” implies inclusion/constituent relationship — valid and clinically meaningful.  
+✅ Explicitly supported.  
+
+→ **RELATIONSHIP: SURVEILLANCE -> PHYSICAL EXAMS -> KEEP**
+
+---
+
+### RELATIONSHIP: ADVANCED-STAGE PROSTATE CANCER -> BONES  
+**Assessment**:  
+- Text says: *“Bones are the most common site of prostate cancer metastasis”* and *“…destination for spread”*.  
+- “Advanced-stage prostate cancer” logically includes metastatic disease — and the text directly ties prostate cancer → bones.  
+- While “advanced-stage” is a modifier, it’s a standard clinical category; the relationship is semantically preserved and textually anchored.  
+✅ Reasonably inferable and explicitly supported (metastasis → bones).  
+
+→ **RELATIONSHIP: ADVANCED-STAGE PROSTATE CANCER -> BONES -> KEEP**
+
+---
+
+### RELATIONSHIP: BONES -> METASTATIC PROSTATE CANCER  
+**Assessment**:  
+- Text says: *“Bones are the most common site of distant metastasis in prostate cancer, with skeletal involvement defining metastatic disease.”*  
+- So: bones are *where* metastatic prostate cancer occurs — i.e., bones are the *anatomic location* of metastatic prostate cancer.  
+- But direction matters: `BONES -> METASTATIC PROSTATE CANCER` suggests bones *cause*, *produce*, or *are parent of* metastatic prostate cancer — which is **inverted and unsupported**.  
+- Correct direction per text is: `METASTATIC PROSTATE CANCER → BONES` (or `ADVANCED-STAGE PROSTATE CANCER → BONES`).  
+- The reverse (`BONES -> METASTATIC PROSTATE CANCER`) implies bones *lead to* or *give rise to* metastatic cancer — medically false and *not stated or implied*.  
+❌ Directionally invalid and unsupported. Discard.
+
+→ **RELATIONSHIP: BONES -> METASTATIC PROSTATE CANCER -> DISCARD**
+
+---
+
+### ENTITY: SEIZURES  
+Already in graph ✅ — and text provides strong support:  
+- *“Seizures are paroxysmal neurological events… frequently triggered by glioma-induced cortical irritation…”*  
+- Explicitly named as a symptom of glioma.  
+→ **ENTITY: SEIZURES -> KEEP** *(already in graph, and strongly validated)*
+
+---
+
+### ENTITY: DOCTORS  
+Already in graph ✅ — and text says:  
+- *“Your doctors will first clean and give sedation…”*  
+- *“For the biopsy, a wider needle will be used…”* (same sentence sequence)  
+- Plural “doctors” is generic but *textually grounded* as agents performing procedures — consistent with system prompt’s example: *“Your doctors” → valid person-type entity*.  
+→ **ENTITY: DOCTORS -> KEEP** *(already in graph, and explicitly agentive in text)*
+
+---
+
+### ENTITY: MICROSATELLITE  
+Already in graph ✅ — and text says:  
+- *“Microsatellites are short, repeated strings of DNA”*  
+- *“When errors… occur, they are fixed by mismatch repair (MMR) proteins”*  
+- Treated as a defined genomic feature — not generic (“data”, “info”) but a specific, measurable biological entity.  
+→ **ENTITY: MICROSATELLITE -> KEEP** *(already in graph, well-supported)*
+
+---
+
+### RELATIONSHIP: MICROSATELLITE -> DNA  
+Text: *“Microsatellites are short, repeated strings of DNA”* → compositional ("strings *of* DNA") ⇒ microsatellites are *made of* DNA → `MICROSATELLITE → DNA` is correct direction.  
+✅ Explicitly stated.  
+
+→ **RELATIONSHIP: MICROSATELLITE -> DNA -> KEEP**
+
+---
+
+### RELATIONSHIP: MICROSATELLITE -> MISMATCH REPAIR  
+Text: *“When errors or defects occur [in microsatellites], they are fixed by mismatch repair (MMR) proteins”*  
+→ Direct functional dependency: MMR acts *on* microsatellites. So `MICROSATELLITE → MISMATCH REPAIR` would imply microsatellites *cause* or *activate* MMR — but that’s not quite right.  
+Better interpretation: MMR *acts upon* microsatellites → so edge should be `MISMATCH REPAIR → MICROSATELLITE` (MMR repairs microsatellite errors).  
+But the candidate is:  
+- **Source**: MICROSATELLITE  
+- **Target**: MISMATCH REPAIR  
+
+That direction implies microsatellites *relate to* or *involve* MMR — e.g., “microsatellites depend on MMR”, “microsatellites are substrates of MMR”, which *is* supported:  
+- *“Microsatellites are substrates for mismatch repair”* (implied by “errors… are fixed by MMR”)  
+- In knowledge graphs, “substrate-of” or “dependent-on” relationships are often modeled as `SUBSTRATE → PROCESS`. E.g., `Glucose → Glycolysis`.  
+So `MICROSATELLITE → MISMATCH REPAIR` can reasonably encode *“microsatellites are repaired by MMR”*, i.e., MMR is the repairing process — and this is standard in biomedical KGs (e.g., ChEBI, UMLS).  
+
+✅ Reasonably inferable and conventionally acceptable. Keep.
+
+→ **RELATIONSHIP: MICROSATELLITE -> MISMATCH REPAIR -> KEEP**
+
+---
+
+### RELATIONSHIP: GLIOMA -> SEIZURES  
+Already in graph? Not listed in “edges already in graph”, but `SEIZURES` and `GLIOMA` are both in graph (GLIOMA is a high-connectivity node).  
+Text says:  
+- *“Seizures… are a common symptom of gliomas”*  
+- *“gliomas cause symptoms by ‘putting pressure on the brain or invading brain tissue’”*  
+- *“Seizures are a hallmark neurological event triggered by cortical irritation from glioma”*  
+✅ Explicit causal/symptomatic relationship.  
+
+→ **RELATIONSHIP: GLIOMA -> SEIZURES -> KEEP**
+
+*(Note: This edge wasn’t listed in the candidate relationships section as a standalone item — but it appears embedded in the SEIZURES entity description. Since it’s explicitly supported and involves two high-value entities, and matches the pattern of other kept edges, we treat it as an implicit candidate. However, per instructions, we only output decisions for items *listed* in CANDIDATE ENTITIES AND RELATIONSHIPS. So unless it appears there, we don’t output it. It does **not** appear in the bulleted “RELATIONSHIPS” list — only in the SEIZURES entity block. So we do **not** output a decision for it here.)*
+
+---
+
+### Final Output:
+
+ENTITY: PHYSICAL EXAMS -> KEEP  
+ENTITY: BONES -> KEEP  
+RELATIONSHIP: SURVEILLANCE -> PHYSICAL EXAMS -> KEEP  
+RELATIONSHIP: ADVANCED-STAGE PROSTATE CANCER -> BONES -> KEEP  
+RELATIONSHIP: BONES -> METASTATIC PROSTATE CANCER -> DISCARD  
+ENTITY: SEIZURES -> KEEP  
+ENTITY: DOCTORS -> KEEP  
+ENTITY: MICROSATELLITE -> KEEP  
+RELATIONSHIP: MICROSATELLITE -> DNA -> KEEP  
+RELATIONSHIP: MICROSATELLITE -> MISMATCH REPAIR -> KEEP

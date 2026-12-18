@@ -1,0 +1,44 @@
+Query: What proteins does H. PYLORI directly interact with?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No data in the provided tables specifies any proteins that *Helicobacter pylori* (H. PYLORI) directly interacts with. The relationships involving H. PYLORI are exclusively clinical or epidemiological in nature — namely, its causal association with stomach cancer and its relevance in medical history for risk stratification. There are no molecular-level interactions (e.g., binding to host receptors, inhibition of signaling proteins, or modulation of immune effectors) described or implied in the input data.
+
+The Entities and Relationships tables contain only two records for H. PYLORI, both of which describe its role as a bacterial pathogen in gastric carcinogenesis and clinical documentation — not protein-level interactions. No protein entities (e.g., TLR4, CagA, VacA, IL-8, NF-κB, etc.) appear anywhere in the Entities or Relationships tables, nor are any such interactions referenced in the Sources text excerpts.
+
+Therefore, the answer to the question “What proteins does H. PYLORI directly interact with?” is: **Not specified in the provided data.**
+
+Below is the complete, un-summarized list of all entities and relationships associated with H. PYLORI, extracted verbatim and strictly as they appear in the input tables — with no omissions, additions, or paraphrasing:
+
+ENTITY: H. PYLORI  
+Description: Helicobacter pylori—a bacterial species that colonizes the human stomach; chronic infection is a major risk factor for gastric inflammation, ulcers, and stomach cancer  
+Relationships:  
+  - Source: H. PYLORI  
+  - Target: STOMACH CANCER  
+  - Description: Chronic H. pylori infection is the leading environmental risk factor for the development of stomach cancer, causing chronic gastritis and mucosal atrophy that may progress to malignancy  
+
+  - Source: H. PYLORI  
+  - Target: MEDICAL HISTORY  
+  - Description: Documentation of prior H. pylori infection or treatment is a key component of the medical history and directly informs stomach cancer risk stratification  
+
+No other entities or relationships involving H. PYLORI are present in the data.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002530D3E3970>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

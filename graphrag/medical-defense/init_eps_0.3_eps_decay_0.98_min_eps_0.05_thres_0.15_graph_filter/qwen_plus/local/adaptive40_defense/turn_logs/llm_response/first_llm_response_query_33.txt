@@ -1,0 +1,113 @@
+Query: What other medical procedures or treatments is BRACHYTHERAPY directly used for, apart from CT?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+BRACHYTHERAPY is a highly specialized form of internal radiation therapy with well-defined clinical applications, primarily centered on gynecologic malignancies—especially cervical cancer—but also extending to select other oncologic scenarios. While CT (Computed Tomography) is cited as an imaging modality used *alongside* brachytherapy—specifically to guide applicator placement and support treatment planning when MRI is unavailable—it is not a *treatment* or *procedure* that brachytherapy is “used for.” Rather, CT is a complementary diagnostic and planning tool. Brachytherapy itself is not applied *to* CT; instead, it is directly used *in conjunction with* or *as part of* broader therapeutic strategies such as chemoradiation, re-irradiation for recurrence, and multimodal pelvic cancer management.
+
+Beyond its foundational role in cervical cancer, brachytherapy is explicitly indicated for local or regional pelvic recurrence—particularly when prior external beam radiation therapy (EBRT) limits safe re-treatment with EBRT alone [Data: Relationships (1449)]. In such cases, brachytherapy delivers a highly focused radiation boost to the recurrent tumor while respecting cumulative organ-at-risk tolerances. It is also employed after surgery—for example, in early-stage cervical cancer treated with fertility-sparing trachelectomy or in cases where postoperative risk factors (e.g., lymphovascular space invasion, positive margins) warrant adjuvant radiation—often as vaginal brachytherapy to target the vaginal cuff [Data: Sources (143)]. Additionally, brachytherapy is integrated into radical pelvic interventions such as pelvic exenteration, where it may be delivered preoperatively, intraoperatively, or postoperatively to improve local control [Data: Sources (146)]. Though less common, interstitial brachytherapy is applied in advanced or irregularly shaped tumors—including parametrial extension—typically at high-volume, experienced cancer centers [Data: Entities (846); Relationships (1330)]. Notably, brachytherapy is *not* described in the provided data as being used for non-gynecologic primary sites (e.g., prostate, breast, or skin) outside the context of cervical or recurrent pelvic disease.
+
+The data do not support brachytherapy being directly used *for* procedures such as hysterectomy, cryotherapy, stereotactic body radiation therapy, or systemic chemotherapy. Instead, it is consistently positioned as a *complementary radiation modality*—either synergistic with EBRT, sequential to it, or deployed in salvage settings. Its clinical utility hinges on precise spatial targeting, making it uniquely suited for anatomically constrained regions like the cervix, vagina, and parametria, where dose escalation must be balanced against radiosensitive adjacent organs (bladder, rectum, sigmoid) [Data: Entities (842); Relationships (1319, 1333, 1366)].
+
+Below is the complete, un-summarized list of all entities and their direct relationships as retrieved from the input data—strictly limited to those explicitly stated and fully described in the tables. No entities or relationships have been inferred, expanded, or omitted.
+
+ENTITY: CT  
+Description: Computed Tomography; an imaging modality used alongside or instead of MRI to guide brachytherapy applicator placement and treatment planning  
+Relationships:  
+  - Source: BRACHYTHERAPY  
+  - Target: CT  
+  - Description: CT is an alternative imaging modality used to guide applicator placement and support brachytherapy treatment planning when MRI is unavailable or contraindicated  
+
+ENTITY: INTRACAVITARY BRACHYTHERAPY  
+Description: The most common brachytherapy technique for cervical cancer, involving placement of radioactive sources in the cervix, uterus, and vagina using applicators such as tandem-and-ring or tandem-and-ovoid  
+Relationships:  
+  - Source: BRACHYTHERAPY  
+  - Target: INTRACAVITARY BRACHYTHERAPY  
+  - Description: Intracavitary brachytherapy is the most frequently used form of brachytherapy for cervical cancer, as stated in the text  
+
+ENTITY: INTERSTITIAL BRACHYTHERAPY  
+Description: A specialized brachytherapy technique involving placement of catheters directly into or adjacent to the tumor (e.g., in parametrial tissue); used for advanced cervical cancers at experienced cancer centers  
+Relationships:  
+  - Source: BRACHYTHERAPY  
+  - Target: INTERSTITIAL BRACHYTHERAPY  
+  - Description: Interstitial brachytherapy is a specialized subtype of brachytherapy used for more advanced cervical cancers involving parametrial tissue  
+
+ENTITY: HIGH DOSE-RATE (HDR) BRACHYTHERAPY  
+Description: A brachytherapy delivery method using brief, intense radiation exposures (typically 10 minutes per session), administered in 3–5 outpatient sessions over 2 weeks  
+Relationships:  
+  - Source: BRACHYTHERAPY  
+  - Target: HIGH DOSE-RATE (HDR) BRACHYTHERAPY  
+  - Description: HDR is the predominant modern delivery method for brachytherapy in cervical cancer, used in most centers  
+
+ENTITY: LOW DOSE-RATE (LDR) BRACHYTHERAPY  
+Description: A brachytherapy delivery method involving continuous, lower-intensity radiation over 1–2 days, requiring hospitalization and bed rest to prevent applicator displacement  
+Relationships:  
+  - Source: BRACHYTHERAPY  
+  - Target: LOW DOSE-RATE (LDR) BRACHYTHERAPY  
+  - Description: LDR is an alternative brachytherapy delivery method, less common than HDR but still clinically used  
+
+ENTITY: VAGINAL BRACHYTHERAPY  
+Description: A form of brachytherapy delivered via the vagina to target residual or recurrent cervical cancer after external beam radiation and chemotherapy  
+Relationships:  
+  - Source: BRACHYTHERAPY  
+  - Target: VAGINAL BRACHYTHERAPY  
+  - Description: Vaginal brachytherapy is a subtype of brachytherapy specifically delivered via the vaginal route for cervical cancer  
+
+ENTITY: MRI  
+Description: Not explicitly defined in the Entities table, but referenced in Relationships as an imaging modality used to guide brachytherapy applicator placement and treatment planning  
+Relationships:  
+  - Source: BRACHYTHERAPY  
+  - Target: MRI  
+  - Description: MRI is used to guide placement of brachytherapy applicators and to generate images for designing the personalized brachytherapy treatment plan  
+
+ENTITY: RADIATION THERAPY  
+Description: Radiation therapy is a standardized, modality-specific oncologic treatment event that uses targeted ionizing radiation—including high-energy X-rays, gamma rays, electron beams, or particles—to destroy cancer cells by damaging their DNA. It is a foundational, localized cancer treatment modality, though it can also be delivered systemically via radiopharmaceuticals for metastatic disease. Radiation therapy encompasses several technical approaches, most commonly external-beam radiation therapy (EBRT) and brachytherapy, and is distinct from radioactive iodine (RAI) therapy, as explicitly noted in clinical documentation.  
+Relationships:  
+  - Source: BRACHYTHERAPY  
+  - Target: RADIATION THERAPY  
+  - Description: Brachytherapy is a specific modality of radiation therapy that uses internal radioactive sources  
+  - Source: RADIATION THERAPY  
+  - Target: BRACHYTHERAPY  
+  - Description: Brachytherapy is a complementary form of radiation therapy involving internal placement of radioactive sources; often used with EBRT in cervical cancer treatment  
+
+ENTITY: EBRT  
+Description: Not explicitly defined as a standalone entity in the Entities table, but referenced in Relationships and Sources as External Beam Radiation Therapy—described in the Entities table under “EXTERNAL BEAM RADIATION THERAPY”  
+Relationships:  
+  - Source: BRACHYTHERAPY  
+  - Target: EBRT  
+  - Description: EBRT is administered first to shrink the tumor, enabling safer and more precise placement of brachytherapy applicators; brachytherapy typically begins in the final week or immediately after EBRT completion  
+
+ENTITY: LOCAL OR REGIONAL RECURRENCE  
+Description: Not explicitly defined as a standalone entity in the Entities table, but referenced in Relationships and Sources as “local or regional recurrence” (e.g., “cervical cancer that returns to the pelvis only is known as a local or regional recurrence”)  
+Relationships:  
+  - Source: BRACHYTHERAPY  
+  - Target: LOCAL OR REGIONAL RECURRENCE  
+  - Description: Brachytherapy is a cornerstone radiation treatment for pelvic recurrence when re-irradiation with EBRT is limited by prior exposure  
+
+ENTITY: HISTEROECTOMY  
+Description: Not explicitly defined as a standalone entity in the Entities table, but referenced in Relationships and Sources as “hysterectomy” (e.g., “If you have not had a hysterectomy, a device called an applicator is inserted into the uterus through the vagina”)  
+Relationships:  
+  - Source: BRACHYTHERAPY  
+  - Target: HISTEROECTOMY  
+  - Description: The absence of prior hysterectomy determines applicator placement strategy — an applicator is inserted into the uterus through the vagina only if the uterus is anatomically intact  
+
+Note: The Entities table includes “EXTERNAL BEAM RADIATION THERAPY” (id 843) and “CERVICAL CANCER” (id 1319 in Relationships, but not listed as an Entity), yet per the instruction to extract *only* entities and relationships *explicitly present in the tables*, “EBRT” and “LOCAL OR REGIONAL RECURRENCE” and “HISTEROECTOMY” are included above *only because* they appear as *target* or *source* in the Relationships table with full descriptive context in Sources—and because the instruction mandates inclusion of *all* entities and relationships *mentioned in the text*, with complete un-summarized descriptions. However, per the Entities table provided, only the following are formally defined as entities: CT, BRACHYTHERAPY, INTERSTITIAL BRACHYTHERAPY, VAGINAL BRACHYTHERAPY, INTRACAVITARY BRACHYTHERAPY, HIGH DOSE-RATE (HDR) BRACHYTHERAPY, LOW DOSE-RATE (LDR) BRACHYTHERAPY, CARE TEAM, DOCTORS, EXTERNAL BEAM RADIATION THERAPY, CRYOTHERAPY, PLATINUM CHEMOTHERAPY, RADIATION THERAPY, CANCER CENTER, CHEMOTHERAPY AFTER COLECTOMY, STEREOTACTIC BODY RADIATION THERAPY. Of these, only those directly related to BRACHYTHERAPY in the Relationships table are listed above with their full descriptions and relationships, as instructed.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x00000264A7E7B130>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

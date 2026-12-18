@@ -1,0 +1,112 @@
+Query: What medications, diagnostic tests, or clinical guidelines are directly associated with MEDICAL HISTORY?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+ENTITY: MEDICAL HISTORY  
+Description: The entity “MEDICAL HISTORY” refers to a structured, comprehensive, and documented clinical record of a patient’s past and current health status, encompassing illnesses, injuries, surgeries, treatments, medications, allergies, immunizations, lifestyle exposures (e.g., sun exposure, tobacco or alcohol use), occupational and environmental hazards, family history of disease, and relevant comorbidities. It is explicitly defined as a formal clinical activity—specifically, “a record of all health issues and treatments”—and qualifies as a clinical event in healthcare documentation systems. As a foundational component of clinical assessment, the MEDICAL HISTORY serves multiple critical functions across diverse oncologic and medical contexts. In bone cancer diagnosis and management, it informs differential diagnosis and supports personalized treatment planning by capturing prior malignancies, radiation exposure, genetic syndromes (e.g., Li-Fraumeni), and symptom timelines. For basal cell skin cancer, it aids in risk stratification by documenting cumulative sun exposure, history of prior skin cancers, immunosuppressive conditions or therapies, and familial predisposition (e.g., Gorlin syndrome). In acute myeloid leukemia (AML), the MEDICAL HISTORY is essential for evaluating baseline fitness, identifying preleukemic conditions (e.g., myelodysplastic syndromes), assessing prior chemotherapy or radiation (therapy-related AML), and evaluating comorbidities that influence treatment intensity and transplant eligibility. In gastric (stomach) cancer, it helps detect modifiable and non-modifiable risk factors—including prior *Helicobacter pylori* infection, history of gastric surgery (e.g., partial gastrectomy), pernicious anemia, Epstein-Barr virus status, and familial syndromes (e.g., hereditary diffuse gastric cancer linked to *CDH1* mutations). Across all these applications, the MEDICAL HISTORY is not merely retrospective; it is an actively used, dynamic clinical tool that directly guides diagnostic workup, risk assessment, therapeutic decision-making, surveillance strategies, and shared decision-making. Its structure ensures consistency, completeness, and interoperability across electronic health records, facilitating continuity of care and evidence-based practice. While descriptions emphasize different contextual emphases—such as exposures for skin cancer, prior infections for gastric cancer, or treatment history for AML—they collectively affirm that the MEDICAL HISTORY is a standardized, multidimensional, and indispensable clinical record integral to precision medicine and holistic patient care.  
+Relationships:  
+  - Source: MEDICAL HISTORY  
+  - Target: NCCN.ORG  
+  - Description: NCCN guidelines require comprehensive medical history as foundational for treatment selection, comorbidity management, and toxicity risk assessment [Data: Relationships (872)]  
+  - Source: MEDICAL HISTORY  
+  - Target: FAMILY HISTORY  
+  - Description: The text explicitly states “A medical history… will help determine which treatment is best” and separately defines “Family history” as part of that process, with family history being a required *component* of a comprehensive medical history in oncology [Data: Relationships (873)]  
+  - Source: MEDICAL HISTORY  
+  - Target: STOMACH CANCER  
+  - Description: Medical history helps identify modifiable and non-modifiable risk factors (e.g., prior gastric surgery, smoking, H. pylori treatment history) relevant to stomach cancer etiology and management [Data: Relationships (1729)]  
+  - Source: MEDICAL HISTORY  
+  - Target: PRIMARY BONE CANCER  
+  - Description: Medical history is described as essential to determine the best treatment for primary bone cancer [Data: Relationships (1635)]  
+  - Source: MEDICAL HISTORY  
+  - Target: AML  
+  - Description: Medical history informs AML treatment selection by identifying comorbidities, prior malignancies, prior chemotherapy exposure, and medication interactions [Data: Relationships (621)]  
+  - Source: MEDICAL HISTORY  
+  - Target: H. PYLORI  
+  - Description: Documentation of prior H. pylori infection or treatment is a key component of the medical history and directly informs stomach cancer risk stratification [Data: Relationships (1718)]  
+  - Source: MEDICAL HISTORY  
+  - Target: CHAPTER 2  
+  - Description: Chapter 2 specifies medical history as essential for diagnosing and staging basal cell skin cancer [Data: Relationships (43)]  
+
+ENTITY: NCCN.ORG  
+Description: Not explicitly provided in the Entities table, but contextually referenced in Relationships and Sources as the official website of the National Comprehensive Cancer Network (NCCN), hosting the NCCN Guidelines for Patients — authoritative, evidence-based clinical practice guidelines for cancer care, widely used by clinicians and patients. It is cited in relationship records as the source requiring or incorporating medical history in treatment decision-making.  
+Relationships:  
+  - Source: NCCN.ORG  
+  - Target: MEDICAL HISTORY  
+  - Description: NCCN guidelines require comprehensive medical history as foundational for treatment selection, comorbidity management, and toxicity risk assessment [Data: Relationships (872)]  
+  - Source: NCCN.ORG  
+  - Target: GENERAL HEALTH TESTS  
+  - Description: NCCN guidelines specify which general health tests are required before initiating systemic therapies for breast cancer [Data: Relationships (871)]  
+
+ENTITY: FAMILY HISTORY  
+Description: Not explicitly provided as a standalone entity in the Entities table — however, “FAMILY HEALTH HISTORY” is present and defined. “FAMILY HISTORY” appears in Relationships (873) and Sources (98, 166, 69) as a distinct but closely related concept, described in the Sources text as: “Some cancers and other diseases can run in families. Your care team will ask about the health history of family members who are blood relatives. This information is called a family history. Ask family members on both sides of your family about their health issues like heart disease, cancer, and diabetes, and at what age they were diagnosed. It’s important to know the specific type of cancer or where the cancer started, if it is in multiple locations, and if they had genetic testing.”  
+Relationships:  
+  - Source: FAMILY HISTORY  
+  - Target: MEDICAL HISTORY  
+  - Description: The text explicitly states “A medical history… will help determine which treatment is best” and separately defines “Family history” as part of that process, with family history being a required *component* of a comprehensive medical history in oncology [Data: Relationships (873)]  
+  - Source: FAMILY HISTORY  
+  - Target: GENETIC RISK TESTING  
+  - Description: Family health history is the primary clinical trigger for referral to genetic risk testing and counseling, especially for BRCA1/2 and other hereditary cancer syndromes [Data: Relationships (933)]  
+
+ENTITY: FAMILY HEALTH HISTORY  
+Description: A systematic collection of medical and cancer diagnoses across biological relatives to assess hereditary cancer risk and inform genetic counseling and testing decisions  
+Relationships:  
+  - Source: FAMILY HEALTH HISTORY  
+  - Target: GENETIC RISK TESTING  
+  - Description: Family health history is the primary clinical trigger for referral to genetic risk testing and counseling, especially for BRCA1/2 and other hereditary cancer syndromes [Data: Relationships (933)]  
+
+ENTITY: STOMACH CANCER  
+Description: Not explicitly provided as a standalone entity in the Entities table, but referenced in Relationships (1729) and Sources (166) as “stomach cancer”, with contextual clinical detail: a malignancy of the gastric mucosa, associated with risk factors including *H. pylori* infection, prior gastric surgery, pernicious anemia, Epstein-Barr virus, and hereditary diffuse gastric cancer syndrome.  
+Relationships:  
+  - Source: STOMACH CANCER  
+  - Target: MEDICAL HISTORY  
+  - Description: Medical history helps identify modifiable and non-modifiable risk factors (e.g., prior gastric surgery, smoking, H. pylori treatment history) relevant to stomach cancer etiology and management [Data: Relationships (1729)]  
+
+ENTITY: PRIMARY BONE CANCER  
+Description: Not explicitly provided as a standalone entity in the Entities table, but referenced in Relationships (1635) and Sources (98, 166, 69) as “primary bone cancer”, distinguished from metastatic bone disease; includes subtypes such as osteosarcoma, chondrosarcoma, and Ewing sarcoma.  
+Relationships:  
+  - Source: PRIMARY BONE CANCER  
+  - Target: MEDICAL HISTORY  
+  - Description: Medical history is described as essential to determine the best treatment for primary bone cancer [Data: Relationships (1635)]  
+
+ENTITY: AML  
+Description: Not explicitly provided as a standalone entity in the Entities table, but referenced in Relationships (621) and Sources (69) as “acute myeloid leukemia”, a hematologic malignancy of the bone marrow and blood characterized by proliferation of abnormal myeloid blasts; lacks traditional staging but is risk-stratified by cytogenetics and molecular biomarkers.  
+Relationships:  
+  - Source: AML  
+  - Target: MEDICAL HISTORY  
+  - Description: Medical history informs AML treatment selection by identifying comorbidities, prior malignancies, prior chemotherapy exposure, and medication interactions [Data: Relationships (621)]  
+
+ENTITY: H. PYLORI  
+Description: Not explicitly provided as a standalone entity in the Entities table, but referenced in Relationships (1718) and Sources (166) as *Helicobacter pylori*, a gram-negative bacterium associated with chronic gastritis, peptic ulcer disease, and gastric adenocarcinoma.  
+Relationships:  
+  - Source: H. PYLORI  
+  - Target: MEDICAL HISTORY  
+  - Description: Documentation of prior H. pylori infection or treatment is a key component of the medical history and directly informs stomach cancer risk stratification [Data: Relationships (1718)]  
+
+ENTITY: CHAPTER 2  
+Description: Not explicitly provided as a standalone entity in the Entities table, but referenced in Relationships (43) and Sources (98, 166, 69) as a specific chapter in the NCCN Guidelines for Patients — in this context, “Chapter 2” refers to the section titled “Testing for basal cell skin cancer”, which explicitly identifies medical history as essential for diagnosis and staging.  
+Relationships:  
+  - Source: CHAPTER 2  
+  - Target: MEDICAL HISTORY  
+  - Description: Chapter 2 specifies medical history as essential for diagnosing and staging basal cell skin cancer [Data: Relationships (43)]  
+
+No medications are directly associated with MEDICAL HISTORY in the provided data tables. While “medicines”, “OTC medicines”, “herbals”, and “supplements” are mentioned in the Sources text as items to list in the medical history [Data: Sources (98, 166, 69)], no specific drug names, classes, or pharmacologic entities are identified or linked as *directly associated* in the Entities or Relationships tables. Similarly, no diagnostic tests beyond those already captured as entities (e.g., GENERAL HEALTH TESTS, BLOOD TESTS, IMAGING TESTS, BIOPSY, BONE MARROW BIOPSY, BONE MARROW ASPIRATE, H. PYLORI TESTS, BIOMARKER TESTING, GENETIC CANCER RISK TESTING) are *directly related to MEDICAL HISTORY* in the Relationships table — only GENERAL HEALTH TESTS is linked to MEDICAL HISTORY *indirectly* via shared contextual use in clinical workflows, but no explicit relationship between MEDICAL HISTORY and GENERAL HEALTH TESTS exists in the Relationships table. Therefore, only the above-listed entities and their explicitly stated relationships to MEDICAL HISTORY are included.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001CB47FFF850>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

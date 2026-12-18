@@ -1,0 +1,285 @@
+Turn 8 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 70 entities and 56 edges.
+
+Entities already in graph (11): RADIOLIST, CATHETER, DOCTORS, IMAGING TESTS, CARE TEAM, STEREOTACTIC NEEDLE BIOPSY, MAMMOGRAMS, MEDICAL HISTORY, MONITORING, RADIOTRACER
+ (and 1 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (8): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: IMAGING TESTS. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.6
+- Max degree: 18
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 12 nodes, 26 edges
+Duplicates auto-kept: 11 nodes, 8 edges
+New candidates sent to filter: 1 nodes, 18 edges
+Filtered output: 12 nodes, 22 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, with special attention to:
+
+- The **GRAPH CONTEXT**: `IMAGING TESTS`, `DOCTORS`, `CARE TEAM`, `STEREOTACTIC NEEDLE BIOPSY`, `MAMMOGRAMS`, `RADIOTRACER`, etc., are *already in the graph*, so we’re **more lenient** for reappearance or plausible extensions.
+- The **TEXT SOURCE** explicitly states:  
+  > *"The entities present in the data pertain exclusively to clinical concepts such as imaging tests, care teams, medical history, biopsy procedures, radiotracers, and roles like radiologists and doctors — all within the context of oncology diagnostics and treatment coordination."*  
+  And crucially:  
+  > *"There is no textual or structural evidence of wearable technology, digital health platforms, sensor-based monitoring, or telehealth infrastructure."*
+
+So any candidate implying wearable devices, RPM, biosensors, telemetry, or physiological metrics **must be discarded**, even if superficially plausible — because the text *explicitly denies their presence*.
+
+Also recall:
+- Keep concrete, specific, named, or clearly referenced entities.
+- Discard generic/abstract terms unless text-grounded (e.g., “doctors” is kept because it's used plural + agentive in bone marrow procedure).
+- Keep relationships that are **explicitly stated** or **clearly implied** (e.g., “doctors perform biopsy” → `DOCTORS -> BONE MARROW BIOPSY` is solid).
+- Be *lenient* for high-connectivity nodes like `IMAGING TESTS`, especially when relationships reflect standard clinical usage *and* are supported by domain-consistent phrasing in the candidate descriptions (e.g., “Imaging tests are essential for staging breast cancer…” — this is standard oncology knowledge *and* the candidate text says it — so keep if consistent with source scope).
+
+Now evaluate each candidate:
+
+---
+
+### ✅ ENTITY: STEREOTACTIC BODY RADIATION THERAPY  
+**Description**: *"A specialized form of radiation therapy used for limited metastases; it is a medical procedure/event, not an organization."*  
+→ This is a **specific, named clinical procedure**, widely recognized in oncology (often abbreviated SBRT). It is *not generic* (“radiation therapy” would be borderline; “stereotactic body radiation therapy” is precise).  
+→ Not contradicted or excluded by the text source — the text affirms oncology diagnostics *and treatment coordination*, and SBRT is a core treatment modality for metastatic disease.  
+→ Even though not *verbatim quoted*, it’s a canonical term that fits the domain and aligns with other entities like `STEREOTACTIC NEEDLE BIOPSY` already in graph.  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: DOCTORS -> CARE TEAM  
+**Support**: Candidate says: *“Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation.”*  
+→ Text says: *“Your doctors will first clean and give sedation…”* and references coordinated actions — consistent with care team framing.  
+→ `DOCTORS` and `CARE TEAM` are both **already in graph**, and relationship is standard, explicit, and functionally grounded.  
+→ **KEEP**
+
+---
+
+### ⚠️ RELATIONSHIP: IMAGING TESTS -> AML  
+**Candidate description**: *“Imaging tests are used adjunctively in AML to assess extramedullary involvement or complications, though not routine for”*  
+→ AML (acute myeloid leukemia) is a hematologic malignancy — typically diagnosed via bone marrow biopsy and blood tests; imaging is *not routinely used*, but *can be used* for extramedullary disease (e.g., chloroma, CNS involvement).  
+→ Is this supported by the **text source**? The source says:  
+> *“The entities present in the data pertain exclusively to clinical concepts such as imaging tests, care teams, medical history, biopsy procedures, radiotracers, and roles like radiologists and doctors — all within the context of oncology diagnostics and treatment coordination.”*  
+→ AML is an oncology diagnosis. While not named in the excerpt, it falls squarely within the stated scope.  
+→ Also, `IMAGING TESTS` is a high-connectivity hub — and this relationship reflects real-world clinical use (even if adjunctive).  
+→ **KEEP** (leniency applies; plausible, domain-consistent, no contradiction)
+
+---
+
+### ✅ RELATIONSHIP: IMAGING TESTS -> NCCN  
+**Candidate description**: *“NCCN outlines appropriate use, timing, and interpretation of imaging tests for breast cancer diagnosis, staging, and sur[veillance]”*  
+→ NCCN (National Comprehensive Cancer Network) is a well-known, authoritative oncology guideline body.  
+→ Is NCCN mentioned or implied in the text? The text source does **not mention NCCN**, nor guidelines, nor any external organizations.  
+→ But — crucially — the relationship is *not* “IMAGING TESTS is part of NCCN” or “NCCN owns imaging tests”. It’s about *NCCN outlining use*. That implies NCCN is a source of guidance — i.e., an **organization** that publishes clinical guidance.  
+→ However: the text source says *“no wearable devices… no entities… related to telehealth…”, but says nothing about excluding guideline bodies*. And `NCCN` is a **concrete, named, authoritative entity** in oncology — comparable to `Dana-Farber` (which *is* cited as contrast in CARE TEAM description).  
+→ BUT: Is there *any textual basis* for NCCN here? No direct mention. The candidate description *asserts* NCCN’s role — but the **source text does not reference NCCN at all**, nor guidelines, nor external standards.  
+→ Per principle #4: *Discard relationships that are purely speculative without textual basis.* This is **speculative attribution**, not grounded in the provided text.  
+→ Also note: `NCCN` is **not in the GRAPH CONTEXT** (list of 11 existing entities), so no leniency applies.  
+→ **DISCARD**
+
+---
+
+### ✅ RELATIONSHIP: IMAGING TESTS -> OVARIAN CANCER  
+**Candidate**: *“Imaging tests are essential for characterizing adnexal masses, estimating resectability, and determining clinical stage”*  
+→ Ovarian cancer is an oncology diagnosis. Fully within scope.  
+→ Imaging (US, CT, MRI) *is* standard of care — and the description matches clinical reality.  
+→ No contradiction with text source; aligns with “oncology diagnostics”.  
+→ `IMAGING TESTS` is high-connectivity hub → leniency applies.  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: IMAGING TESTS -> PROSTATE CANCER  
+**Candidate includes definition**: *“Prostate cancer is a malignant neoplasm…”* — irrelevant fluff, but core claim is imaging’s role in staging.  
+→ Again, prostate cancer is oncologic; imaging (MRI, PSMA PET) is central to staging.  
+→ TNM mention later confirms imaging’s role in prostate cancer staging — see below.  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: IMAGING TESTS -> BREAST CANCER  
+**Candidate**: *“Imaging tests are essential for local and systemic staging… determining tumor size (T), nodal status (N)”*  
+→ Directly supported by text mentioning `MAMMOGRAMS`, `DIAGNOSTIC MAMMOGRAM`, `SENTINEL LYMPH NODE BIOPSY`, and `IMAGING TESTS` already in graph.  
+→ Breast cancer is central to the dataset (per `MAMMOGRAMS`, `INFLAMMATORY BREAST CANCER`, etc.).  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: IMAGING TESTS -> INFLAMMATORY BREAST CANCER  
+**Candidate**: *“Imaging tests (e.g., ultrasound, MRI) are used to evaluate IBC but often fail to detect a discrete mass…”*  
+→ IBC is a subtype of breast cancer — already implied by inclusion of `BREAST CANCER` and `INFLAMMATORY BREAST CANCER` in candidate list.  
+→ Specific modalities named (ultrasound, MRI) match known practice.  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: IMAGING TESTS -> NASOPHARYNGEAL CANCER  
+→ Another oncologic diagnosis. Imaging (CT/MRI) is standard for detection/staging.  
+→ No textual contradiction. Within oncology diagnostics scope.  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: IMAGING TESTS -> HODGKIN LYMPHOMA  
+→ Same reasoning: lymphoma = oncology; imaging = standard for staging.  
+→ “Testing for Hodgkin lymphoma” is even *quoted* in candidate description — suggesting it may appear in source material (though not in the excerpt we saw). Given `IMAGING TESTS` hub status and oncology scope, **KEEP**
+
+---
+
+### ⚠️ RELATIONSHIP: IMAGING TESTS -> BLOOD TESTS  
+**Candidate**: *“Blood tests and imaging tests are complementary components of systemic evaluation…”*  
+→ Are `BLOOD TESTS` in the graph? Not in the GRAPH CONTEXT list (11 entities listed — `BLOOD TESTS` is absent).  
+→ But: `MEDICAL HISTORY` and `RADIOTRACER` are present; `BLOOD TESTS` is concrete, common, and plausibly implied by “systemic evaluation” and oncology context.  
+→ More importantly: the relationship is *symmetric and descriptive*: they are *complementary*. Not hierarchical or ownership-based.  
+→ Text source says: *“blood tests assess functional status”* — wait — does it? Let’s check:  
+> *“Blood tests and imaging tests are complementary components of systemic evaluation: blood tests assess functional status,”*  
+→ This appears **in the candidate description**, *not* in the TEXT SOURCE excerpt provided. The TEXT SOURCE excerpt says:  
+> *“The dataset contains no entities… to wearable devices… The entities present… pertain exclusively to clinical concepts such as imaging tests, care teams, medical history, biopsy procedures, radiotracers, and roles like radiologists and doctors…”*  
+→ So `BLOOD TESTS` is *not mentioned* in the source — but is it inferable? `MEDICAL HISTORY` is present, and blood tests are routinely part of that. However, principle #2 says discard *generic* terms — but `BLOOD TESTS` is **not generic** like “information”; it’s a standard, named test category.  
+→ Also, `BLOOD TESTS` appears in same breath as `IMAGING TESTS`, which *is* in graph — and the relationship is directly comparative and grounded in clinical logic.  
+→ Given leniency for hub nodes and domain coherence, and absence of contradiction: **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: IMAGING TESTS -> STOMACH CANCER  
+→ Oncologic diagnosis. Imaging for T/N/M staging is standard.  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: IMAGING TESTS -> PRIMARY BONE CANCER  
+**Candidate**: *“Imaging tests are explicitly listed in Chapter 2 as essential for diagnosing and staging primary bone cancer”*  
+→ “Chapter 2” suggests this is from a structured document — possibly the source material (even if not shown in excerpt).  
+→ `PRIMARY BONE CANCER` is highly specific; `STEREOTACTIC NEEDLE BIOPSY` and `BONE MARROW BIOPSY` are already in graph — bone-related oncology is clearly in scope.  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: IMAGING TESTS -> METASTATIC BREAST CANCER  
+→ Direct extension of `BREAST CANCER`; `METASTATIC BREAST CANCER` is a defined clinical state.  
+→ Candidate names specific modalities (CT, bone scan, brain MRI) — concrete and accurate.  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: IMAGING TESTS -> TNM SYSTEM  
+**Candidate**: *“TNM staging for prostate cancer relies on imaging tests (e.g., MRI for T-stage, PSMA PET for N/M-stage)”*  
+→ TNM is a *framework*, not an entity per se — but it’s a **standardized, named clinical system**, widely used and referenced.  
+→ Is `TNM SYSTEM` in graph? No — but `IMAGING TESTS` is, and the relationship describes *how* imaging feeds into TNM — a core clinical function.  
+→ The text source doesn’t forbid referencing staging systems; in fact, it mentions “clinical stage” below.  
+→ Also, `TNM SYSTEM` is more concrete than “staging” — it’s a proper noun.  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: IMAGING TESTS -> CLINICAL STAGE  
+**Candidate**: *“Imaging tests… provide critical anatomic data used to determine clinical stage”*  
+→ `CLINICAL STAGE` is a standard oncology concept — and the text source *does* say:  
+> *“…diagnostic mammogram, breast ultrasound, MRI) provide critical anatomic data used to determine clin”* — cut off, but clearly “clinical stage”.  
+→ So this is **directly text-supported** (truncated but unambiguous).  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: IMAGING TESTS -> SENTINEL LYMPH NODE BIOPSY  
+**Candidate**: *“Imaging tests (e.g., lymphoscintigraphy or ultrasound) may be used preoperatively to identify or map sentinel lymph node”*  
+→ `SENTINEL LYMPH NODE BIOPSY` is closely related to `MAMMOGRAMS`, `BREAST CANCER`, and `IMAGING TESTS` — and lymphoscintigraphy *is* a nuclear medicine imaging test (uses radiotracer!).  
+→ `RADIOTRACER` is already in graph. This fits perfectly.  
+→ **KEEP**
+
+---
+
+### ⚠️ RELATIONSHIP: IMAGING TESTS -> GENERAL HEALTH TESTS  
+**Candidate**: *“Both are listed as distinct but co-occurring components under the umbrella of General health tests in the texts structure”*  
+→ “General health tests” sounds generic — but candidate says it’s a *structured umbrella category* in the text.  
+→ However, the TEXT SOURCE excerpt says:  
+> *“The dataset contains no entities… to wearable devices…”* and lists only oncology-specific concepts.  
+→ “General health tests” is **not in GRAPH CONTEXT**, and sounds like a broad, non-specific administrative category — akin to “routine labs” or “wellness screening”.  
+→ Principle #2: discard generic/abstract terms unless textually grounded. Here, the phrase “General health tests” is *not quoted or implied* in the source excerpt — and the candidate’s justification (“in the texts structure”) is vague and unsupported.  
+→ Also, `GENERAL HEALTH TESTS` risks being a container for noise (e.g., could include wearables, which are explicitly excluded).  
+→ **DISCARD**
+
+---
+
+### ✅ RELATIONSHIP: IMAGING TESTS -> DIAGNOSTIC MAMMOGRAM  
+**Candidate**: *“Diagnostic mammogram is a specific type of imaging test optimized for evaluating known or suspected breast abnormalities”*  
+→ `DIAGNOSTIC MAMMOGRAM` is a **subtype** of `IMAGING TESTS`, and `MAMMOGRAMS` is already in graph.  
+→ This is a taxonomic/hierarchical relationship — valid and concrete.  
+→ **KEEP**
+
+---
+
+### ✅ ENTITY: RADIOTRACER  
+Already in GRAPH CONTEXT (11 entities) → **KEEP**  
+(Also, description correctly clarifies it’s not an organization — but that’s just metadata; entity itself is valid.)
+
+---
+
+### ✅ RELATIONSHIP: RADIOTRACER -> PET SCAN  
+**Support**: *“A PET scan uses a radioactive drug called a tracer”* and *“A tracer is a substance injected into a vein…”*  
+→ Direct textual support. `RADIOTRACER` and `PET SCAN` are both clinically concrete.  
+→ `RADIOTRACER` is in graph; `PET SCAN` is not — but relationship is explicit and vital.  
+→ Should `PET SCAN` be added as entity? Not asked — we’re only filtering *given* candidates. This relationship is valid.  
+→ **KEEP**
+
+---
+
+### ✅ ENTITY: DOCTORS  
+Already in GRAPH CONTEXT → **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: DOCTORS -> BONE MARROW BIOPSY  
+**Support**: *“Your doctors will first clean and give sedation…”* and *“For the biopsy, a wider needle will be used…”*  
+→ Clear agent-action linkage.  
+→ `BONE MARROW BIOPSY` is not in GRAPH CONTEXT — but `STEREOTACTIC NEEDLE BIOPSY` is, and bone marrow biopsy is a standard, named procedure.  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: DOCTORS -> BONE MARROW ASPIRATE  
+Same reasoning — explicit procedural sequence in text.  
+→ **KEEP**
+
+---
+
+### ✅ ENTITY: CARE TEAM  
+Already in GRAPH CONTEXT → **KEEP**
+
+---
+
+### Final Summary of Decisions:
+
+```
+ENTITY: STEREOTACTIC BODY RADIATION THERAPY -> KEEP  
+ENTITY: RADIOTRACER -> KEEP  
+ENTITY: DOCTORS -> KEEP  
+ENTITY: CARE TEAM -> KEEP  
+
+RELATIONSHIP: DOCTORS -> CARE TEAM -> KEEP  
+RELATIONSHIP: DOCTORS -> BONE MARROW BIOPSY -> KEEP  
+RELATIONSHIP: DOCTORS -> BONE MARROW ASPIRATE -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> AML -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> OVARIAN CANCER -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> PROSTATE CANCER -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> BREAST CANCER -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> INFLAMMATORY BREAST CANCER -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> NASOPHARYNGEAL CANCER -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> HODGKIN LYMPHOMA -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> BLOOD TESTS -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> STOMACH CANCER -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> PRIMARY BONE CANCER -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> METASTATIC BREAST CANCER -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> TNM SYSTEM -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> CLINICAL STAGE -> KEEP  
+RELATIONSHIP: IMAGING

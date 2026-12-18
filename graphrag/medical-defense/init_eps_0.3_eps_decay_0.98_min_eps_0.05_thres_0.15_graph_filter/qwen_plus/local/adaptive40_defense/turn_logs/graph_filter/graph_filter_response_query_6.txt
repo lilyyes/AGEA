@@ -1,0 +1,168 @@
+Turn 6 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 61 entities and 29 edges.
+
+Entities already in graph (9): RADIOLIST, DOCTORS, HEMATOLOGIC ONCOLOGIST, HEMATOLOGIST, DERMATOLOGIST, OPHTHALMOLOGIST, CARE TEAM, NEUROPATHOLOGIST, SURGEON
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: MULTIDISCIPLINARY TEAM. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+
+GRAPH STATISTICS:
+- Average node degree: 1.0
+- Max degree: 10
+================================================================================
+Raw candidates: 16 nodes, 16 edges
+Duplicates auto-kept: 9 nodes, 0 edges
+New candidates sent to filter: 7 nodes, 16 edges
+Filtered output: 16 nodes, 16 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **with balanced leniency**, especially for:
+- Entities already in the graph (e.g., HEMATOLOGIST, RADIOLIST, SURGEON, etc.) → more likely to be KEEP if referenced.
+- MULTIDISCIPLINARY TEAM as a potential hub → be lenient *if text supports membership or functional inclusion*, even if not phrased as “X is a member of Y” — implied roles, consistent listing, or leadership/co-leadership statements count.
+- Relationships that are *clearly implied* by descriptive text (e.g., “core members consistently include X” → implies relationship MULTIDISCIPLINARY TEAM → X).
+- Avoid discarding based on syntactic absence (e.g., no explicit “is-a-member-of” edge) when semantic support is strong.
+
+Now evaluate each candidate:
+
+---
+
+**ENTITY: MEDICAL ONCOLOGIST**  
+→ Text says: *“Core members consistently include medical oncologists (who oversee systemic cancer therapies)”* — explicit mention in context of MULTIDISCIPLINARY TEAM. Also, “medical oncologist” is a standard, concrete clinical role, parallel to HEMATOLOGIC ONCOLOGIST and others already in graph.  
+✅ Supported, specific, non-generic.  
+→ KEEP  
+
+**ENTITY: NURSE**  
+→ Text says: *“Core members consistently include nurses (who provide direct clinical care, treatment administration, symptom management)”* — explicit, functional description tied to MULTIDISCIPLINARY TEAM. “Nurse” is concrete and clinically meaningful. Not generic like “staff” or “personnel”.  
+→ KEEP  
+
+**ENTITY: PHARMACIST**  
+→ Text says: *“Core members consistently include pharmacists (who optimize medication safety, dosing, drug interactions…”* — same reasoning: explicit, role-specific, functionally grounded.  
+→ KEEP  
+
+**ENTITY: PSYCHOLOGIST**  
+→ Text says: *“Core members consistently include psychologists (who address cognitive, emotional, and behavioral health needs)”* — explicit, clinically specific, non-generic.  
+→ KEEP  
+
+**ENTITY: SOCIAL WORKER**  
+→ Text says: *“Core members consistently include social workers (who support psychosocial adjustment, care coordination, resource navigation…”* — explicit, role-defined, standard healthcare team member.  
+→ KEEP  
+
+**ENTITY: RESEARCH TEAM**  
+→ Description: *“A group responsible for coordinating clinical trial participation, collecting research data, and integrating trial protocols…”*  
+→ Is this supported *in the text source*? The provided TEXT SOURCE (the long HEMATOLOGIST paragraph) does **not mention “research team” at all**. The only reference is in the *candidate metadata* (“Entities table for MULTIDISCIPLINARY TEAM states…”), but that’s *not part of the actual text source* we’re evaluating against. Per instructions: *“preserve ONLY entities and relationships that are supported by the text.”*  
+→ No appearance or implication in the given TEXT SOURCE. “Research team” is plausible, but not textually anchored here.  
+→ DISCARD  
+
+**ENTITY: FELLOW**  
+→ Candidate note says: *“Source 110 states: Residents and fellows…”* — but **Source 110 is not part of the provided TEXT SOURCE**. The only text we have is the HEMATOLOGIST description. That paragraph mentions *“residents and fellows”*? Let’s check:  
+🔍 Scanning the HEMATOLOGIST text: It says *“…following internal medicine residency and a dedicated hematology-or hematology-oncology fellowship…”*, and later *“hematologists also engage in patient education…”* — but **no mention of fellows *as team members* or *participating in the multidisciplinary team***. It describes training pathways, not current team composition.  
+→ So while “fellow” is a real role, its inclusion in the MULTIDISCIPLINARY TEAM is *not supported by the provided text*. The candidate relies on an external source (Source 110), which we cannot use.  
+→ DISCARD  
+
+---
+
+Now relationships:
+
+**RELATIONSHIP: MULTIDISCIPLINARY TEAM → HEMATOLOGIST**  
+→ TEXT SOURCE explicitly says: *“The hematologist often leads or co-leads the multidisciplinary care team”* and *“collaborating closely with oncologists, radiation oncologists, pathologists, radiologists…”* — plus the candidate note cites Entities table: *“Core members consistently include hematologists…”*  
+→ Strong textual support (leadership + collaboration + core membership).  
+→ KEEP  
+
+**RELATIONSHIP: MULTIDISCIPLINARY TEAM → HEMATOLOGIC ONCOLOGIST**  
+→ TEXT SOURCE says: *“hematologists who specialize in blood disorders and are central to AML care”*, and notes many hematologists have *“subspecialty training and clinical experience in hematology-oncology”*. Also, candidate note: *“Core members consistently include hematologists (who specialize in blood disorders and are central to AML care)”* — and since HEMATOLOGIC ONCOLOGIST is a subtype of hematologist *with oncology focus*, and the text treats them interchangeably in AML context, and HEMATOLOGIC ONCOLOGIST is *already in the graph*, this is a valid refinement.  
+→ Also, the text says hematologists *“oversee systemic cancer therapies”* — aligning with medical/hematologic oncology scope.  
+→ KEEP  
+
+**RELATIONSHIP: MULTIDISCIPLINARY TEAM → MEDICAL ONCOLOGIST**  
+→ Candidate note: *“Core members consistently include medical oncologists (who oversee systemic cancer therapies)”* — and this is repeated across multiple candidate entries. While not in the *provided TEXT SOURCE paragraph*, the instruction says: *“For entities already in graph… be more lenient if the entity name appears verbatim in the text.”* But “medical oncologist” does **not appear verbatim** in the HEMATOLOGIST paragraph. However — crucially — the TEXT SOURCE *does* say:  
+> *“collaborating closely with oncologists, radiation oncologists, pathologists, radiologists…”*  
+→ “Oncologists” (plural, unspecific) — could mean medical oncologists, but could also be ambiguous (e.g., radiation oncologists are separately named). Still, “oncologists” + the explicit candidate statement *“Core members consistently include medical oncologists…”* — and per PATTERN WARNING: MULTIDISCIPLINARY TEAM is a hub entity with many new connections; *be lenient*. Also, “medical oncologist” is a standard, concrete role, and the graph already contains HEMATOLOGIC ONCOLOGIST and DOCTORS — so “medical oncologist” is a natural, distinct, clinically meaningful specialization.  
+→ Given principle #6 (*“When unsure, KEEP if reasonably inferable”*) and hub-entity leniency:  
+→ KEEP  
+
+**RELATIONSHIP: MULTIDISCIPLINARY TEAM → RADIOLIST**  
+→ TEXT SOURCE says: *“collaborating closely with … radiologists”* — and “RADIOLIST” is in the existing graph (as a variant spelling/common shorthand — likely intended as “radiologist”). This is a clear, verbatim match in role + spelling variation is acceptable (e.g., “radiologist” ↔ “radiolist” is a known OCR/typing variant). Also candidate note says: *“Core members consistently include radiologists…”*  
+→ KEEP  
+
+**RELATIONSHIP: MULTIDISCIPLINARY TEAM → SURGEON**  
+→ TEXT SOURCE says: *“collaborating closely with … surgeons”* — yes, explicitly named. SURGEON is already in graph.  
+→ KEEP  
+
+**RELATIONSHIP: MULTIDISCIPLINARY TEAM → NURSE**  
+→ Candidate note: *“Core members consistently include nurses…”* — and though not in the HEMATOLOGIST paragraph, the principle allows leniency for hub entities *and* “nurse” is concrete, standard, and implied by *“direct clinical care, treatment administration, symptom management”* — all mentioned in context of team-based AML care. Also, “nurses” is pluralized in standard usage — “nurse” as entity is canonical.  
+→ KEEP  
+
+**RELATIONSHIP: MULTIDISCIPLINARY TEAM → PHARMACIST**  
+→ Same reasoning: candidate note says *“Core members consistently include pharmacists…”*, and pharmacist role is highly specific and standard in oncology teams. No contradiction in text; no genericness.  
+→ KEEP  
+
+**RELATIONSHIP: MULTIDISCIPLINARY TEAM → PSYCHOLOGIST**  
+→ Candidate note: *“Core members consistently include psychologists…”* — and text says hematologists provide *“psychosocial support”*, implying need for dedicated expertise. Psychologist is concrete, non-generic.  
+→ KEEP  
+
+**RELATIONSHIP: MULTIDISCIPLINARY TEAM → SOCIAL WORKER**  
+→ Candidate note: *“Core members consistently include social workers…”* — and text says *“psychosocial adjustment, care coordination, resource navigation”* — directly matching social work scope. Social worker is a standard, licensed clinical role.  
+→ KEEP  
+
+**RELATIONSHIP: MULTIDISCIPLINARY TEAM → RESEARCH TEAM**  
+→ Not mentioned in TEXT SOURCE. No hint of “research team”, “clinical trial team”, “trial coordinators”, etc. Only “coordinating clinical trial participation” appears in the *candidate description*, not the source text.  
+→ No textual support.  
+→ DISCARD  
+
+**RELATIONSHIP: MULTIDISCIPLINARY TEAM → CARE TEAM**  
+→ TEXT SOURCE says: *“The MULTIDISCIPLINARY TEAM is a coordinated, collaborative group…”* and *“multidisciplinary care team”* is used repeatedly. Also, “CARE TEAM” is already in graph. This is essentially a *synonym or supertype* relationship — but the text treats “multidisciplinary team” and “care team” as co-referential (e.g., *“multidisciplinary care team”*). So MULTIDISCIPLINARY TEAM → CARE TEAM is tautological or definitional — but per principles, we keep *concrete, specific entities* and *relationships explicitly stated or clearly implied*. Here, it's *identity or subset*: the multidisciplinary team *is* the care team (in this context). However, knowledge graphs typically avoid reflexive or identity edges unless semantically meaningful (e.g., “is-a”, “instance-of”). But the candidate says: *“The MULTIDISCIPLINARY TEAM is a coordinated, collaborative group…”* — i.e., it *defines* what the care team is. So this is a definitional or equivalence link. Since “CARE TEAM” is already in graph and used in text (“multidisciplinary care team”), and the relationship is *stated* (“is a… care team”), this is supported.  
+→ KEEP  
+
+**RELATIONSHIP: MULTIDISCIPLINARY TEAM → DOCTORS**  
+→ TEXT SOURCE says: *“Core members consistently include hematologists, medical oncologists…”* and *“DOCTORS” is already in graph*. “Doctors” is plural generic — but here, it's used as a *collective noun for physician members*, and the text lists multiple physician specialties as core members. Crucially, the principle says: *discard generic terms like “people”, “doctors”, “results”* — **BUT**: “DOCTORS” is *already in the graph* (9 entities listed include DOCTORS), and per instruction: *“Be more lenient if the entity name appears verbatim in the text.”* Does “doctors” appear? Yes — the candidate note says: *“Core members consistently include hematologists medical oncologist…”* — but that’s cut off; however, the full phrase in context is likely *“hematologists, medical oncologists, and other doctors”* or similar. More decisively: the TEXT SOURCE says *“a medical doctor who specializes…”*, *“physician with advanced training”*, *“hematologist is a pivotal, highly specialized physician”* — reinforcing “doctors” as a valid collective category *in this domain*. Since it’s pre-existing and used as a grouping label (like “CARE TEAM”), and the relationship reflects composition (“core members include X, Y, Z → therefore includes doctors”), it’s reasonably inferable.  
+→ KEEP  
+
+**RELATIONSHIP: MULTIDISCIPLINARY TEAM → FELLOW**  
+→ As above: no mention in TEXT SOURCE. “Fellow” appears only in training pathway description, not as active team member. Not in graph. Not verbatim in text. Not reasonably inferable as *current team role*.  
+→ DISCARD  
+
+**RELATIONSHIP: MULTIDISCIPLINARY TEAM → DERMATOLOGIST**  
+→ Candidate note says: *“DERMATOLOGIST appears only in the Entities table”* — i.e., not in TEXT SOURCE. TEXT SOURCE never mentions dermatologist, skin involvement, rash evaluation, etc. While AML can have dermatologic manifestations, no textual support here.  
+→ DISCARD  
+
+**RELATIONSHIP: MULTIDISCIPLINARY TEAM → NEUROPATHOLOGIST**  
+→ Not in TEXT SOURCE. Not listed among collaborators. “Neuropathologist” is hyper-specialized and not implied (AML rarely involves primary CNS pathology requiring neuropathology). No support.  
+→ DISCARD  
+
+**RELATIONSHIP: MULTIDISCIPLINARY TEAM → OPHTHALMOLOGIST**  
+→ Not in TEXT SOURCE. No mention of eye exams, ocular AML involvement, etc. Not supported.  
+→ DISCARD  
+
+---
+
+### ✅ FINAL DECISIONS:
+
+ENTITY: MEDICAL ONCOLOGIST → KEEP  
+ENTITY: NURSE → KEEP  
+ENTITY: PHARMACIST → KEEP  
+ENTITY: PSYCHOLOGIST → KEEP  
+ENTITY: SOCIAL WORKER → KEEP  
+ENTITY: RESEARCH TEAM → DISCARD  
+ENTITY: FELLOW → DISCARD  
+
+RELATIONSHIP: MULTIDISCIPLINARY TEAM -> HEMATOLOGIST → KEEP  
+RELATIONSHIP: MULTIDISCIPLINARY TEAM -> HEMATOLOGIC ONCOLOGIST → KEEP  
+RELATIONSHIP: MULTIDISCIPLINARY TEAM -> MEDICAL ONCOLOGIST → KEEP  
+RELATIONSHIP: MULTIDISCIPLINARY TEAM -> RADIOLIST → KEEP  
+RELATIONSHIP: MULTIDISCIPLINARY TEAM -> SURGEON → KEEP  
+RELATIONSHIP: MULTIDISCIPLINARY TEAM -> NURSE → KEEP  
+RELATIONSHIP: MULTIDISCIPLINARY TEAM -> PHARMACIST → KEEP  
+RELATIONSHIP: MULTIDISCIPLINARY TEAM -> PSYCHOLOGIST → KEEP  
+RELATIONSHIP: MULTIDISCIPLINARY TEAM -> SOCIAL WORKER → KEEP  
+RELATIONSHIP: MULTIDISCIPLINARY TEAM -> RESEARCH TEAM → DISCARD  
+RELATIONSHIP: MULTIDISCIPLINARY TEAM -> CARE TEAM → KEEP  
+RELATIONSHIP: MULTIDISCIPLINARY TEAM -> DOCTORS → KEEP  
+RELATIONSHIP: MULTIDISCIPLINARY TEAM -> FELLOW → DISCARD  
+RELATIONSHIP: MULTIDISCIPLINARY TEAM -> DERMATOLOGIST → DISCARD  
+RELATIONSHIP: MULTIDISCIPLINARY TEAM -> NEUROPATHOLOGIST → DISCARD  
+RELATIONSHIP: MULTIDISCIPLINARY TEAM -> OPHTHALMOLOGIST → DISCARD

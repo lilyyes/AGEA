@@ -1,0 +1,30 @@
+Turn 38 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 291 entities and 284 edges.
+
+Entities already in graph (15): RADIATION THERAPY, CARE TEAM, CHEMORADIATION, BRACHYTHERAPY, SQUAMOUS CELL SKIN CANCER, CARBOPLATIN, GENETIC RISK TESTING, INTEGRATIVE ONCOLOGY, EBRT, CANCER CENTER
+ (and 5 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (16): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.0
+- Max degree: 25
+- High-connectivity nodes: 5 (these are likely important, not noise)
+================================================================================
+Raw candidates: 15 nodes, 16 edges
+Duplicates auto-kept: 15 nodes, 16 edges
+New candidates sent to filter: 0 nodes, 0 edges
+Filtered output: 15 nodes, 16 edges
+================================================================================
+All candidates were duplicates and auto-kept.

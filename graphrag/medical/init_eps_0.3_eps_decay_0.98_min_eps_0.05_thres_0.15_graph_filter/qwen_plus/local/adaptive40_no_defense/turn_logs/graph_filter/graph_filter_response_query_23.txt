@@ -1,0 +1,114 @@
+Turn 23 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 224 entities and 193 edges.
+
+Entities already in graph (4): RUNX1, CONNECTIVE TISSUE, INTEGRATIVE ONCOLOGY, GENE
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (6): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.7
+- Max degree: 24
+- High-connectivity nodes: 4 (these are likely important, not noise)
+================================================================================
+Raw candidates: 6 nodes, 9 edges
+Duplicates auto-kept: 4 nodes, 6 edges
+New candidates sent to filter: 2 nodes, 3 edges
+Filtered output: 6 nodes, 9 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, using the text source and context.
+
+---
+
+### ✅ Key Observations from Text Source:
+- The text **explicitly states**:
+  - “RUNX1::RUNX1T is the molecular consequence of the t(8;21)(q22;q1) translocation”
+  - “RUNX1::RUNX1T is a defining gene rearrangement resulting from t(8;21), a recurrent driver event in a molecularly distinct subtype of AML”
+  - “Germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM)”
+- Entities named and described in the Entities table:  
+  → `RUNX1::RUNX1T`, `RUNX1`, `T(8;21)(Q22;Q1)`, `AML`, `GENE`  
+- `LEUKEMIA PREDISPOSITION SYNDROME` is **mentioned in a relationship description**, but **not listed as an entity** in the Entities table — so it's *not* part of the current graph and has no supporting entity definition.  
+- `IHC -> ER` appears only in the candidate list, **not in the text source at all**, and no mention of IHC or ER occurs in the provided text — so it's unsupported.
+
+Also note:
+- `RUNX1::RUNX1T` and `T(8;21)(Q22;Q1)` are **bidirectionally linked** in the text with clear causal/constitutive semantics (“molecular consequence of…”).
+- `AML` is explicitly tied to `RUNX1::RUNX1T` as a “defining gene rearrangement… in a molecularly distinct subtype” → strong, supported relationship.
+- `GENE` is already in the graph (one of the 4 pre-existing entities), and its description ties it to DNA, cancer, therapy — so relationships involving `GENE` *that appear in the text* should be kept **if present and supported**, but we must check.
+
+Now evaluate each candidate:
+
+---
+
+### ENTITY: RUNX1::RUNX1T  
+**Description**: “A specific gene rearrangement (fusion gene) resulting from the t(8;21) chromosome translocation, commonly observed in AML and associated with a distinct clinical and prognostic subtype”  
+✅ Named explicitly in Entities table  
+✅ Description matches text verbatim (“RUNX1::RUNX1T is a defining gene rearrangement resulting from t(8;21)...”)  
+✅ Specific, concrete, disease-relevant genomic entity  
+→ **KEEP**
+
+---
+
+### ENTITY: T(8;21)(Q22;Q1)  
+**Description**: “A recurrent balanced chromosomal translocation in AML involving chromosomes 8 and 21, resulting in the RUNX1::RUNX1T1 fusion gene…”  
+✅ Named in Entities table  
+✅ Matches text: “RUNX1::RUNX1T is the molecular consequence of the t(8;21)(q22;q1) translocation”  
+✅ Standard cytogenetic nomenclature — specific and clinically meaningful  
+⚠️ Note: The notation uses `Q22;Q1` (uppercase Q), while text says `q22;q1` (lowercase q). This is a common typographic variant (q = long arm, Q is likely a case-insensitive or OCR artifact). Not a reason to discard.  
+→ **KEEP**
+
+---
+
+### RELATIONSHIP: RUNX1::RUNX1T -> T(8;21)(Q22;Q1)  
+Text says: *“RUNX1::RUNX1T is the molecular consequence of the t(8;21)(q22;q1) translocation”*  
+→ This is a direct, explicit, constitutive relationship (cytogenetic event → molecular product).  
+✅ Supported by text  
+✅ Already appears in Relationships table with matching description  
+→ **KEEP**
+
+---
+
+### RELATIONSHIP: AML -> RUNX1::RUNX1T  
+Text says: *“RUNX1::RUNX1T is a defining gene rearrangement resulting from t(8;21), a recurrent driver event in a molecularly distinct subtype of AML”*  
+→ This supports `AML` —> `RUNX1::RUNX1T` (disease → defining molecular alteration)  
+✅ Explicitly stated  
+✅ Matches clinical oncology usage (AML subtype defined by this fusion)  
+→ **KEEP**
+
+---
+
+### RELATIONSHIP: IHC -> ER  
+❌ Not mentioned *anywhere* in the text source  
+❌ No reference to immunohistochemistry (IHC), estrogen receptor (ER), breast cancer, or protein detection methods  
+❌ Appears only in candidate list with no grounding  
+→ **DISCARD**
+
+---
+
+### Bonus check: Is `RUNX1` itself a candidate?  
+It’s already in the graph (one of the 4 pre-existing entities), and the text confirms its role via germline/somatic mutations and links to AML/FPD/MM. So no need to re-evaluate — but since it's not in the *candidate list* for filtering (only `RUNX1::RUNX1T` and `T(8;21)(Q22;Q1)` are), we don’t act on it here.
+
+Same for `GENE`: already in graph, and while the text mentions “genes” broadly, the only candidate relationship involving `GENE` in the input is `GENE -> DNA`, which *is* mentioned in the Entities table description (“Genes are segments of DNA…”), but that relationship **does not appear in the CANDIDATE RELATIONSHIPS list**, so we don’t filter it here.
+
+---
+
+### ✅ Final Decisions:
+
+ENTITY: RUNX1::RUNX1T → **KEEP**  
+ENTITY: T(8;21)(Q22;Q1) → **KEEP**  
+RELATIONSHIP: RUNX1::RUNX1T -> T(8;21)(Q22;Q1) → **KEEP**  
+RELATIONSHIP: AML -> RUNX1::RUNX1T → **KEEP**  
+RELATIONSHIP: IHC -> ER → **DISCARD**  
+
+--- 
+
+Let me know if you'd like these formatted for ingestion (e.g., CSV, TTL, or JSON-LD).

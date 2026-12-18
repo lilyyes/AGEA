@@ -1,0 +1,42 @@
+Query: What entities does QUESTIONS TO ASK directly inform, guide, or support—excluding NCCN GUIDELINES FOR PATIENTS?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+ENTITY: QUESTIONS TO ASK  
+Description: A recurring, structured section at the end of each chapter in the NCCN Guidelines for Patients that provides patients with curated, clinically relevant questions to facilitate communication with their care team  
+Relationships:  
+  - Source: QUESTIONS TO ASK  
+  - Target: NCCN GUIDELINES FOR PATIENTS  
+  - Description: QUESTIONS TO ASK is a recurring, structured section *at the end of each chapter* in the NCCN Guidelines for Patients  
+
+No other entity in the provided data tables is stated to be *directly informed, guided, or supported* by QUESTIONS TO ASK—excluding NCCN GUIDELINES FOR PATIENTS.  
+
+The data contains no explicit statements indicating that QUESTIONS TO ASK directly informs, guides, or supports any other entity—including NCCN.ORG/PATIENTGUIDELINES, NCCN PATIENT GUIDES FOR CANCER APP, NCCN.ORG/PATIENTS/RESPONSE, or any disease-specific guideline (e.g., NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025). While the Sources excerpts (e.g., Source 1, 145, 153, 156) repeatedly *reference* the “Questions to ask” section *within* chapters of the NCCN Guidelines for Patients, they do so only in the context of those chapters—and all such chapters are explicitly embedded in the NCCN Guidelines for Patients series. There is no textual evidence that QUESTIONS TO ASK operates independently of, or exerts direct functional influence on, any other entity.  
+
+For example:  
+- Source 1 states: “Each chapter in this book ends with an important section called Questions to ask.” The “book” is explicitly identified in the same passage as “the NCCN Guidelines for Patients.”  
+- Source 145 states: “Let us know what you think! Please take a moment to complete an online survey about the NCCN Guidelines for Patients. NCCN.org/patients/response” — this links the *survey* to the Guidelines, not the “Questions to ask” section to the survey.  
+- Source 156 similarly embeds “Questions to ask” as a chapter-ending feature of “this book,” which is the NCCN Guidelines for Patients for Bone Cancer.  
+
+Thus, per the data provided, QUESTIONS TO ASK has only one documented relationship: it is a structural, chapter-level component of the NCCN GUIDELINES FOR PATIENTS. No other relationships—direct informational, functional, or supportive—are asserted in the Entities or Sources tables.  
+
+Therefore, the list below contains only the single confirmed relationship, as required by the instruction to “include all entities and relationships from the text” and to “not create non-existent entities or relations.”  
+
+ENTITY: QUESTIONS TO ASK  
+Description: A recurring, structured section at the end of each chapter in the NCCN Guidelines for Patients that provides patients with curated, clinically relevant questions to facilitate communication with their care team  
+Relationships:  
+  - Source: QUESTIONS TO ASK  
+  - Target: NCCN GUIDELINES FOR PATIENTS  
+  - Description: QUESTIONS TO ASK is a recurring, structured section at the end of each chapter in the NCCN Guidelines for Patients [Data: Entities (38)].

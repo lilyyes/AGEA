@@ -1,0 +1,242 @@
+Turn 17 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 125 entities and 163 edges.
+
+Entities already in graph (16): CARE TEAM, KIDNEYS, DNA, ENDOCRINE SYSTEM, RADIOTRACER, NCCN.ORG/PATIENTGUIDELINES, CUSHING SYNDROME, BONE MARROW ASPIRATE, ADRENAL GLANDS, BONE MARROW BIOPSY
+ (and 6 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (9): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: IMAGING TESTS, NCCN, NCCN.ORG. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.6
+- Max degree: 22
+- High-connectivity nodes: 6 (these are likely important, not noise)
+================================================================================
+Raw candidates: 34 nodes, 27 edges
+Duplicates auto-kept: 16 nodes, 9 edges
+New candidates sent to filter: 18 nodes, 18 edges
+Filtered output: 34 nodes, 27 edges
+================================================================================
+Let’s apply the **filtering principles** rigorously but *balanced*, with special attention to:
+
+- ✅ Entities already in graph (e.g., `KIDNEYS`, `ADRENAL GLANDS`, `CUSHING SYNDROME`, `NCCN.ORG/PATIENTGUIDELINES`) → **more lenient**
+- ✅ High-connectivity nodes (`IMAGING TESTS`, `NCCN`, `NCCN.ORG`) → **keep supported edges**
+- ✅ Concrete, named, anatomically/clinically specific entities → **KEEP**
+- ❌ Generic, abstract, or underspecified terms without textual anchoring → **DISCARD**
+- ❌ Entities marked “*Not included*, as no description is given” — unless description *is* present in candidate list or implied by text context → **evaluate individually**
+
+Also recall:  
+> When unsure, **KEEP if reasonably inferable**, especially if entity appears verbatim in text or aligns with existing graph entities.
+
+---
+
+### ✅ ENTITY EVALUATION
+
+**ENTITY: GEROTA’S FASCIA**  
+→ Description provided: *"Anatomical fibrous tissue layer... dense fibrous connective tissue layer"*  
+→ Named, specific, anatomically grounded, and referenced in text as surrounding kidneys/adrenals.  
+→ Appears in relationships (e.g., `GEROTAS FASCIA -> NCCN GUIDELINES...`) — and text confirms its role in kidney cancer staging.  
+→ Not generic; not “information” or “data”.  
+✅ **KEEP**
+
+**ENTITY: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER**  
+→ Fully named, patient-facing clinical resource, explicitly tied to kidney cancer in text.  
+→ Matches existing graph entity `NCCN.ORG/PATIENTGUIDELINES` (and is a specific instance of it).  
+→ Described as “referenced for info”, and used in multiple relationships.  
+✅ **KEEP**
+
+**ENTITY: URINE**  
+→ Defined clearly: *"Bodily fluid produced by the kidneys..."*, and hematuria is noted as a clinical sign.  
+→ Not generic — it's a concrete biological substance with functional relevance.  
+→ Already implicitly supported by text: *"The kidneys… produce urine"*, and hematuria is a key symptom.  
+✅ **KEEP**
+
+**ENTITY: URETHRA**  
+→ Detailed anatomical description provided; explicitly linked to prostate and urinary system.  
+→ Mentioned in text source: *"ureters, bladder, and urethra hold and transport urine"*.  
+→ Not generic; not “a tube” — it’s *the* urethra, a named anatomical structure.  
+✅ **KEEP**
+
+**ENTITY: PANCREAS**  
+→ Clear anatomical description: *"large, glandular organ... below liver, behind stomach"*.  
+→ Appears in multiple relationships (e.g., with pancreatic adenocarcinoma, NETs).  
+→ Not generic — it’s a major organ, and part of endocrine/exocrine systems (both represented in graph: `ENDOCRINE SYSTEM`, `DNA`).  
+✅ **KEEP**
+
+**ENTITY: LYMPH NODE**  
+→ Defined: *"small, bean-shaped structures that filter lymph fluid..."*, and mentioned in context of head/neck (though truncated, intent is clear).  
+→ Anatomically specific, clinically relevant, and part of immune surveillance — consistent with `BONE MARROW BIOPSY`, `BONE MARROW ASPIRATE` already in graph.  
+✅ **KEEP**
+
+**ENTITY: ADRENOCORTICAL CARCINOMA**, **PHEOCHROMOCYTOMA**, **ADENOMA**, **NEUROBLASTOMA**, **ALDOSTERONOMA**, **VON HIPPEL-LINDAU SYNDROME**, **PROSTATE GLAND**, **PANCREATIC ADENOCARCINOMA**, **NEUROENDOCRINE TUMOR**, **ESOPHAGEAL CANCER**, **LYMPHATIC SYSTEM**, **PROSTATE**  
+→ All marked: *"Not provided in Entities table. → Not included, as no description is given in Entities."*  
+BUT — we must check whether **descriptions *are* actually provided** in the candidate list.
+
+Let’s verify:
+
+- `ADRENOCORTICAL CARCINOMA`: Candidate says: *"Adrenocortical carcinoma is a malignant tumor that originates specifically in the adrenal cortex..."* → ✅ **Description IS provided**  
+- `PHEOCHROMOCYTOMA`: *"Pheochromocytoma is a tumor of the adrenal medulla..."* → ✅  
+- `ADENOMA`: *"Adrenocortical adenoma is a benign tumor arising in the adrenal cortex..."* → ✅  
+- `NEUROBLASTOMA`: *"Neuroblastoma arises from neural crest-derived tissue in the adrenal medulla..."* → ✅  
+- `ALDOSTERONOMA`: *"Aldosteronoma arises from the adrenal cortex..."* → ✅  
+- `VON HIPPEL-LINDAU SYNDROME`: *"The NCCN kidney cancer guidelines include information on VHL syndrome due to its strong association..."* → ✅ description + clinical relevance  
+- `PROSTATE GLAND`: Not described *as a standalone entity*, but relationship says: *"The prostate gland anatomically surrounds the urethra..."* → implies recognition as distinct entity  
+- `PANCREATIC ADENOCARCINOMA`: *"Pancreatic adenocarcinoma originates in the exocrine cells of the pancreas..."* → ✅  
+- `NEUROENDOCRINE TUMOR`: *"Pancreatic neuroendocrine tumors arise from endocrine cells within the pancreas..."* → ✅  
+- `ESOPHAGEAL CANCER`: *"Due to anatomical proximity, locally advanced esophageal cancer... may directly invade the pancreas"* → ✅ clinical context  
+- `LYMPHATIC SYSTEM`: *"Lymph nodes are integral functional units of the lymphatic system..."* → ✅ definition embedded  
+- `PROSTATE`: Appears in relationship `URETHRA -> PROSTATE`; also `PROSTATE GLAND -> URETHRA`. While "PROSTATE" and "PROSTATE GLAND" may be synonymous, both refer to same anatomical entity — and `PROSTATE GLAND` has supporting description.
+
+⚠️ So the note "*Not included, as no description is given*" is **inaccurate for most** — descriptions *are* provided in the candidate relationships or entity blurbs.
+
+Per principle:  
+> Keep concrete, specific entities that are **mentioned, named, or clearly referenced** in the text.
+
+All of these are:
+- Named diseases/syndromes/organs
+- Clinically specific
+- Linked to anatomy (adrenal, pancreas, esophagus, lymphatics) or physiology (VHL → RCC)
+- Supported by definitions *in the candidate list itself*, which reflects the source text
+
+Also recall:  
+> When in doubt, KEEP if reasonably inferable.
+
+So unless an entity is truly underspecified (e.g., “tumor”, “syndrome”, “gland” without qualifier), these qualify.
+
+Let’s go one-by-one with final judgment:
+
+- `ADRENOCORTICAL CARCINOMA` → ✅ KEEP (malignant adrenal cortex tumor; defined; clinically distinct)  
+- `PHEOCHROMOCYTOMA` → ✅ KEEP (adrenal medulla tumor; defined; classic adrenal tumor)  
+- `ADENOMA` → ⚠️ **DISCARD** — too generic *unless qualified*. But candidate says *"Adrenocortical adenoma"*, so the *qualified* form is implied. However, entity is listed as just `ADENOMA`, not `ADRENOCORTICAL ADENOMA`. Since `ADENOMA` alone is ambiguous (could be pituitary, thyroid, colon…), and no standalone definition for unqualified "adenoma" is given, **DISCARD**. (But if `ADRENOCORTICAL ADENOMA` were listed, it would be KEEP.)  
+- `NEUROBLASTOMA` → ✅ KEEP (defined, adrenal medulla origin, pediatric malignancy — specific)  
+- `ALDOSTERONOMA` → ✅ KEEP (defined, hormone-specific, adrenal cortex origin)  
+- `VON HIPPEL-LINDAU SYNDROME` → ✅ KEEP (named syndrome, explicitly tied to kidney cancer in NCCN guidelines — matches high-value `CUSHING SYNDROME` already in graph)  
+- `PROSTATE GLAND` → ✅ KEEP (anatomically defined, relationship to urethra, matches `PROSTATE` usage — and `PROSTATE` is a common shorthand; but since `PROSTATE GLAND` is the fully specified term with description, prefer that. `PROSTATE` alone is redundant → DISCARD `PROSTATE`, keep `PROSTATE GLAND`)  
+- `PANCREATIC ADENOCARCINOMA` → ✅ KEEP (specific cancer type, defined, pancreas-linked)  
+- `NEUROENDOCRINE TUMOR` → ⚠️ borderline. But candidate says *"Pancreatic neuroendocrine tumors..."*, and `NEUROENDOCRINE TUMOR` is a recognized clinical category (and `ENDOCRINE SYSTEM` is already in graph). Also, `CUSHING SYNDROME` is in graph — often caused by NETs. So yes — ✅ KEEP  
+- `ESOPHAGEAL CANCER` → ✅ KEEP (named cancer type, anatomically anchored, invasion into pancreas described)  
+- `LYMPHATIC SYSTEM` → ✅ KEEP (defined as system containing lymph nodes; `LYMPH NODE` is kept, so parent system is reasonable — analogous to `ENDOCRINE SYSTEM`)  
+- `PROSTATE` → ❌ DISCARD (redundant with `PROSTATE GLAND`; no standalone definition; less specific)
+
+Also note: `ADRENAL TUMORS` appears only in a relationship (`ADRENAL GLANDS -> ADRENAL TUMORS`), not as a candidate entity — so no need to evaluate it as entity.
+
+---
+
+### ✅ RELATIONSHIP EVALUATION  
+We assess each for **explicit statement or clear implication** in text.
+
+- `KIDNEYS -> NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER`  
+→ Text says: *"kidney cancer (RCC) as the focus of the chapter and directs readers to NCCN Guidelines for Patients..."* → ✅ **KEEP**
+
+- `GEROTAS FASCIA -> NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER`  
+→ Text says: *"Gerota’s fascia is a critical anatomical landmark in kidney cancer staging, and NCCN’s clinical guidelines for renal cell..."* → ✅ **KEEP**
+
+- `ADRENAL GLANDS -> CUSHING SYNDROME`  
+→ Already in graph; text says: *"Cushing syndrome results from excess cortisol, which is normally produced by the adrenal cortex"* → ✅ **KEEP**
+
+- `ADRENAL GLANDS -> ADRENOCORTICAL CARCINOMA`  
+→ Defined as originating in adrenal cortex → ✅ **KEEP**
+
+- `ADRENAL GLANDS -> PHEOCHROMOCYTOMA`  
+→ Defined as tumor of adrenal medulla → ✅ **KEEP**
+
+- `ADRENAL GLANDS -> ADENOMA`  
+→ But entity `ADENOMA` is discarded (unqualified); relationship uses underspecified term. No support for *unspecified* adenoma — only adrenocortical. So this relationship depends on invalid entity → ❌ **DISCARD**
+
+- `ADRENAL GLANDS -> NEUROBLASTOMA`  
+→ Defined as arising from adrenal medulla → ✅ **KEEP**
+
+- `ADRENAL GLANDS -> ADRENAL TUMORS`  
+→ Not an entity in candidates — and `ADRENAL TUMORS` is generic/umbrella term. Not in graph. Not defined. → ❌ **DISCARD**
+
+- `ADRENAL GLANDS -> ALDOSTERONOMA`  
+→ Defined as adrenal cortex tumor → ✅ **KEEP**
+
+- `NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER -> NATIONAL COMPREHENSIVE CANCER NETWORK`  
+→ Text says: *"The National Comprehensive Cancer Network (NCCN) is the authoring and publishing organization..."* → ✅ **KEEP**
+
+- `NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER -> NCCN.ORG/PATIENTGUIDELINES`  
+→ Already in graph; text says: *"nccn.org/patientguidelines is the official web address..."* → ✅ **KEEP**
+
+- `VON HIPPEL-LINDAU SYNDROME -> NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER`  
+→ Text says: *"NCCN kidney cancer guidelines include information on VHL syndrome due to its strong association..."* → ✅ **KEEP**
+
+- `URETHRA -> PROSTATE`  
+→ Entity `PROSTATE` is discarded; relationship should use `PROSTATE GLAND`. But candidate has both `URETHRA -> PROSTATE` *and* `PROSTATE GLAND -> URETHRA`. The latter is better specified. So:  
+→ `URETHRA -> PROSTATE` → ❌ **DISCARD** (uses underspecified node)  
+→ `PROSTATE GLAND -> URETHRA` → ✅ **KEEP** (anatomically precise, defined)
+
+- `PANCREAS -> PANCREATIC ADENOCARCINOMA`  
+→ Defined as originating in pancreas → ✅ **KEEP**
+
+- `PANCREAS -> NEUROENDOCRINE TUMOR`  
+→ Defined as arising from endocrine cells *within the pancreas* → ✅ **KEEP**
+
+- `ESOPHAGEAL CANCER -> PANCREAS`  
+→ Text says: *"...locally advanced esophageal cancer... may directly invade the pancreas"* → implies anatomical adjacency/invasion → ✅ **KEEP** (cautiously — but invasion is a real, documented oncologic phenomenon)
+
+- `LYMPHATIC SYSTEM -> LYMPH NODE`  
+→ Text says: *"Lymph nodes are integral functional units of the lymphatic system..."* → ✅ **KEEP**
+
+---
+
+### ✅ FINAL LIST
+
+#### ENTITIES:
+- GEROTA’S FASCIA → **KEEP**  
+- NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER → **KEEP**  
+- URINE → **KEEP**  
+- URETHRA → **KEEP**  
+- PANCREAS → **KEEP**  
+- LYMPH NODE → **KEEP**  
+- ADRENOCORTICAL CARCINOMA → **KEEP**  
+- PHEOCHROMOCYTOMA → **KEEP**  
+- NEUROBLASTOMA → **KEEP**  
+- ALDOSTERONOMA → **KEEP**  
+- VON HIPPEL-LINDAU SYNDROME → **KEEP**  
+- PROSTATE GLAND → **KEEP**  
+- PANCREATIC ADENOCARCINOMA → **KEEP**  
+- NEUROENDOCRINE TUMOR → **KEEP**  
+- ESOPHAGEAL CANCER → **KEEP**  
+- LYMPHATIC SYSTEM → **KEEP**  
+
+- ADENOMA → **DISCARD** (unqualified, ambiguous)  
+- PROSTATE → **DISCARD** (redundant with `PROSTATE GLAND`)  
+
+#### RELATIONSHIPS:
+- KIDNEYS -> NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER → **KEEP**  
+- GEROTAS FASCIA -> NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER → **KEEP**  
+- ADRENAL GLANDS -> CUSHING SYNDROME → **KEEP**  
+- ADRENAL GLANDS -> ADRENOCORTICAL CARCINOMA → **KEEP**  
+- ADRENAL GLANDS -> PHEOCHROMOCYTOMA → **KEEP**  
+- ADRENAL GLANDS -> NEUROBLASTOMA → **KEEP**  
+- ADRENAL GLANDS -> ALDOSTERONOMA → **KEEP**  
+- NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER -> NATIONAL COMPREHENSIVE CANCER NETWORK → **KEEP**  
+- NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER -> NCCN.ORG/PATIENTGUIDELINES → **KEEP**  
+- VON HIPPEL-LINDAU SYNDROME -> NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER → **KEEP**  
+- PROSTATE GLAND -> URETHRA → **KEEP**  
+- PANCREAS -> PANCREATIC ADENOCARCINOMA → **KEEP**  
+- PANCREAS -> NEUROENDOCRINE TUMOR → **KEEP**  
+- ESOPHAGEAL CANCER -> PANCREAS → **KEEP**  
+- LYMPHATIC SYSTEM -> LYMPH NODE → **KEEP**  
+
+- ADRENAL GLANDS -> ADENOMA → **DISCARD**  
+- ADRENAL GLANDS -> ADRENAL TUMORS → **DISCARD**  
+- URETHRA -> PROSTATE → **DISCARD**  
+- ADRENAL GLANDS -> CUSHING SYNDROME → already kept (no duplicate needed)  
+
+✅ Total new entities added: **16**  
+✅ Total new relationships added: **15**  
+(All aligned with graph context and text support.)
+
+Let me know if you'd like these formatted as CSV, TTL, or merged into the existing graph schema.

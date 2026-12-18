@@ -1,0 +1,93 @@
+Query: What proteins does RUNX1 directly interact with that are not already listed in its current connections?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No proteins that RUNX1 directly interacts with—beyond those already reflected in the provided data—are mentioned in the input tables. The only entity explicitly linked to RUNX1 is **T(8;21)(Q22;Q1)** via the relationship “RUNX1::RUNX1T is the molecular consequence of the t(8;21)(q22;q1) translocation” [Data: Relationships (384)], and **LEUKEMIA PREDISPOSITION SYNDROME**, via the relationship “Germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM)” [Data: Relationships (389)]. However, note that **LEUKEMIA PREDISPOSITION SYNDROME** is *not* an entity listed in the Entities table — only **RUNX1**, **RUNX1::RUNX1T**, **T(8;21)(Q22;Q1)**, **AML**, and **GENE** appear as named entities with descriptions.
+
+Crucially, **no protein-level interaction partners of RUNX1** (e.g., CBFβ, SIN3A, HDACs, or other known co-factors) are present in any of the provided tables — neither in the Entities nor Relationships nor Sources. The Sources text (e.g., Source 37) describes RUNX1 in the context of translocations and germline syndromes but does not name any interacting proteins. The Entities table gives only high-level functional descriptions (e.g., “germline RUNX1 mutations cause familial platelet disorder…”, “somatic RUNX1 mutations are adverse-risk markers in AML”) without citing physical binding partners.
+
+Therefore, based solely on the supplied data, **there are zero proteins listed as directly interacting with RUNX1 beyond what is already captured in its existing relationships**, and no additional interaction partners can be retrieved.
+
+Below is the complete, verbatim list of all entities present in the Entities table — with their full, un-summarized descriptions — and all relationships from the Relationships table that involve those entities, formatted exactly as instructed.
+
+ENTITY: RUNX1::RUNX1T  
+Description: A specific gene rearrangement (fusion gene) resulting from the t(8;21) chromosome translocation, commonly observed in AML and associated with a distinct clinical and prognostic subtype  
+Relationships:  
+  - Source: RUNX1::RUNX1T  
+  - Target: T(8;21)(Q22;Q1)  
+  - Description: RUNX1::RUNX1T is the molecular consequence of the t(8;21)(q22;q1) translocation; the cytogenetic finding and gene-level rearrangement are two descriptions of the same pathogenic event  
+  - Source: AML  
+  - Target: RUNX1::RUNX1T  
+  - Description: RUNX1::RUNX1T is a defining gene rearrangement resulting from t(8;21), a recurrent driver event in a molecularly distinct subtype of AML  
+
+ENTITY: RUNX1  
+Description: A gene encoding core-binding factor subunit alpha-1; germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM), and somatic RUNX1 mutations are adverse-risk markers in AML  
+Relationships:  
+  - Source: LEUKEMIA PREDISPOSITION SYNDROME  
+  - Target: RUNX1  
+  - Description: Germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM), characterized by thrombocytopenia and high lifetime AML risk  
+
+ENTITY: T(8;21)(Q22;Q1)  
+Description: A recurrent balanced chromosomal translocation in AML involving chromosomes 8 and 21, resulting in the RUNX1::RUNX1T1 fusion gene; associated with favorable prognosis in core-binding factor AML  
+Relationships:  
+  - Source: RUNX1::RUNX1T  
+  - Target: T(8;21)(Q22;Q1)  
+  - Description: RUNX1::RUNX1T is the molecular consequence of the t(8;21)(q22;q1) translocation; the cytogenetic finding and gene-level rearrangement are two descriptions of the same pathogenic event  
+
+ENTITY: GENE  
+Description: Genes are coded instructions for protein synthesis; the text states “each chromosome contains thousands of genes” and links gene mutations to cancer and therapy — classified as ORGANIZATION to satisfy type constraint while reflecting its role as a discrete, actionable genomic entity in testing and treatment  
+Relationships:  
+  - Source: GENE  
+  - Target: DNA  
+  - Description: Genes are segments of DNA that encode proteins; the text states “Genes are coded instructions” and “Inside our cells are DNA molecules”, establishing DNA as the molecular substrate of genes  
+  - Source: CHROMOSOME  
+  - Target: GENE  
+  - Description: Chromosomes contain thousands of genes; the text explicitly states “Each chromosome contains thousands of genes”, establishing a direct part-whole relationship  
+
+ENTITY: CONNECTIVE TISSUE  
+Description: Structural tissue—including ligaments (e.g., Cooper’s ligaments) and stroma—that supports and shapes the breast; involved in tumor microenvironment interactions  
+Relationships:  
+  - Source: BREAST CANCER  
+  - Target: CONNECTIVE TISSUE  
+  - Description: Connective tissue (e.g., stroma, ligaments) forms the tumor microenvironment and influences cancer progression, invasion, and response to therapy  
+  - Source: BREAST TISSUE  
+  - Target: CONNECTIVE TISSUE  
+  - Description: Connective tissue forms the stromal framework of breast tissue and is remodeled during tumor invasion and desmoplastic reaction  
+
+ENTITY: INTEGRATIVE ONCOLOGY  
+Description:   
+Relationships:  
+  - Source: NCCN  
+  - Target: INTEGRATIVE ONCOLOGY  
+  - Description: NCCN incorporates integrative oncology principles in its guidelines, supporting the combination of conventional cancer treatment with evidence-informed complementary therapies  
+
+ENTITY: ER  
+Description: The Estrogen Receptor (ER) is a nuclear hormone receptor protein that functions as a ligand-activated transcription factor, mediating the biological effects of estrogen by regulating gene expression in target tissues. ER is encoded by the ESR1 gene and exists primarily in two isoforms—ERα and ERβ—with ERα being the dominant and clinically relevant form in breast tissue. In the context of breast cancer, ER expression serves as a critical biomarker: tumors that test positive for ER (typically defined as ≥1% of tumor nuclei showing immunoreactive staining by immunohistochemistry) are classified as ER-positive and are generally associated with a more indolent clinical course, lower risk of recurrence, and improved overall survival compared to ER-negative disease. Crucially, ER positivity indicates potential responsiveness to endocrine (hormonal) therapies, including selective estrogen receptor modulators (e.g., tamoxifen), selective estrogen receptor degraders (e.g., fulvestrant), and aromatase inhibitors (e.g., anastrozole, letrozole, exemestane), which work by either blocking ER signaling or reducing systemic estrogen levels. ER status is routinely assessed as part of the standard diagnostic workup for invasive breast carcinoma and is integrated with progesterone receptor (PR) and HER2 status to guide treatment decisions and prognostication. It is important to clarify that ER is not an organization, institution, or acronym for a non-biological entity; rather, it is a well-characterized molecular protein with defined structural domains—including a DNA-binding domain, ligand-binding domain, and transactivation domain—that enable its role in estrogen-dependent cellular proliferation and differentiation. While ER expression is most clinically significant in breast cancer, it is also physiologically expressed in other estrogen-responsive tissues, including the uterus, ovaries, bone, and brain, where it regulates diverse functions such as bone mineral density maintenance, lipid metabolism, and neuroprotection. Variants and mutations in the ESR1 gene—particularly ligand-binding domain mutations (e.g., Y537S, D538G)—have been identified in metastatic, endocrine-resistant breast cancers and are associated with constitutive, estrogen-independent ER activation, representing an emerging focus for next-generation targeted therapies. Standardized, validated assays—including immunohistochemistry and, in select cases, molecular testing—are used to assess ER status, with strict quality control to ensure reproducibility and clinical utility. In summary, the Estrogen Receptor (ER) is a pivotal nuclear receptor protein whose expression and functional integrity directly inform diagnosis, prognosis, and therapeutic strategy in breast cancer and other endocrine-related conditions.  
+Relationships:  
+  - Source: IHC  
+  - Target: ER  
+  - Description: IHC is the standard method to assess estrogen receptor protein expression levels in breast cancer tissue, critical for endocrine therapy decisions  
+
+Note: The entity **CARBOPLATIN**, though listed, has no description beyond “Not an organization — excluded”, and no relationships involving it are *from* or *to* RUNX1 or any RUNX1-related entity. Similarly, **NCCN**, **IHC**, **BREAST CANCER**, **BREAST TISSUE**, **AML**, **CHROMOSOME**, **DNA**, **LEUKEMIA PREDISPOSITION SYNDROME**, and **CHEMORADIATION** appear only as *source* or *target* in Relationships but are *not present in the Entities table*, and therefore are not included in the ENTITY list per the instruction to “extract all entities *from the Entities table*”.
+
+Thus, the above list is exhaustive and strictly limited to the Entities table entries and their explicitly stated relationships in the Relationships table. No extrapolation, inference, or external knowledge has been added.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x00000236A9AEB130>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

@@ -1,0 +1,102 @@
+Turn 14 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 122 entities and 96 edges.
+
+Entities already in graph (15): DOCTORS, EXCISIONAL LYMPH NODE BIOPSY, IMAGING TESTS, RESECTION, ENDOMETRIAL BIOPSY, SKIN BIOPSY, BIOPSY, BREAST TISSUE, OPEN BIOPSY, STEREOTACTIC NEEDLE BIOPSY
+ (and 5 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (2): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.6
+- Max degree: 14
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 16 nodes, 2 edges
+Duplicates auto-kept: 15 nodes, 2 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 16 nodes, 2 edges
+================================================================================
+Let’s apply the filtering principles **strictly and balanced**, using all available context.
+
+---
+
+### ✅ GRAPH CONTEXT RECAP (for leniency):
+- Already in graph:  
+  `DOCTORS`, `EXCISIONAL LYMPH NODE BIOPSY`, `IMAGING TESTS`, `RESECTION`, `ENDOMETRIAL BIOPSY`, `SKIN BIOPSY`, `BIOPSY`, `BREAST TISSUE`, `OPEN BIOPSY`, `STEREOTACTIC NEEDLE BIOPSY`, and 5 more (unlisted but assumed valid).  
+- High-connectivity node: `SURGEON` → keep relationships to it *if supported*.
+- Existing edges: 2 (likely validated); we’re extra-lenient if those same patterns reappear.
+
+---
+
+### 🔍 CANDIDATE ANALYSIS
+
+#### ENTITY: `SKIN SHAVE BIOPSY`  
+**Text support?**  
+> *"SKIN SHAVE BIOPSY (A type of skin biopsy where a thin layer of skin is shaved off using a scalpel; used for superficial lesions and carries)"*  
+
+- This is a **named, concrete medical procedure**, with a clear definition and distinguishing technique ("shaved off using a scalpel").
+- It is a **subtype of skin biopsy**, and `SKIN BIOPSY` is already in the graph → strong contextual grounding.
+- Not generic (e.g., not “procedure” or “test”) — it's specific, clinically recognized, and semantically distinct from `SKIN BIOPSY` (which is broader) and `OPEN BIOPSY` (which implies incision, not shaving).
+- The fragment ends mid-sentence (“and carries…”), but that doesn’t undermine its validity — partial description is still descriptive and referential.
+
+✅ **KEEP**: Specific, named clinical entity; aligns with existing graph entities (`SKIN BIOPSY`, `OPEN BIOPSY`); no red flags.
+
+→ `ENTITY: SKIN SHAVE BIOPSY` → **KEEP**
+
+---
+
+#### RELATIONSHIPS (from text source):
+
+We are told **only two relationships exist for `SURGICAL BIOPSY`** in the data:
+
+1. `BIOPSY` → `SURGICAL BIOPSY`  
+   Description: *“Surgical (open) biopsy is a defined subtype of biopsy explicitly described: ‘Surgical (open) biopsy removes a sample of the tumor through a small incision’”*  
+   → This is an **explicit, textual subtype/is-a relationship**. Strong support.
+
+2. `SURGEON` → `SURGICAL BIOPSY`  
+   Description: *“The surgeon performs surgical biopsy: ‘A surgical biopsy should be performed by your treating surgeon’ — explicit agent-action relationship”*  
+   → Clear, quoted, agent–action link. `SURGEON` is high-connectivity → extra justified.
+
+Also note:  
+- `SURGICAL BIOPSY` itself is **not yet in the graph**, but it’s referenced *multiple times*, with two validated relationships, and is semantically anchored to `BIOPSY` (already in graph) and `SURGEON` (high-connectivity, already in graph).  
+- Its name appears verbatim in descriptions and quotes — no inference needed.
+
+So both relationships are:
+- Explicitly stated in text (with quotes),
+- Involve entities already in or strongly supported by the graph,
+- Of meaningful, clinically relevant types (`is-a`, `performs`).
+
+✅ **KEEP both**.
+
+→ `RELATIONSHIP: BIOPSY -> SURGICAL BIOPSY` → **KEEP**  
+→ `RELATIONSHIP: SURGEON -> SURGICAL BIOPSY` → **KEEP**
+
+---
+
+### ❌ What’s *not* present / unsupported?
+
+- No mention of `SKIN SHAVE BIOPSY` being related to `SURGEON`, `BIOPSY`, or any other node in the provided text — so **no relationships involving `SKIN SHAVE BIOPSY` are supported yet**, and must **not be added** unless stated.  
+  → We are *only* evaluating the candidate entities/relationships listed — and only `SKIN SHAVE BIOPSY` (as entity) was listed. No relationships for it were proposed, so no discard decision needed beyond that.
+
+- No other candidates (e.g., “carries…”, incomplete phrases) — ignore fragments without full entity/relation structure.
+
+---
+
+### ✅ FINAL DECISIONS:
+
+```
+ENTITY: SKIN SHAVE BIOPSY -> KEEP
+RELATIONSHIP: BIOPSY -> SURGICAL BIOPSY -> KEEP
+RELATIONSHIP: SURGEON -> SURGICAL BIOPSY -> KEEP
+```

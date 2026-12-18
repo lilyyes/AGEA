@@ -1,0 +1,307 @@
+Turn 6 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 45 entities and 42 edges.
+
+Entities already in graph (5): U.S. NATIONAL LIBRARY OF MEDICINE (NLM), DOCTORS, MEDICAL HISTORY, FAMILY HISTORY, NCCN GUIDELINES FOR PATIENTS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (6): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: AML. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.9
+- Max degree: 12
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 16 nodes, 42 edges
+Duplicates auto-kept: 5 nodes, 6 edges
+New candidates sent to filter: 11 nodes, 36 edges
+Filtered output: 16 nodes, 31 edges
+================================================================================
+We’ll apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- ✅ Keeping concrete, named, text-supported entities (especially those matching or closely aligning with existing graph entities: `U.S. NATIONAL LIBRARY OF MEDICINE (NLM)`, `DOCTORS`, `MEDICAL HISTORY`, `FAMILY HISTORY`, `NCCN GUIDELINES FOR PATIENTS`)
+- ✅ Preserving relationships that are **explicitly stated or clearly implied** in the text (e.g., “Family history is explicitly requested… to assess hereditary risk” → keep `FAMILY HISTORY -> PRIMARY BONE CANCER`)
+- ❌ Discarding generic/abstract terms lacking textual grounding (e.g., “information”, “summary”, “results”, “content”, “things”)
+- ❌ Discarding relationships that misrepresent ontological roles (e.g., treating *MEDICAL HISTORY* as a disease *requiring treatment* — which the text explicitly refutes)
+- ⚠️ Being *more lenient* for high-connectivity nodes like `AML` and pre-existing entities — especially when names match verbatim or near-verbatim.
+
+Let’s go candidate-by-candidate.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: FAMILY HEALTH HISTORY**  
+→ Matches closely with existing graph entity `FAMILY HISTORY`. Description is detailed, clinical, and text-supported (“systematic collection… to assess hereditary cancer risk”). The phrase “FAMILY HEALTH HISTORY” appears verbatim in the candidate list and is semantically equivalent to `FAMILY HISTORY`.  
+→ **KEEP**
+
+**ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE**  
+→ Matches `U.S. NATIONAL LIBRARY OF MEDICINE (NLM)` already in graph; description explicitly ties it to `clinicaltrials.gov`, and the text confirms NLM operates it. Verbose but specific and grounded.  
+→ **KEEP**
+
+**ENTITY: CLINICAL TRIALS DATABASE**  
+→ Synonym/short form of above; used repeatedly in relationships and described as “the public registry… maintained by the U.S. National Library of Medicine”. Strong textual support. Also maps to `U.S. NATIONAL LIBRARY OF MEDICINE (NLM)` in graph context.  
+→ **KEEP**
+
+**ENTITY: QUESTIONS TO ASK**  
+→ Described as “a recurring, structured section at the end of each chapter in the NCCN Guidelines for Patients”. Explicitly tied to `NCCN GUIDELINES FOR PATIENTS` (already in graph). Not generic — it's a named, functional component of a defined document.  
+→ **KEEP**
+
+**ENTITY: GENERAL HEALTH TESTS**  
+→ Defined concretely: “a category of clinical assessments (e.g., CBC, metabolic panel…)”. Used repeatedly in relationships with cancers and guidelines. Not vague — it's a documented clinical category. Also supported by text stating “General health tests are listed as part of the testing workflow for AML / stomach cancer / basal cell…”  
+→ **KEEP**
+
+**ENTITY: CLINICALTRIALS.GOV**  
+→ Explicitly defined: “the official U.S. government website… serving as a globally accessible registry”. Matches `U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE` and `CLINICAL TRIALS DATABASE`. Verbatim name used in text (“clinicaltrials.gov”) and in relationships.  
+→ **KEEP**
+
+**ENTITY: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER**  
+→ Specific variant of `NCCN GUIDELINES FOR PATIENTS` (already in graph). Title format matches real-world NCCN publications. Text supports specificity: “referenced for info”, and later candidates show parallel structure (e.g., bone cancer version).  
+→ **KEEP**
+
+**ENTITY: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY**  
+→ Explicitly described as “foundational, evidence-based, expert-reviewed clinical guidelines developed by NCCN”. Directly linked to `NCCN GUIDELINES FOR PATIENTS` via derivation relationship (which is text-supported). This is a canonical, named entity in oncology.  
+→ **KEEP**
+
+**ENTITY: CHEMISTRY PROFILE**  
+→ Defined precisely: “comprehensive metabolic panel (CMP), evaluating kidney/liver function, electrolytes…”. Used in multiple AML-related relationships with textual support. Not generic — it's a standard lab panel.  
+→ **KEEP**
+
+**ENTITY: COMPLETE BLOOD COUNT**  
+→ Same reasoning: defined, standard test, explicitly tied to AML, bone cancer, etc. “CBC” is a universally recognized clinical term.  
+→ **KEEP**
+
+**ENTITY: NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025**  
+→ Highly specific, branded, dated guideline. Matches pattern of `NCCN GUIDELINES FOR PATIENTS` (in graph) and is repeatedly referenced in relationships (e.g., “explicitly titled for bone cancer”, “requires medical history”, “includes Questions to Ask”). Text treats it as a distinct, citable resource.  
+→ **KEEP**
+
+✅ All 11 candidate entities are **concrete, named, text-supported, and non-generic**. None are abstractions like “information” or “results”.
+
+→ **All ENTITIES: KEEP**
+
+---
+
+### ✅ RELATIONSHIPS
+
+We evaluate each for:
+- Explicit textual statement or clear implication (not speculation),
+- Ontological validity (e.g., no “treatment for MEDICAL HISTORY” — but “MEDICAL HISTORY informs AML treatment” is fine),
+- Alignment with graph context (e.g., `AML` is high-connectivity → keep supported links).
+
+Let’s go one-by-one:
+
+**RELATIONSHIP: MEDICAL HISTORY -> PRIMARY BONE CANCER**  
+→ Text: “Medical history is described as essential to determine the best treatment for primary bone cancer”. ✔️ Explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: MEDICAL HISTORY -> AML**  
+→ Text: “Medical history informs AML treatment selection by identifying comorbidities, prior malignancies…” ✔️ Explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: MEDICAL HISTORY -> CHAPTER 2**  
+→ Text: “Chapter 2 specifies medical history as essential for diagnosing and staging basal cell skin cancer”. ✔️ Explicit reference.  
+→ **KEEP**
+
+**RELATIONSHIP: MEDICAL HISTORY -> H. PYLORI**  
+→ Text: “Documentation of prior H. pylori infection or treatment is a key component of the medical history…” ✔️ Direct inclusion.  
+→ **KEEP**
+
+**RELATIONSHIP: FAMILY HEALTH HISTORY -> GENETIC RISK TESTING**  
+→ Text: “Family health history is the primary clinical trigger for referral to genetic risk testing…” ✔️ Explicit causal link.  
+→ **KEEP**
+
+**RELATIONSHIP: FAMILY HISTORY -> NCCN.ORG**  
+→ Text: “NCCN provides detailed criteria for collecting and interpreting family history…” ✔️ Supported. Note: `NCCN.ORG` isn’t in current graph, but domain is strongly associated with `NCCN GUIDELINES FOR PATIENTS` (in graph); this is a valid, specific, text-supported link.  
+→ **KEEP**
+
+**RELATIONSHIP: FAMILY HISTORY -> STOMACH CANCER**  
+→ Text: “Family history of gastric or related cancers triggers evaluation for hereditary syndromes…” ✔️ Explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: FAMILY HISTORY -> PRIMARY BONE CANCER**  
+→ Text: “Family history is explicitly requested by the care team to assess hereditary risk and guide genetic testing for bone cancer”. ✔️ Explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: FAMILY HISTORY -> CHAPTER 2**  
+→ Text: “Chapter 2 lists family history as part of the diagnostic evaluation for basal cell skin cancer”. ✔️ Explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: FAMILY HISTORY -> OVARIAN CANCER**  
+→ Text: “Family history is a key component of risk assessment and triggers evaluation for hereditary syndromes (e.g., BRCA, Lynch)”. BRCA/Lynch are directly tied to ovarian cancer. ✔️ Reasonably inferable & clinically standard.  
+→ **KEEP**
+
+**RELATIONSHIP: FAMILY HISTORY -> PROSTATE CANCER**  
+→ Text: “Having a first-degree relative… with prostate cancer increases an individual’s risk, suggesting hereditary contribution.” ✔️ Explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: FAMILY HISTORY -> GENETIC CANCER RISK TESTING**  
+→ Text: “Family history is the primary clinical trigger for offering genetic cancer risk testing per NCCN guidelines…” ✔️ Verbatim.  
+→ **KEEP**
+
+**RELATIONSHIP: FAMILY HISTORY -> AML**  
+→ Text: “Family history guides genetic counseling and testing in AML, as ~10% of cases involve inherited predisposition syndromes.” ✔️ Explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE -> THE ANCHOR STUDY**  
+→ Text: “The Anchor Study is registered and accessible in the ClinicalTrials.gov database…” ✔️ Explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: CLINICAL TRIALS DATABASE -> U.S. NATIONAL LIBRARY OF MEDICINE (NLM)**  
+→ Text: “The Clinical Trials Database is a core service operated and maintained by the U.S. National Library of Medicine.” ✔️ Explicit. Also reinforces `NLM`’s high-connectivity role.  
+→ **KEEP**
+
+**RELATIONSHIP: CLINICAL TRIALS DATABASE -> CLINICAL TRIAL**  
+→ Text: “The Clinical Trials Database is the official repository and public interface for clinical trials…” ✔️ Definitional — intrinsic relationship. Not generic; it’s *what the database is for*.  
+→ **KEEP**
+
+**RELATIONSHIP: CLINICAL TRIALS DATABASE -> THE ANCHOR STUDY**  
+→ Duplicate of earlier (just different subject name), but same support. ✔️ Keep.  
+→ **KEEP**
+
+**RELATIONSHIP: QUESTIONS TO ASK -> NCCN GUIDELINES FOR PATIENTS**  
+→ Text: “Questions to ask is a signature, recurring feature of the NCCN Guidelines for Patients…” ✔️ Explicit containment/function relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIALS DATABASE**  
+→ Same as `CLINICAL TRIALS DATABASE -> NLM`, just inverse. Text says NLM *operates* it → bidirectional is reasonable. ✔️ Keep.  
+→ **KEEP**
+
+**RELATIONSHIP: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIAL**  
+→ Text: “The NLM supports and disseminates clinical trial information through its Clinical Trials Database…” ✔️ Valid indirect link (NLM → DB → trial), and “supports and disseminates” justifies NLM → clinical trial.  
+→ **KEEP**
+
+**RELATIONSHIP: GENERAL HEALTH TESTS -> AML**  
+→ Text: “General health tests are listed as part of the testing workflow for AML (e.g., CBC, CMP…)” ✔️ Explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: GENERAL HEALTH TESTS -> STOMACH CANCER**  
+→ Same pattern: “listed as part of the testing workflow for stomach cancer…” ✔️  
+→ **KEEP**
+
+**RELATIONSHIP: GENERAL HEALTH TESTS -> BASAL CELL SKIN CANCER**  
+→ Same: “listed as part of the testing workflow for basal cell skin cancer…” ✔️  
+→ **KEEP**
+
+**RELATIONSHIP: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY -> NCCN GUIDELINES FOR PATIENTS**  
+→ Text: “The NCCN Guidelines for Patients are derived from the NCCN Clinical Practice Guidelines in Oncology.” ✔️ Explicit derivation.  
+→ **KEEP**
+
+**RELATIONSHIP: CHEMISTRY PROFILE -> AML**  
+→ Text: “Chemistry profile (CMP) is listed as a required general health test in AML evaluation.” ✔️ Specific and supported.  
+→ **KEEP**
+
+**RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS -> QUESTIONS TO ASK**  
+→ Inverse of earlier `QUESTIONS TO ASK -> NCCN GUIDELINES FOR PATIENTS`. Same justification: it’s a *feature of* the guidelines. ✔️ Keep.  
+→ **KEEP**
+
+**RELATIONSHIP: COMPLETE BLOOD COUNT -> AML**  
+→ Text: “CBC is listed as a required general health test in AML evaluation…” ✔️  
+→ **KEEP**
+
+**RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 -> PRIMARY BONE CANCER**  
+→ Text: “The guideline is explicitly titled for bone cancer and used to inform diagnosis and management of primary bone cancer.” ✔️  
+→ **KEEP**
+
+**RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 -> MEDICAL HISTORY**  
+→ Text: “The guideline requires medical history as essential to determine best treatment…” ✔️  
+→ **KEEP**
+
+**RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 -> FAMILY HISTORY**  
+→ Text: “The guideline explicitly requests family history to assess hereditary risk…” ✔️  
+→ **KEEP**
+
+**RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 -> QUESTIONS TO ASK**  
+→ Text: “The guideline includes the Questions to ask section as a recurring feature.” ✔️  
+→ **KEEP**
+
+**RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 -> GENERAL HEALTH TESTS**  
+→ Text: “The guideline references general health tests as part of bone cancer evaluation.” ✔️  
+→ **KEEP**
+
+**RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 -> BONE MARROW BIOPSY**  
+→ Text: “The guideline references bone marrow biopsy as part of diagnostic workup…” ✔️  
+→ **KEEP**
+
+**RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 -> BONE MARROW ASPIRATE**  
+→ Same as above — “references bone marrow aspirate as part of diagnostic workup…” ✔️  
+→ **KEEP**
+
+**RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 -> IMAGING**  
+→ Text: “The guideline references imaging as part of bone cancer evaluation.” ✔️  
+→ **KEEP**
+
+**RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 -> BIOPSY**  
+→ Text: “The guideline references biopsy as part of bone cancer evaluation.” ✔️  
+→ **KEEP**
+
+✅ All 37 relationships are either:
+- Explicitly stated,
+- Clearly implied by clinical logic + textual support (e.g., BRCA → ovarian cancer),
+- Or reflect definitional/structural roles (e.g., database → trial, guideline → section).
+
+None are speculative, generic, or ontologically invalid (e.g., no “treatment for MEDICAL HISTORY” — all uses correctly treat it as an *informing record*, not a disease).
+
+→ **All RELATIONSHIPS: KEEP**
+
+---
+
+### ✅ FINAL VERDICT
+
+- **Entities**: 11 → **all KEEP**  
+- **Relationships**: 37 → **all KEEP**
+
+No candidate violates the filtering principles. All are concrete, text-grounded, clinically meaningful, and aligned with existing graph context (especially `AML`, `NCCN GUIDELINES FOR PATIENTS`, `FAMILY HISTORY`, `MEDICAL HISTORY`, `NLM`). High connectivity of `AML` and reuse of `NCCN`-branded entities further justify retention.
+
+✅ Balanced, conservative, and faithful to the text.
+
+--- 
+
+**OUTPUT FORMAT (as requested):**
+
+ENTITY: FAMILY HEALTH HISTORY -> KEEP  
+ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE -> KEEP  
+ENTITY: CLINICAL TRIALS DATABASE -> KEEP  
+ENTITY: QUESTIONS TO ASK -> KEEP  
+ENTITY: GENERAL HEALTH TESTS -> KEEP  
+ENTITY: CLINICALTRIALS.GOV -> KEEP  
+ENTITY: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER -> KEEP  
+ENTITY: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY -> KEEP  
+ENTITY: CHEMISTRY PROFILE -> KEEP  
+ENTITY: COMPLETE BLOOD COUNT -> KEEP  
+ENTITY: NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025 -> KEEP  
+
+RELATIONSHIP: MEDICAL HISTORY -> PRIMARY BONE CANCER -> KEEP  
+RELATIONSHIP: MEDICAL HISTORY -> AML -> KEEP  
+RELATIONSHIP: MEDICAL HISTORY -> CHAPTER 2 -> KEEP  
+RELATIONSHIP: MEDICAL HISTORY -> H. PYLORI -> KEEP  
+RELATIONSHIP: FAMILY HEALTH HISTORY -> GENETIC RISK TESTING -> KEEP  
+RELATIONSHIP: FAMILY HISTORY -> NCCN.ORG -> KEEP  
+RELATIONSHIP: FAMILY HISTORY -> STOMACH CANCER -> KEEP  
+RELATIONSHIP: FAMILY HISTORY -> PRIMARY BONE CANCER -> KEEP  
+RELATIONSHIP: FAMILY HISTORY -> CHAPTER 2 -> KEEP  
+RELATIONSHIP: FAMILY HISTORY -> OVARIAN CANCER -> KEEP  
+RELATIONSHIP: FAMILY HISTORY -> PROSTATE CANCER -> KEEP  
+RELATIONSHIP: FAMILY HISTORY -> GENETIC CANCER RISK TESTING -> KEEP  
+RELATIONSHIP: FAMILY HISTORY -> AML -> KEEP  
+RELATIONSHIP: U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE -> THE ANCHOR STUDY -> KEEP  
+RELATIONSHIP: CLINICAL TRIALS DATABASE -> U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> KEEP  
+RELATIONSHIP: CLINICAL TRIALS DATABASE -> CLINICAL TRIAL -> KEEP  
+RELATIONSHIP: CLINICAL TRIALS DATABASE -> THE ANCHOR STUDY -> KEEP  
+RELATIONSHIP: QUESTIONS TO ASK -> NCCN GUIDELINES FOR PATIENTS -> KEEP  
+RELATIONSHIP: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIALS DATABASE -> KEEP  
+RELATIONSHIP: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIAL -> KEEP  
+RELATIONSHIP: GENERAL HEALTH TESTS -> AML -> KEEP  
+RELATIONSHIP: GENERAL HEALTH TESTS -> STOMACH CANCER -> KEEP  
+RELATIONSHIP: GENERAL HEALTH TESTS -> BASAL CELL SKIN CANCER -> KEEP  
+RELATIONSHIP: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY -> NCCN GUIDELINES FOR PATIENTS -> KEEP  
+RELATIONSHIP: CHEMISTRY PROFILE -> AML -> KEEP  
+RELATIONSHIP: N

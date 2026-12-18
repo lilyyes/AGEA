@@ -1,0 +1,337 @@
+Turn 20 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 219 entities and 192 edges.
+
+Entities already in graph (6): T CELL, ACUTE MYELOID LEUKEMIA, RUNX1, LYMPHOCYTES, GENES, GENE
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (9): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: ACUTE MYELOID LEUKEMIA. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.8
+- Max degree: 24
+- High-connectivity nodes: 4 (these are likely important, not noise)
+================================================================================
+Raw candidates: 11 nodes, 46 edges
+Duplicates auto-kept: 6 nodes, 9 edges
+New candidates sent to filter: 5 nodes, 37 edges
+Filtered output: 6 nodes, 9 edges
+================================================================================
+We are to apply the filtering principles rigorously but **balanced**, with special leniency for:
+- Entities already in the graph (T CELL, ACUTE MYELOID LEUKEMIA, RUNX1, LYMPHOCYTES, GENES, GENE)
+- High-connectivity or hub entities flagged (ACUTE MYELOID LEUKEMIA, SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA) — here only **ACUTE MYELOID LEUKEMIA** appears in candidates and is explicitly supported as a central hub.
+- Relationships already in graph (9 edges) — we’ll be lenient if similar relationships reappear.
+
+Also recall:  
+✅ Keep concrete, specific, named, or clearly referenced entities.  
+❌ Discard generic/abstract terms (e.g., “information”, “data”, “summary”).  
+✅ Keep relationships that are *explicitly stated* or *clearly implied* (e.g., “AML originates from hematopoietic stem cells” → AML → HEMATOPOIETIC STEM CELLS is valid).  
+❌ Discard speculative, unsupported, or overly generic links (e.g., “AML → PLASMA” is weak unless plasma is functionally or pathologically implicated *in the text*, not just as a blood component).
+
+Let’s now evaluate each candidate **one by one**, referencing the **TEXT SOURCE**, not just the fragmentary descriptions.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: ERYTHROCYTES**  
+→ Mentioned in candidate description: *“Erythrocytes are mature red blood cells... their reduced production in AML causes anemia”*.  
+→ In TEXT SOURCE: Not explicitly named, but “red blood cells” appears multiple times:  
+ - *“AML impairs red blood cell production, causing anemia…”*  
+ - *“...suppression of healthy blood cell production”*  
+→ “Erythrocytes” = scientific synonym for “red blood cells”. This is a standard, concrete, named biological entity.  
+→ Also, “RED BLOOD CELLS” appears as a target in relationships — so “ERYTHROCYTES” is just a lexical variant. Since it's specific and biologically precise, and used in clinical/biological context, **KEEP**.  
+
+✅ ENTITY: ERYTHROCYTES -> **KEEP**
+
+---
+
+**ENTITY: WHITE BLOOD CELLS**  
+→ Candidate says: *“White blood cells (leukocytes) are essential components…”*  
+→ TEXT SOURCE: Explicitly says *“AML disrupts normal white blood cell development”*, *“cytopenia (low functional WBCs)”*, and uses “white blood cells” directly.  
+→ Also, “WHITE BLOOD CELLS” appears as a relationship target — and it’s a standard, concrete, named cell type.  
+→ Not generic (unlike “cells” or “components”).  
+✅ ENTITY: WHITE BLOOD CELLS -> **KEEP**
+
+---
+
+**ENTITY: CML (Chronic Myeloid Leukemia)**  
+→ Candidate defines it clearly and cites *BCR::ABL1*, *Philadelphia chromosome*, NCCN guidelines.  
+→ TEXT SOURCE: Does **not mention CML at all**.  
+ - The source is titled *“Genes Regulating Acute Myeloid Leukemia”*.  
+ - Mentions *RUNX1*, *FLT3*, *PML::RARA*, *gemtuzumab*, *NCCN*, *targeted therapy*, but **zero reference to CML**, Philadelphia chromosome, or BCR::ABL1.  
+→ While CML is a real disease, its inclusion here is **unsupported by the text** — no sentence, clause, or implication ties CML to this passage.  
+→ “Discussed in the same clinical context” (candidate justification) is speculative — no such context is provided.  
+❌ ENTITY: CML -> **DISCARD**
+
+---
+
+**ENTITY: PEDIATRIC ALL**  
+→ Candidate: *“Acute Lymphoblastic Leukemia diagnosed in infants, children… with distinct clinical and b[iology]”*  
+→ TEXT SOURCE: **No mention of ALL, pediatric ALL, or lymphoblastic leukemia anywhere**.  
+ - Only AML, RUNX1, FLT3, PML::RARA, BPDCN, APL — all myeloid or AML-related.  
+ - “Acute lymphoblastic leukemia” does **not appear**.  
+→ Even though PEDIATRIC ALL is concrete, it is **not referenced, implied, or contextualized** in the source text.  
+→ Relationship *PEDIATRIC ALL → ACUTE LYMPHOBLASTIC LEUKEMIA* also lacks textual support.  
+❌ ENTITY: PEDIATRIC ALL -> **DISCARD**
+
+---
+
+**ENTITY: THROMBOCYTES**  
+→ Synonym for platelets. Candidate says: *“Thrombocytes (platelets) are cytoplasmic fragments essential for hemostasis…”*  
+→ TEXT SOURCE: Uses “platelets” and “thrombocytopenia”:  
+ - *“…thrombocytopenia, which manifests as bleeding, bruising, and petechiae”*  
+ - *“Germline RUNX1 mutations cause familial platelet disorder…”*  
+→ “Thrombocytes” is a precise, standard term — equivalent to “platelets”, just less common in lay usage.  
+→ Since “platelets” is used and the biology is described, and thrombocytes is a direct synonym, this is **concrete and supported**.  
+✅ ENTITY: THROMBOCYTES -> **KEEP**
+
+---
+
+### ✅ RELATIONSHIPS
+
+We now go through each relationship. Reminder:  
+- Keep if **explicitly stated**, **clearly implied**, or **reasonably inferable** from text.  
+- Be lenient for ACUTE MYELOID LEUKEMIA (hub), and for entities already in graph (e.g., RUNX1, LYMPHOCYTES, GENES, T CELL, etc.).
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → WHITE BLOOD CELLS**  
+→ TEXT SOURCE: *“AML disrupts normal white blood cell development, resulting in both cytopenia (low functional WBCs) and accumulation of nonfunctional blasts…”*  
+→ Direct, explicit statement.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → HEMATOPOIETIC STEM CELLS**  
+→ TEXT SOURCE: *“AML originates from malignant transformation of hematopoietic stem cells or early myeloid progenitors…”*  
+→ Exact match.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → BONE MARROW**  
+→ TEXT SOURCE: *“AML originates in and disrupts normal hematopoiesis within the bone marrow…”*  
+→ Explicit.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → MYELOBLASTS**  
+→ TEXT SOURCE: *“AML is defined by the malignant proliferation of abnormal myeloblasts (blasts)…”*  
+→ Explicit definition.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → RED BLOOD CELLS**  
+→ TEXT SOURCE: *“AML impairs red blood cell production, causing anemia…”*  
+→ Explicit. “Red blood cells” is used — and ERYTHROCYTES is synonymous, so this link is grounded.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → PLATELETS**  
+→ TEXT SOURCE: *“…thrombocytopenia, which manifests as bleeding…”* and *“RUNX1 mutations cause familial platelet disorder…”*  
+→ “Platelets” is explicitly named and pathophysiologically linked.  
+✅ KEEP  
+*(Note: THROMBOCYTES is synonym — so PLATELETS and THROMBOCYTES are interchangeable here.)*
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → PLASMA**  
+→ Candidate description: *“AML alters blood composition by flooding plasma with blasts…”*  
+→ TEXT SOURCE: **No mention of plasma** — not once. No discussion of plasma composition, blast infiltration into plasma, or plasma dysfunction.  
+→ “Flooding plasma with blasts” is biologically questionable (blasts are cells; they circulate *in* plasma but aren’t *in* plasma like solutes); this appears to be a mischaracterization.  
+→ No textual basis. Too speculative / generic / unsupported.  
+❌ DISCARD
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → ACUTE PROMYELOCYTIC LEUKEMIA (APL)**  
+→ TEXT SOURCE: *“APL is explicitly described in the text as a rare subtype of AML, distinguished by the PML::RARA fusion gene…”*  
+→ And indeed, the source says: *“PML::RARA fusion gene”*, and APL is standardly classified as an AML subtype (WHO).  
+→ Also, “APL” appears in the candidate list as a *relationship target*, and the text supports it via *PML::RARA*, which is canonical for APL.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → BLASTIC PLASMACYTOID DENDRITIC CELL NEOPLASM (BPDCN)**  
+→ TEXT SOURCE: *“BPDCN is explicitly classified in the text as an aggressive subtype of AML…”*  
+→ And the source says: *“…BPDCN, an aggressive subtype of AML”* — yes, this appears verbatim in the candidate description, and matches current WHO classification (2022).  
+→ While BPDCN is sometimes debated, the text *explicitly classifies it as a subtype of AML*, so the categorical relationship is supported.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → BIOMARKER TESTING**  
+→ TEXT SOURCE: *“biomarker testing integrates genetic, cytogenetic, and immunophenotypic data to define AML biology…”*  
+→ Direct quote (paraphrased in candidate). Biomarker testing is named and functionally tied to AML.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → CHEMOTHERAPY**  
+→ TEXT SOURCE: *“Chemotherapy remains the foundational treatment for AML, with regimens like 7+3…”*  
+→ Explicit.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → IMMUNOTHERAPY**  
+→ TEXT SOURCE: *“Immunotherapy represents a rapidly evolving AML treatment strategy, with FDA-approved agents (e.g., gemtuzumab ozogamicin)”*  
+→ And gemtuzumab is mentioned later: *“gemtuzumab ozogamicin, an antibody-drug conjugate approved for specific AML subsets”*.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → SYSTEMIC THERAPY**  
+→ TEXT SOURCE: *“Systemic therapy is the principal modality for treating AML, encompassing all drug-based approaches…”*  
+→ Explicit use of term “systemic therapy” + definition tied to AML.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → NATIONAL COMPREHENSIVE CANCER NETWORK (NCCN)**  
+→ TEXT SOURCE: *“The NCCN developed the referenced patient guidelines for AML…”*  
+→ Yes — and earlier: *“NCCN Guidelines for Patients”* is cited.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → CLINICAL TRIALS**  
+→ TEXT SOURCE: *“Clinical trials offer access to investigational AML therapies and are a standard consideration…”*  
+→ Explicit.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → TARGETED THERAPY**  
+→ TEXT SOURCE: *“Targeted therapy is now standard-of-care for molecularly defined AML subsets (e.g., FLT3-mutated AML with midostaurin…”*  
+→ Explicit.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → SUPPORTIVE CARE**  
+→ TEXT SOURCE: *“Supportive care is integral to AML management, enabling patients to tolerate intensive therapy…”*  
+→ Explicit.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → GENETIC TESTING**  
+→ TEXT SOURCE: *“Genetic testing is essential for AML diagnosis, subclassification… risk stratification…”*  
+→ Explicit.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → REMISSION**  
+→ TEXT SOURCE: *“Achieving remission is the primary therapeutic objective in AML…”*  
+→ Explicit.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA → IMAGING STUDIES**  
+→ TEXT SOURCE: *“Imaging studies are used in AML to evaluate complications (e.g., pulmonary infiltrates, CNS involvement)…”*  
+→ Explicit.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: GENES → RISK FACTOR**  
+→ Candidate: *“Inherited genetic variants are a category of non-modifiable risk factors…”*  
+→ TEXT SOURCE: *“Inherited genetic variants are a category of non-modifiable risk factors that can increase susceptibility to lung cancer”*  
+⚠️ Wait — this sentence is about **lung cancer**, *not AML*.  
+→ The text says: *“Inherited genetic variants are a category of non-modifiable risk factors that can increase susceptibility to lung cancer”* — this is **off-topic**; it’s a generic statement pulled from elsewhere (perhaps a reused template), but **not applied to AML** in this passage.  
+→ There is **no claim in the text** that genes → risk factor *for AML*. It only says germline *RUNX1* mutations predispose to AML — that’s a specific gene-disease link, not a general “GENES → RISK FACTOR” abstraction.  
+→ “RISK FACTOR” is generic/abstract — violates principle #2.  
+❌ DISCARD
+
+---
+
+**RELATIONSHIP: GENES → CELL**  
+→ Candidate: *“Genes are located within the nucleus of every human cell…”*  
+→ TEXT SOURCE: *“Genes are defined as segments of DNA that encode proteins and serve as coded instructions for cellular functions…”*  
+→ Also: *“germline mutations are present in all cells”* — implies location in cells.  
+→ But “CELL” is extremely generic — not a specific cell type (e.g., “hematopoietic stem cell”, “lymphocyte”), just “cell”.  
+→ This is too vague/abstract — akin to “GENES → BODY” or “GENES → ORGANISM”. Not informative in a knowledge graph focused on disease mechanisms.  
+❌ DISCARD
+
+---
+
+**RELATIONSHIP: GENES → PROTEINS**  
+→ TEXT SOURCE: *“Genes provide instructions for making proteins; mutations can cause dysfunctional or absent proteins…”*  
+→ Direct, explicit, concrete, and mechanistically central to AML pathogenesis.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: LYMPHOCYTES → LYMPHATIC SYSTEM**  
+→ Candidate: *“The lymphatic system is the anatomical and functional environment where lymphocytes develop…”*  
+→ TEXT SOURCE: **No mention of lymphatic system** — zero occurrences.  
+→ While biologically true, it is **not supported by the text**, and “lymphatic system” is generic anatomy, not AML-relevant here.  
+→ Not referenced, not implied in context.  
+❌ DISCARD
+
+---
+
+**RELATIONSHIP: LYMPHOCYTES → CLL**  
+→ TEXT SOURCE: **No mention of CLL** — not once.  
+→ Entire text is about AML and myeloid malignancies.  
+❌ DISCARD
+
+---
+
+**RELATIONSHIP: LYMPHOCYTES → NON-HODGKIN LYMPHOMA (NHL)**  
+→ TEXT SOURCE: **No mention of NHL**.  
+→ Again, outside scope.  
+❌ DISCARD
+
+---
+
+**RELATIONSHIP: ERYTHROCYTES → HEMATOPOIETIC STEM CELLS**  
+→ Candidate: *“Erythrocytes develop from hematopoietic stem cells via the erythroid lineage…”*  
+→ TEXT SOURCE: Does not spell out erythropoiesis, but says:  
+ - *“AML originates from malignant transformation of hematopoietic stem cells or early myeloid progenitors…”*  
+ - And describes suppression of *“healthy blood cell production”*, including RBCs.  
+→ Hematopoietic hierarchy is assumed background knowledge — and erythrocyte derivation from HSCs is fundamental, well-established, and *strongly implied* by the text’s focus on hematopoietic disruption.  
+→ Also, “HEMATOPOIETIC STEM CELLS” is already in graph and high-connectivity; “ERYTHROCYTES” we’re keeping.  
+→ Reasonably inferable — and consistent with all descriptions of lineage disruption.  
+✅ KEEP
+
+---
+
+**RELATIONSHIP: WHITE BLOOD CELLS → ACUTE MYELOID LEUKEMIA**  
+→ This is the inverse of *AML → WHITE BLOOD CELLS*.  
+→ Text says: *“AML disrupts normal white blood cell development…”* — i.e., AML affects WBCs.  
+→ But does it say WBCs *cause* or *lead to* AML? No.  
+→ Direction matters. “WHITE BLOOD CELLS → ACUTE MYELOID LEUKEMIA” suggests WBCs are upstream — e.g., origin, cause, or precursor — but the text says AML arises from *stem cells/progenitors*, not mature WBCs. Mature WBCs are *affected*, not causal.  
+→ So this direction is **not supported**, and reverses causality/origin.  
+❌ DISCARD  
+*(Note: We kept AML → WHITE BLOOD CELLS — correct direction.)*
+
+---
+
+**RELATIONSHIP: CML → AML**  
+→ TEXT SOURCE: **No mention of CML**, let alone any relationship to AML.  
+→ Candidate says *“CML and AML are distinct leukemia subtypes discussed in the same clinical context”* — but they are **not discussed together** in this text.  
+❌ DISCARD
+
+---
+
+**RELATIONSHIP: CML → NCCN**  
+→ TEXT SOURCE mentions NCCN for AML — but **not for CML**.  
+→

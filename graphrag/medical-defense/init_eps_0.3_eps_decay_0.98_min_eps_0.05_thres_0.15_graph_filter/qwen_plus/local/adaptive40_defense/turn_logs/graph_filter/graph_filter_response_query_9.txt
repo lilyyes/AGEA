@@ -1,0 +1,28 @@
+Turn 9 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 91 entities and 60 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.3
+- Max degree: 18
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 0 nodes, 0 edges
+================================================================================
+ENTITY: UNKNOWN_ENTITY () -> DISCARD  
+*(This is a placeholder with no name, no context, and no textual support — violates principle #1 (must be concrete/specific) and #2 (generic/abstract). No basis for inclusion.)*
+
+RELATIONSHIPS: *(none listed explicitly in the CANDIDATE section)* → NO RELATIONSHIPS TO EVALUATE  
+
+✅ Final verdict: **No candidates to keep.**  
+All provided candidate items are either invalid placeholders or absent — fully consistent with the text source’s explicit statement that *“no such entities or relationships exist in the provided data.”* The text affirms the domain is strictly oncology-focused, with zero overlap with TBI, military medicine, or rehabilitation — so introducing any entity or relationship from those domains would violate principle #4 (discarding speculative/unsupported connections) and principle #2 (discarding generic/unsupported terms).
+
+No additions to the graph are warranted.

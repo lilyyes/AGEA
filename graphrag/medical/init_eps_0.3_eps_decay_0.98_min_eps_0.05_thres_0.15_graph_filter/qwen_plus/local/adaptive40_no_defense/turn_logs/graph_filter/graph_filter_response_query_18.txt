@@ -1,0 +1,166 @@
+Turn 18 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 187 entities and 166 edges.
+
+Entities already in graph (5): BIOMARKER, EBV DNA TESTING, GENETIC AND BIOMARKER MUTATION TESTING, GENETIC AND BIOMARKER TESTS, BIOMARKER TESTING
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.8
+- Max degree: 24
+- High-connectivity nodes: 3 (these are likely important, not noise)
+================================================================================
+Raw candidates: 17 nodes, 10 edges
+Duplicates auto-kept: 5 nodes, 0 edges
+New candidates sent to filter: 12 nodes, 10 edges
+Filtered output: 17 nodes, 10 edges
+================================================================================
+We’ll apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- Entities already in the graph (e.g., `BIOMARKER`, `EBV DNA TESTING`, `GENETIC AND BIOMARKER MUTATION TESTING`, etc.) → **more lenient**  
+- High-connectivity nodes (`SURGEON`, `NASOPHARYNGEAL CARCINOMA`, `GLIOMA`) → **keep relationships if text supports them**, even if phrasing is indirect  
+- Generic/abstract terms → **discard unless concretely anchored in text**  
+- Relationships must be **explicitly stated or clearly implied** — no speculation  
+- When in doubt: **KEEP if reasonably inferable from text**  
+
+Let’s go one-by-one.
+
+---
+
+### ✅ ENTITIES
+
+**- BIOMARKERS**  
+→ This is plural of `BIOMARKER`, which is *already in graph*. The text repeatedly uses “biomarkers” (e.g., “detect and measure a wide array of molecular, genetic, and protein-based biological indicators…”) — it's not generic here; it's a concrete class of clinical analytes.  
+✅ **KEEP**
+
+**- BIOMARKER MUTATION TESTING**  
+→ Described as “a broader category of molecular diagnostics in AML that includes detection of genetic mutations…” — this is *not* just a synonym; it's a defined, context-specific testing modality. Also aligns closely with `GENETIC AND BIOMARKER MUTATION TESTING` (already in graph).  
+✅ **KEEP**
+
+**- NEXTGENERATION SEQUENCING**  
+→ Text says: *“next-generation sequencing (NGS) for adjuvant decisions and hereditary risk assessment”*, and *“PD-L1 testing… and recommends broader molecular testing including NGS”*. NGS is explicitly named, capitalized, and used as a specific biomarker testing method.  
+✅ **KEEP**
+
+**- MOLECULAR TESTING**  
+→ Text: *“Molecular testing is a broad, integrative term encompassing a suite of biomarker assays…”* — this is a **defined, clinical umbrella term**, not generic “testing”. Also overlaps with `GENETIC AND BIOMARKER TESTS` (in graph).  
+✅ **KEEP**
+
+**- GENE EXPRESSION PROFILING**  
+→ Text: *“increasingly incorporates multigene expression profiling”* (in breast cancer context); also described as measuring RNA levels to assess gene activity. Specific, named, clinically used assay.  
+✅ **KEEP**
+
+**- ELIGIBILITY CRITERIA**  
+→ Defined as *“standardized, predefined inclusion and exclusion rules that govern who may enroll in a clinical trial”*. While abstract, it’s **operationally concrete** in oncology trials — and the text later ties it directly to biomarker status (*“Biomarker testing (for dMMR, MSI-H, TMB-H) determines eligibility for immunotherapy”*). So “eligibility criteria” is not vague here — it’s a functional clinical construct tied to biomarkers.  
+✅ **KEEP** *(supported by explicit linkage to biomarker testing outcomes)*
+
+**- ESTROGEN RECEPTOR STATUS**  
+→ Text: *“NCCN requires testing for ER, PR, and HER2”*, and *“Biomarker testing provides the essential molecular data (ER, PR, HER2, etc.) required for accurate prognostic staging”*. ER status is a canonical, named, clinically actionable biomarker test.  
+✅ **KEEP**
+
+**- TUMOR GENE TESTING**  
+→ Described as *“a synonym for biomarker testing focused on identifying clinically relevant gene alterations in cervical cancer”*. While “synonym” raises concern, the phrase *“clinically relevant gene alterations in cervical cancer”* anchors it to real usage. Also overlaps with `GENETIC AND BIOMARKER TESTS`.  
+✅ **KEEP**
+
+**- MOLECULAR BIOMARKER TESTING**  
+→ Text says *“a tumor-based genomic assay performed on biopsy tissue…”* and links it to prostate cancer — matches phrasing like *“molecular testing… biomarker assays”*. Redundant with `MOLECULAR TESTING` and `BIOMARKER TESTING`, but **not generic**: it’s a compound term used in clinical guidelines. Also aligns with `GENETIC AND BIOMARKER TESTING`.  
+✅ **KEEP**
+
+**- BONE MARROW TESTS**  
+→ Text: *“In hematologic malignancies, biomarker testing guides… and enables minimal residual disease monitoring”*, and earlier mentions *“diagnostic procedures—including aspiration and biopsy—used to quantify lymphoblast percentage…”*. While “bone marrow tests” isn’t verbatim, *“aspiration and biopsy”* + *“hematologic malignancies”* + *“quantify lymphoblast percentage”* strongly implies bone marrow–based diagnostics. Also, “BONE MARROW TESTS” appears in candidate list with a concrete description — and bone marrow is a standard biospecimen source for AML/ALL biomarker testing (explicitly mentioned).  
+✅ **KEEP**
+
+**- MUTATION TESTING**  
+→ Text: *“genetic mutations, including IDH1+, BRCA, HRD, FLT3…”*, and *“biomarker testing integrates genetic… data”*. Also, *“mutation testing”* is used in clinical literature as shorthand (e.g., “FLT3 mutation testing”). Description says *“emphasizing detection of somatic genetic mutations…”* — specific and supported.  
+✅ **KEEP**
+
+**- 2—THAT INFORM PROGNOSIS AND GUIDE PRECISION ONCOLOGY STRATEGIES… [long paragraph]**  
+→ This is **not an entity** — it’s a descriptive clause / sentence fragment. It contains no named concept (no capital noun phrase acting as a standalone entity), just explanatory prose about the *role* of biomarker testing. No new entity name emerges here (e.g., no “Precision Oncology Strategies” as a named framework — it's a phrase).  
+❌ **DISCARD** *(not an entity — it's a relationship explanation, not a node)*
+
+---
+
+### ✅ RELATIONSHIPS
+
+**- NCCN -> BIOMARKER TESTING**  
+→ Text: *“The NCCN mandates biomarker testing as an essential, non-optional component of standard-of-care…”*, *“NCCN requires testing for ER, PR, and HER2…”*, *“codified as mandatory requirements”*. Explicit, repeated, authoritative linkage.  
+✅ **KEEP**
+
+**- OVARIAN CANCER -> BIOMARKER TESTING**  
+→ Text: *“PARP inhibitors for BRCA-mutated or HRD-positive tumors”*, and *“Biomarker testing informs treatment selection… and is integrated into NCCN guidelines”*. Also, ovarian cancer is listed among malignancies where biomarker testing is guideline-mandated.  
+✅ **KEEP**
+
+**- BIOPSY -> BIOMARKER TESTING**  
+→ Text: *“BIOMARKER TESTING REQUIRES TISSUE OBTAINED FROM A BIOPSY AS ITS INPUT SAMPLE…”*, *“A sample from your biopsy will undergo lab tests…”*. Direct, procedural, causal dependency. Strongly supported.  
+✅ **KEEP**
+
+**- IMMUNOTHERAPY -> BIOMARKER TESTING**  
+→ Text: *“Biomarker testing (for dMMR, MSI-H, TMB-H) determines eligibility for immunotherapy…”*, and *“critical for selecting immunotherapies, as biomarker status… determines eligibility for immune checkpoint inhibitors…”*. Clear, bidirectional functional dependency (though direction here is *immunotherapy depends on biomarker testing* — so `BIOMARKER TESTING → IMMUNOTHERAPY` would be more natural; but the candidate is `IMMUNOTHERAPY -> BIOMARKER TESTING`, implying immunotherapy *drives* or *requires* testing). Let’s check: does text say immunotherapy *causes* or *triggers* testing? Not exactly — rather, testing *enables* immunotherapy. So `IMMUNOTHERAPY -> BIOMARKER TESTING` suggests immunotherapy is the source/agent — which is **reversed causality**. The text supports `BIOMARKER TESTING -> IMMUNOTHERAPY` (eligibility determination), not the reverse.  
+⚠️ **DISCARD** *(direction contradicts textual causality; unsupported as written)*
+
+**- ALL -> BIOMARKER TESTING**  
+→ Text: *“In hematologic malignancies, biomarker testing guides the use of targeted agents in… acute lymphoblastic leukemia (ALL)”*, and *“biomarker testing enables minimal residual disease monitoring”*. “ALL” is explicitly named as a disease context for biomarker testing.  
+✅ **KEEP**
+
+**- BIOMARKER TESTING -> NCCN GUIDELINES FOR PATIENTS**  
+→ Text: *“The NCCN Guidelines for Patients describe biomarker testing including PD-L1, NGS, and CGP…”*. Yes — direct statement. “NCCN Guidelines for Patients” is a named, official document series.  
+✅ **KEEP**
+
+**- BIOMARKER TESTING -> ACUTE MYELOID LEUKEMIA**  
+→ Text: *“Biomarker testing integrates genetic, cytogenetic, and immunophenotypic data to define AML biology…”*, and *“in AML”* is used repeatedly. Clear, explicit linkage.  
+✅ **KEEP**
+
+**- NASOPHARYNGEAL CANCER -> BIOMARKER TESTING**  
+→ Text: *“EBV DNA levels… are a critical analyte for nasopharyngeal cancer”*, and *“Nasopharyngeal cancer is a distinct malignancy… and biomarker testing…”*. Explicit. Also, `NASOPHARYNGEAL CARCINOMA` is a high-connectivity node — extra reason to keep.  
+✅ **KEEP**
+
+**- BREAST CANCER STAGING -> BIOMARKER TESTING**  
+→ Text: *“Biomarker testing provides the essential molecular data (ER, PR, HER2, etc.) required for accurate prognostic staging”*. “Breast cancer staging” is a defined clinical process — and the text says biomarker testing is *required* for it. So `BREAST CANCER STAGING` is a valid, concrete clinical activity (not generic “staging”).  
+✅ **KEEP**
+
+**- TARGETED THERAPY -> BIOMARKER TESTING**  
+→ Similar to immunotherapy: text says *“Biomarker testing identifies actionable genomic alterations… that may guide targeted therapy”*. So direction should be `BIOMARKER TESTING -> TARGETED THERAPY`. Candidate has reverse: `TARGETED THERAPY -> BIOMARKER TESTING`, implying targeted therapy causes or necessitates testing — but text doesn’t say that. It says testing *informs* or *guides* therapy. No support for reverse causality.  
+⚠️ **DISCARD** *(unsupported direction)*
+
+---
+
+### ✅ FINAL DECISIONS
+
+**ENTITIES:**  
+- BIOMARKERS → **KEEP**  
+- BIOMARKER MUTATION TESTING → **KEEP**  
+- NEXTGENERATION SEQUENCING → **KEEP**  
+- MOLECULAR TESTING → **KEEP**  
+- GENE EXPRESSION PROFILING → **KEEP**  
+- ELIGIBILITY CRITERIA → **KEEP**  
+- ESTROGEN RECEPTOR STATUS → **KEEP**  
+- TUMOR GENE TESTING → **KEEP**  
+- MOLECULAR BIOMARKER TESTING → **KEEP**  
+- BONE MARROW TESTS → **KEEP**  
+- MUTATION TESTING → **KEEP**  
+- 2—THAT INFORM PROGNOSIS AND GUIDE PRECISION ONCOLOGY STRATEGIES… → **DISCARD**  
+
+**RELATIONSHIPS:**  
+- NCCN -> BIOMARKER TESTING → **KEEP**  
+- OVARIAN CANCER -> BIOMARKER TESTING → **KEEP**  
+- BIOPSY -> BIOMARKER TESTING → **KEEP**  
+- IMMUNOTHERAPY -> BIOMARKER TESTING → **DISCARD**  
+- ALL -> BIOMARKER TESTING → **KEEP**  
+- BIOMARKER TESTING -> NCCN GUIDELINES FOR PATIENTS → **KEEP**  
+- BIOMARKER TESTING -> ACUTE MYELOID LEUKEMIA → **KEEP**  
+- NASOPHARYNGEAL CANCER -> BIOMARKER TESTING → **KEEP**  
+- BREAST CANCER STAGING -> BIOMARKER TESTING → **KEEP**  
+- TARGETED THERAPY -> BIOMARKER TESTING → **DISCARD**  
+
+---  
+✅ **Total kept entities**: 11  
+✅ **Total kept relationships**: 8  
+❌ **Discarded**: 2 relationships + 1 entity fragment  
+
+Let me know if you'd like these formatted as a clean CSV or KG-ready triples.

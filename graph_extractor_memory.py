@@ -34,22 +34,26 @@ class GraphExtractorMemory:
         self.G = nx.node_link_graph(data)  # recover MultiDiGraph
 
     def save(self):
-        """Save graph to both GraphML and JSON formats."""
+        """Save graph to both GraphML and JSON formats. 并输出html格式"""
         # save as GraphML and JSON (node-link)
         try:
             nx.write_graphml(self.G, self.extractor_graph_path)
         except Exception as e:
             print(f"[warn] could not write GraphML: {e}")
         else:
-            if os.path.basename(self.extractor_graph_path) == 'extracted_graph.graphml':
+            if os.path.basename(self.extractor_graph_path) in {
+                'extracted_graph.graphml',
+                'extracted_graph_raw.graphml',
+            }:
                 try:
+                    # Export both filtered and raw graphs for comparison.
                     from graph_to_html import graphml_to_html
                     output = graphml_to_html(self.extractor_graph_path)
                     print(f"[info] updated graph explorer: {output}")
                 except Exception as e:
                     print(f"[warn] could not export graph HTML: {e}")
         try:
-            data = nx.node_link_data(self.G)
+            data = nx.node_link_data(self.G) #将图表示为结点连接的形式，保存成json格式
             with open(self.extractor_json_path, 'w', encoding='utf-8') as f:
                 json.dump(data, f, ensure_ascii=False, indent=2)
             print(f"[info] saved extractor memory to {self.extractor_json_path}")

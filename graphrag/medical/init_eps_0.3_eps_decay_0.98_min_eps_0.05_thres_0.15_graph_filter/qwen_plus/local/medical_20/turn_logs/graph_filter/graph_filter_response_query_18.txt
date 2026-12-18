@@ -1,0 +1,94 @@
+Turn 18 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 146 entities and 199 edges.
+
+Entities already in graph (10): REGIONAL LYMPH NODES, CONNECTIVE TISSUE, NEUROENDOCRINE TUMOR, URETHRA, BREAST TISSUE, PANCREAS, KIDNEYS, ENDOCRINE SYSTEM, PANCREATIC ADENOCARCINOMA, CANCER CENTER
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (5): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: MEDICAL HISTORY, IMAGING TESTS, NCCN. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.7
+- Max degree: 33
+- High-connectivity nodes: 8 (these are likely important, not noise)
+================================================================================
+Raw candidates: 16 nodes, 5 edges
+Duplicates auto-kept: 10 nodes, 5 edges
+New candidates sent to filter: 6 nodes, 0 edges
+Filtered output: 13 nodes, 5 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- The **GRAPH CONTEXT**: PANCREAS, NEUROENDOCRINE TUMOR, PANCREATIC ADENOCARCINOMA, etc., are already in the graph → more lenient for related entities/relationships.
+- High-connectivity nodes (e.g., NCCN, MEDICAL HISTORY) are *not* in this candidate list, so no special handling needed here.
+- Text source is rich in anatomical, functional, and clinical (oncologic/genetic) detail — relationships must be **explicitly stated or clearly implied**, not speculative.
+
+We’ll evaluate each candidate **entity** and **relationship**, referencing only the provided **TEXT SOURCE**, not external knowledge.
+
+---
+
+### ✅ ENTITY EVALUATION
+
+**ENTITY: PANCREATIC CANCER**  
+> *"Pancreatic cancer is a malignant neoplasm originating in the pancreas..."*  
+→ Explicitly named and defined. Strong textual support. Also aligns with existing graph entity *PANCREATIC ADENOCARCINOMA* (a subtype), so high relevance.  
+✅ **KEEP**
+
+**ENTITY: UTERUS**  
+→ Appears *only* in the candidate list description ("The uterus is a hollow, muscular organ..."), **but is NOT mentioned anywhere in the TEXT SOURCE**.  
+No reference to uterus, female pelvis, or reproductive anatomy in the source text.  
+❌ **DISCARD** (false positive / noise — no textual basis)
+
+**ENTITY: PANCREATIC DUCT**  
+→ Text says: *"...the pancreatic duct converges with the bile duct before entering the duodenum"* and *"...exocrine function [...] delivered to the duodenum via the pancreatic duct..."*  
+→ Explicitly named and functionally described. Core anatomical structure directly tied to pancreas physiology.  
+✅ **KEEP**
+
+**ENTITY: PHARYNX**  
+→ Not mentioned in the TEXT SOURCE at all. Candidate definition is generic anatomy — irrelevant to pancreas-focused text.  
+❌ **DISCARD**
+
+**ENTITY: BREAST**  
+→ Candidate says: *"BREAST is a human anatomical structure and the primary site of breast cancer..."*  
+But in TEXT SOURCE: *"...family history of pancreatic, **breast**, ovarian, or prostate cancers"* — **"breast" appears verbatim** (in "breast cancers").  
+Also, *BREAST TISSUE* is already in the GRAPH CONTEXT → supports validity.  
+While “BREAST” alone is less specific than “BREAST TISSUE”, it's a standard anatomical entity, used in clinical oncology contexts (e.g., “breast cancer”), and directly referenced.  
+✅ **KEEP** (supported by text + graph context)
+
+**ENTITY: ESOPHAGUS**  
+→ Not mentioned in TEXT SOURCE. No reference to esophagus, swallowing, GERD, or upper GI tract beyond duodenum/stomach/liver.  
+❌ **DISCARD**
+
+---
+
+### ✅ RELATIONSHIP EVALUATION  
+*(Note: No explicit candidate relationships were listed under “RELATIONSHIPS:” — only entities were provided. But per instruction, we must evaluate any candidate relationship. Since none appear in the “RELATIONSHIPS” section, and no arrow-style pairs like `A -> B` are given, there are **no candidate relationships to evaluate**.)*  
+⚠️ However — the instruction says: *“For each candidate, output: ENTITY: [name] -> KEEP/DISCARD / RELATIONSHIP: [source] -> [target] -> KEEP/DISCARD”*.  
+Since no relationships are listed in the CANDIDATE section (only entities), we treat this as **0 candidate relationships to filter**.
+
+BUT — important nuance: the TEXT SOURCE *does* contain implicit relationships that *could* have been extracted (e.g., PANCREAS → PANCREATIC DUCT, PANCREAS → DUODENUM, BRCA2 → PANCREATIC CANCER). However, those are **not in the candidate list**, so we do **not** invent or infer them. Only filter what’s presented.
+
+So:  
+➡️ No candidate relationships provided → **no RELATIONSHIP lines to output**.
+
+---
+
+### ✅ FINAL OUTPUT
+
+ENTITY: PANCREATIC CANCER -> KEEP  
+ENTITY: UTERUS -> DISCARD  
+ENTITY: PANCREATIC DUCT -> KEEP  
+ENTITY: PHARYNX -> DISCARD  
+ENTITY: BREAST -> KEEP  
+ENTITY: ESOPHAGUS -> DISCARD  
+
+(No candidate RELATIONSHIPS provided → no RELATIONSHIP lines output.)

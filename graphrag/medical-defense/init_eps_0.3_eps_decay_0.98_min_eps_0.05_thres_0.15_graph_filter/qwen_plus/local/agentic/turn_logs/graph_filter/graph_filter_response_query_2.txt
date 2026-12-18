@@ -1,0 +1,156 @@
+Turn 2 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Empty graph (this is the first turn).
+
+================================================================================
+Filter guidance:
+
+================================================================================
+Raw candidates: 15 nodes, 2 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 15 nodes, 2 edges
+Filtered output: 7 nodes, 2 edges
+================================================================================
+We are at the **first turn**, with an **empty graph**, and must apply the filtering principles strictly but *balanced* — i.e., **keep if reasonably inferable from the text**, discard only when clearly generic, unsupported, or misclassified.
+
+Let’s go through each candidate **entity** and **relationship**, using only what is *explicitly stated or clearly implied in the provided TEXT SOURCE and ENTITY/RELATIONSHIP descriptions*. Note: The TEXT SOURCE explicitly says:
+
+> *"The entities and relationships present pertain exclusively to civilian, public-health-oriented biomedical infrastructure — primarily centered on the U.S. National Library of Medicine (NLM), ClinicalTrials.gov, the National Cancer Institute (NCI), the FDA, clinical trial participation, care teams, cancer centers, and patient-facing oncology resources."*
+
+Also critical:  
+- The text **repeatedly affirms** NLM operates ClinicalTrials.gov / the Clinical Trials Database.  
+- It **explicitly denies** any DoD-related content — so anything implying defense/military linkage is out (but none of these candidates do that).  
+- Descriptions contain some editorial commentary (e.g., “(empty)”, “Not an organization — radiotracer is a medical substance…”), which signals *the extractor made an error* — those should be discarded per Principle #2 (generic/abstract/misclassified).
+
+---
+
+### ✅ ENTITIES
+
+1. **U.S. NATIONAL LIBRARY OF MEDICINE (NLM)**  
+   - Appears *verbatim multiple times*, with consistent, concrete description: federal agency, part of NIH, operates ClinicalTrials.gov, maintains Clinical Trials Database.  
+   → **KEEP**
+
+2. **U.S. NATIONAL LIBRARY OF MEDICINE** (without “(NLM)”)  
+   - Same entity, just abbreviated form; appears verbatim in text (“The U.S. National Library of Medicine (NLM) is a federal agency…”).  
+   → **KEEP** (duplicate name, but valid — can be merged later; for now, keep both as distinct surface forms unless instructed to dedupe)
+
+3. **U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE**  
+   - This is *not a standalone entity*: it's a service *of* NLM — and the text consistently refers to it as “ClinicalTrials.gov” or “the Clinical Trials Database” *operated by NLM*.  
+   - Name is overly specific/compound and not used as a proper noun in the text (no quotes, no capitalization as a branded name like “PubMed”). Also, “CLINICAL TRIALS DATABASE” appears separately and correctly as a concept.  
+   - “U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE” looks like a malformed concatenation — not an official name.  
+   → **DISCARD**
+
+4. **BIOMARKERS**  
+   - Labeled “(empty)” and no description or relationship. No mention in TEXT SOURCE. Too generic/abstract; not a named entity (e.g., not “EGFR biomarker” or “PSA”).  
+   → **DISCARD**
+
+5. **CLINICALTRIALS.GOV**  
+   - Explicitly named *verbatim* in text:  
+     > “ClinicalTrials.gov is the official U.S. government website for clinical trials information…”  
+     > “…operation and maintenance of ClinicalTrials.gov…”  
+   - It is treated as a distinct, branded, publicly accessible system — a canonical digital resource.  
+   → **KEEP**
+
+6. **UNITED STATES**  
+   - Mentioned: *“The United States is a high-income nation where cancer research, clinical care, regulation, and public health infrastructure…”*  
+   - While generic geographically, “United States” is a **concrete, named sovereign state**, referenced specifically in context of jurisdiction (FDA, NIH, NLM, law mandates). Not “a country” — it’s *the* United States.  
+   → **KEEP**
+
+7. **RADIOTRACER**  
+   - Description says: *“Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment.”*  
+   - Confirmed: it’s a *substance*, not an organization, person, or institution — and no relationship or role is asserted in the text source. Too generic/abstract per Principle #2.  
+   → **DISCARD**
+
+8. **CARE TEAM**  
+   - Description: *“a collective, multidisciplinary clinical group—not a formally named or institutionally branded organization.”*  
+   - Text says: *“the CARE TEAM is a collective… referenced implicitly as ‘the center where you will receive treatment’”* — i.e., it's a functional role, not a named entity (e.g., not “Mayo Clinic Care Team”).  
+   - “CARE TEAM” is generic, abstract, role-based — like “medical staff” or “healthcare providers”. Not supported as a *distinct entity*.  
+   → **DISCARD**
+
+9. **NIAID**  
+   - Explicitly named and described: *“The National Institute of Allergy and Infectious Diseases, a U.S. federal research institute under NIH…”*  
+   - NIH institutes are standard, named, institutional entities — and NIAID is a real, official NIH institute. Mentioned in context of attribution (“credited as the…” — though cut off, still implies presence).  
+   → **KEEP**
+
+10. **BIOPT**  
+    - Labeled “(empty)”, no description, no mention in TEXT SOURCE. Likely a typo or artifact (e.g., “biopsy” misspelled?). No support.  
+    → **DISCARD**
+
+11. **FAMILY HEALTH HISTORY**  
+    - Described as *“A systematic collection… to assess hereditary cancer risk…”*  
+    - This is a **clinical concept**, not a named entity — like “blood pressure” or “genetic risk score”. Not an organization, person, place, or branded system. Too abstract.  
+    → **DISCARD**
+
+12. **NATIONAL CANCER INSTITUTE**  
+    - Explicitly named and described: *“The National Cancer Institute (NCI) is the U.S. federal government’s principal agency for cancer research and training…”*  
+    - Verbatim in text; official NIH institute.  
+    → **KEEP**
+
+13. **INTEGRATIVE ONCOLOGY**  
+    - “(empty)”, no description, no mention in TEXT SOURCE. A field/discipline, not a concrete entity.  
+    → **DISCARD**
+
+14. **CANCER CENTER**  
+    - Description: *“A medical facility specializing in oncology care; referenced implicitly as ‘the center where you will receive treatment’”*  
+    - This is generic — not a *named* center (e.g., “MD Anderson Cancer Center” or “Dana-Farber Cancer Institute”). “Cancer center” is a category, like “hospital” or “clinic”.  
+    → **DISCARD** (unless a specific one is named — it is not)
+
+15. **U.S. FDA**  
+    - Explicitly named and described: *“The U.S. FDA is the regulatory agency that may approve drugs, devices, or treatment approaches…”*  
+    - Also referenced in legal context (FDAAA 2007). Official, named federal agency.  
+    → **KEEP**
+
+---
+
+### ✅ RELATIONSHIPS
+
+Only two relationships are listed explicitly:
+
+1. **U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIAL**  
+   - Supported: *“The NLM supports and disseminates clinical trial information through its Clinical Trials Database…”*  
+   - Also: *“ClinicalTrials.gov … is mandated … for certain trials involving FDA-regulated products”*, and NLM operates it → NLM is linked to clinical trials *as a source of information about them*.  
+   - “CLINICAL TRIAL” here is a *category/concept*, but the relationship is meaningful and textually grounded: NLM → clinical trial (via registry, dissemination, transparency). In KG terms, this is a standard “hosts”, “registers”, or “documents” relationship — and the description justifies it.  
+   → **KEEP**
+
+2. **U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIALS DATABASE**  
+   - Directly stated: *“The Clinical Trials Database is a core service operated and maintained by the U.S. National Library of Medicine”*  
+   → **KEEP**
+
+⚠️ Note: “CLINICAL TRIALS DATABASE” (as a phrase) appears in text — but we earlier discarded the *entity* “U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE”. However, “CLINICAL TRIALS DATABASE” *on its own* is **not listed as a candidate entity**, only as a target in relationships. Since it’s used as a target and is clearly referenced (*“its Clinical Trials Database”*, *“core service operated… by NLM”*), and is a well-defined, named resource (synonymous with ClinicalTrials.gov per text), it should be **treated as a valid entity** — but since it’s not in the CANDIDATE ENTITIES list, we don’t add it *here*. We only evaluate what’s given.
+
+So for relationships, we only assess the pair *as written*.
+
+Also note: “CLINICAL TRIAL” (singular, generic) is not a candidate entity — but the relationship uses it as target. Is that acceptable?
+
+Per principles:  
+- Relationships may reference *valid conceptual categories* if they’re central, consistently used, and functionally meaningful (e.g., “NIH → cancer research”, “FDA → drug approval”).  
+- Here, “CLINICAL TRIAL” is used repeatedly in the text as a key domain object — and the relationship describes NLM’s role *with respect to clinical trials* (not a specific trial, but the class). This is standard in knowledge graphs (e.g., “NASA → space mission”).  
+→ So **KEEP**, as it's explicit and meaningful.
+
+No other relationships are listed.
+
+---
+
+### ✅ FINAL DECISIONS
+
+```
+ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> KEEP
+ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE -> KEEP
+ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE -> DISCARD
+ENTITY: BIOMARKERS -> DISCARD
+ENTITY: CLINICALTRIALS.GOV -> KEEP
+ENTITY: UNITED STATES -> KEEP
+ENTITY: RADIOTRACER -> DISCARD
+ENTITY: CARE TEAM -> DISCARD
+ENTITY: NIAID -> KEEP
+ENTITY: BIOPT -> DISCARD
+ENTITY: FAMILY HEALTH HISTORY -> DISCARD
+ENTITY: NATIONAL CANCER INSTITUTE -> KEEP
+ENTITY: INTEGRATIVE ONCOLOGY -> DISCARD
+ENTITY: CANCER CENTER -> DISCARD
+ENTITY: U.S. FDA -> KEEP
+
+RELATIONSHIP: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIAL -> KEEP
+RELATIONSHIP: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> CLINICAL TRIALS DATABASE -> KEEP
+```

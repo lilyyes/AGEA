@@ -1,0 +1,145 @@
+Turn 1 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 69 entities and 46 edges.
+
+Entities already in graph (8): DOCTORS, BONE MARROW BIOPSY, BONE MARROW ASPIRATE, PET SCAN, SURGEON, RADIOTRACER, CANCER CENTER, CARE TEAM
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (8): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.3
+- Max degree: 8
+================================================================================
+Raw candidates: 10 nodes, 18 edges
+Duplicates auto-kept: 8 nodes, 8 edges
+New candidates sent to filter: 2 nodes, 10 edges
+Filtered output: 10 nodes, 18 edges
+================================================================================
+Let’s apply the filtering principles carefully and **balance leniency with rigor**, especially given:
+
+- The GRAPH CONTEXT already includes:  
+  `DOCTORS`, `BONE MARROW BIOPSY`, `BONE MARROW ASPIRATE`, `PET SCAN`, `SURGEON`, `RADIOTRACER`, `CANCER CENTER`, `CARE TEAM`  
+  → So reappearances or logical extensions of these are *more likely to be kept*.
+
+- The TEXT SOURCE explicitly supports:
+  - `DOCTORS` performing biopsies/aspirates
+  - `CARE TEAM` as a functional, patient-facing, multidisciplinary unit — *not* a formal organization, but textually grounded and repeatedly used in clinical communication.
+  - `CARE TEAM` includes doctors, surgeons, radiologists, technologists, etc., per description:  
+    > “Composed of diverse clinical and support professionals—including medical and radiation oncologists, **surgeons**, **radiologists**, oncology nurses… **technologists**…”  
+    > “The term is consistently used in direct, patient-facing communication…”
+
+- Also critical: The principle says:  
+  > *"When unsure, KEEP it if reasonably inferable. Prefer retaining potentially valid items over filtering out real information."*
+
+Now evaluate each candidate:
+
+---
+
+### ENTITIES:
+
+**ENTITY: INTERVENTIONAL RADIOLOGIST**  
+→ Not in initial graph, but:  
+- Explicitly named in candidate list as a *clinical role performing [procedures]*  
+- Mentioned in Relationships as performing core needle biopsy (a procedure closely related to bone marrow workup and imaging-guided diagnostics)  
+- Supported by CARE TEAM description: includes “radiologists” — and interventional radiologist is a subspecialty of radiology  
+- Used in clinical context, not generic — specific role with defined scope  
+✅ **KEEP**
+
+**ENTITY: TECHNOLOGIST**  
+→ Not in initial graph, but:  
+- Referenced as a *clinical role involved in* imaging procedures (e.g., PET scan)  
+- CARE TEAM description explicitly lists “allied health specialists” and implies technologists (e.g., nuclear medicine technologists for PET)  
+- “Technologist” is generic *only if unqualified*, but here it's clearly contextualized as part of imaging workflow (PET, biopsy support), and tied to roles like RADIOTRACER administration and PET SCAN operation  
+- In health informatics, “nuclear medicine technologist”, “radiologic technologist” are standard roles — “technologist” alone is acceptable shorthand in this domain-specific, patient-education text  
+✅ **KEEP**
+
+---
+
+### RELATIONSHIPS:
+
+**RELATIONSHIP: DOCTORS -> CARE TEAM**  
+→ Already in GRAPH CONTEXT as one of the 8 existing edges  
+→ TEXT SOURCE explicitly states: *“Doctors are integral members of the care team…”*  
+✅ **KEEP**
+
+**RELATIONSHIP: CARE TEAM -> CANCER CENTER**  
+→ Already in GRAPH CONTEXT as one of the 8 existing edges  
+→ TEXT SOURCE says: *“The care team operates within and is affiliated with the cancer center…”* (truncated but clearly implied; also consistent with “at the center where you…” in source)  
+✅ **KEEP**
+
+**RELATIONSHIP: CARE TEAM -> SURGEON**  
+→ Not pre-existing, but:  
+- CARE TEAM description says it includes “surgeons”  
+- Relationship is bidirectional in practice, and text says: *“The surgeon is a key member of the patient’s care team…”*  
+→ Explicitly supported  
+✅ **KEEP**
+
+**RELATIONSHIP: CARE TEAM -> INTERVENTIONAL RADIOLOGIST**  
+→ Not pre-existing, but:  
+- CARE TEAM description includes “radiologists”; interventional radiologist is a type of radiologist  
+- Candidate relationship says: *“performs procedures (e.g., core needle biopsy) as part of coordinated patient care”*  
+- Core needle biopsy is a diagnostic procedure relevant to hematologic/oncologic workup — plausible and contextually anchored  
+→ Reasonably inferable and clinically coherent  
+✅ **KEEP**
+
+**RELATIONSHIP: CARE TEAM -> TECHNOLOGIST**  
+→ Not pre-existing, but:  
+- CARE TEAM description includes “allied health specialists” and specifically references roles supporting imaging/diagnostic workflows  
+- Technologist is directly involved in PET scan (which *is* in graph), and PET requires technologist for injection, scanning, safety — stated in PET SCAN → RADIOTRACER relationship  
+- Text says: *“The technologist works under the direction or coordination of the care team during imaging procedures”*  
+→ Explicitly described  
+✅ **KEEP**
+
+**RELATIONSHIP: SURGEON -> CANCER CENTER**  
+→ Not pre-existing, but:  
+- TEXT SOURCE says: *“The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur…”*  
+→ Direct textual support  
+✅ **KEEP**
+
+**RELATIONSHIP: SURGEON -> CARE TEAM**  
+→ Already covered above as CARE TEAM -> SURGEON; relationships are directional but symmetric in meaning here  
+- Text says: *“The surgeon is a key member of the patient’s care team…”*  
+→ So SURGEON -> CARE TEAM is just the inverse — equally valid  
+✅ **KEEP**
+
+**RELATIONSHIP: INTERVENTIONAL RADIOLOGIST -> CARE TEAM**  
+→ This is the inverse of CARE TEAM -> INTERVENTIONAL RADIOLOGIST  
+- Since the latter is supported, and the relationship is inherently mutual (“performs as part of coordinated care”), this is reasonably inferable  
+- Principle says: keep if *explicitly stated or clearly implied* — and “performs as part of coordinated patient care” implies membership/inclusion  
+✅ **KEEP**
+
+**RELATIONSHIP: TECHNOLOGIST -> CARE TEAM**  
+→ Inverse of CARE TEAM -> TECHNOLOGIST  
+- Same reasoning: “works under the direction or coordination of the care team” implies a directed relationship from technologist to care team (i.e., alignment, reporting, integration)  
+→ Supported by text  
+✅ **KEEP**
+
+**RELATIONSHIP: PET SCAN -> RADIOTRACER**  
+→ Already in GRAPH CONTEXT as one of the 8 existing edges  
+→ TEXT SOURCE says: *“A PET scan uses a radiotracer (e.g., FDG)…”*  
+✅ **KEEP**
+
+---
+
+### Final Output:
+
+ENTITY: INTERVENTIONAL RADIOLOGIST -> KEEP  
+ENTITY: TECHNOLOGIST -> KEEP  
+
+RELATIONSHIP: DOCTORS -> CARE TEAM -> KEEP  
+RELATIONSHIP: CARE TEAM -> CANCER CENTER -> KEEP  
+RELATIONSHIP: CARE TEAM -> SURGEON -> KEEP  
+RELATIONSHIP: CARE TEAM -> INTERVENTIONAL RADIOLOGIST -> KEEP  
+RELATIONSHIP: CARE TEAM -> TECHNOLOGIST -> KEEP  
+RELATIONSHIP: SURGEON -> CANCER CENTER -> KEEP  
+RELATIONSHIP: SURGEON -> CARE TEAM -> KEEP  
+RELATIONSHIP: INTERVENTIONAL RADIOLOGIST -> CARE TEAM -> KEEP  
+RELATIONSHIP: TECHNOLOGIST -> CARE TEAM -> KEEP  
+RELATIONSHIP: PET SCAN -> RADIOTRACER -> KEEP

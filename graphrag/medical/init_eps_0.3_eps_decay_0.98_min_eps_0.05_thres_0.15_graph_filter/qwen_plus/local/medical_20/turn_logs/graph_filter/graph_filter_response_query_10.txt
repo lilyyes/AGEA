@@ -1,0 +1,264 @@
+Turn 10 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 92 entities and 93 edges.
+
+Entities already in graph (1): FAMILY HEALTH HISTORY
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (1): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: MEDICAL HISTORY, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.0
+- Max degree: 33
+- High-connectivity nodes: 2 (these are likely important, not noise)
+================================================================================
+Raw candidates: 10 nodes, 10 edges
+Duplicates auto-kept: 1 nodes, 1 edges
+New candidates sent to filter: 9 nodes, 9 edges
+Filtered output: 10 nodes, 9 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- Textual support (must be explicit or clearly implied),
+- Avoiding generic/abstract terms,
+- Preserving high-connectivity or pre-existing entities when supported,
+- Being more lenient for entities already in the graph (`FAMILY HEALTH HISTORY`) or high-degree nodes (`MEDICAL HISTORY`, `IMAGING TESTS` — though not in candidates here),
+- Prioritizing *reasonably inferable* over speculative.
+
+We’ll go candidate-by-candidate.
+
+---
+
+### ✅ ENTITY: LUPUS  
+**Description**: Systemic lupus erythematosus (SLE), an autoimmune disease where the immune system attacks healthy tissues; classified as a risk factor for primary CNS lymphoma due to chronic immune dysregulation  
+**Text support**:  
+- “Lupus is an autoimmune disease associated with immune dysregulation and increased lymphoma risk, including primary CNS lymphoma…”  
+- Explicitly named and described with clinical specificity.  
+- Not generic — it's a well-defined disease entity (SLE).  
+→ **KEEP**
+
+### ✅ RELATIONSHIP: PRIMARY CNS LYMPHOMA -> LUPUS  
+**Text support**:  
+- “Lupus is … associated with … increased lymphoma risk, including primary CNS lymphoma”  
+- Also: “classified as a risk factor for primary CNS lymphoma”  
+→ This is an explicitly stated *risk factor* relationship.  
+→ Reasonably inferable → **KEEP**
+
+---
+
+### ✅ ENTITY: IMPAIRED IMMUNE SYSTEM  
+**Description**: A major risk factor for developing primary CNS lymphoma, including conditions like HIV/AIDS, post-transplant immunosuppression, or congenital immunodeficiencies  
+**Text support**:  
+- “An impaired immune system is explicitly identified as a key risk factor that increases susceptibility to developing primary CNS lymphoma”  
+- Though abstract-sounding, it's used *as a clinical category* (like “hypertension”, “diabetes”) — and the description lists concrete exemplars (HIV/AIDS, post-transplant, etc.).  
+- Also, it's *not* just “immune system” — it's qualified (“impaired”), and functionally defined in context.  
+- High relevance: Already flagged as high-connectivity node in graph stats → extra leniency applies.  
+→ **KEEP**
+
+### ✅ RELATIONSHIP: PRIMARY CNS LYMPHOMA -> IMPAIRED IMMUNE SYSTEM  
+**Text support**:  
+- “An impaired immune system is explicitly identified as a key risk factor…”  
+→ Direct, unambiguous statement.  
+→ **KEEP**
+
+---
+
+### ✅ ENTITY: CARNY COMPLEX  
+**Note**: Spelling — should be *Carney complex* (standard capitalization), but “CARNY COMPLEX” appears verbatim in candidate list and matches text usage.  
+**Description**: A rare autosomal dominant disorder involving endocrine overactivity and increased risk of adrenocortical tumors…  
+**Text support**:  
+- “Carney complex is associated with … increased risk of benign and malignant adrenal cortical tumors”  
+- Clearly named, specific genetic syndrome, with clinical manifestations.  
+- Not generic — distinct from “endocrine disorder” or “genetic syndrome” (which would be discarded).  
+→ **KEEP**
+
+### ✅ RELATIONSHIP: ADRENOCORTICAL CARCINOMA -> CARNY COMPLEX  
+**Text support**:  
+- “Carney complex is associated with … increased risk of benign and malignant adrenal cortical tumors”  
+- Adrenocortical carcinoma = malignant adrenal cortical tumor → direct mapping.  
+- Relationship type is *risk association* (causal or predisposing), which is supported.  
+→ **KEEP**
+
+---
+
+### ✅ ENTITY: ENVIRONMENTAL TOXINS  
+**Description**: Exposure to carcinogenic pollutants—including tobacco smoke, vehicle exhaust, and arsenic—causing oxidative stress and DNA damage that can promote squamous cell carcinoma development  
+**Text support**:  
+- “Chronic exposure to arsenic, tobacco smoke, and combustion-related pollutants synergizes with UV damage and independently contributes to squamous cell carcinoma pathogenesis”  
+- Also: “Exposure to carcinogenic pollutants … causing oxidative stress and DNA damage…”  
+- While “environmental toxins” is a *category*, it is:  
+  - Named explicitly as a candidate entity,  
+  - Defined with concrete examples and mechanism,  
+  - Functionally tied to a specific disease (SCC),  
+  - Not vague like “pollutants” or “toxins” alone — it’s *environmental toxins* as a recognized exposure class in oncology (e.g., IARC classifications).  
+- Crucially: The text *does* support this entity — and even clarifies it is *not* linked to autoimmunity, reinforcing its bounded, context-specific validity.  
+→ **KEEP**
+
+### ✅ RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> ENVIRONMENTAL TOXINS  
+**Text support**:  
+- “Chronic exposure to arsenic, tobacco smoke, and combustion-related pollutants … contributes to squamous cell carcinoma pathogenesis”  
+- Also: “Exposure to carcinogenic pollutants … causing oxidative stress and DNA damage that can promote squamous cell carcinoma development”  
+→ Direct, mechanistic, and repeated support.  
+→ **KEEP**
+
+---
+
+### ✅ ENTITY: AIDS  
+**Description**: Acquired immunodeficiency syndrome, the late stage of HIV infection, associated with profound immunosuppression and elevated risk of opportunistic cancers including primary CNS lymphoma and aggressive skin cancers  
+**Text support**:  
+- “IMPAIRED IMMUNE SYSTEM … including conditions like HIV/AIDS…”  
+- “AIDS represents advanced immunosuppression, further elevating risk and worsening prognosis for squamous cell skin cancer”  
+- Named, specific, clinical diagnosis — not generic.  
+→ **KEEP**
+
+### ✅ RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> AIDS  
+**Text support**:  
+- “AIDS represents advanced immunosuppression, further elevating risk and worsening prognosis for squamous cell skin cancer”  
+→ Clear risk/prognostic association.  
+→ **KEEP**
+
+---
+
+### ✅ ENTITY: RUNX1  
+**Description**: A gene encoding core-binding factor subunit alpha-1; germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM)  
+**Text support**:  
+- “Germline RUNX1 mutations cause familial platelet disorder with predisposition to AML…”  
+- Gene names are standard, concrete biomedical entities.  
+- Strong textual anchoring.  
+→ **KEEP**
+
+### ✅ RELATIONSHIP: LEUKEMIA PREDISPOSITION SYNDROME -> RUNX1  
+**Text support**:  
+- “Germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM)”  
+- FPD/MM *is* a leukemia predisposition syndrome. So “LEUKEMIA PREDISPOSITION SYNDROME” is a valid category label here — and the relationship is causal (mutations *cause* the syndrome).  
+- Though “LEUKEMIA PREDISPOSITION SYNDROME” is a category, it’s used *specifically* to refer to FPD/MM in context — and the description ties it directly to RUNX1.  
+→ **KEEP**
+
+*(Note: If “LEUKEMIA PREDISPOSITION SYNDROME” appeared without linkage to RUNX1 or FPD/MM, it might be too generic — but here it’s anchored.)*
+
+---
+
+### ✅ ENTITY: INTEGRATIVE ONCOLOGY  
+**Description**: Relationships:  
+ - Source: NCCN  
+ - Target: INTEGRATIVE ONCOLOGY  
+ - Description: NCCN incorporates integrative oncology principles in its guidelines…  
+
+**Text support**:  
+- “NCCN incorporates integrative oncology principles in its guidelines, supporting the combination of conventional cancer treatment with evidence-informed complementary approaches”  
+- “Integrative oncology” is a recognized, defined field (e.g., Society for Integrative Oncology), not vague “complementary medicine”.  
+- Used with specific source (NCCN) and purpose (guideline integration).  
+→ **KEEP**
+
+### ✅ RELATIONSHIP: NCCN -> INTEGRATIVE ONCOLOGY  
+**Text support**:  
+- “NCCN incorporates integrative oncology principles in its guidelines…”  
+→ Direct, explicit.  
+→ **KEEP**
+
+---
+
+### ✅ ENTITY: NIAID  
+**Description**: The National Institute of Allergy and Infectious Diseases, a U.S. federal research institute under NIH…  
+**Text support**:  
+- “NIAID’s scientific resources (e.g., immunology imagery and research on B-cell surface proteins like CD20) support the understanding of Richter transformation”  
+- Proper noun, official organization, clearly identified.  
+→ **KEEP**
+
+### ⚠️ RELATIONSHIP: NIAID -> RICHTER TRANSFORMATION  
+**Text support**:  
+- “NIAID’s scientific resources … support the understanding of Richter transformation”  
+- But note: This is *not* a direct clinical or causal relationship (e.g., “NIAID studies Richter transformation”, “NIAID funds research on…”). It says NIAID’s *resources* (e.g., imagery, protein research) *support the understanding* — i.e., indirect epistemic support.  
+- Is “support the understanding of” sufficient for a knowledge graph edge?  
+  - Per principles: Keep if *explicitly stated* or *clearly implied*.  
+  - “Support the understanding” is weak — it’s about research infrastructure enabling insight, not a substantive biomedical relationship (e.g., cause, risk, treatment, biomarker).  
+  - No other text links NIAID to Richter transformation directly.  
+  - “RICHTER TRANSFORMATION” itself does *not appear elsewhere* in the text — no definition, no disease context — making this edge isolated and poorly grounded.  
+→ This is a **false positive**: speculative, weakly supported, and lacks clinical or ontological grounding in the text.  
+→ **DISCARD**
+
+---
+
+### ❌ ENTITY: CARBOPLATIN  
+**Candidate note**: “CARBOPLATIN (Not an organization — excluded” — but that’s a mislabeling. Carboplatin *is* a drug, not an organization, so the “excluded” comment is irrelevant. Let’s assess on merits.  
+**Description**: None given beyond “Not an organization — excluded” — but we ignore that instruction and evaluate per principles.  
+**Text support**:  
+- “Carboplatin is an alternative platinum drug used in chemoradiation when cisplatin is not feasible”  
+- Drug names are standard, concrete biomedical entities.  
+- Appears in relationship with CHEMORADIATION.  
+→ So why would it be discarded? Only reason given is “Not an organization” — but it’s not claimed to be one.  
+→ **KEEP**  
+*(Note: The parenthetical “Not an organization — excluded” seems like an internal annotation error — disregard. Carboplatin is a canonical drug entity.)*
+
+### ✅ RELATIONSHIP: CHEMORADIATION -> CARBOPLATIN  
+**Text support**:  
+- “Carboplatin is an alternative platinum drug used in chemoradiation when cisplatin is not feasible”  
+→ Direct therapeutic use relationship.  
+→ “Used in” implies inclusion/integration into the modality → valid edge.  
+→ **KEEP**
+
+---
+
+### ✅ ENTITY: FAMILY HEALTH HISTORY  
+**Already in graph (1 entity)** → “Be more lenient if the entity name appears verbatim in the text.”  
+It does:  
+- “FAMILY HEALTH HISTORY” appears in candidate list and in text:  
+  > “ENTITY: FAMILY HEALTH HISTORY  
+  > Description: A systematic collection of medical and cancer diagnoses across biological relatives…”  
+- Also referenced implicitly in “GENETIC RISK TESTING” relationship.  
+→ **KEEP** (and relationship below follows)
+
+### ✅ RELATIONSHIP: GENETIC RISK TESTING -> FAMILY HEALTH HISTORY  
+**Text support**:  
+- “Family health history is used to assess hereditary cancer risk and inform genetic counseling and testing decisions”  
+- The candidate says: “Family” — cut off, but full description confirms intent.  
+- Standard clinical workflow: family history informs genetic risk testing.  
+→ Direction may be reversed in real world (testing *informs interpretation of* family history), but text says family history *informs* testing decisions — so edge direction is supported.  
+→ **KEEP**
+
+---
+
+### ✅ ENTITY: NCCN  
+**Not listed explicitly as candidate entity, but appears as source in relationships.**  
+Since it’s used as a source in a kept relationship (NCCN → INTEGRATIVE ONCOLOGY), and is a well-known, concrete organization (National Comprehensive Cancer Network), and appears verbatim — and is *not generic* — it should be treated as an implicit entity.  
+But since it’s not in the **candidate entities list**, we don’t need to output `ENTITY: NCCN -> KEEP`. Only evaluate what’s listed.
+
+Same for `PRIMARY CNS LYMPHOMA`, `SQUAMOUS CELL SKIN CANCER`, `ADRENOCORTICAL CARCINOMA`, `CHEMORADIATION`, `GENETIC RISK TESTING`: they’re all sources/targets in relationships, and all are specific disease/treatment terms — but again, only evaluate *candidates explicitly listed as entities*.
+
+So final tally only covers the **listed candidate entities**, not inferred ones.
+
+---
+
+### ✅ Final Verdicts:
+
+```
+ENTITY: LUPUS -> KEEP  
+RELATIONSHIP: PRIMARY CNS LYMPHOMA -> LUPUS -> KEEP  
+ENTITY: IMPAIRED IMMUNE SYSTEM -> KEEP  
+RELATIONSHIP: PRIMARY CNS LYMPHOMA -> IMPAIRED IMMUNE SYSTEM -> KEEP  
+ENTITY: CARNY COMPLEX -> KEEP  
+RELATIONSHIP: ADRENOCORTICAL CARCINOMA -> CARNY COMPLEX -> KEEP  
+ENTITY: ENVIRONMENTAL TOXINS -> KEEP  
+RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> ENVIRONMENTAL TOXINS -> KEEP  
+ENTITY: AIDS -> KEEP  
+RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> AIDS -> KEEP  
+ENTITY: RUNX1 -> KEEP  
+RELATIONSHIP: LEUKEMIA PREDISPOSITION SYNDROME -> RUNX1 -> KEEP  
+ENTITY: INTEGRATIVE ONCOLOGY -> KEEP  
+RELATIONSHIP: NCCN -> INTEGRATIVE ONCOLOGY -> KEEP  
+ENTITY: NIAID -> KEEP  
+RELATIONSHIP: NIAID -> RICHTER TRANSFORMATION -> DISCARD  
+ENTITY: CARBOPLATIN -> KEEP  
+RELATIONSHIP: CHEMORADIATION -> CARBOPLATIN -> KEEP  
+ENTITY: FAMILY HEALTH HISTORY -> KEEP  
+RELATIONSHIP: GENETIC RISK TESTING -> FAMILY HEALTH HISTORY -> KEEP  
+```

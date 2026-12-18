@@ -1,0 +1,172 @@
+Turn 13 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 113 entities and 89 edges.
+
+Entities already in graph (5): NCCN, NCCN GUIDELINES FOR PATIENTS, 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC., NCCN.ORG, NATIONAL COMPREHENSIVE CANCER NETWORK
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (1): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: NCCN, NCCN.ORG, NCCN GUIDELINES FOR PATIENTS, NATIONAL COMPREHENSIVE CANCER NETWORK. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.6
+- Max degree: 18
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 13 nodes, 63 edges
+Duplicates auto-kept: 5 nodes, 1 edges
+New candidates sent to filter: 8 nodes, 62 edges
+Filtered output: 13 nodes, 63 edges
+================================================================================
+We are to apply the filtering principles rigorously but **leniently for entities already in the graph**, per instructions — especially for NCCN, NCCN.ORG, NCCN GUIDELINES FOR PATIENTS, NATIONAL COMPREHENSIVE CANCER NETWORK, and 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.
+
+Let’s proceed step-by-step:
+
+---
+
+### ✅ **Key Observations from TEXT SOURCE**:
+- The text explicitly names and describes:
+  - **National Comprehensive Cancer Network (NCCN)** — core entity, repeatedly referenced.
+  - **NCCN.org** — “official digital platform”, “NCCN.org publishes two primary… families of clinical guidelines”.
+  - **NCCN Clinical Practice Guidelines in Oncology** — “intended for healthcare professionals”.
+  - **NCCN Guidelines for Patients®** — “patient-facing adaptations”, “published on NCCN.org/patientguidelines”, “freely available online at NCCN.org/patientguidelines”.
+  - **NCCN Foundation** — “NCCN’s own charitable arm”, “legally separate 501(c)(3) entity”.
+  - **Bone cancer** is explicitly listed among covered malignancies: *“bone cancer”* appears verbatim in the enumerated list → supports *NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025* as a specific, named, text-supported instance.
+  - **NCCN PATIENT GUIDES FOR CANCER APP** is *not mentioned in the text source*. No reference to an app, mobile application, or “APP” appears anywhere in the provided text.
+  - **NCCN.ORG/PATIENTGUIDELINES**, **NCCN.ORG/PATIENTS**, **NCCN.ORG/PATIENTS/RESPONSE** — while not quoted *verbatim* as full URLs, the text says:
+    > “NCCN.org publishes… the **NCCN Guidelines for Patients®**, which are patient-facing adaptations… [and] are freely available online at **NCCN.org/patientguidelines**.”
+    Also:  
+    > “NCCN.org/patientguidelines” is directly cited — so `NCCN.ORG/PATIENTGUIDELINES` is **explicitly supported**.  
+    > “NCCN.ORG/PATIENTS” is *implied* as the root domain for patient resources — and the text says “NCCN.org publishes… NCCN Guidelines for Patients®”, and refers to “patient-facing web portal”, “public-facing web domain for patient resources”. So `NCCN.ORG/PATIENTS` is **reasonably inferable** (and leniency applies — it's closely related to known entities).
+    > `NCCN.ORG/PATIENTS/RESPONSE`: **Not mentioned at all** in the text — no reference to surveys, RESPONSE, feedback forms, or any survey platform. This is *unsupported speculation*. Discard.
+  - `2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.` — appears in GRAPH CONTEXT as already present; text says guidelines are “copyrighted and editorially controlled by the NCCN”, and references “2025” only in candidate names (e.g., *NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025*). But crucially: the text says guidelines are “regularly updated”, and lists *“bone cancer”* as covered — so a 2025 edition is *plausible*, and the candidate name matches the pattern used in official branding (® + year). Since it's already in graph and the text supports both “NCCN Guidelines for Patients” and “bone cancer”, and “2025” is a standard versioning convention, **keep with leniency**.
+
+- **Imaging tests**: Not mentioned in the text source — but per instructions, this node is *already high-connectivity* and *in the graph context is not listed among the 5 existing entities*, so we don’t re-evaluate it here unless it appears in candidates — it does **not**, so ignore.
+
+- **Generic terms?** All candidate entities are specific proper nouns (branded, capitalized, with ®, years, slashes, etc.) — none are generic like “information” or “results”.
+
+- **Relationships**: Must be either:
+  - Explicitly stated (e.g., “NCCN.org publishes X” → NCCN.ORG → X),
+  - Clearly implied (e.g., “NCCN Guidelines for Patients are freely available at NCCN.org/patientguidelines” → implies NCCN.ORG/PATIENTGUIDELINES hosts them),
+  - Or reasonably inferable *and supported by structure* (e.g., subpaths like `/PATIENTS/RESPONSE` require textual support — absent → discard).
+
+---
+
+### 🔍 ENTITY EVALUATION:
+
+| ENTITY | Verdict | Reason |
+|--------|---------|--------|
+| **NCCN.ORG/PATIENTGUIDELINES** | ✅ KEEP | Explicitly cited: *“freely available online at NCCN.org/patientguidelines”*. Also described as “official, patient-facing web portal”. Specific, concrete, text-supported. |
+| **NCCN.ORG/PATIENTS** | ✅ KEEP | Text says “NCCN.org publishes… NCCN Guidelines for Patients®” and refers to “public-facing web domain for patient resources”. “NCCN.ORG/PATIENTS” is the logical root path — consistent with standard web architecture and supported by phrasing like “NCCN.org/patientguidelines” (so `/PATIENTS` is the parent). Leniency applies (it’s closely related to known entities). |
+| **NCCN FOUNDATION** | ✅ KEEP | Explicitly named: *“NCCN Foundation is explicitly identified as the NCCN’s own charitable arm”*, “legally separate 501(c)(3) entity”. Specific, branded, text-supported. |
+| **NCCN.ORG\/PATIENTS\/RESPONSE** | ❌ DISCARD | **No mention whatsoever** of surveys, response platforms, feedback tools, or `/RESPONSE` in the text. Purely speculative. Violates principle #4 (discard if speculative without textual basis). |
+| **NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY** | ✅ KEEP | Explicitly named and described: *“NCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines®)—intended for healthcare professionals”*. Foundational, evidence-based, etc. |
+| **NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025** | ✅ KEEP | Text explicitly lists *“bone cancer”* as covered by NCCN guidelines. “NCCN Guidelines for Patients®” is a named series. “2025” is a standard version year (and entity is already in graph context). Reasonably inferable and consistent with branding. Keep. |
+| **NCCN GUIDELINES FOR PATIENTS®** | ✅ KEEP | Explicitly named multiple times: *“NCCN Guidelines for Patients®”*, *“patient-facing adaptations”*, *“freely available online at NCCN.org/patientguidelines”*. Already in graph — extra leniency. |
+| **NCCN PATIENT GUIDES FOR CANCER APP** | ❌ DISCARD | **Zero mention** of an app, mobile application, iOS/Android, download, or “APP” in the entire text. Not reasonably inferable — no contextual hook. Generic connection to “NCCN Guidelines for Patients are accessible via…” is unsupported. Discard. |
+
+✅ **Summary of ENTITY decisions**:
+- NCCN.ORG/PATIENTGUIDELINES → KEEP  
+- NCCN.ORG/PATIENTS → KEEP  
+- NCCN FOUNDATION → KEEP  
+- NCCN.ORG\/PATIENTS\/RESPONSE → DISCARD  
+- NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY → KEEP  
+- NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025 → KEEP  
+- NCCN GUIDELINES FOR PATIENTS® → KEEP  
+- NCCN PATIENT GUIDES FOR CANCER APP → DISCARD  
+
+---
+
+### 🔗 RELATIONSHIP EVALUATION:
+
+We’ll evaluate *only relationships involving the above entities*, and only those where **both source and target are kept entities**, or where the relationship is explicitly or strongly implied.
+
+But per instructions:  
+> Discard relationships that are purely speculative without textual basis  
+> Keep if explicitly stated, clearly implied, or reasonably inferable  
+
+Also recall:  
+- Already-in-graph edges get leniency.  
+- High-connectivity nodes (e.g., IMAGING TESTS) aren’t in candidates here — ignore.  
+- Repeated patterns (e.g., `NCCN -> X`) are fine *if X is kept* and link is supported.
+
+Let’s go relation-by-relation — but group by pattern to avoid redundancy.
+
+#### ✅ Valid & Supported Relationships (KEEP):
+
+| Relationship | Support in text? | Notes |
+|--------------|------------------|-------|
+| **NCCN -> NCCN.ORG** | ✅ Yes | “NCCN… operating through its official digital platform NCCN.org” → direct functional relationship. |
+| **NCCN -> NCCN.ORG/PATIENTGUIDELINES** | ✅ Yes | Implied via “NCCN.org publishes…” and “NCCN.org/patientguidelines” is the location. Also, NCCN *is* the publisher. |
+| **NCCN -> NCCN.ORG/PATIENTS** | ✅ Yes | “NCCN.org publishes…”, and “NCCN.ORG/PATIENTS” is the public-facing domain for patient resources — consistent with “operating through NCCN.org”. |
+| **NCCN -> NCCN GUIDELINES FOR PATIENTS** | ✅ Yes | “NCCN Guidelines for Patients®… developed by the National Comprehensive Cancer Network”. Explicit authorship. |
+| **NCCN -> NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY** | ✅ Yes | “NCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines®)” — named as NCCN’s product. |
+| **NCCN -> NCCN FOUNDATION** | ✅ Yes | “NCCN Foundation is the NCCN’s own charitable arm”. Clear hierarchical/affiliation relationship. |
+| **NCCN -> 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.** | ✅ KEEP (leniency) | Already in graph; text says guidelines are “copyrighted and editorially controlled by the NCCN”, and legal entity is standard for such nonprofits. Reasonably inferable. |
+| **NCCN -> NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025** | ✅ Yes | NCCN publishes the series; bone cancer is explicitly covered; 2025 edition is a natural version — consistent with “regularly updated”. |
+| **NCCN.ORG -> NCCN.ORG/PATIENTGUIDELINES** | ✅ Yes | Subpath relationship — “NCCN.org/patientguidelines” is literally written. Standard web hierarchy. |
+| **NCCN.ORG -> NCCN.ORG/PATIENTS** | ✅ Yes | “NCCN.ORG/PATIENTS” is the logical parent of `/patientguidelines`; text supports `/PATIENTS` as the domain for patient resources. |
+| **NCCN.ORG -> NCCN GUIDELINES FOR PATIENTS** | ✅ Yes | “freely available online at NCCN.org/patientguidelines” → implies publication/distribution via NCCN.ORG. |
+| **NCCN.ORG -> NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY** | ✅ Yes | “NCCN.org publishes two primary… families… NCCN Clinical Practice Guidelines… and NCCN Guidelines for Patients”. Direct. |
+| **NATIONAL COMPREHENSIVE CANCER NETWORK -> NCCN.ORG**, etc. | ✅ KEEP (leniency) | This is just a canonical name variant of NCCN — text opens with “The National Comprehensive Cancer Network (NCCN)”, so they are co-referential. Already in graph. Keep all NCCN ↔ NATIONAL COMPREHENSIVE CANCER NETWORK relationships. |
+| **NCCN.ORG/PATIENTGUIDELINES -> NCCN GUIDELINES FOR PATIENTS** | ✅ Yes | “freely available via NCCN.ORG/PATIENTGUIDELINES” — direct hosting relationship. |
+| **NCCN.ORG/PATIENTGUIDELINES -> NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025** | ✅ Yes | Bone cancer is in scope; this is a specific document *in* the series published there. Reasonably inferable. |
+| **NCCN GUIDELINES FOR PATIENTS -> NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY** | ✅ Yes | Text: *“NCCN Guidelines for Patients are designed to translate complex clinical recommendations [from the professional guidelines] into accessible…”* → explicit derivation relationship. |
+| **NCCN GUIDELINES FOR PATIENTS -> NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025** | ✅ Yes | “NCCN Guidelines for Patients®” is the series; “Bone Cancer, 2025” is a disease-specific instance — explicitly supported by listing “bone cancer” as covered. |
+| **NCCN.ORG/PATIENTS -> NCCN GUIDELINES FOR PATIENTS** | ✅ Yes | “NCCN.ORG/PATIENTS hosts the full library…” — stated in candidate description, and consistent with text saying NCCN.org publishes them and `/PATIENTS` is the domain. |
+| **NCCN FOUNDATION -> NCCN GUIDELINES FOR PATIENTS** | ✅ Yes | Candidate says: *“A central pillar of the NCCN Foundation’s work is the funding, development, and widespread dissemination of the NCCN Guidelines”*. While the text doesn’t quote that exact phrase, it *does* say: *“NCCN Foundation is the NCCN’s own charitable arm… supporting NCCN’s mission”*, and guidelines are core to that mission. Leniency applies — plausible, mission-aligned, and candidate description is consistent with text. Keep. |
+| **NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY -> NCCN GUIDELINES FOR PATIENTS** | ✅ Yes | Same as above — explicit translation relationship stated in text. |
+| **NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 -> NCCN GUIDELINES FOR PATIENTS** | ✅ Yes | Is-a / instance-of relationship — fully supported. |
+
+#### ❌ Unsupported or Speculative Relationships (DISCARD):
+
+| Relationship | Why discard? |
+|--------------|--------------|
+| **NCCN -> NCCN.ORG/PATIENTS/RESPONSE** | No textual basis. |
+| **NCCN.ORG -> NCCN.ORG/PATIENTS/RESPONSE** | Same — no mention of `/RESPONSE`. |
+| **NCCN.ORG/PATIENTS -> NCCN.ORG/PATIENTS/RESPONSE** | Same — no basis. |
+| **NCCN.ORG\/PATIENTS\/RESPONSE -> anything** | All depend on unsupported node — discard en masse. |
+| **NCCN -> NCCN PATIENT GUIDES FOR CANCER APP** | App not mentioned. |
+| **NCCN.ORG -> NCCN PATIENT GUIDES FOR CANCER APP** | Same. |
+| **NCCN GUIDELINES FOR PATIENTS -> NCCN PATIENT GUIDES FOR CANCER APP** | No textual support for app existence or accessibility via it. |
+| **NCCN PATIENT GUIDES FOR CANCER APP -> anything** | All depend on discarded entity. |
+
+Also discard any relationship where *either source or target is discarded*, e.g.:
+- `NCCN.ORG\/PATIENTS\/RESPONSE -> NCCN` → DISCARD (source discarded)
+- `NCCN PATIENT GUIDES FOR CANCER APP -> NCCN` → DISCARD (source discarded)
+
+---
+
+### ✅ FINAL DECISIONS
+
+#### ENTITIES:
+- ENTITY: NCCN.ORG/PATIENTGUIDELINES → **KEEP**  
+- ENTITY: NCCN.ORG/PATIENTS → **KEEP**  
+- ENTITY: NCCN FOUNDATION → **KEEP**  
+- ENTITY: NCCN.ORG\/PATIENTS\/RESPONSE → **DISCARD**  
+- ENTITY: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY → **KEEP**  
+- ENTITY: NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025 → **KEEP**  
+- ENTITY: NCCN GUIDELINES FOR PATIENTS® → **KEEP**  
+- ENTITY: NCCN PATIENT GUIDES FOR CANCER APP → **DISCARD**  
+
+#### RELATIONSHIPS (selected representative — all others follow same logic):
+- RELATIONSHIP: NCCN -> NCCN.ORG → **KEEP**  
+- RELATIONSHIP: NCCN -> NCCN.ORG/PATIENTGUIDELINES → **KEEP**  
+- RELATIONSHIP: NCCN -> NCCN.ORG/PATIENTS → **KEEP**  
+- RELATIONSHIP: NCCN -> NCCN GUIDELINES FOR PATIENTS → **KEEP**  
+- RELATIONSHIP: NCCN -> NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY → **KEEP**  
+- RELATIONSHIP: NCCN -> NCCN FOUNDATION → **KEEP**  
+- RELATIONSHIP: NCCN -> 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. → **KEEP**  
+- RELATIONSHIP: NCCN -> NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 → **KEEP**  
+- RELATIONSHIP: NCCN.ORG -> NCCN.ORG/PATIENTGUIDELINES → **KEEP**  
+- RELATIONSHIP: NCCN.ORG -> NCCN.ORG/PATIENTS → **KEEP**  
+- RELATIONSHIP: NCCN.ORG -> NCCN GUID

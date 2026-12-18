@@ -1,0 +1,47 @@
+Turn 11 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 109 entities and 82 edges.
+
+Entities already in graph (1): H. PYLORI
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.5
+- Max degree: 14
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 1 nodes, 2 edges
+Duplicates auto-kept: 1 nodes, 0 edges
+New candidates sent to filter: 0 nodes, 2 edges
+Filtered output: 1 nodes, 2 edges
+================================================================================
+ENTITY: H. PYLORI → **KEEP**  
+(Rationale: Explicitly named, already in graph (1 entity), clinically central, and repeatedly referenced with specific, supported relationships.)
+
+ENTITY: STOMACH CANCER → **KEEP**  
+(Rationale: Specific clinical condition, explicitly named as a target of H. pylori’s causal role; directly supported by text: “chronic H. pylori infection is the leading environmental risk factor for the development of stomach cancer”. Not generic — it's a defined disease entity.)
+
+ENTITY: MEDICAL HISTORY → **KEEP**  
+(Rationale: While “medical history” is a conceptual category, here it functions as a *structured clinical domain*—not generic “information” or “data”. The text specifies it as a documented, actionable component (“Documentation of prior H. pylori infection or treatment is a key component…”) used for risk stratification. It appears verbatim as a relationship target and is contextually concrete: it refers to the standardized EHR/clinical record section. Comparable to keeping “EMR”, “ICD-10”, or “family history” in clinical KGs.)
+
+RELATIONSHIP: H. PYLORI -> STOMACH CANCER → **KEEP**  
+(Rationale: Explicitly stated causal/epidemiological link: “chronic H. pylori infection is the leading environmental risk factor… causing chronic gastritis and mucosal atrophy that may progress to malignancy”. Strong textual support; clinically canonical; not speculative.)
+
+RELATIONSHIP: H. PYLORI -> MEDICAL HISTORY → **KEEP**  
+(Rationale: Directly supported: “Documentation of prior H. pylori infection or treatment is a key component of the medical history…” This is a real, operational relationship in clinical reasoning and documentation workflows. Not vague — it reflects how H. pylori status is *recorded and used* in practice.)
+
+No other candidate entities or relationships are listed — so no further items to evaluate.
+
+✅ Final filtered output:
+- ENTITY: H. PYLORI → KEEP  
+- ENTITY: STOMACH CANCER → KEEP  
+- ENTITY: MEDICAL HISTORY → KEEP  
+- RELATIONSHIP: H. PYLORI -> STOMACH CANCER → KEEP  
+- RELATIONSHIP: H. PYLORI -> MEDICAL HISTORY → KEEP

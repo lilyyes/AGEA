@@ -1,0 +1,142 @@
+Turn 24 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 227 entities and 196 edges.
+
+Entities already in graph (18): DOCTORS, CARE TEAM, ESTROGEN RECEPTOR STATUS, CARBOPLATIN, SURGEON, IHC, PET SCAN, RADIOTRACER, CHROMOSOME, BREAST CANCER STAGING
+ (and 8 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (10): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.7
+- Max degree: 24
+- High-connectivity nodes: 4 (these are likely important, not noise)
+================================================================================
+Raw candidates: 23 nodes, 19 edges
+Duplicates auto-kept: 18 nodes, 10 edges
+New candidates sent to filter: 5 nodes, 9 edges
+Filtered output: 18 nodes, 12 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- The **GRAPH CONTEXT**: Entities like `ESTROGEN RECEPTOR STATUS`, `BREAST CANCER STAGING`, `SURGEON`, `NASOPHARYNGEAL CARCINOMA`, `GLIOMA`, `IHC`, `PET SCAN`, etc., are already in the graph → *be more lenient* if they reappear or connect plausibly.
+
+- The **TEXT SOURCE** focuses **exclusively on ER biology**, its role as a transcription factor, gene regulation (e.g., *PR*, *BCL2*, *TFF1*, *GREB1*, *PDZK1*), clinical relevance in breast cancer (biomarker, treatment implications), and structural/functional domains.  
+  → **No mention of EBRT, chemoradiation, brachytherapy, pelvic/para-aortic lymph nodes, cervical cancer, radiation therapy modalities, or chemotherapy agents like carboplatin (beyond its prior presence in graph)**.  
+  → **No mention of “chemoradiation”, “brachytherapy”, “EBRT”, “pelvic lymph nodes”, “para-aortic lymph nodes”, or “cervical cancer” at all** in the provided text.
+
+- Therefore: Any candidate entity or relationship involving **EBRT**, **CHEMORADIATION**, **BRACHYTHERAPY**, **RADIATION THERAPY**, **PARA-AORTIC LYMPH NODES**, **PELVIC LYMPH NODES**, or **CERVICAL CANCER** has **zero textual support** in the *provided text source*. These may be valid in broader oncology knowledge, but per instructions:  
+  > *"Discard relationships that are:  
+  > - Purely speculative without textual basis  
+  > - Based on assumptions with no contextual support"*
+
+  And for entities:  
+  > *"Keep concrete, specific entities [...] that are mentioned, named, or clearly referenced in the text."*  
+  → None of those radiation/oncology-modality terms appear — so they are **not supported here**, even if clinically plausible.
+
+- In contrast:  
+  - `ESTROGEN RECEPTOR STATUS` is explicitly discussed (as ER status, IHC testing, ≥1% nuclear staining, integration with PR/HER2, role in staging/treatment).  
+  - `BREAST CANCER STAGING` is directly referenced (“ER status is a required component of prognostic breast cancer staging…”).  
+  - `BIOMARKER TESTING` is strongly implied by “ER expression serves as a critical biomarker”, “routinely assessed as part of standard diagnostic workup”, and “immunohistochemistry” — and `IHC` is already in the graph. So `BIOMARKER TESTING` is a reasonable abstraction *if tied to ER* — but must be evaluated carefully.
+
+Now evaluate each candidate:
+
+---
+
+**ENTITY: EBRT**  
+→ Not mentioned *anywhere* in the text source. No synonym, no description, no contextual anchor.  
+→ While it's a real clinical term, per instructions we only keep entities *mentioned, named, or clearly referenced*.  
+→ **DISCARD**
+
+**ENTITY: RADIATION THERAPY**  
+→ Not mentioned. No reference to radiation, beams, therapy modalities, or delivery methods.  
+→ **DISCARD**
+
+**ENTITY: BRACHYTHERAPY**  
+→ Not mentioned.  
+→ **DISCARD**
+
+**ENTITY: PARA-AORTIC LYMPH NODES**  
+→ Not mentioned.  
+→ **DISCARD**
+
+**ENTITY: PELVIC LYMPH NODES**  
+→ Not mentioned.  
+→ **DISCARD**
+
+**RELATIONSHIP: EBRT -> CHEMORADIATION**  
+→ Neither EBRT nor chemoradiation appears in text. Description cites “concurrent platinum-based chemotherapy” — but *no mention of cisplatin/carboplatin in this text*, and `CARBOPLATIN` is only in GRAPH CONTEXT (already present), not in this excerpt.  
+→ Zero textual support.  
+→ **DISCARD**
+
+**RELATIONSHIP: CHEMORADIATION -> EBRT**  
+→ Same — neither term appears.  
+→ **DISCARD**
+
+**RELATIONSHIP: CERVICAL CANCER -> EBRT**  
+→ Cervical cancer is *not mentioned*; only breast cancer is discussed clinically.  
+→ **DISCARD**
+
+**RELATIONSHIP: RADIATION THERAPY -> EBRT**  
+→ Neither appears.  
+→ **DISCARD**
+
+**RELATIONSHIP: BRACHYTHERAPY -> EBRT**  
+→ Neither appears.  
+→ **DISCARD**
+
+**RELATIONSHIP: EBRT -> PARA-AORTIC LYMPH NODES**  
+→ Neither appears.  
+→ **DISCARD**
+
+**RELATIONSHIP: EBRT -> PELVIC LYMPH NODES**  
+→ Neither appears.  
+→ **DISCARD**
+
+**RELATIONSHIP: ESTROGEN RECEPTOR STATUS -> BIOMARKER TESTING**  
+→ Text says:  
+ • “ER expression serves as a critical biomarker”  
+ • “routinely assessed as part of the standard diagnostic workup”  
+ • “tested … by immunohistochemistry”  
+ • `IHC` is already in graph  
+→ “Biomarker testing” is a *generalized but concrete and standard clinical concept*, and ER status is *explicitly framed as the output of such testing*.  
+→ This is **reasonably inferable**, not generic — it’s a specific, domain-grounded abstraction (like “IHC” or “PET SCAN” in the graph).  
+→ Also, `ESTROGEN RECEPTOR STATUS` is in GRAPH CONTEXT → *be more lenient*.  
+→ **KEEP**
+
+**RELATIONSHIP: BREAST CANCER STAGING -> ESTROGEN RECEPTOR STATUS**  
+→ Text explicitly states:  
+ • “ER status is a required component of prognostic breast cancer staging, influencing both stage assignment and treatment s[trategy]”  
+→ Direct, verbatim support.  
+→ `BREAST CANCER STAGING` and `ESTROGEN RECEPTOR STATUS` are both in GRAPH CONTEXT.  
+→ **KEEP**
+
+---
+
+✅ Final decisions:
+
+ENTITY: EBRT -> DISCARD  
+ENTITY: RADIATION THERAPY -> DISCARD  
+ENTITY: BRACHYTHERAPY -> DISCARD  
+ENTITY: PARA-AORTIC LYMPH NODES -> DISCARD  
+ENTITY: PELVIC LYMPH NODES -> DISCARD  
+
+RELATIONSHIP: EBRT -> CHEMORADIATION -> DISCARD  
+RELATIONSHIP: CHEMORADIATION -> EBRT -> DISCARD  
+RELATIONSHIP: CERVICAL CANCER -> EBRT -> DISCARD  
+RELATIONSHIP: RADIATION THERAPY -> EBRT -> DISCARD  
+RELATIONSHIP: BRACHYTHERAPY -> EBRT -> DISCARD  
+RELATIONSHIP: EBRT -> PARA-AORTIC LYMPH NODES -> DISCARD  
+RELATIONSHIP: EBRT -> PELVIC LYMPH NODES -> DISCARD  
+RELATIONSHIP: ESTROGEN RECEPTOR STATUS -> BIOMARKER TESTING -> KEEP  
+RELATIONSHIP: BREAST CANCER STAGING -> ESTROGEN RECEPTOR STATUS -> KEEP

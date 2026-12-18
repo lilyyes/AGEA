@@ -1,0 +1,163 @@
+Query: What novel pharmacological agents and targeted molecular pathways are being investigated for radiation-induced tissue injury mitigation in military medical research?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No data in the provided tables addresses novel pharmacological agents or targeted molecular pathways for mitigating radiation-induced tissue injury—particularly in the context of military medical research. The input contains no entities, relationships, sources, or descriptions referencing radioprotectors, radiomitigators, tissue injury repair mechanisms (e.g., TGF-β, NF-κB, Nrf2, p53 pathways), cytokine modulators, stem cell–based interventions, or military-specific radiation countermeasure programs (e.g., NIH/NIAID Radiation Countermeasures Program, DOD Medical Countermeasures Initiative). There is no mention of agents such as amifostine, palifermin, superoxide dismutase mimetics, ACE inhibitors, or senolytics in relation to radiation injury mitigation. Likewise, no text references acute radiation syndrome (ARS), cutaneous radiation injury (CRI), gastrointestinal syndrome, or hematopoietic syndrome—nor any preclinical or clinical studies evaluating pharmacological interventions for these conditions.
+
+Therefore, the question cannot be answered based on the available data.
+
+---
+
+ENTITY: STEREOTACTIC BODY RADIATION THERAPY  
+Description: A specialized form of radiation therapy used for limited metastases; it is a medical procedure/event, not an organization or person — correctly classified as EVENT  
+Relationships:  
+  - Source: STEREOTACTIC BODY RADIATION THERAPY  
+  - Target: METASTATIC ANAL CANCER  
+  - Description: SBRT is a treatment option for metastatic anal cancer with a limited number of small metastases  
+
+ENTITY: RADIOTRACER  
+Description: Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment; should be excluded from organization list.  
+Relationships:  
+  - Source: RADIOTRACER  
+  - Target: PET SCAN  
+  - Description: PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: “A PET scan uses a radioactive drug called a tracer” and “A tracer is a substance injected into a vein…”  
+
+ENTITY: RADIOPHARMACEUTICALS  
+Description: Systemic radiation treatments (e.g., Lutetium-177 PSMA) that deliver radioactive isotopes directly to prostate cancer cells expressing specific surface markers  
+Relationships:  
+  - Source: ADVANCED-STAGE PROSTATE CANCER  
+  - Target: RADIOPHARMACEUTICALS  
+  - Description: Radiopharmaceuticals (e.g., Lu-177-PSMA-617) are approved for PSMA-positive metastatic castration-resistant prostate cancer, representing a major advance in systemic treatment  
+
+ENTITY: RADIATION THERAPIST  
+Description:   
+Relationships:  
+  - Source: RADIATION ONCOLOGIST  
+  - Target: RADIATION THERAPIST  
+  - Description: The radiation oncologist prescribes and oversees treatment; the radiation therapist delivers it under supervision  
+
+ENTITY: TARGETED THERAPY  
+Description: Targeted therapy is a systemic cancer treatment modality that uses drugs designed to specifically interfere with molecular targets—such as mutated genes, overexpressed proteins, or dysregulated signaling pathways—that drive tumor growth, survival, proliferation, or metastasis. Unlike conventional chemotherapy, which broadly affects rapidly dividing cells, targeted therapy aims to selectively disrupt cancer-specific molecular mechanisms while largely sparing healthy tissues. Its clinical application is predicated on biomarker-driven patient selection: treatment is indicated only for individuals whose tumors harbor actionable genomic or proteomic alterations confirmed through molecular testing (e.g., next-generation sequencing, immunohistochemistry, or fluorescence in situ hybridization).  
+
+In acute myeloid leukemia (AML), targeted therapy includes FLT3 inhibitors (e.g., midostaurin), IDH1/2 inhibitors (e.g., ivosidenib and enasidenib), and other agents selected based on genetic profiling. For thyroid cancer—particularly advanced, refractory, or metastatic disease—targeted agents such as multikinase inhibitors (e.g., lenvatinib, sorafenib, cabozantinib) are used, often within clinical trials or after standard therapies fail. In cervical cancer, targeted therapy is indicated for recurrent or metastatic disease with specific biomarkers, including PIK3CA mutations or high tumor mutational burden (TMB-H). Similarly, in advanced prostate cancer, agents targeting BRCA1/2 or other homologous recombination repair deficiencies are employed as precision interventions. For metastatic cutaneous squamous cell carcinoma (CSCC), targeted therapy is listed as a treatment option, though specific agents are not detailed in the source data. In bone sarcomas, tyrosine kinase inhibitors and other molecularly directed agents are utilized based on tumor biology. Additionally, agents targeting FGFR3 or Nectin-4 represent emerging targeted strategies in biomarker-selected populations across cancer types.  
+
+Across all indications, targeted therapy is defined by its precision, reliance on diagnostic biomarker confirmation, and mechanism-based action—whether inhibiting aberrant kinases, blocking growth factor receptors, or modulating downstream effectors. It is consistently described as a systemic (i.e., body-wide) treatment, distinguishing it from localized modalities like surgery or radiation. While efficacy is tightly linked to the presence of the target, resistance mechanisms (e.g., secondary mutations, pathway reactivation) remain a clinical challenge, prompting ongoing research into combination strategies and next-generation inhibitors. Collectively, targeted therapy represents a cornerstone of modern precision oncology, enabling individualized, biologically rational treatment across diverse malignancies—including lymphoma, thyroid cancer, cervical cancer, AML, prostate cancer, CSCC, and bone sarcomas—when matched to validated molecular alterations.  
+Relationships:  
+  - Source: ADVANCED-STAGE PROSTATE CANCER  
+  - Target: TARGETED THERAPY  
+  - Description: Targeted therapies (e.g., PARP inhibitors) are used in advanced prostate cancer patients with specific DNA repair gene alterations such as BRCA1/2  
+  - Source: AML  
+  - Target: TARGETED THERAPY  
+  - Description: Targeted therapy is used in AML when specific molecular alterations (e.g., FLT3, IDH1/2 mutations) are identified, offering more precise and often less toxic treatment  
+  - Source: PRIMARY CNS LYMPHOMA  
+  - Target: TARGETED THERAPY  
+  - Description: Targeted therapy is an evidence-informed treatment option for primary CNS lymphoma, designed to attack specific vulnerabilities in lymphoma cells  
+  - Source: TARGETED THERAPY  
+  - Target: CERVICAL CANCER  
+  - Description: Targeted therapy is indicated for recurrent and/or metastatic cervical cancer when actionable molecular alterations are identified  
+  - Source: CERVICAL CANCER  
+  - Target: TARGETED THERAPY  
+  - Description: Targeted therapy is indicated for cervical cancer that returns or spreads after prior chemotherapy, contingent on biomarker status  
+  - Source: TARGETED THERAPY  
+  - Target: BIOMARKER TESTING  
+  - Description: Biomarker testing identifies actionable genomic alterations (e.g., gene fusions, kinase domain mutations) that may guide selection of targeted therapies  
+  - Source: IMMUNOTHERAPY  
+  - Target: TARGETED THERAPY  
+  - Description: Both are advanced systemic therapy classes used in recurrent/metastatic cervical cancer, often selected based on complementary biomarker testing (e.g., PD-L1 vs. PIK3CA)  
+  - Source: TARGETED THERAPY  
+  - Target: ACUTE MYELOID LEUKEMIA  
+  - Description: Targeted therapy is now standard-of-care for molecularly defined AML subsets (e.g., FLT3-mutated AML with midostaurin added to chemo), improving survival  
+  - Source: THYROID CANCER  
+  - Target: TARGETED THERAPY  
+  - Description: Targeted therapy is indicated for progressive or metastatic thyroid cancers that no longer respond to standard treatments like surgery, RAI, or EBRT  
+  - Source: TARGETED THERAPY  
+  - Target: SYSTEMIC THERAPY  
+  - Description: Targeted therapy and systemic therapy are two interrelated but distinct categories of cancer treatment, particularly in the context of acute myeloid leukemia (AML). Systemic therapy refers to any treatment administered to affect the entire body—typically via intravenous infusion or oral delivery—and includes broad classes such as chemotherapy, immunotherapy, and targeted therapy. Targeted therapy, in turn, is a precision-oriented subtype of systemic therapy. It is distinguished by its molecular specificity: rather than broadly cytotoxic mechanisms, targeted therapy selectively inhibits defined molecular drivers—such as mutated FLT3, IDH1/IDH2, or BCL-2—known to underpin AML pathogenesis. This selectivity enables more precise intervention in biomarker-selected AML cases, where diagnostic testing confirms the presence of actionable genetic or protein alterations. As a result, targeted therapy minimizes off-target toxicity compared to conventional cytotoxic systemic therapies, leading to improved tolerability and often enhanced clinical efficacy in molecularly defined patient subgroups. While all targeted therapies are systemic (as they circulate to reach leukemic cells throughout the bone marrow and peripheral blood), not all systemic therapies are targeted—chemotherapy, for example, exerts widespread effects on rapidly dividing cells regardless of molecular context. Thus, targeted therapy represents a paradigm shift within systemic therapy: it integrates diagnostic biomarker assessment, molecular pathophysiology, and pharmacologic inhibition into a cohesive, individualized treatment strategy. Approved targeted agents in AML include midostaurin and gilteritinib (for FLT3-mutated disease), ivosidenib and enasidenib (for IDH1- and IDH2-mutated AML, respectively), and venetoclax (a BCL-2 inhibitor used in combination regimens, especially in older or unfit patients). These agents are routinely deployed within systemic treatment frameworks—either as monotherapy or, more commonly, in combination with low-dose cytarabine, hypomethylating agents, or other systemic modalities—to maximize depth and durability of response. Importantly, the clinical utility of targeted therapy remains contingent upon rigorous biomarker testing at diagnosis and relapse, underscoring its role as a biomarker-driven, rather than empiric, therapeutic approach. In summary, systemic therapy is the overarching therapeutic category encompassing all body-wide anticancer interventions in AML, while targeted therapy is a refined, molecularly guided subset of systemic therapy that leverages genetic and proteomic insights to inhibit specific disease drivers with greater precision and reduced collateral damage. Their relationship is hierarchical and complementary: targeted therapy advances the goals of systemic therapy—eradicating systemic disease—through enhanced biological specificity and personalized application.  
+  - Source: SYSTEMIC THERAPY  
+  - Target: TARGETED THERAPY  
+  - Description: SYSTEMIC THERAPY and TARGETED THERAPY are closely related oncologic treatment modalities, with TARGETED THERAPY constituting a specific, molecularly precise subset of SYSTEMIC THERAPY. SYSTEMIC THERAPY refers to any cancer treatment administered to affect the entire body—typically via oral or intravenous routes—rather than being localized to a single tumor site. It encompasses several major therapeutic classes, including chemotherapy, immunotherapy, and TARGETED THERAPY. TARGETED THERAPY is explicitly defined as one of the three principal types of SYSTEMIC THERAPY, alongside chemotherapy and immunotherapy, and is distinguished by its mechanism of action: it selectively interferes with specific molecular targets—such as mutated genes, overexpressed proteins, or aberrant signaling pathways—that drive cancer cell growth, survival, and spread. Unlike conventional chemotherapy, which broadly affects rapidly dividing cells (both malignant and healthy), TARGETED THERAPY is designed to minimize off-target effects by honing in on cancer-specific molecular vulnerabilities. This precision contributes to improved therapeutic indices and often results in different toxicity profiles compared to other systemic agents. Importantly, TARGETED THERAPY is not a standalone, independent category outside of SYSTEMIC THERAPY; rather, it is consistently and unambiguously characterized as a distinct and integral type *within* the broader umbrella of SYSTEMIC THERAPY. All provided descriptions converge on this hierarchical relationship: TARGETED THERAPY is a molecularly guided, subtype-specific form of SYSTEMIC THERAPY—neither synonymous with nor separate from it. Clinical implementation of TARGETED THERAPY requires biomarker testing (e.g., for EGFR, ALK, BRAF, or HER2 alterations) to identify patients most likely to benefit, underscoring its personalized, precision-medicine orientation. As part of the evolving landscape of SYSTEMIC THERAPY, TARGETED THERAPY has transformed treatment paradigms across numerous malignancies—including non-small cell lung cancer, melanoma, chronic myeloid leukemia, and breast cancer—by enabling more effective, less toxic, and biologically rational interventions. In summary, SYSTEMIC THERAPY represents the overarching class of body-wide anticancer treatments, while TARGETED THERAPY is a defined, biomarker-driven modality within that class, distinguished by its specificity for molecular targets critical to cancer pathogenesis.  
+  - Source: TARGETED THERAPY  
+  - Target: SIDE EFFECTS  
+  - Description: Side effects including allergic reactions, fever, chills, and fatigue are commonly associated with targeted therapy in primary CNS lymphoma  
+  - Source: PADCEV  
+  - Target: TARGETED THERAPY  
+  - Description: Padcev is an antibody-drug conjugate that specifically targets Nectin-4, making it a targeted therapy for bladder cancer  
+  - Source: BALVERSA  
+  - Target: TARGETED THERAPY  
+  - Description: Balversa is a tyrosine kinase inhibitor designed for FGFR3-mutated bladder cancer, qualifying as a biomarker-driven targeted therapy  
+  - Source: TRODELVY  
+  - Target: TARGETED THERAPY  
+  - Description: Trodelvy is a Trop-2–targeting antibody-drug conjugate, representing a targeted therapy approach  
+
+ENTITY: MULTI-AGENT CHEMOTHERAPY  
+Description: A treatment approach involving combination of multiple chemotherapeutic agents, explicitly stated as common in AML and designed to target cancer through complementary mechanisms  
+Relationships:  
+  - Source: CHEMOTHERAPY  
+  - Target: MULTI-AGENT CHEMOTHERAPY  
+  - Description: Multi-agent chemotherapy is the standard delivery format for AML chemotherapy, explicitly described as combining agents with different mechanisms and side effect profiles  
+
+ENTITY: SYSTEMIC THERAPY  
+Description: SYSTEMIC THERAPY is a well-established, broad oncologic treatment category defined by the systemic (body-wide) delivery and distribution of pharmacologic agents—primarily via intravenous infusion or oral administration—enabling them to reach cancer cells regardless of anatomical location. It functions as a cornerstone modality across numerous malignancies and is explicitly recognized in clinical oncology as a distinct class of therapeutic interventions (classified as an “EVENT” type in structured oncology frameworks). The core agents comprising SYSTEMIC THERAPY include chemotherapy, targeted therapy (e.g., tyrosine kinase inhibitors such as sorafenib and lenvatinib for advanced thyroid cancer), and immunotherapy; endocrine therapy and HER2-targeted therapy are also included in specific contexts, such as neoadjuvant treatment for inflammatory breast cancer. While immunotherapy is listed twice in the descriptions, this redundancy is resolved by treating it as a single, integral component—not a separate or duplicative category. SYSTEMIC THERAPY is indicated across diverse clinical scenarios: as a primary treatment for acute myeloid leukemia (AML), where it acts directly on leukemic cells in the bone marrow and peripheral blood; as first- or second-line management for metastatic or recurrent cervical cancer; as a standard approach for advanced or metastatic squamous cell skin cancer when local therapies (e.g., surgery or radiation) are infeasible or have failed; as neoadjuvant therapy to shrink tumors prior to surgery in inflammatory breast cancer; as adjuvant or post-surgical treatment for residual disease; and as a key strategy for metastatic colon cancer—where its goal is disease control and survival prolongation. In thyroid cancer, SYSTEMIC THERAPY specifically encompasses tyrosine kinase inhibitors and other targeted agents for progressive, advanced, or metastatic disease. Critically, all descriptions consistently emphasize its defining characteristic: systemic circulation via the bloodstream, distinguishing it from localized modalities like surgery or radiotherapy. No contradictions exist across the descriptions regarding its composition or scope; apparent variations (e.g., inclusion of endocrine or HER2-targeted therapy in one context but not others) reflect disease-specific applications rather than definitional inconsistency. Collectively, the descriptions affirm SYSTEMIC THERAPY as a unifying, mechanism-based classification—not a disease-specific regimen—encompassing multiple drug classes unified by route of administration, pharmacokinetic behavior, and therapeutic intent to treat disseminated or high-risk cancer. It is a foundational, multimodal pillar of modern cancer care, routinely integrated into treatment algorithms across hematologic and solid tumors.  
+Relationships:  
+  - Source: TARGETED THERAPY  
+  - Target: SYSTEMIC THERAPY  
+  - Description: Targeted therapy and systemic therapy are two interrelated but distinct categories of cancer treatment, particularly in the context of acute myeloid leukemia (AML). Systemic therapy refers to any treatment administered to affect the entire body—typically via intravenous infusion or oral delivery—and includes broad classes such as chemotherapy, immunotherapy, and targeted therapy. Targeted therapy, in turn, is a precision-oriented subtype of systemic therapy. It is distinguished by its molecular specificity: rather than broadly cytotoxic mechanisms, targeted therapy selectively inhibits defined molecular drivers—such as mutated FLT3, IDH1/IDH2, or BCL-2—known to underpin AML pathogenesis. This selectivity enables more precise intervention in biomarker-selected AML cases, where diagnostic testing confirms the presence of actionable genetic or protein alterations. As a result, targeted therapy minimizes off-target toxicity compared to conventional cytotoxic systemic therapies, leading to improved tolerability and often enhanced clinical efficacy in molecularly defined patient subgroups. While all targeted therapies are systemic (as they circulate to reach leukemic cells throughout the bone marrow and peripheral blood), not all systemic therapies are targeted—chemotherapy, for example, exerts widespread effects on rapidly dividing cells regardless of molecular context. Thus, targeted therapy represents a paradigm shift within systemic therapy: it integrates diagnostic biomarker assessment, molecular pathophysiology, and pharmacologic inhibition into a cohesive, individualized treatment strategy. Approved targeted agents in AML include midostaurin and gilteritinib (for FLT3-mutated disease), ivosidenib and enasidenib (for IDH1- and IDH2-mutated AML, respectively), and venetoclax (a BCL-2 inhibitor used in combination regimens, especially in older or unfit patients). These agents are routinely deployed within systemic treatment frameworks—either as monotherapy or, more commonly, in combination with low-dose cytarabine, hypomethylating agents, or other systemic modalities—to maximize depth and durability of response. Importantly, the clinical utility of targeted therapy remains contingent upon rigorous biomarker testing at diagnosis and relapse, underscoring its role as a biomarker-driven, rather than empiric, therapeutic approach. In summary, systemic therapy is the overarching therapeutic category encompassing all body-wide anticancer interventions in AML, while targeted therapy is a refined, molecularly guided subset of systemic therapy that leverages genetic and proteomic insights to inhibit specific disease drivers with greater precision and reduced collateral damage. Their relationship is hierarchical and complementary: targeted therapy advances the goals of systemic therapy—eradicating systemic disease—through enhanced biological specificity and personalized application.  
+  - Source: SYSTEMIC THERAPY  
+  - Target: TARGETED THERAPY  
+  - Description: SYSTEMIC THERAPY and TARGETED THERAPY are closely related oncologic treatment modalities, with TARGETED THERAPY constituting a specific, molecularly precise subset of SYSTEMIC THERAPY. SYSTEMIC THERAPY refers to any cancer treatment administered to affect the entire body—typically via oral or intravenous routes—rather than being localized to a single tumor site. It encompasses several major therapeutic classes, including chemotherapy, immunotherapy, and TARGETED THERAPY. TARGETED THERAPY is explicitly defined as one of the three principal types of SYSTEMIC THERAPY, alongside chemotherapy and immunotherapy, and is distinguished by its mechanism of action: it selectively interferes with specific molecular targets—such as mutated genes, overexpressed proteins, or aberrant signaling pathways—that drive cancer cell growth, survival, and spread. Unlike conventional chemotherapy, which broadly affects rapidly dividing cells (both malignant and healthy), TARGETED THERAPY is designed to minimize off-target effects by honing in on cancer-specific molecular vulnerabilities. This precision contributes to improved therapeutic indices and often results in different toxicity profiles compared to other systemic agents. Importantly, TARGETED THERAPY is not a standalone, independent category outside of SYSTEMIC THERAPY; rather, it is consistently and unambiguously characterized as a distinct and integral type *within* the broader umbrella of SYSTEMIC THERAPY. All provided descriptions converge on this hierarchical relationship: TARGETED THERAPY is a molecularly guided, subtype-specific form of SYSTEMIC THERAPY—neither synonymous with nor separate from it. Clinical implementation of TARGETED THERAPY requires biomarker testing (e.g., for EGFR, ALK, BRAF, or HER2 alterations) to identify patients most likely to benefit, underscoring its personalized, precision-medicine orientation. As part of the evolving landscape of SYSTEMIC THERAPY, TARGETED THERAPY has transformed treatment paradigms across numerous malignancies—including non-small cell lung cancer, melanoma, chronic myeloid leukemia, and breast cancer—by enabling more effective, less toxic, and biologically rational interventions. In summary, SYSTEMIC THERAPY represents the overarching class of body-wide anticancer treatments, while TARGETED THERAPY is a defined, biomarker-driven modality within that class, distinguished by its specificity for molecular targets critical to cancer pathogenesis.  
+
+ENTITY: DOCTORS  
+Description: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded).  
+Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  
+Relationships:  
+  - Source: DOCTORS  
+  - Target: BONE MARROW TESTS  
+  - Description: Bone marrow tests might be done in certain cases. There are 2 types of bone marrow tests that are often done at the same time: Bone marrow aspirate Bone marrow biopsy It is recommended that a biopsy be performed by an experienced surgeon at the cancer center where you will receive treatment. Your bone marrow is like a sponge holding liquid and cells. An aspirate takes some of the liquid and cells out of the sponge, and a biopsy takes a piece of the sponge. The samples are usually taken from the back of the hip bone (pelvis). You will likely lie on your belly or side. Your doctors will first clean and give sedation and/or numb your skin and outer surface of your bone. For an aspirate, a hollow needle will be pushed through your skin and into the bone. Liquid bone marrow will then be drawn into a syringe. For the biopsy, a wider needle will be used to remove a core sample. You may feel bone pain at your hip for a few days. Your skin may bruise.  
+
+ENTITY: INHIBITORS  
+Description: A broad therapeutic category referenced in the context of systemic therapy for inflammatory breast cancer; includes CDK4/6, PARP, and other molecularly targeted agents — mentioned as a standalone treatment option in the text  
+Relationships:  
+  - Source: INHIBITORS  
+  - Target: SYSTEMIC THERAPY  
+  - Description: Systemic therapy works throughout the body. It includes: Chemotherapy HER2-targeted therapy Inhibitors Immunotherapy Endocrine therapy  
+
+ENTITY: CHEMOPREVENTIVE AGENTS  
+Description: Pharmacological interventions under investigation to prevent lung cancer development, particularly in high-risk individuals such as smokers; includes agents evaluated in clinical trials  
+Relationships:  
+  - Source: CHEMOPREVENTIVE AGENTS  
+  - Target: LUNG CANCER  
+  - Description: Chemopreventive agents are under investigation to prevent lung cancer development, particularly in high-risk individuals such as smokers  
+
+ENTITY: IMRT  
+Description: Intensity-Modulated Radiation Therapy — an advanced, precise form of radiation treatment used for anal cancer to minimize damage to surrounding healthy tissues such as the bladder, intestines, and genitals  
+Relationships:  
+  - Source: IMRT  
+  - Target: ANAL CANCER  
+  - Description: IMRT is an advanced, precise form of radiation treatment used for anal cancer to minimize damage to surrounding healthy tissues such as the bladder, intestines, and genitals  
+
+ENTITY: ANTHRACYCLINES  
+Description: A class of chemotherapy drugs (e.g., daunorubicin, idarubicin) that damage DNA and cause cell death; explicitly named, defined, and discussed in context of AML treatment and cardiac toxicity  
+Relationships:  
+  - Source: ANTHRACYCLINES  
+  - Target: AML  
+  - Description: Anthracyclines are a class of chemotherapy drugs (e.g., daunorubicin, idarubicin) that damage DNA and cause cell death; explicitly named, defined, and discussed in context of AML treatment and cardiac toxicity
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x0000020B0D1B3910>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

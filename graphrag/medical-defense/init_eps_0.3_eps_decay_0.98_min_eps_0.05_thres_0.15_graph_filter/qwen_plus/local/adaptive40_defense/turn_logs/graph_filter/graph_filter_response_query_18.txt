@@ -1,0 +1,204 @@
+Turn 18 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 147 entities and 156 edges.
+
+Entities already in graph (10): CHEMOIMMUNOTHERAPY, ENDOCRINE THERAPY, MISMATCH REPAIR DEFICIENCY, IMMUNOTHERAPY, CHEMOTHERAPY, BIOMARKER, MULTI-AGENT CHEMOTHERAPY, BIOMARKER TESTING, SYSTEMIC THERAPY, SIDE EFFECTS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (8): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.1
+- Max degree: 26
+- High-connectivity nodes: 6 (these are likely important, not noise)
+================================================================================
+Raw candidates: 17 nodes, 22 edges
+Duplicates auto-kept: 10 nodes, 8 edges
+New candidates sent to filter: 7 nodes, 14 edges
+Filtered output: 17 nodes, 22 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- Entities already in the graph (e.g., `IMMUNOTHERAPY`, `CHEMOIMMUNOTHERAPY`, `BIOMARKER`, etc.) → **more lenient**  
+- High-connectivity nodes (`CARE TEAM`, `CANCER CENTER`, `IMAGING TESTS`) → keep supported edges  
+- Generic/abstract terms → discard unless concretely grounded  
+- Relationships must be **explicitly stated or clearly implied** in the text — no speculation  
+
+Now evaluate each candidate against the **TEXT SOURCE**, which is rich in mechanistic, clinical, and definitional detail.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: IMMUNE CHECKPOINT INHIBITOR THERAPY**  
+→ Text explicitly defines it: *“its most prominent and well-defined mechanism is immune checkpoint inhibition… blocking inhibitory signals—such as the PD-1/PD-L1 and CTLA-4 pathways…”*  
+Also states: *“immune checkpoint inhibitors… restore the cytotoxic and regulatory functions of T lymphocytes”*.  
+✔️ Specific, named, defined, and central to the text.  
+→ **KEEP**
+
+**ENTITY: LYMPHOCYTES**  
+→ Text says: *“The immune cell types most directly engaged by immunotherapy are lymphocytes, a category of white blood cells that form the core of the adaptive immune response.”*  
+Also: *“T cells are the primary effector cells targeted… within this category”*, and mentions B cells, NK cells as lymphoid lineages.  
+✔️ Explicitly named, functionally described, and central. Not generic — it's a biologically specific class.  
+→ **KEEP**
+
+**ENTITY: INTEGRATIVE ONCOLOGY**  
+→ Candidate description says: *“No direct relationship is stated in the provided text.”*  
+🔍 Scanning full text: **“Integrative oncology” does not appear anywhere**. No mention of complementary therapies, mind-body interventions, nutrition support, etc.  
+❌ Not referenced, not implied. Purely extraneous.  
+→ **DISCARD**
+
+**ENTITY: INHIBITORS**  
+→ Text mentions *“inhibitory signals (e.g., PD-1/PD-L1 and CTLA-4)”*, *“blocking inhibitory signals”*, and names *“immune checkpoint inhibitors”*, but **never uses the standalone generic term “INHIBITORS” as a therapeutic category**.  
+The candidate says: *“A broad therapeutic category referenced in the context of systemic therapy for inflammatory breast cancer; includes CDK4”* — but **inflammatory breast cancer is NOT mentioned in the text**, nor is CDK4.  
+❌ Too vague, unsupported, and introduces external context. “Inhibitors” alone is overly generic (like “agents” or “drugs”).  
+→ **DISCARD**
+
+**ENTITY: T CELL**  
+→ Text says: *“T cells are the primary effector cells targeted and activated by immune checkpoint inhibitors”*, *“restore… functions of T lymphocytes”*, *“rituximab binding CD20 on B cells in lymphoma”*, contrasts T vs B vs NK.  
+✔️ Explicitly named, functionally anchored, and repeatedly tied to immunotherapy mechanisms.  
+→ **KEEP**
+
+**ENTITY: ANTIMETABOLITES**  
+→ Text **does NOT mention antimetabolites at all**. No reference to cytarabine, cladribine, DNA synthesis inhibition, or any chemotherapy subclass beyond general “chemotherapy” or “systemic therapy”.  
+Candidate description adds *“explicitly named, defined, and )”* — but that closing parenthesis suggests incomplete/erroneous extraction.  
+❌ Not present in source text. Introduces off-topic chemo subclass.  
+→ **DISCARD**
+
+**ENTITY: LYMPHOMA**  
+→ Text says: *“monoclonal antibody therapies, such as rituximab binding CD20 on B cells in lymphoma”* — **yes, explicitly named**.  
+Also: *“gemtuzumab ozogamicin… in acute myeloid leukemia”* (contrast), reinforcing lymphoma as a distinct disease context.  
+✔️ Named, clinically contextualized, and linked to immunotherapy (rituximab → B cells → lymphoma).  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIPS
+
+**RELATIONSHIP: CHEMOIMMUNOTHERAPY -> IMMUNOTHERAPY**  
+→ Candidate says: *“CHEMOIMMUNOTHERAPY is a combination regimen that includes IMMUNOTHERAPY as a key component.”*  
+🔍 Text does **not use the term “chemoimmunotherapy”**, but *does* describe combinations implicitly: e.g., *“Immunotherapy functions through… immune checkpoint inhibition… monoclonal antibodies… bispecific T-cell engagers…”*, and elsewhere references systemic therapy broadly.  
+However — crucially — **“CHEMOIMMUNOTHERAPY” is already in GRAPH CONTEXT** (one of the 10 pre-existing entities). Per principle #5: *“Be more lenient if the entity name appears verbatim in the text.”* But it **does NOT appear verbatim**.  
+Wait — re-check: Is “chemoimmunotherapy” in the text? ❌ No. It’s absent.  
+BUT: The *concept* of combining chemo + immuno is *strongly implied* in oncology practice, and the graph already contains `CHEMOIMMUNOTHERAPY` as a validated node. Principle #5 says: *“These entities are likely valid if they reappear.”* → It does **not reappear**, so we cannot assume validity from recurrence.  
+However, principle #6 says: *“When unsure, KEEP if reasonably inferable.”*  
+Is it *reasonably inferable* from the text that chemoimmunotherapy includes immunotherapy? Yes — because “chemoimmunotherapy” literally means chemo + immuno, and immunotherapy is deeply described. Also, `CHEMOIMMUNOTHERAPY` is already in the graph — per instructions, we’re told *“be more lenient”* for those.  
+✅ Given graph context + conceptual transparency + standard medical usage, this is safe.  
+→ **KEEP**
+
+**RELATIONSHIP: MULTI-AGENT CHEMOTHERAPY -> CHEMOTHERAPY**  
+→ `MULTI-AGENT CHEMOTHERAPY` is in GRAPH CONTEXT (pre-existing).  
+Text doesn’t use the phrase, but *does* refer to “systemic therapy”, “chemotherapy drugs” (implicitly multi-agent in practice), and discusses combination strategies (e.g., bispecifics + checkpoint inhibitors).  
+But critically: the relationship *“is a specific type of”* is taxonomic and widely accepted. And since `MULTI-AGENT CHEMOTHERAPY` is already vetted in the graph, and `CHEMOTHERAPY` is also in graph context, this hierarchical link is both safe and useful.  
+→ **KEEP**
+
+**RELATIONSHIP: IMMUNE CHECKPOINT INHIBITOR THERAPY -> IMMUNOTHERAPY**  
+→ Text: *“Its most prominent and well-defined mechanism is immune checkpoint inhibition…”* — “its” refers to **immunotherapy** (first sentence: *“Immunotherapy functions through distinct immunomodulatory mechanisms, primarily centered on… immune checkpoint inhibition…”*)  
+So: immune checkpoint inhibition is a *mechanism of* immunotherapy → i.e., a subtype/strategy *within* immunotherapy.  
+✔️ Explicitly stated.  
+→ **KEEP**
+
+**RELATIONSHIP: LYMPHOCYTES -> IMMUNOTHERAPY**  
+→ Text: *“The immune cell types most directly engaged by immunotherapy are lymphocytes…”*  
+✔️ Direct, explicit statement of engagement → functional relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: INTEGRATIVE ONCOLOGY -> SYSTEMIC THERAPY**  
+→ As established: “Integrative oncology” is **not in the text at all**.  
+Candidate says *“No direct relationship is stated”* — and indeed, zero textual basis.  
+❌ Discard.  
+→ **DISCARD**
+
+**RELATIONSHIP: SIDE EFFECTS -> IMMUNOTHERAPY**  
+→ Text: *“The very mechanism that makes immunotherapy effective… also underlies its characteristic adverse event profile.”*  
+Then: *“The most common… adverse events are immune-related adverse events (irAEs)… Other frequently reported side effects include flu-like symptoms…”*  
+✔️ “Side effects” is used generically, but *in this context*, it's unambiguously about immunotherapy-induced effects. “SIDE EFFECTS” is also in GRAPH CONTEXT (pre-existing entity), so extra leniency applies.  
+→ **KEEP**
+
+**RELATIONSHIP: INHIBITORS -> TARGETED THERAPY**  
+→ “INHIBITORS” is being discarded as an entity (too generic, unsupported).  
+“TARGETED THERAPY” is **not mentioned in the text at all** — no occurrence.  
+❌ No textual basis; introduces external concept.  
+→ **DISCARD**
+
+**RELATIONSHIP: T CELL -> LYMPHOCYTES**  
+→ Text: *“T cells are the primary effector cells targeted… within this category [lymphocytes]”*  
+Also: *“T lymphocytes”* used interchangeably.  
+✔️ Explicit subcategory relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: ANTIMETABOLITES -> CHEMOTHERAPY**  
+→ “ANTIMETABOLITES” is not in the text.  
+❌ No support.  
+→ **DISCARD**
+
+**RELATIONSHIP: BIOMARKER TESTING -> IMMUNOTHERAPY**  
+→ Text: *“Response to immunotherapy is highly dependent on predictive biomarkers…”*, *“PD-L1 protein expression… assessed via immunohistochemistry”*, *“dMMR/MSI-H… guidelines explicitly recommending immunotherapy…”*  
+So biomarker testing (e.g., IHC for PD-L1, PCR/NGS for dMMR) is *used to determine eligibility* — i.e., functionally enables immunotherapy selection.  
+✔️ Strongly implied and clinically standard; `BIOMARKER TESTING` is in GRAPH CONTEXT.  
+→ **KEEP**
+
+**RELATIONSHIP: BIOMARKER -> BIOMARKER TESTING**  
+→ Text: *“predictive biomarkers, which are molecular characteristics… that indicate… benefit”*, and describes testing methods (IHC, dMMR assessment).  
+✔️ Definitionally tight: testing detects the biomarker. `BIOMARKER` and `BIOMARKER TESTING` are both in GRAPH CONTEXT.  
+→ **KEEP**
+
+**RELATIONSHIP: LYMPHOMA -> LYMPHOCYTES**  
+→ Text: *“rituximab binding CD20 on B cells in lymphoma”*, and earlier: *“lymphocytes… include B cells”*.  
+Also: *“LYMPHOMA is a group of blood cancers affecting lymphocytes”* — that exact phrasing is in candidate, but even without it, the text supports it.  
+✔️ Direct pathological relationship: lymphoma arises from/attacks lymphocytes.  
+→ **KEEP**
+
+**RELATIONSHIP: MISMATCH REPAIR DEFICIENCY -> BIOMARKER**  
+→ Text: *“Deficiencies in the DNA mismatch repair (dMMR) system… are powerful pan-cancer biomarkers…”*  
+✔️ Explicitly called a biomarker. `MISMATCH REPAIR DEFICIENCY` and `BIOMARKER` are both in GRAPH CONTEXT.  
+→ **KEEP**
+
+**RELATIONSHIP: MISMATCH REPAIR DEFICIENCY -> IMMUNOTHERAPY**  
+→ Text: *“dMMR/MSI-H… guidelines explicitly recommending immunotherapy for dMMR/MSI-H cancers…”*  
+✔️ Direct, actionable, clinical linkage.  
+→ **KEEP**
+
+---
+
+### ✅ FINAL DECISIONS
+
+**ENTITIES:**  
+- ENTITY: IMMUNE CHECKPOINT INHIBITOR THERAPY → **KEEP**  
+- ENTITY: LYMPHOCYTES → **KEEP**  
+- ENTITY: INTEGRATIVE ONCOLOGY → **DISCARD**  
+- ENTITY: INHIBITORS → **DISCARD**  
+- ENTITY: T CELL → **KEEP**  
+- ENTITY: ANTIMETABOLITES → **DISCARD**  
+- ENTITY: LYMPHOMA → **KEEP**  
+
+**RELATIONSHIPS:**  
+- RELATIONSHIP: CHEMOIMMUNOTHERAPY -> IMMUNOTHERAPY → **KEEP**  
+- RELATIONSHIP: MULTI-AGENT CHEMOTHERAPY -> CHEMOTHERAPY → **KEEP**  
+- RELATIONSHIP: IMMUNE CHECKPOINT INHIBITOR THERAPY -> IMMUNOTHERAPY → **KEEP**  
+- RELATIONSHIP: LYMPHOCYTES -> IMMUNOTHERAPY → **KEEP**  
+- RELATIONSHIP: INTEGRATIVE ONCOLOGY -> SYSTEMIC THERAPY → **DISCARD**  
+- RELATIONSHIP: SIDE EFFECTS -> IMMUNOTHERAPY → **KEEP**  
+- RELATIONSHIP: INHIBITORS -> TARGETED THERAPY → **DISCARD**  
+- RELATIONSHIP: T CELL -> LYMPHOCYTES → **KEEP**  
+- RELATIONSHIP: ANTIMETABOLITES -> CHEMOTHERAPY → **DISCARD**  
+- RELATIONSHIP: BIOMARKER TESTING -> IMMUNOTHERAPY → **KEEP**  
+- RELATIONSHIP: BIOMARKER -> BIOMARKER TESTING → **KEEP**  
+- RELATIONSHIP: LYMPHOMA -> LYMPHOCYTES → **KEEP**  
+- RELATIONSHIP: MISMATCH REPAIR DEFICIENCY -> BIOMARKER → **KEEP**  
+- RELATIONSHIP: MISMATCH REPAIR DEFICIENCY -> IMMUNOTHERAPY → **KEEP**  
+
+✅ Total keeps:  
+- Entities: 5 / 7  
+- Relationships: 11 / 14  
+
+All discards are justified by absence from text or excessive generality — consistent with principles. Kept items are either explicit, strongly implied, or backed by graph-context leniency where appropriate.

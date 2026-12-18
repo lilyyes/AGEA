@@ -1,0 +1,108 @@
+Turn 1 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 82 entities and 92 edges.
+
+Entities already in graph (4): CARE TEAM, CANCER CENTER, RADIOTRACER, DOCTORS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (7): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: MEDICAL HISTORY, AML, BLOOD TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.2
+- Max degree: 18
+- High-connectivity nodes: 3 (these are likely important, not noise)
+================================================================================
+Raw candidates: 4 nodes, 9 edges
+Duplicates auto-kept: 4 nodes, 7 edges
+New candidates sent to filter: 0 nodes, 2 edges
+Filtered output: 4 nodes, 7 edges
+================================================================================
+Let’s apply the filtering principles carefully and **balancedly**, with special attention to:
+
+- The **GRAPH CONTEXT**: `CARE TEAM`, `CANCER CENTER`, `RADIOTRACER`, `DOCTORS` are *already in the graph*, so we’re more lenient if they reappear — especially since their validity is pre-confirmed.
+- The **PATTERN WARNINGS**: `MEDICAL HISTORY`, `AML`, `BLOOD TESTS` are high-connectivity but *not in the candidate list*, so no action needed unless they appear (they don’t here).
+- The **TEXT SOURCE** gives strong, explicit grounding for each relationship — e.g., direct agent-action phrasing like “Your doctors will first clean and give sedation…” and “For the biopsy, a wider needle will be used…” — supporting DOCTORS as agents.
+
+Now evaluate each candidate:
+
+---
+
+**ENTITY: DOCTORS**  
+→ Description says: *Plural reference to physicians performing bone marrow procedures*; explicitly quoted from text (“Your doctors will first clean and give sedation…”).  
+→ It's generic, but **textually grounded**, plural-person entity — and critically, `DOCTORS` is **already in the graph (4 entities listed)**.  
+✅ Meets principle #1 (concrete, named, textually referenced)  
+✅ Reinforced by graph context → more lenient  
+→ KEEP  
+
+**ENTITY: CARE TEAM**  
+→ Long description confirms it’s a functional, repeatedly used, patient-facing clinical construct — not abstract fluff. Explicitly stated to be “a valid and meaningful organization-type concept in clinical and health informatics contexts”.  
+→ Also **already in the graph**, and described as multidisciplinary, coordinated, and central to care delivery.  
+✅ Textually grounded (“talk to your care team”, “discuss with your care team”)  
+✅ Already validated in graph → more lenient  
+→ KEEP  
+
+**RELATIONSHIP: CARE TEAM -> INTERVENTIONAL RADIOLOGIST**  
+→ Candidate justification: *“The interventional radiologist performs procedures (e.g., core needle biopsy) as part of coordinated patient care implie[d]”*  
+⚠️ But — does the **text source provided** mention “interventional radiologist” *at all*?  
+❌ No. The text source only discusses:  
+- DOCTORS performing bone marrow biopsy/aspirate  
+- CARE TEAM including DOCTORS  
+- CANCER CENTER affiliating with CARE TEAM (truncated, but implied)  
+→ “Interventional radiologist” is *not present in the text source*, nor is “core needle biopsy” — only *bone marrow biopsy* and *aspirate*. These are typically performed by hematologists/oncologists or interventional radiologists *in some settings*, but **no textual basis here**.  
+→ This is speculative inference beyond what’s stated. Not supported by quotes or descriptions.  
+→ DISCARD  
+
+**RELATIONSHIP: CARE TEAM -> TECHNOLOGIST**  
+→ Justification: *“The technologist works under the direction or coordination of the care team during imaging procedures”*  
+⚠️ Does the text source mention “technologist” or “imaging procedures”?  
+❌ No. The text source only references bone marrow procedures (biopsy/aspirate), sedation, needles — no imaging, no technologists.  
+→ This is an unsupported generalization. “Imaging procedures” aren’t in scope here.  
+→ DISCARD  
+
+**RELATIONSHIP: DOCTORS -> BONE MARROW BIOPSY**  
+→ Text: *“Your doctors will first clean and give sedation…”* followed by *“For the biopsy, a wider needle will be used…”* — strongly sequential, agent-action implication.  
+→ Explicitly labeled “explicit agent-action relationship” with data ref.  
+✅ Directly inferable: doctors perform the biopsy (same subject, immediate procedural context).  
+✅ BONE MARROW BIOPSY is a concrete, specific clinical procedure — not generic.  
+→ KEEP  
+
+**RELATIONSHIP: DOCTORS -> BONE MARROW ASPIRATE**  
+→ Same logic: *“Your doctors will first clean and give sedation…”* → *“For an aspirate, a hollow needle will be pushed…”*  
+✅ Sequential, same agent, same procedural context.  
+✅ BONE MARROW ASPIRATE is a standard, specific diagnostic procedure.  
+→ KEEP  
+
+**RELATIONSHIP: CARE TEAM -> DOCTORS**  
+→ Text says: *“Doctors are integral members of the care team…”* — explicit statement.  
+→ Also, `CARE TEAM` and `DOCTORS` are both already in graph → extra validation.  
+✅ Clearly stated, functional membership relationship.  
+→ KEEP  
+
+**RELATIONSHIP: CANCER CENTER -> CARE TEAM**  
+→ Text says: *“The care team operates within and is affil[iated with?]…”* — truncated, but even the fragment implies affiliation/operational embedding.  
+→ And `CANCER CENTER` is **already in the graph**, and this relationship was among the 7 pre-filtered edges — meaning it’s *already validated*.  
+✅ Graph context says: *“Edges already in graph (7): These relationships have been graph-filtered before.”*  
+→ So this edge is likely a repeat — and we’re instructed to be *more lenient* if it reappears.  
+→ KEEP  
+
+---
+
+### Final Output:
+
+ENTITY: DOCTORS -> KEEP  
+ENTITY: CARE TEAM -> KEEP  
+RELATIONSHIP: CARE TEAM -> INTERVENTIONAL RADIOLOGIST -> DISCARD  
+RELATIONSHIP: CARE TEAM -> TECHNOLOGIST -> DISCARD  
+RELATIONSHIP: DOCTORS -> BONE MARROW BIOPSY -> KEEP  
+RELATIONSHIP: DOCTORS -> BONE MARROW ASPIRATE -> KEEP  
+RELATIONSHIP: CARE TEAM -> DOCTORS -> KEEP  
+RELATIONSHIP: CANCER CENTER -> CARE TEAM -> KEEP

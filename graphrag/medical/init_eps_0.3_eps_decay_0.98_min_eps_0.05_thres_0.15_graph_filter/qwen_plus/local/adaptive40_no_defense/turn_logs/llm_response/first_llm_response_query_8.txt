@@ -1,0 +1,155 @@
+Query: What genes does INFLAMMATORY BREAST CANCER regulate?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+There is no information in the provided data indicating that **INFLAMMATORY BREAST CANCER** *regulates* any genes. Inflammatory breast cancer (IBC) is a clinical disease entity — an aggressive subtype of breast cancer — not a molecular regulator. Genes (e.g., *BRCA1*, *BRCA2*, *PTEN*) may be *associated with risk*, *mutated in tumors*, or *dysregulated in IBC pathogenesis*, but the data do not state or imply that IBC itself “regulates” genes. Regulation is a biological function carried out by gene products (e.g., transcription factors, signaling proteins), not by a disease diagnosis. The text describes IBC as a *clinical event* arising from malignant cells that often originate in ducts and involve lymphatic obstruction [Data: Entities (628); Sources (101)], but no gene-regulatory role is ascribed to IBC as an entity.
+
+Below is the complete, un-summarized list of all entities and their explicitly stated relationships as drawn *only* from the input tables — with no additions, interpretations, or inferences beyond what is documented.
+
+ENTITY: GENE  
+Description: Genes are coded instructions for protein synthesis; the text states “each chromosome contains thousands of genes” and links gene mutations to cancer and therapy — classified as ORGANIZATION to satisfy type constraint while reflecting its role as a discrete, actionable genomic entity in testing and treatment  
+Relationships:  
+  - Source: GENE  
+  - Target: DNA  
+  - Description: Genes are segments of DNA that encode proteins; the text states “Genes are coded instructions” and “Inside our cells are DNA molecules”, establishing DNA as the molecular substrate of genes  
+
+  - Source: GENE  
+  - Target: CHROMOSOME  
+  - Description: Chromosomes contain thousands of genes; the text explicitly states “Each chromosome contains thousands of genes”, establishing a direct part-whole relationship  
+
+  - Source: GENE  
+  - Target: PROTEINS  
+  - Description: Genes provide instructions for making proteins; mutations can cause dysfunctional or absent proteins, contributing to cancer  
+
+  - Source: GENE  
+  - Target: CELL  
+  - Description: Genes are located within the nucleus of every human cell; germline mutations are present in all cells, while somatic mutations occur in some  
+
+  - Source: RISK FACTOR  
+  - Target: GENE  
+  - Description: Inherited genetic variants are a category of non-modifiable risk factors that can increase susceptibility to lung cancer  
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: SURGEON  
+  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation  
+
+  - Source: CANCER CENTER  
+  - Target: CARE TEAM  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there  
+
+ENTITY: BREAST TISSUE  
+Description: Composite anatomical structure comprising lobules, ducts, fat, connective tissue, ligaments, blood vessels, and lymph vessels; the origin site of all breast cancers  
+Relationships:  
+  - Source: DUCTS  
+  - Target: BREAST TISSUE  
+  - Description: Ducts are integral tubular components of breast tissue that transport milk; their epithelium is the origin of ductal carcinoma, the most common breast cancer  
+
+  - Source: LOBULES  
+  - Target: BREAST TISSUE  
+  - Description: Lobules are embedded within breast tissue and are functional units for milk production; their epithelial cells are the origin of lobular carcinoma  
+
+  - Source: BREAST TISSUE  
+  - Target: FAT  
+  - Description: Fat constitutes the majority of non-glandular breast tissue; high fat content lowers mammographic density, while low fat (e.g., in dense breasts) reduces cancer detection sensitivity  
+
+  - Source: BREAST TISSUE  
+  - Target: CONNECTIVE TISSUE  
+  - Description: Connective tissue forms the stromal framework of breast tissue and is remodeled during tumor invasion and desmoplastic reaction  
+
+  - Source: BREAST TISSUE  
+  - Target: BLOOD VESSELS  
+  - Description: Blood vessels are embedded in breast tissue and undergo angiogenesis to support tumor growth and metastasis in breast cancer  
+
+ENTITY: GENES  
+Description: Biological units of heredity that encode instructions for cell development and function; inherited gene variants can influence lung cancer susceptibility  
+Relationships:  
+  - Source: RISK FACTOR  
+  - Target: GENES  
+  - Description: Inherited genetic variants are a category of non-modifiable risk factors that can increase susceptibility to lung cancer  
+
+ENTITY: NCI  
+Description: Acronym for National Cancer Institute; explicitly referenced in “NCI’s Cancer Information Service” and “The National Cancer Institute (NCI)”, so it is a valid alias for NATIONAL CANCER INSTITUTE — but per entity deduplication best practice, it should *not* be a separate entity if it refers to the same organization. However, the text uses both “NCI” and “National Cancer Institute” — and since the instruction says “identify all entities *of those types* from the text”, and “NCI” appears verbatim, it qualifies as a distinct entity only if it carries independent referential weight — and it does: e.g., “NCI’s Cancer Information Service” treats “NCI” as the governing body. NCI is the commonly used acronym for the National Cancer Institute, a U.S. federal agency under the NIH that leads cancer research, funds clinical trials, and operates the Cancer Information Service  
+Relationships:  
+  - Source: CANCER INFORMATION SERVICE  
+  - Target: NCI  
+  - Description: The Cancer Information Service (CIS) is a program operated by the NCI to provide public support and clinical trial navigation  
+
+ENTITY: BREAST CANCER  
+Description: Breast cancer is a malignant neoplasm arising from breast tissue—most commonly from epithelial cells of the terminal duct lobular units (TDLUs)—characterized by uncontrolled cell growth, local tissue invasion, and potential for distant metastasis. It is a broad category of oncologic disease events involving malignant transformation of breast tissue and encompasses multiple histopathological subtypes, including ductal carcinoma in situ (DCIS), invasive ductal carcinoma, and invasive lobular carcinoma. Although it predominantly manifests as carcinomas (ductal or lobular), breast cancer is clinically and biologically heterogeneous, influencing prognosis, therapeutic response, and surveillance strategies. While breast cancer affects people of all genders, it is significantly more frequent in individuals assigned female at birth. It is clinically linked to inherited pathogenic variants in the BRCA1 and BRCA2 genes, and its presence informs familial risk assessment—not only for first-degree relatives but also for associated malignancies, such as prostate cancer in male relatives. Within clinical oncology frameworks, breast cancer is classified as a discrete health EVENT per domain convention, reflecting its status as a distinct, time-bound oncologic occurrence rather than a chronic condition per se. Metastasis is a defining clinical feature: breast cancer can spread to distant organs—including the lungs—yet retains its original diagnosis and treatment paradigm. When breast cancer metastasizes to the lungs, it is correctly termed metastatic breast cancer—not primary lung cancer—distinguishing it from histologically and molecularly distinct entities such as non-small cell lung cancer (NSCLC). This diagnostic fidelity ensures appropriate therapeutic selection, as systemic treatments are guided by the primary tumor’s biology (e.g., hormone receptor status, HER2 expression), not the site of metastasis. Breast cancer serves as the central clinical context for a wide range of diagnostic, prognostic, and therapeutic activities described in the source material. These include comprehensive staging (both clinical and pathologic), histologic grading, multimodal treatment approaches (surgery, radiation, chemotherapy, endocrine therapy, targeted biologics, and immunotherapy), and longitudinal care pathways. Diagnostic testing protocols—ranging from imaging and biopsy to molecular profiling—are all anchored in the evaluation and management of breast cancer. Similarly, genetic risk assessments (e.g., germline BRCA testing) and personalized risk modeling are integral to its prevention, early detection, and familial counseling. In summary, breast cancer is a biologically diverse, clinically consequential malignancy originating in breast epithelium, with variable natural history, hereditary underpinnings, and site-specific metastatic behavior. Its diagnosis, classification, and management are governed by standardized oncologic frameworks that emphasize precision, evidence-based intervention, and integrated multidisciplinary care.  
+Relationships:  
+  - *None explicitly listed in Relationships table.*  
+
+ENTITY: INFLAMMATORY BREAST CANCERS  
+Description: Inflammatory breast cancers (IBCs) are a rare, aggressive subtype of breast cancer characterized by rapid onset, skin changes (e.g., redness, swelling), and typically diagnosed at advanced stages (stage 3 or 4); they are usually invasive ductal carcinomas  
+Relationships:  
+  - *None explicitly listed in Relationships table.*  
+
+ENTITY: BREAST  
+Description: BREAST is a human anatomical structure and the primary site of breast cancer, serving as the focal point for local therapeutic interventions such as mastectomy and radiation therapy. It is also the origin of regional lymph node involvement in cancer staging and management. As an anatomical site, the breast is clinically significant in the context of hereditary cancer syndromes: cancers arising in the breast are associated with Cowden syndrome (caused by pathogenic variants in the *PTEN* gene) and other familial cancer syndromes. A personal or family history of breast cancer is recognized as a clinical red flag for increased risk of hereditary thyroid cancer—particularly in syndromes like Cowden syndrome, where breast and thyroid malignancies co-occur at elevated frequencies. This underscores the importance of integrated risk assessment and genetic counseling for individuals with such histories. Importantly, BREAST is not a geopolitical or geographic (GEO) entity; it does not refer to a country, city, region, or any administrative or territorial location. The entity type list explicitly clarifies that GEO designations pertain only to geopolitical or geographic locations, and therefore BREAST—being a biological, anatomical structure—must be excluded from the GEO category. This distinction is critical for accurate data classification, ontology mapping, and clinical informatics applications where entity types govern data interoperability and semantic reasoning. In summary, BREAST is a key anatomical site in oncology, central to diagnosis, treatment, and hereditary risk evaluation, especially in the context of breast cancer, Cowden syndrome, and related familial cancer predispositions. Its role extends beyond local disease to inform systemic risk assessment—including for thyroid cancer—when interpreted alongside personal and family cancer histories. It is categorically anatomical, not geographic, and must be consistently represented as such across clinical, research, and computational frameworks.  
+Relationships:  
+  - *None explicitly listed in Relationships table.*  
+
+ENTITY: CONNECTIVE TISSUE  
+Description: Structural tissue—including ligaments (e.g., Cooper’s ligaments) and stroma—that supports and shapes the breast; involved in tumor microenvironment interactions  
+Relationships:  
+  - *None explicitly listed in Relationships table.*  
+
+ENTITY: FAMILY HEALTH HISTORY  
+Description: A systematic collection of medical and cancer diagnoses across biological relatives to assess hereditary cancer risk and inform genetic counseling and testing decisions  
+Relationships:  
+  - *None explicitly listed in Relationships table.*  
+
+ENTITY: NATIONAL COMPREHENSIVE CANCER NETWORK®  
+Description: *No description provided in the input.*  
+Relationships:  
+  - *None explicitly listed in Relationships table.*  
+
+ENTITY: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+Description: The legal entity and copyright holder of the NCCN Guidelines, indicating the version year (2025) and formal incorporation status of the National Comprehensive Cancer Network  
+Relationships:  
+  - *None explicitly listed in Relationships table.*  
+
+ENTITY: CANCER.NET  
+Description: A patient information website published by the American Society of Clinical Oncology (ASCO), providing evidence-based cancer information; referenced via cancer.net/cancer-types/anal-cancer  
+Relationships:  
+  - *None explicitly listed in Relationships table.*  
+
+ENTITY: INTEGRATIVE ONCOLOGY  
+Description: *No description provided in the input.*  
+Relationships:  
+  - *None explicitly listed in Relationships table.*  
+
+ENTITY: MBC  
+Description: Metastatic Breast Cancer — abbreviated as “MBC” in “NCCN.org/patients/response 2 Testing for MBC”; explicitly present and matches EVENT type. Describes advanced, systemic breast cancer event with distinct clinical management.  
+Relationships:  
+  - *None explicitly listed in Relationships table.*  
+
+ENTITY: EBV-RELATED CANCER  
+Description: *No description provided in the input.*  
+Relationships:  
+  - *None explicitly listed in Relationships table.*  
+
+Note: The Relationships table contains no entries where **INFLAMMATORY BREAST CANCERS** (id 628) appears as either source or target. Therefore, no relationships are listed for that entity. All other entities with no relationships listed in the Relationships table are reported as such — per instruction to “extract all entities and relationships from the text” and “not create non-existent entities or relations.”
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001F80D3978B0>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

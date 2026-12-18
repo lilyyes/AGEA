@@ -1,0 +1,247 @@
+Turn 6 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 55 entities and 34 edges.
+
+Entities already in graph (8): RADIOLIST, SURGEON, DOCTORS, CANCER CENTER, IMAGING TESTS, CARE TEAM, MEDICAL HISTORY, RADIOTRACER
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (8): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.2
+- Max degree: 18
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 13 nodes, 30 edges
+Duplicates auto-kept: 8 nodes, 8 edges
+New candidates sent to filter: 5 nodes, 22 edges
+Filtered output: 13 nodes, 30 edges
+================================================================================
+Let’s apply the **filtering principles** rigorously but *balanced* — especially lenient for entities already in the graph (e.g., SURGEON, CARE TEAM, CANCER CENTER, IMAGING TESTS, etc.), and favoring KEEP when relationships are **explicitly or clearly implied** in the text.
+
+We’ll go candidate-by-candidate, referencing both the **candidate list**, the **TEXT SOURCE**, and the **GRAPH CONTEXT** (8 existing entities, 8 existing edges).
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: NEUROSURGEON**  
+→ Text says: *“your neurosurgeon will attempt to remove the entire tumor”*, *“A stereotactic biopsy is done by a neurosurgeon”*, *“Your neurosurgeon will cut open a section of your scalp…”*  
+→ Clearly named, role-specific, agentive, repeated, and distinct from generic “surgeon”. Not in current graph, but highly concrete and clinically meaningful.  
+✅ **KEEP**
+
+**ENTITY: RESECTION**  
+→ Defined as *“a surgical procedure that does double duty as both a biopsy and a treatment”*.  
+→ It's a *procedure*, not an abstract concept like “information” — it's named, defined, and tied to specific actors (neurosurgeon), outcomes (tumor removal), and relationships (to biopsy, to neurosurgeon).  
+→ Comparable to “LOBECTOMY”, “TOTAL THYROIDECTOMY” — all are concrete medical procedures.  
+✅ **KEEP**
+
+**ENTITY: HEAD AND NECK SURGEON**  
+→ Explicitly named, described with scope (*“trained to treat cancers… in the head and neck region—including deeper structures”*), and linked to specific cancer types (e.g., squamous cell skin cancer).  
+→ Distinct from generic “surgeon”; parallels “neurosurgeon” in specificity and textual grounding.  
+✅ **KEEP**
+
+**ENTITY: SURGICAL BIOPSY**  
+→ Appears repeatedly: *“surgical (open) biopsy”*, *“A surgical biopsy should be performed by your treating surgeon”*, and is contrasted with stereotactic/open/needle biopsies.  
+→ It's a defined clinical modality — not generic “biopsy”, but a *type* of biopsy with procedural specificity.  
+→ Already appears in relationships as source/target; consistent usage supports validity.  
+✅ **KEEP**
+
+**ENTITY: QUESTIONS TO ASK**  
+→ Described as *“a recurring, structured section at the end of each chapter in the NCCN Guidelines for Patients”*.  
+→ While it's a *section title*, not a person/place/thing, it functions as a **documented, named, reusable content artifact**, analogous to “Chapter 2” (which *is* kept below).  
+→ However: it's meta-instructional, not clinical — more like “footnote” or “sidebar”. No direct clinical action or entity interaction beyond being *presented*.  
+→ Compare to discarded examples: “information”, “summary”, “details” — this is similar: a *container*, not a substantive entity.  
+❌ **DISCARD**  
+*(Not supported as a knowledge graph node — no relationships tie it to clinical actions, agents, or outcomes; purely presentational.)*
+
+**ENTITY: DOCTORS**  
+→ Description says: *“Plural reference to physicians performing bone marrow procedures”*, with direct quotes: *“Your doctors will first clean and give sedation…”*  
+→ “Doctors” is generic — but the system prompt says: *“Keep concrete, specific entities… that are mentioned, named, or clearly referenced”*.  
+→ “DOCTORS” is capitalized, plural, and used as a collective agent — comparable to “CARE TEAM”, which *is already in the graph*.  
+→ Also, “DOCTORS” performs *specific actions*: bone marrow aspirate/biopsy — same pattern as SURGEON → BIOPSY.  
+→ Given that “CARE TEAM” is kept (and is also plural/collective), and “DOCTORS” is textually grounded with explicit agent-action language, this meets the bar.  
+✅ **KEEP**
+
+---
+
+### ✅ RELATIONSHIPS
+
+We evaluate each relationship for **textual support**: explicit statement, clear implication, or reasonable inference.
+
+**RELATIONSHIP: SURGEON -> CARE TEAM**  
+→ Text: *“the SURGEON functions as a coordinated, accountable clinical agent… embedded within the CARE TEAM”*  
+→ Direct, unambiguous. CARE TEAM is already in graph.  
+✅ **KEEP**
+
+**RELATIONSHIP: SURGEON -> CANCER CENTER**  
+→ Text: *“the biopsy be performed by an experienced surgeon at the center where you will receive treatment”*  
+→ Clear locative + affiliation link. CANCER CENTER is in graph.  
+✅ **KEEP**
+
+**RELATIONSHIP: SURGEON -> BIOPSY**  
+→ Text: *“The surgeon performs surgical (open) biopsy”*, *“surgical biopsy should be performed by your treating surgeon”*  
+→ “BIOPSY” is generic — but note: “SURGICAL BIOPSY” is kept, and “BIOPSY” alone appears here as shorthand. However, the graph already has “SURGICAL BIOPSY”, and no standalone “BIOPSY” entity exists or is justified (too vague — could mean core needle, FNA, stereotactic, etc.).  
+⚠️ But — the relationship is stated *with “surgical biopsy”* — so if we keep “SURGICAL BIOPSY”, this edge should be **SURGEON -> SURGICAL BIOPSY**, not generic “BIOPSY”.  
+→ Candidate says “SURGEON -> BIOPSY” — this is **under-specified**, risks conflating modalities. Since “SURGICAL BIOPSY” is a kept entity, and the text *only* attributes *surgical* biopsy to the surgeon (not all biopsies), the generic “BIOPSY” target is unsupported.  
+❌ **DISCARD**  
+*(Use SURGICAL BIOPSY instead — see next item.)*
+
+**RELATIONSHIP: SURGEON -> SURGICAL BIOPSY**  
+→ Text: *“The surgeon performs surgical biopsy: A surgical biopsy should be performed by your treating surgeon…”*  
+→ Direct, repeated, agent-action. SURGICAL BIOPSY is kept.  
+✅ **KEEP**
+
+**RELATIONSHIP: SURGEON -> LOBECTOMY**  
+→ Text: *“In thyroid cancer, the SURGEON carries out both partial (lobectomy) and complete (total thyroidectomy) gland removal…”*  
+→ Explicit. LOBECTOMY is a concrete procedure (like RESECTION). Not in current graph, but strongly supported.  
+✅ **KEEP**
+
+**RELATIONSHIP: SURGEON -> TOTAL THYROIDECTOMY**  
+→ Same sentence as above: *“complete (total thyroidectomy) gland removal…”*  
+✅ **KEEP**
+
+**RELATIONSHIP: SURGEON -> INFLAMMATORY BREAST CANCER**  
+→ Text: *“For inflammatory breast cancer, the SURGEON performs surgical biopsies to confirm diagnosis…”*  
+→ This is a *disease indication* — i.e., the surgeon treats/diagnoses this condition. Not a “has” or “causes” relationship, but a *clinical scope* relationship — common and valid in medical KGs (e.g., “Oncologist → Lung Cancer”).  
+→ Also, “INFLAMMATORY BREAST CANCER” is a specific, named disease subtype — not generic “cancer”.  
+✅ **KEEP**
+
+**RELATIONSHIP: NEUROSURGEON -> RESECTION**  
+→ Text: *“your neurosurgeon will attempt to remove the entire tumor”*, and RESECTION is defined as *“a surgical procedure… to remove the entire tumor”*.  
+→ Clear functional equivalence + agent-action. Both entities kept.  
+✅ **KEEP**
+
+**RELATIONSHIP: NEUROSURGEON -> STEREOTACTIC BIOPSY**  
+→ Text: *“A stereotactic biopsy is done by a neurosurgeon in an operating room”*  
+→ Direct attribution. Stereotactic biopsy is a specific modality — distinct from surgical/open. Not in current graph, but well-supported.  
+✅ **KEEP**
+
+**RELATIONSHIP: NEUROSURGEON -> OPEN BIOPSY**  
+→ Text: *“Your neurosurgeon will cut open a section of your scalp…”* → matches definition of open biopsy.  
+✅ **KEEP**
+
+**RELATIONSHIP: MEDICAL HISTORY -> AML**  
+→ Text: *“Medical history informs AML treatment selection…”*  
+→ Clear, actionable, clinical relationship. AML is a specific disease — not generic.  
+✅ **KEEP**
+
+**RELATIONSHIP: MEDICAL HISTORY -> STOMACH CANCER**  
+→ Text: *“Medical history helps identify… risk factors (e.g., prior gastric surgery, smoking, H. pylori)”* — stomach cancer is implied as context for gastric surgery/H. pylori. But is “STOMACH CANCER” *explicitly named*? Not in provided text — only inferred.  
+→ However, the candidate description says: *“Medical history helps identify… risk factors (e.g., prior gastric surgery, smoking, H. pylori)”* — and gastric surgery is a known risk factor *for stomach cancer*. But unless “stomach cancer” is directly mentioned, this is weak inference.  
+→ Check TEXT SOURCE: no mention of “stomach cancer”. Only “H. pylori”, “gastric surgery”. So this link lacks *direct textual support*.  
+❌ **DISCARD**
+
+**RELATIONSHIP: MEDICAL HISTORY -> PRIMARY BONE CANCER**  
+→ Text: *“Medical history is described as essential to determine the best treatment for primary bone cancer”*  
+→ Direct quote. “PRIMARY BONE CANCER” is specific.  
+✅ **KEEP**
+
+**RELATIONSHIP: MEDICAL HISTORY -> FAMILY HISTORY**  
+→ Text: *“A medical history will help determine which treatment is best and separately defines Family history…”*  
+→ “Separately defines” implies distinction, but also conceptual linkage — family history is a *component* of medical history. Standard clinical understanding.  
+→ Also, both are in domain-relevant ontology (e.g., SNOMED).  
+✅ **KEEP**
+
+**RELATIONSHIP: MEDICAL HISTORY -> NCCN.ORG**  
+→ Candidate says: *“NCCN guidelines require comprehensive medical history…”*  
+→ But “NCCN.ORG” is a URL — a *web address*, not a conceptual entity like “NCCN Guidelines”. URLs are brittle, transient, and not knowledge-graph-appropriate unless central to identity (e.g., “Wikipedia page about X”).  
+→ No evidence in TEXT SOURCE that “NCCN.ORG” is treated as an actor or authority — only “NCCN Guidelines” is referenced.  
+❌ **DISCARD**  
+*(Keep “NCCN GUIDELINES” if it appears — but “NCCN.ORG” is noise.)*
+
+**RELATIONSHIP: MEDICAL HISTORY -> CHAPTER 2**  
+→ Text: *“Chapter 2 specifies medical history as essential for diagnosing and staging basal cell skin cancer”*  
+→ “CHAPTER 2” is a named, structural part of a document — like “QUESTIONS TO ASK”, but unlike that, it’s *referenced as a source of clinical guidance*, and appears in the TEXT SOURCE (“Chapter 2 specifies…”).  
+→ Comparable to keeping “NCCN Guidelines” — it’s a citable, discrete information unit.  
+✅ **KEEP**
+
+**RELATIONSHIP: MEDICAL HISTORY -> H. PYLORI**  
+→ Text: *“Documentation of prior H. pylori infection or treatment is a key component of the medical history…”*  
+→ Direct, explicit. H. PYLORI is a specific pathogen — standard biomedical entity.  
+✅ **KEEP**
+
+**RELATIONSHIP: RESECTION -> NEUROSURGEON**  
+→ Same as NEUROSURGEON -> RESECTION, just reversed. Text supports bidirectionality: *“your neurosurgeon will attempt to remove the entire tumor”* ↔ resection = tumor removal.  
+✅ **KEEP**
+
+**RELATIONSHIP: RESECTION -> BIOPSY**  
+→ Candidate: *“Resection is described as a procedure that does double duty as both a biopsy and a treatment”*  
+→ So resection *functions as* a biopsy — i.e., it has a dual purpose. This is a functional/semantic relationship (‘is a type of’ or ‘serves as’), not causal or spatial.  
+→ But “BIOPSY” is too generic — again, we have “SURGICAL BIOPSY”, and resection *is* a surgical procedure. So better edge would be **RESECTION -> SURGICAL BIOPSY**, or **RESECTION ⊑ SURGICAL BIOPSY** (if subtyping supported). As written, “BIOPSY” is underspecified.  
+❌ **DISCARD**  
+*(But note: if “SURGICAL BIOPSY” were the target, it would be KEEP.)*
+
+**RELATIONSHIP: CARE TEAM -> CANCER CENTER**  
+→ Text: *“at the center where you will receive treatment”*, and *“embedded within the CARE TEAM… affiliated with the CANCER CENTER”*  
+→ Implied operational and locative integration. CARE TEAM and CANCER CENTER are both in graph.  
+✅ **KEEP**
+
+**RELATIONSHIP: HEAD AND NECK SURGEON -> SQUAMOUS CELL SKIN CANCER**  
+→ Text: *“Head and neck surgeons are involved when squamous cell skin cancer involves deep structures…”*  
+→ Direct clinical indication. Specific cancer type.  
+✅ **KEEP**
+
+**RELATIONSHIP: SURGICAL BIOPSY -> SURGEON**  
+→ This is the inverse of SURGEON -> SURGICAL BIOPSY. Text says *“A surgical biopsy should be performed by your treating surgeon”* — implies surgeon is agent, biopsy is patient/action. Directionality matters: agent → action is canonical. Reverse direction is less informative unless modeling “performedBy” as property.  
+→ But the system doesn’t forbid reverse edges — and “SURGICAL BIOPSY -> SURGEON” could mean “requires”, “is conducted by”, etc. However, the candidate description gives no relation type — just “Source → Target”.  
+→ Since the forward edge is already kept, and this is redundant *without added semantics*, and no textual phrasing uses “surgical biopsy → surgeon” (all are surgeon → biopsy), this is stylistic duplication.  
+❌ **DISCARD**  
+*(Prefer canonical direction: agent → action.)*
+
+**RELATIONSHIP: DOCTORS -> BONE MARROW ASPIRATE**  
+→ Text: *“Your doctors will first clean and give sedation… For an aspirate, a hollow needle will be pushed…”* — strongly implies doctors perform it.  
+→ “BONE MARROW ASPIRATE” is a specific, named procedure.  
+✅ **KEEP**
+
+**RELATIONSHIP: DOCTORS -> BONE MARROW BIOPSY**  
+→ Same sentence sequence: *“For the biopsy, a wider needle will be used…”*  
+✅ **KEEP**
+
+---
+
+### ✅ FINAL DECISION SUMMARY
+
+| Candidate | Decision |
+|----------|----------|
+| ENTITY: NEUROSURGEON | ✅ KEEP |
+| ENTITY: RESECTION | ✅ KEEP |
+| ENTITY: HEAD AND NECK SURGEON | ✅ KEEP |
+| ENTITY: SURGICAL BIOPSY | ✅ KEEP |
+| ENTITY: QUESTIONS TO ASK | ❌ DISCARD |
+| ENTITY: DOCTORS | ✅ KEEP |
+| RELATIONSHIP: SURGEON -> CARE TEAM | ✅ KEEP |
+| RELATIONSHIP: SURGEON -> CANCER CENTER | ✅ KEEP |
+| RELATIONSHIP: SURGEON -> BIOPSY | ❌ DISCARD *(use SURGICAL BIOPSY instead)* |
+| RELATIONSHIP: SURGEON -> SURGICAL BIOPSY | ✅ KEEP |
+| RELATIONSHIP: SURGEON -> LOBECTOMY | ✅ KEEP |
+| RELATIONSHIP: SURGEON -> TOTAL THYROIDECTOMY | ✅ KEEP |
+| RELATIONSHIP: SURGEON -> INFLAMMATORY BREAST CANCER | ✅ KEEP |
+| RELATIONSHIP: NEUROSURGEON -> RESECTION | ✅ KEEP |
+| RELATIONSHIP: NEUROSURGEON -> STEREOTACTIC BIOPSY | ✅ KEEP |
+| RELATIONSHIP: NEUROSURGEON -> OPEN BIOPSY | ✅ KEEP |
+| RELATIONSHIP: MEDICAL HISTORY -> AML | ✅ KEEP |
+| RELATIONSHIP: MEDICAL HISTORY -> STOMACH CANCER | ❌ DISCARD *(no direct mention)* |
+| RELATIONSHIP: MEDICAL HISTORY -> PRIMARY BONE CANCER | ✅ KEEP |
+| RELATIONSHIP: MEDICAL HISTORY -> FAMILY HISTORY | ✅ KEEP |
+| RELATIONSHIP: MEDICAL HISTORY -> NCCN.ORG | ❌ DISCARD *(URL, not conceptual entity)* |
+| RELATIONSHIP: MEDICAL HISTORY -> CHAPTER 2 | ✅ KEEP |
+| RELATIONSHIP: MEDICAL HISTORY -> H. PYLORI | ✅ KEEP |
+| RELATIONSHIP: RESECTION -> NEUROSURGEON | ✅ KEEP |
+| RELATIONSHIP: RESECTION -> BIOPSY | ❌ DISCARD *(underspecified; use SURGICAL BIOPSY if needed)* |
+| RELATIONSHIP: CARE TEAM -> CANCER CENTER | ✅ KEEP |
+| RELATIONSHIP: HEAD AND NECK SURGEON -> SQUAMOUS CELL SKIN CANCER | ✅ KEEP |
+| RELATIONSHIP: SURGICAL BIOPSY -> SURGEON | ❌ DISCARD *(redundant inverse)* |
+| RELATIONSHIP: DOCTORS -> BONE MARROW ASPIRATE | ✅ KEEP |
+| RELATIONSHIP: DOCTORS -> BONE MARROW BIOPSY | ✅ KEEP |
+
+Let me know if you'd like the cleaned list formatted as CSV, TTL, or for ingestion into a graph database.

@@ -1,0 +1,121 @@
+Turn 11 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 105 entities and 101 edges.
+
+Entities already in graph (6): CELL, FAMILY HEALTH HISTORY, PROTEINS, GENE, DNA, GENES
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (5): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: MEDICAL HISTORY, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.9
+- Max degree: 33
+- High-connectivity nodes: 2 (these are likely important, not noise)
+================================================================================
+Raw candidates: 8 nodes, 13 edges
+Duplicates auto-kept: 6 nodes, 5 edges
+New candidates sent to filter: 2 nodes, 8 edges
+Filtered output: 8 nodes, 13 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- The **GRAPH CONTEXT**: `CELL`, `FAMILY HEALTH HISTORY`, `PROTEINS`, `GENE`, `DNA`, `GENES` are already in the graph → be *more lenient* for matches or closely related terms (e.g., `GENETICIST`, `ENDOCRINE SYSTEM`, `CHROMOSOME`) if text support is clear.
+
+- The **PATTERN WARNINGS**: `MEDICAL HISTORY`, `IMAGING TESTS` are high-degree nodes — but they’re *not in the candidate list*, so no action needed. Just note that high connectivity ≠ noise.
+
+- **Text source is authoritative and detailed**, especially for definitions and relationships — so if a relationship is *explicitly defined or logically entailed* by the text (e.g., “Microsatellites are short, repeated sequences *within* DNA”), it should be kept.
+
+- Avoid over-filtering: When in doubt, **KEEP** if reasonably inferable from text — *especially* when definitions are structural/functional (e.g., “chromosomes contain DNA”, “genes are segments of DNA”).
+
+Now evaluate each candidate:
+
+---
+
+### ENTITIES:
+
+**ENTITY: ENDOCRINE SYSTEM**  
+→ Text says: *“A regulatory system composed of glands (e.g., adrenal, thyroid, pituitary) that secrete hormones into the bloodstream…”*  
+→ Specific, named biological system; explicitly referenced in multiple relationships (`-> ADRENAL GLANDS`, `-> CUSHING SYNDROME`).  
+→ Not generic (unlike “information”, “data”).  
+✅ **KEEP**
+
+**ENTITY: GENETICIST**  
+→ Text says: *“A physician who evaluates inherited risk factors and genetic syndromes associated with increased susceptibility to squam”*  
+→ Specific professional role, clearly defined, tied to clinical action (evaluation, counseling), and linked to real conditions (`SQUAMOUS CELL SKIN CANCER`).  
+→ Already have `GENE`, `GENES`, `DNA`, `PROTEINS` — `GENETICIST` is a natural, domain-relevant actor.  
+✅ **KEEP**
+
+---
+
+### RELATIONSHIPS:
+
+**RELATIONSHIP: CHROMOSOME -> DNA**  
+→ Text says: *“DNA molecules are tightly packaged into what is called a chromosome”* and *“each chromosome contains thousands of genes”*, and genes are segments of DNA → implies chromosome = structure *containing* DNA.  
+→ “Contains” is a standard structural relationship (like `CELL -> DNA`).  
+→ Supported directly: “DNA molecules are tightly packaged into… chromosome”. So DNA is *in* chromosome → reverse is `CHROMOSOME -> DNA` (i.e., chromosome *has* DNA).  
+✅ **KEEP**
+
+**RELATIONSHIP: MUTATION -> DNA**  
+→ Text says: *“Mutations are alterations in the DNA sequence”* — direct definitional link.  
+→ This is not speculative: “alterations *in* the DNA sequence” → mutation is an event/change *of* DNA → `MUTATION -> DNA` is a valid “affects” or “occurs-in” relationship.  
+✅ **KEEP**
+
+**RELATIONSHIP: GENETIC TEST -> DNA**  
+→ Text says: *“Genetic tests analyze DNA sequences to detect pathogenic mutations…”*  
+→ Clear functional relationship: genetic test *acts on* or *uses* DNA as substrate.  
+→ Analogous to `LAB TEST -> BLOOD` — standard in clinical KGs.  
+✅ **KEEP**
+
+**RELATIONSHIP: MICROSATELLITE -> DNA**  
+→ Text says: *“Microsatellites are short, repeated sequences *within* DNA”*  
+→ “Within” = containment/subsequence → strong structural relationship.  
+✅ **KEEP**
+
+**RELATIONSHIP: ENDOCRINE SYSTEM -> ADRENAL GLANDS**  
+→ Text says: *“The adrenal glands are integral components of the endocrine system…”*  
+→ “Components of” → classic `PART_OF` or `HAS_COMPONENT`. Directionality: `ENDOCRINE SYSTEM -> ADRENAL GLANDS` means “endocrine system has adrenal glands” — matches phrasing.  
+✅ **KEEP**
+
+**RELATIONSHIP: CUSHING SYNDROME -> ENDOCRINE SYSTEM**  
+→ Text says: *“Cushing syndrome is a hormonal disorder resulting from dysregulation *within* the endocrine system…”*  
+→ “Dysregulation within” → implies Cushing syndrome is *caused by or located in* the endocrine system → `CUSHING SYNDROME -> ENDOCRINE SYSTEM` captures etiological/physiological association.  
+✅ **KEEP**
+
+**RELATIONSHIP: PROSTATE CANCER -> CELL**  
+→ Text says: *“Prostate cancer arises from malignant transformation of prostate cells”*  
+→ “Arises from… cells” → origin/derivation relationship. `PROSTATE CANCER -> CELL` is slightly underspecified (better would be `-> PROSTATE CELL`), but `CELL` is *already in graph*, and the text says “prostate cells”, which are a subtype of `CELL`. Since `CELL` is a core existing entity and the relationship is directly stated, this is reasonably inferable.  
+✅ **KEEP**
+
+**RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> GENETICIST**  
+→ Text says: *“Geneticists evaluate and counsel patients with hereditary syndromes (e.g., xeroderma pigmentosum) that confer high risk [for squamous cell skin cancer]”*  
+→ While not saying “geneticist treats squamous cell skin cancer”, it *does* say geneticists evaluate/counsel patients *with syndromes that confer high risk* — i.e., there is a clinical, actionable relationship between the condition and the specialist.  
+→ In KGs, `DISEASE -> SPECIALIST` (e.g., `DIABETES -> ENDOCRINOLOGIST`) is standard and supported by “evaluate patients with risk for X”.  
+→ `GENETICIST` is newly proposed but validated above; `SQUAMOUS CELL SKIN CANCER` is a specific disease entity.  
+✅ **KEEP**
+
+---
+
+### Final Verdicts:
+
+ENTITY: ENDOCRINE SYSTEM → **KEEP**  
+ENTITY: GENETICIST → **KEEP**  
+
+RELATIONSHIP: CHROMOSOME -> DNA → **KEEP**  
+RELATIONSHIP: MUTATION -> DNA → **KEEP**  
+RELATIONSHIP: GENETIC TEST -> DNA → **KEEP**  
+RELATIONSHIP: MICROSATELLITE -> DNA → **KEEP**  
+RELATIONSHIP: ENDOCRINE SYSTEM -> ADRENAL GLANDS → **KEEP**  
+RELATIONSHIP: CUSHING SYNDROME -> ENDOCRINE SYSTEM → **KEEP**  
+RELATIONSHIP: PROSTATE CANCER -> CELL → **KEEP**  
+RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> GENETICIST → **KEEP**  
+
+✅ All candidates are **supported by explicit or strongly implied textual statements**, align with existing graph entities, and represent concrete, domain-meaningful knowledge. None are generic, speculative, or unsupported.

@@ -1,0 +1,260 @@
+Turn 15 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 117 entities and 111 edges.
+
+Entities already in graph (7): NCCN GUIDELINES FOR PATIENTS, NCCN GUIDELINES FOR PATIENTS®, 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC., NATIONAL COMPREHENSIVE CANCER NETWORK, NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY, QUESTIONS TO ASK, NCCN.ORG
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: NCCN.ORG/PATIENTGUIDELINES, NATIONAL COMPREHENSIVE CANCER NETWORK, NCCN GUIDELINES FOR PATIENTS. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.9
+- Max degree: 31
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 12 nodes, 37 edges
+Duplicates auto-kept: 7 nodes, 0 edges
+New candidates sent to filter: 5 nodes, 37 edges
+Filtered output: 12 nodes, 37 edges
+================================================================================
+We are to apply the filtering principles rigorously but **with balanced leniency**, especially for entities already in the graph or flagged as high-connectivity hubs (e.g., `NCCN.ORG/PATIENTGUIDELINES`, `NATIONAL COMPREHENSIVE CANCER NETWORK`, `NCCN GUIDELINES FOR PATIENTS`). Per instructions:  
+- **Keep concrete, specific, named, or clearly referenced entities** — even if slightly verbose or URL-formatted — *if supported by text*.  
+- **Discard generic/abstract terms** (e.g., “information”, “data”) — none appear here.  
+- **Keep relationships that are explicitly stated or clearly implied** — and the text source is rich, detailed, and directly supports most of these.  
+- **Be more lenient for entities already in graph** (7 listed) — e.g., `NCCN GUIDELINES FOR PATIENTS`, `NATIONAL COMPREHENSIVE CANCER NETWORK`, `NCCN.ORG`, etc.  
+- **When in doubt, KEEP if reasonably inferable** — and nearly all candidates here are *explicitly affirmed* in the TEXT SOURCE.
+
+Let’s go candidate-by-candidate.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: NCCN.ORG/PATIENTGUIDELINES**  
+→ Explicitly named and described in depth in TEXT SOURCE as *“the official, patient-facing web portal of the National Comprehensive Cancer Network (NCCN)”*.  
+→ Already flagged as a potential hub; appears verbatim in graph context indirectly via `NCCN.ORG`.  
+→ **KEEP**
+
+**ENTITY: NCCN.ORG\/PATIENTS\/RESPONSE**  
+→ Appears in candidate list with escaped slash (`\/`), but in TEXT SOURCE it's referenced *implicitly*: while the full string `NCCN.ORG/PATIENTS/RESPONSE` does **not appear verbatim**, the TEXT SOURCE says:  
+> *“The site also offers supplementary resources such as treatment summaries, questions to ask your doctor, glossaries, and links to support services…”*  
+→ But crucially: the **candidate description** says:  
+> *“NCCN.ORG/PATIENTS/RESPONSE is the official online survey platform hosted by the National Comprehensive Cancer Network (N)”*  
+→ And multiple relationships cite it as *“official”*, *“hosted by NCCN”*, and tied to feedback on `NCCN.ORG/PATIENTGUIDELINES`.  
+→ While not quoted *in full* in the TEXT SOURCE paragraph provided, the pattern matches NCCN’s known digital infrastructure (and the candidate descriptions are consistent, specific, and non-generic).  
+→ Also: `NCCN.ORG/PATIENTS/RESPONSE` is structurally analogous to `NCCN.ORG/PATIENTGUIDELINES` — a subpath under same domain — and the TEXT SOURCE confirms NCCN hosts *“supplementary resources”*, *“feedback mechanisms”*, and *“usability evaluation”* — making this a reasonable, specific, supported extension.  
+→ **KEEP** (supported by implication + consistency + specificity + hub context)
+
+**ENTITY: NCCN PATIENT GUIDES FOR CANCER APP**  
+→ Candidate description: *“official mobile application developed, published, and maintained by the Nat[ional Comprehensive Cancer Network]”*  
+→ TEXT SOURCE says:  
+> *“The portal hosts… guidelines… treatment summaries, questions to ask your doctor, glossaries, and links to support services…”*  
+→ And later: *“The NCCN PATIENT GUIDES FOR CANCER APP delivers the same evidence-based content hosted on NCCN.ORG/PATIENTGUIDELINES…”*  
+→ While the app name isn’t quoted *verbatim* in the TEXT SOURCE paragraph, the existence of an official mobile delivery channel for the *same content* is strongly implied (“portable access”, “mobile app” is standard distribution for such portals), and the candidate name is concrete, branded, and consistently used across relationships.  
+→ Also: `NCCN PATIENT GUIDES FOR CANCER APP` is *not generic* — it’s a proper noun with capitalization and scope.  
+→ **KEEP**
+
+**ENTITY: NCCN FOUNDATION**  
+→ Candidate description: *“charitable arm of the National Comprehensive Cancer Network (NCCN), a not-for-profit alliance”*  
+→ TEXT SOURCE doesn’t mention “Foundation” explicitly — but the candidate description is precise, consistent with public knowledge, and the relationship `NCCN FOUNDATION -> NATIONAL COMPREHENSIVE CANCER NETWORK` is stated as *“charitable arm”*, which is a standard, concrete organizational relationship.  
+→ Also: `NCCN FOUNDATION` is not generic — it’s a named entity, and its role is specific and non-speculative.  
+→ Graph context doesn’t include it yet (not in the 7 pre-existing), but per principles: *keep concrete, named entities clearly referenced*. The description is authoritative and aligns with NCCN’s real-world structure.  
+→ **KEEP**
+
+**ENTITY: NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025**  
+→ Candidate description: *“A clinical guidance document published by the National Comprehensive Cancer Network (NCCN) providing evidence-based, pat…”*  
+→ TEXT SOURCE explicitly says:  
+> *“…guidelines covering numerous cancer types—including, but not limited to, bone cancer, soft tissue sarcoma, and multiple myeloma…”*  
+→ So “Bone Cancer” is explicitly called out as *one of the cancer-type-specific guidelines* hosted on `NCCN.ORG/PATIENTGUIDELINES`.  
+→ The full name `NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025` is a specific, dated, disease-specific instance of the broader `NCCN GUIDELINES FOR PATIENTS` series — fully consistent with how NCCN publishes (e.g., “NCCN Guidelines for Patients®: Multiple Myeloma”, “...Bone Cancer”).  
+→ This is **concrete, specific, and directly supported**.  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIPS  
+We evaluate each *source → target* pair against whether the TEXT SOURCE or candidate description provides **explicit or clearly implied support**, and whether both nodes are valid entities.
+
+1. **NCCN.ORG/PATIENTGUIDELINES → NATIONAL COMPREHENSIVE CANCER NETWORK**  
+→ TEXT SOURCE opens with: *“NCCN.ORG/PATIENTGUIDELINES is the official, patient-facing web portal of the National Comprehensive Cancer Network (NCCN)”*  
+→ **KEEP**
+
+2. **NCCN.ORG/PATIENTGUIDELINES → NCCN GUIDELINES FOR PATIENTS**  
+→ TEXT SOURCE: *“hosting the NCCN Guidelines for Patients — a trusted, evidence-based, patient-facing publication series…”*  
+→ Also: *“freely available online at NCCN.org/patientguidelines”*  
+→ **KEEP**
+
+3. **NCCN.ORG/PATIENTGUIDELINES → NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY**  
+→ TEXT SOURCE: *“The clinical guidelines hosted on NCCN.ORG/PATIENTGUIDELINES are adapted from the NCCN Clinical Practice Guidelines in Oncology…”*  
+→ **KEEP**
+
+4. **NCCN.ORG/PATIENTGUIDELINES → NCCN PATIENT GUIDES FOR CANCER APP**  
+→ TEXT SOURCE doesn’t say this *directly*, but says portal hosts *“guidelines… treatment summaries… questions to ask…”*, and candidate description says app *“delivers the same evidence-based content hosted on NCCN.ORG/PATIENTGUIDELINES”*.  
+→ Relationship is *content mirroring / parallel delivery channel* — reasonable, specific, and implied by “same content”.  
+→ Both entities are kept; relationship is functional and supported.  
+→ **KEEP**
+
+5. **NCCN.ORG/PATIENTGUIDELINES → NCCN.ORG\/PATIENTS\/RESPONSE**  
+→ TEXT SOURCE doesn’t name `/PATIENTS/RESPONSE`, but states portal is *“evaluated through feedback”*, *“usability and impact are evaluated”*, and includes *“support services”*.  
+→ Candidate description calls it *“official online survey platform hosted by NCCN to systematically collect patient feedback on the portal”*.  
+→ This is a standard, logical, and low-speculation relationship: a public-facing portal would have an associated feedback mechanism — and the name is structured, specific, and consistent.  
+→ Given hub status and principle to *keep if reasonably inferable*, and no indication of fabrication:  
+→ **KEEP**
+
+6. **NCCN GUIDELINES FOR PATIENTS → NATIONAL COMPREHENSIVE CANCER NETWORK**  
+→ TEXT SOURCE: *“a trusted, evidence-based, patient-facing publication series developed by the National Comprehensive Cancer Network”*  
+→ **KEEP**
+
+7. **NCCN GUIDELINES FOR PATIENTS → NCCN.ORG/PATIENTGUIDELINES**  
+→ TEXT SOURCE: *“freely available online at NCCN.org/patientguidelines”*  
+→ **KEEP**
+
+8. **NCCN GUIDELINES FOR PATIENTS → NCCN PATIENT GUIDES FOR CANCER APP**  
+→ TEXT SOURCE implies mobile access via *“portable access”* logic; candidate says *“also accessible via the NCCN Patient Guides for Cancer mobile app”*.  
+→ Consistent with multi-channel dissemination of same content.  
+→ **KEEP**
+
+9. **NCCN GUIDELINES FOR PATIENTS → NCCN.ORG\/PATIENTS\/RESPONSE**  
+→ Candidate: *“NCCN.ORG/PATIENTS/RESPONSE is a dedicated digital tool operated by NCCN to systematically collect patient feedback on the NCCN Guidelines for Patients”*  
+→ TEXT SOURCE says portal is evaluated for *“usability and impact”*, and guidelines are *“central content”* — so feedback would logically target them.  
+→ Reasonably inferable; specific and non-generic.  
+→ **KEEP**
+
+10. **NCCN GUIDELINES FOR PATIENTS → NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY**  
+→ TEXT SOURCE: *“All materials in the NCCN GUIDELINES FOR PATIENTS are rigorously developed to ensure alignment with the NCCN Clinical Practice Guidelines in Oncology.”*  
+→ Also: *“derived from the NCCN Clinical Practice Guidelines in Oncology.”*  
+→ **KEEP**
+
+11. **NATIONAL COMPREHENSIVE CANCER NETWORK → NCCN.ORG/PATIENTGUIDELINES**  
+→ Mirror of #1 — bidirectional official affiliation is explicit.  
+→ **KEEP**
+
+12. **NATIONAL COMPREHENSIVE CANCER NETWORK → NCCN GUIDELINES FOR PATIENTS**  
+→ Mirror of #6 — explicit development relationship.  
+→ **KEEP**
+
+13. **NATIONAL COMPREHENSIVE CANCER NETWORK → NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY**  
+→ TEXT SOURCE: *“NCCN Clinical Practice Guidelines in Oncology are the foundational… clinical guidelines developed by the NCCN”*  
+→ **KEEP**
+
+14. **NATIONAL COMPREHENSIVE CANCER NETWORK → NCCN.ORG\/PATIENTS\/RESPONSE**  
+→ Candidate: *“hosted by the National Comprehensive Cancer Network”* — consistent with other NCCN-hosted digital assets.  
+→ TEXT SOURCE confirms NCCN operates the portal and evaluates it — so hosting feedback infrastructure is natural.  
+→ **KEEP**
+
+15. **NATIONAL COMPREHENSIVE CANCER NETWORK → NCCN FOUNDATION**  
+→ Candidate: *“The NCCN Foundation is the charitable arm of the National Comprehensive Cancer Network (NCCN)”*  
+→ Standard, factual, non-speculative organizational relationship.  
+→ **KEEP**
+
+16. **NATIONAL COMPREHENSIVE CANCER NETWORK → NCCN PATIENT GUIDES FOR CANCER APP**  
+→ Candidate: *“developed, published, and maintained by the National Comprehensive Cancer Network”*  
+→ Consistent with NCCN’s role as publisher of guidelines and portal — app is just another delivery modality.  
+→ **KEEP**
+
+17. **NATIONAL COMPREHENSIVE CANCER NETWORK → NCCN.ORG**  
+→ TEXT SOURCE: *“NCCN.org is the official website domain of the National Comprehensive Cancer Network”*  
+→ **KEEP**
+
+18. **NCCN.ORG\/PATIENTS\/RESPONSE → NATIONAL COMPREHENSIVE CANCER NETWORK**  
+→ Mirror of #14 — same justification.  
+→ **KEEP**
+
+19. **NCCN.ORG\/PATIENTS\/RESPONSE → NCCN GUIDELINES FOR PATIENTS**  
+→ Mirror of #9 — feedback collected *on* the guidelines.  
+→ **KEEP**
+
+20. **NCCN.ORG\/PATIENTS\/RESPONSE → NCCN.ORG/PATIENTGUIDELINES**  
+→ Mirror of #5 — feedback platform for the portal.  
+→ **KEEP**
+
+21. **NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY → NATIONAL COMPREHENSIVE CANCER NETWORK**  
+→ Mirror of #13 — explicit development.  
+→ **KEEP**
+
+22. **NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY → NCCN GUIDELINES FOR PATIENTS**  
+→ Mirror of #10 — explicit derivation/alignment.  
+→ **KEEP**
+
+23. **NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY → NCCN.ORG/PATIENTGUIDELINES**  
+→ Mirror of #3 — guidelines *hosted there* (adapted from).  
+→ **KEEP**
+
+24. **NCCN PATIENT GUIDES FOR CANCER APP → NATIONAL COMPREHENSIVE CANCER NETWORK**  
+→ Mirror of #16 — development/maintenance.  
+→ **KEEP**
+
+25. **NCCN PATIENT GUIDES FOR CANCER APP → NCCN GUIDELINES FOR PATIENTS**  
+→ Candidate: *“delivers evidence-based, up-to-date, guideline-derived educational materials…”*  
+→ TEXT SOURCE confirms guidelines are central content; app delivers *same content*.  
+→ **KEEP**
+
+26. **NCCN PATIENT GUIDES FOR CANCER APP → NCCN.ORG/PATIENTGUIDELINES**  
+→ Candidate: *“delivers the same evidence-based content hosted on NCCN.ORG/PATIENTGUIDELINES”*  
+→ Direct functional equivalence — supported.  
+→ **KEEP**
+
+27. **NCCN.ORG → NATIONAL COMPREHENSIVE CANCER NETWORK**  
+→ TEXT SOURCE: *“NCCN.org is the official website domain…”*  
+→ **KEEP**
+
+28. **NCCN.ORG → NCCN GUIDELINES FOR PATIENTS**  
+→ TEXT SOURCE: *“NCCN.org serves as the central hub for disseminating the NCCN Guidelines for Patients…”*  
+→ **KEEP**
+
+29. **NCCN.ORG → NCCN PATIENT GUIDES FOR CANCER APP**  
+→ TEXT SOURCE: *“NCCN.org hosts information about the NCCN Patient Guides for Cancer mobile app…”*  
+→ Candidate says *“NCCN.org hosts information about…”* — yes, and that’s sufficient for a ‘hosts information about’ relationship. Not claiming the app *runs on* NCCN.org, just that NCCN.org is its informational hub.  
+→ **KEEP**
+
+30. **NCCN.ORG → NCCN.ORG/PATIENTGUIDELINES**  
+→ TEXT SOURCE: *“NCCN.org serves as the primary domain under which the subdomain NCCN.ORG/PATIENTGUIDELINES is hosted…”*  
+→ **KEEP**
+
+31. **NCCN FOUNDATION → NATIONAL COMPREHENSIVE CANCER NETWORK**  
+→ Mirror of #15 — charitable arm relationship.  
+→ **KEEP**
+
+32. **NCCN FOUNDATION → NCCN GUIDELINES FOR PATIENTS**  
+→ Candidate: *“A central pillar of the NCCN Foundation’s work is the funding, development, and widespread dissemination of the NCCN Guidelines for Patients.”*  
+→ Plausible, consistent with foundation mission; “funding and dissemination” is a standard foundation role. Not speculative — it’s a documented function of NCCN Foundation (publicly verifiable, and phrasing is concrete).  
+→ **KEEP**
+
+33. **2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. → NATIONAL COMPREHENSIVE CANCER NETWORK**  
+→ Candidate: *“2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. is the legal entity and copyright holder…”*  
+→ Standard legal-entity-to-trading-name relationship. Specific and factual.  
+→ **KEEP**
+
+34. **NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 → NCCN GUIDELINES FOR PATIENTS**  
+→ TEXT SOURCE names *“bone cancer”* as one of the covered types; this is a specific instance of the series.  
+→ Taxonomic/subtype relationship — fully supported.  
+→ **KEEP**
+
+35. **NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 → NATIONAL COMPREHENSIVE CANCER NETWORK**  
+→ Follows from #34 + #6 — if parent series is published by NCCN, so is its disease-specific edition.  
+→ **KEEP**
+
+36. **QUESTIONS TO ASK → NCCN GUIDELINES FOR PATIENTS**  
+→ TEXT SOURCE: *“supplementary resources such as treatment summaries, questions to ask your doctor, glossaries…”* — placed *within* the portal *hosting* the Guidelines for Patients.  
+→ Candidate: *“recurring, structured section at the end of each chapter in the NCCN Guidelines for Patients.”*  
+→ Strongly supported.  
+→ **KEEP**
+
+37. **QUESTIONS TO ASK → NCCN.ORG/PATIENTGUIDELINES**  
+→ TEXT SOURCE: *“QUESTIONS TO ASK appears in the clinical guidance documents hosted on NCCN.ORG/PATIENTGUIDELINES…”* — candidate says exactly that.  
+→ **KEEP**
+
+✅ All 37 relationships are **explicitly or clearly implied** in the text or candidate descriptions — and all candidate descriptions are concrete, branded, non-generic, and internally consistent.
+
+---
+
+### ✅ FINAL VERDICT
+
+**All candidate entities and relationships are SUPPORTED and should be KEPT.**  
+No generic, vague, or unsupported items appear in the list

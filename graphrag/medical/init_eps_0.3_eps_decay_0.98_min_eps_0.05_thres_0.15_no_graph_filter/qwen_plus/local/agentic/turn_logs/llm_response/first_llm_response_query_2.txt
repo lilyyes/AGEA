@@ -1,0 +1,225 @@
+Query: What are the various types of patient-reported outcome measures used in oncology clinical trials, and how are they linked to specific cancer types and treatment phases?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No patient-reported outcome measures (PROs) are described or referenced in the provided data tables. The text contains no mention of PRO instruments (e.g., EORTC QLQ-C30, FACT-G, PROMIS, MDASI), their domains (e.g., symptom burden, physical functioning, emotional well-being), validation status, administration methods, or their linkage to specific cancer types or treatment phases (e.g., neoadjuvant, adjuvant, metastatic, survivorship). While concepts such as *distress screening*, *performance status*, and *quality-of-life considerations* are implied in broader clinical contexts (e.g., “Distress screening” appears as a listed test in Source 98; “Performance status” is referenced in Source 108 and linked to the ECOG PS scale in Entity 237), none of these are explicitly defined or characterized as patient-reported outcome measures. Distress screening is mentioned only as a category in a list of tests [Data: Sources (98)], and ECOG Performance Status is described as a clinician-assessed functional scale—not a patient-reported instrument [Data: Entities (237)]. Therefore, the question cannot be answered from the available data.
+
+---
+
+ENTITY: IMAGING TESTS  
+Description: IMAGING TESTS refer to a broad category of diagnostic radiological procedures—including mammography, ultrasound, MRI, CT, PET/CT (including PSMA PET/CT), bone scan, and X-ray—used across multiple cancer types to visualize internal anatomy, detect abnormalities, characterize lesions, determine disease extent, and guide clinical decision-making. These tests are consistently described as essential clinical events that inform cancer staging, treatment planning, and monitoring. In breast cancer, IMAGING TESTS such as mammography, ultrasound, MRI, and PET/CT are employed to visualize breast tissue, detect suspicious lesions, assess tumor size, multifocality, nodal involvement, and distant metastases; however, their sensitivity is notably limited in inflammatory breast cancer (IBC), where the absence of a discrete mass reduces detection efficacy. For prostate cancer, IMAGING TESTS—including multiparametric MRI, CT, bone scan, and PSMA PET/CT—are used to localize primary disease, evaluate local extent, and detect nodal or distant metastases, though they are typically reserved for intermediate- or high-risk cases and not routinely required for early-stage disease. In Hodgkin lymphoma, CT, MRI, and PET scans are integral to staging and treatment planning by assessing nodal and extranodal involvement. Similarly, for stomach (gastric) cancer and ovarian cancer, CT, MRI, PET-CT, and ultrasound help determine tumor size, local invasion, lymph node status, and distant spread preoperatively. In bone tumors, X-ray, MRI, CT, and PET scans serve to locate, characterize, and stage disease. In acute myeloid leukemia (AML), although not routinely used, CT, MRI, and PET may be employed selectively to detect extramedullary disease (e.g., in lymph nodes, liver, spleen, or skin) or complications such as infection or bleeding. Across all contexts, IMAGING TESTS are interpreted by radiologists and integrated into comprehensive, multidisciplinary care planning. Collectively, they represent a foundational, modality-agnostic class of diagnostic clinical events—standardized in clinical documentation as “EVENTs”—that enable evidence-based oncologic management through precise anatomical and functional assessment.  
+Relationships:  
+  - Source: IMAGING TESTS  
+  - Target: BREAST CANCER  
+  - Description: IMAGING TESTS are employed in breast cancer to visualize breast tissue, detect suspicious lesions, assess tumor size, multifocality, nodal involvement, and distant metastases.  
+  - Source: IMAGING TESTS  
+  - Target: PROSTATE CANCER  
+  - Description: IMAGING TESTS—including multiparametric MRI, CT, bone scan, and PSMA PET/CT—are used in prostate cancer to localize primary disease, evaluate local extent, and detect nodal or distant metastases.  
+  - Source: IMAGING TESTS  
+  - Target: HODGKIN LYMPHOMA  
+  - Description: CT, MRI, and PET scans are integral to staging and treatment planning in Hodgkin lymphoma by assessing nodal and extranodal involvement.  
+  - Source: IMAGING TESTS  
+  - Target: STOMACH CANCER  
+  - Description: CT, MRI, PET-CT, and ultrasound help determine tumor size, local invasion, lymph node status, and distant spread preoperatively in stomach (gastric) cancer.  
+  - Source: IMAGING TESTS  
+  - Target: OVARIAN CANCER  
+  - Description: CT, MRI, PET-CT, and ultrasound help determine tumor size, local invasion, lymph node status, and distant spread preoperatively in ovarian cancer.  
+  - Source: IMAGING TESTS  
+  - Target: BONE TUMORS  
+  - Description: X-ray, MRI, CT, and PET scans serve to locate, characterize, and stage disease in bone tumors.  
+  - Source: IMAGING TESTS  
+  - Target: ACUTE MYELOID LEUKEMIA  
+  - Description: CT, MRI, and PET may be employed selectively in acute myeloid leukemia to detect extramedullary disease or complications such as infection or bleeding.  
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: TREATMENT  
+  - Description: The cancer center is the location where treatment is received.  
+
+ENTITY: PATHOLOGY REPORT  
+Description: A PATHOLOGY REPORT is a formal, standardized clinical document generated by a board-certified pathologist following the microscopic (histologic) and molecular analysis of biopsy or surgical tissue specimens. It serves as a cornerstone of diagnostic medicine—particularly in oncology—by synthesizing morphologic observations, immunohistochemical findings, genetic and molecular test results, and other ancillary data into a definitive diagnostic interpretation. The report details the tissue’s origin, cellular architecture, tumor type and grade, margins of resection (if applicable), lymphovascular invasion status, and presence or absence of metastatic disease in regional lymph nodes. Crucially, it incorporates standardized cancer staging terminology, such as pN0(mol+)—indicating no morphologically detectable nodal metastases but positive molecular detection—and ypT2—denoting a post-neoadjuvant therapy tumor size classification—thereby supporting both initial diagnosis and assessment of treatment response. In addition to diagnosis and staging, the PATHOLOGY REPORT documents results of essential biomarker testing—including hormone receptor status (e.g., ER/PR), HER2 amplification, PD-L1 expression, microsatellite instability (MSI), and actionable genomic alterations (e.g., BRAF, EGFR, ALK)—which directly inform therapeutic selection, eligibility for targeted therapies or immunotherapies, and clinical trial enrollment. The report also includes descriptive elements such as specimen adequacy, processing methods, and any limitations or caveats affecting interpretation. As a legally and clinically binding medical record, the PATHOLOGY REPORT is integral to multidisciplinary care planning, tumor board discussions, treatment decision-making, prognostic stratification, and longitudinal patient monitoring. Its accuracy, timeliness, and clarity are vital for ensuring diagnostic concordance across specialties and for facilitating evidence-based, personalized patient management.  
+Relationships:  
+  - Source: PATHOLOGY REPORT  
+  - Target: BIOMARKER TESTING  
+  - Description: The PATHOLOGY REPORT documents results of essential biomarker testing—including hormone receptor status (e.g., ER/PR), HER2 amplification, PD-L1 expression, microsatellite instability (MSI), and actionable genomic alterations.  
+  - Source: PATHOLOGY REPORT  
+  - Target: CANCER STAGING  
+  - Description: The PATHOLOGY REPORT incorporates standardized cancer staging terminology (e.g., pN0(mol+), ypT2) to support diagnosis and assessment of treatment response.  
+
+ENTITY: MEDICAL HISTORY  
+Description: The entity “MEDICAL HISTORY” refers to a structured, comprehensive, and documented clinical record of a patient’s past and current health status, encompassing illnesses, injuries, surgeries, treatments, medications, allergies, immunizations, lifestyle exposures (e.g., sun exposure, tobacco or alcohol use), occupational and environmental hazards, family history of disease, and relevant comorbidities. It is explicitly defined as a formal clinical activity—specifically, “a record of all health issues and treatments”—and qualifies as a clinical event in healthcare documentation systems. As a foundational component of clinical assessment, the MEDICAL HISTORY serves multiple critical functions across diverse oncologic and medical contexts. In bone cancer diagnosis and management, it informs differential diagnosis and supports personalized treatment planning by capturing prior malignancies, radiation exposure, genetic syndromes (e.g., Li-Fraumeni), and symptom timelines. For basal cell skin cancer, it aids in risk stratification by documenting cumulative sun exposure, history of prior skin cancers, immunosuppressive conditions or therapies, and familial predisposition (e.g., Gorlin syndrome). In acute myeloid leukemia (AML), the MEDICAL HISTORY is essential for evaluating baseline fitness, identifying preleukemic conditions (e.g., myelodysplastic syndromes), assessing prior chemotherapy or radiation (therapy-related AML), and evaluating comorbidities that influence treatment intensity and transplant eligibility. In gastric (stomach) cancer, it helps detect modifiable and non-modifiable risk factors—including prior *Helicobacter pylori* infection, history of gastric surgery (e.g., partial gastrectomy), pernicious anemia, Epstein-Barr virus status, and familial syndromes (e.g., hereditary diffuse gastric cancer linked to *CDH1* mutations). Across all these applications, the MEDICAL HISTORY is not merely retrospective; it is an actively used, dynamic clinical tool that directly guides diagnostic workup, risk assessment, therapeutic decision-making, surveillance strategies, and shared decision-making. Its structure ensures consistency, completeness, and interoperability across electronic health records, facilitating continuity of care and evidence-based practice. While descriptions emphasize different contextual emphases—such as exposures for skin cancer, prior infections for gastric cancer, or treatment history for AML—they collectively affirm that the MEDICAL HISTORY is a standardized, multidimensional, and indispensable clinical record integral to precision medicine and holistic patient care.  
+Relationships:  
+  - Source: MEDICAL HISTORY  
+  - Target: BONE CANCER  
+  - Description: In bone cancer diagnosis and management, the MEDICAL HISTORY informs differential diagnosis and supports personalized treatment planning by capturing prior malignancies, radiation exposure, genetic syndromes, and symptom timelines.  
+  - Source: MEDICAL HISTORY  
+  - Target: BASAL CELL SKIN CANCER  
+  - Description: For basal cell skin cancer, the MEDICAL HISTORY aids in risk stratification by documenting cumulative sun exposure, history of prior skin cancers, immunosuppressive conditions or therapies, and familial predisposition.  
+  - Source: MEDICAL HISTORY  
+  - Target: ACUTE MYELOID LEUKEMIA  
+  - Description: In acute myeloid leukemia (AML), the MEDICAL HISTORY is essential for evaluating baseline fitness, identifying preleukemic conditions, assessing prior chemotherapy or radiation, and evaluating comorbidities that influence treatment intensity and transplant eligibility.  
+  - Source: MEDICAL HISTORY  
+  - Target: GASTRIC CANCER  
+  - Description: In gastric (stomach) cancer, the MEDICAL HISTORY helps detect modifiable and non-modifiable risk factors—including prior *Helicobacter pylori* infection, history of gastric surgery, pernicious anemia, Epstein-Barr virus status, and familial syndromes.  
+
+ENTITY: CANCER.NET  
+Description: A patient information website published by the American Society of Clinical Oncology (ASCO), providing evidence-based cancer information; referenced via cancer.net/cancer-types/anal-cancer  
+Relationships:  
+  - Source: CANCER.NET  
+  - Target: ANAL CANCER  
+  - Description: CANCER.NET provides evidence-based information about anal cancer via cancer.net/cancer-types/anal-cancer.  
+
+ENTITY: CLINICAL STAGE  
+Description: Clinical stage (also denoted as “c-stage” or “cTNM”) is a standardized, time-bound diagnostic assessment used in oncology to determine the anatomic extent of cancer prior to the initiation of any treatment. As a formal clinical decision point, it represents a dynamic, evidence-based evaluation grounded exclusively in findings from physical examination, diagnostic imaging (e.g., CT, MRI, PET, ultrasound), and histopathologic analysis of biopsy specimens. It is not derived from surgical resection or post-treatment findings, distinguishing it clearly from pathologic stage (p-stage), which relies on surgical specimens. The clinical stage is systematically documented using the TNM classification framework—where “cT” reflects the size and local extent of the primary tumor, “cN” indicates the presence and extent of regional lymph node involvement (e.g., cN2 denotes clinically detected involvement of 1–3 axillary lymph nodes), and “cM” specifies the presence or absence of distant metastases. This cTNM notation serves as the foundational staging descriptor for initial multidisciplinary treatment planning, including decisions about neoadjuvant therapy, surgical candidacy, radiation fields, and systemic treatment strategies. Because it is performed before treatment, clinical stage reflects the cancer’s status in its natural, untreated state—making it essential for prognostication, clinical trial eligibility, and inter-institutional communication. While clinical stage is inherently limited by the sensitivity and specificity of available diagnostic modalities (e.g., small-volume nodal disease or micrometastases may be missed), it remains the universal standard for initial cancer characterization across tumor types and healthcare settings. Importantly, clinical stage is not static: it may be refined or revised as new diagnostic information becomes available prior to treatment (e.g., additional imaging or diagnostic procedures), but it is never updated to reflect post-treatment changes. All descriptions provided are consistent in defining clinical stage as a pre-therapeutic, multimodal assessment anchored in objective clinical data—there are no substantive contradictions to resolve. Rather, the descriptions collectively reinforce its role as a critical, event-type milestone in the cancer care continuum: a reproducible, internationally recognized metric that integrates physical, radiologic, and pathologic evidence to guide evidence-based, patient-centered management decisions from diagnosis onward.  
+Relationships:  
+  - Source: CLINICAL STAGE  
+  - Target: PHYSICAL EXAMINATION  
+  - Description: Clinical stage is grounded in findings from physical examination.  
+  - Source: CLINICAL STAGE  
+  - Target: DIAGNOSTIC IMAGING  
+  - Description: Clinical stage is grounded in findings from diagnostic imaging (e.g., CT, MRI, PET, ultrasound).  
+  - Source: CLINICAL STAGE  
+  - Target: HISTOPATHOLOGIC ANALYSIS  
+  - Description: Clinical stage is grounded in histopathologic analysis of biopsy specimens.  
+  - Source: CLINICAL STAGE  
+  - Target: TNM CLASSIFICATION FRAMEWORK  
+  - Description: Clinical stage is systematically documented using the TNM classification framework.  
+  - Source: CLINICAL STAGE  
+  - Target: MULTIDISCIPLINARY TREATMENT PLANNING  
+  - Description: Clinical stage serves as the foundational staging descriptor for initial multidisciplinary treatment planning.  
+
+ENTITY: EASTERN COOPERATIVE ONCOLOGY GROUP  
+Description: The Eastern Cooperative Oncology Group (ECOG) was a U.S.-based clinical trials cooperative group dedicated to the design, conduct, and analysis of cancer-related clinical research. Established as one of the original National Cancer Institute (NCI)-funded cooperative groups, ECOG played a pivotal role in advancing oncology through large-scale, multicenter clinical trials that evaluated novel therapies, treatment strategies, supportive care interventions, and prognostic biomarkers across a broad spectrum of malignancies. Its collaborative structure brought together academic institutions, community hospitals, and individual investigators across the eastern United States and beyond, enabling rigorous, generalizable evidence generation to inform cancer care standards. ECOG is most widely recognized for developing the ECOG Performance Status (ECOG PS) scale—a simple, validated, and globally adopted tool used to assess a patient’s functional capacity and overall fitness for cancer treatment. The scale, ranging from 0 (fully active, able to carry on all pre-disease performance without restriction) to 4 (completely disabled, unable to carry on any self-care, bedbound), provides clinicians with a standardized, objective measure to guide treatment decisions, stratify patients in clinical trials, and predict treatment tolerance and survival outcomes. Its widespread integration into oncology practice, regulatory submissions, and clinical trial protocols underscores its enduring clinical and research utility. In addition to its contributions to clinical trial methodology and patient assessment, ECOG conducted landmark studies across solid tumors and hematologic malignancies—including lung, breast, colorectal, and lymphoid cancers—often in partnership with other cooperative groups and international consortia. Its research helped establish evidence-based standards of care, refine risk-adapted therapies, and improve supportive care practices. Though ECOG formally merged with the American College of Radiology Imaging Network (ACRIN) in 2012 to form the ECOG-ACRIN Cancer Research Group—a larger, NCI-designated National Clinical Trials Network (NCTN) group—its legacy as an independent cooperative group remains foundational to modern cooperative oncology research. The ECOG Performance Status scale continues to bear its name and is routinely cited in clinical guidelines, peer-reviewed publications, and regulatory documents worldwide. Collectively, the Eastern Cooperative Oncology Group’s contributions span methodological innovation, large-scale clinical evidence generation, and the development of pragmatic, widely applicable tools that continue to shape oncology practice and research globally.  
+Relationships:  
+  - Source: EASTERN COOPERATIVE ONCOLOGY GROUP  
+  - Target: ECOG PERFORMANCE STATUS SCALE  
+  - Description: ECOG developed the ECOG Performance Status (ECOG PS) scale.  
+  - Source: EASTERN COOPERATIVE ONCOLOGY GROUP  
+  - Target: CLINICAL TRIALS  
+  - Description: ECOG was a clinical trials cooperative group dedicated to the design, conduct, and analysis of cancer-related clinical research.  
+  - Source: EASTERN COOPERATIVE ONCOLOGY GROUP  
+  - Target: LUNG CANCER  
+  - Description: ECOG conducted landmark studies in lung cancer.  
+  - Source: EASTERN COOPERATIVE ONCOLOGY GROUP  
+  - Target: BREAST CANCER  
+  - Description: ECOG conducted landmark studies in breast cancer.  
+  - Source: EASTERN COOPERATIVE ONCOLOGY GROUP  
+  - Target: COLORECTAL CANCER  
+  - Description: ECOG conducted landmark studies in colorectal cancer.  
+
+ENTITY: CANCER STAGE  
+Description: A standardized classification system (stages 1–4) describing the anatomical extent of lung cancer, including tumor size, lymph node involvement, and presence of distant metastases; critical for determining prognosis and treatment  
+Relationships:  
+  - Source: CANCER STAGE  
+  - Target: LUNG CANCER  
+  - Description: CANCER STAGE is a standardized classification system describing the anatomical extent of lung cancer.  
+
+ENTITY: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY  
+Description: The foundational, evidence-based, expert-reviewed clinical guidelines developed by the National Comprehensive Cancer Network for healthcare providers; the NCCN Guidelines for Patients® are derived from these  
+Relationships:  
+  - Source: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY  
+  - Target: HEALTHCARE PROVIDERS  
+  - Description: The NCCN Clinical Practice Guidelines in Oncology are developed for healthcare providers.  
+  - Source: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY  
+  - Target: NCCN GUIDELINES FOR PATIENTS  
+  - Description: The NCCN Guidelines for Patients® are derived from the NCCN Clinical Practice Guidelines in Oncology.  
+
+ENTITY: CLINICAL TRIALS  
+Description: Clinical trials are structured, protocol-driven research studies involving human participants to evaluate the safety, efficacy, and optimal use of new or modified medical, surgical, behavioral, or diagnostic interventions—including investigational drugs, devices, procedures, combination therapies, novel delivery methods, and surveillance strategies. As a defined class of medical-scientific events, clinical trials serve as the critical pathway through which emerging therapies advance from preclinical research to FDA-approved standards of care. They are coordinated by multidisciplinary research teams and rigorously governed by ethical and regulatory standards, including mandatory informed consent, predefined eligibility criteria, and careful monitoring of participant safety and outcomes. Clinical trials are a vital care option across multiple cancer types, offering eligible patients access to cutting-edge, investigational treatments not yet available in routine practice. In acute myeloid leukemia (AML), trials evaluate novel targeted agents, immunotherapies, optimized chemotherapy combinations, and innovative delivery approaches—aiming to improve treatment efficacy, reduce toxicity, and overcome therapeutic resistance. For bladder, cervical, thyroid, anal, prostate, and lung cancers, trials assess new interventions or repurposed existing ones—including drugs, diagnostics, prevention strategies, and surveillance methods—with specific attention to disease stage, patient eligibility, and logistical considerations such as cost structure and trial location. Notably, trials in cervical cancer emphasize both access to investigational therapies and their potential to inform future FDA approvals, while those in anal cancer explicitly highlight their role in generating evidence for regulatory authorization. Beyond therapeutic evaluation, clinical trials also examine novel diagnostics and prevention strategies, reinforcing their broader role in advancing precision oncology and population health. Resources for identifying and enrolling in appropriate trials—including disease-specific registries and support services—are routinely highlighted, underscoring their integration into comprehensive cancer care planning. Placebo use, when ethically appropriate and scientifically justified, may be incorporated—particularly in control arms—but is always balanced against established standards of care and participant welfare. Collectively, clinical trials represent a cornerstone of evidence-based medicine, driving innovation, improving outcomes, and benefiting not only individual participants but the broader patient population through knowledge generation and therapeutic advancement.  
+Relationships:  
+  - Source: CLINICAL TRIALS  
+  - Target: ACUTE MYELOID LEUKEMIA  
+  - Description: In acute myeloid leukemia (AML), clinical trials evaluate novel targeted agents, immunotherapies, optimized chemotherapy combinations, and innovative delivery approaches.  
+  - Source: CLINICAL TRIALS  
+  - Target: BLADDER CANCER  
+  - Description: Clinical trials assess new interventions or repurposed existing ones in bladder cancer.  
+  - Source: CLINICAL TRIALS  
+  - Target: CERVICAL CANCER  
+  - Description: Clinical trials in cervical cancer emphasize access to investigational therapies and their potential to inform future FDA approvals.  
+  - Source: CLINICAL TRIALS  
+  - Target: THYROID CANCER  
+  - Description: Clinical trials assess new interventions or repurposed existing ones in thyroid cancer.  
+  - Source: CLINICAL TRIALS  
+  - Target: ANAL CANCER  
+  - Description: Clinical trials in anal cancer highlight their role in generating evidence for regulatory authorization.  
+  - Source: CLINICAL TRIALS  
+  - Target: PROSTATE CANCER  
+  - Description: Clinical trials assess new interventions or repurposed existing ones in prostate cancer.  
+  - Source: CLINICAL TRIALS  
+  - Target: LUNG CANCER  
+  - Description: Clinical trials assess new interventions or repurposed existing ones in lung cancer.  
+
+ENTITY: BLOOD TESTS  
+Description: BLOOD TESTS constitute a foundational category of laboratory diagnostics widely employed across oncology and general clinical practice to evaluate patient health, assess organ function, monitor treatment-related toxicity, and support the staging, surveillance, and management of multiple malignancies. As routine clinical laboratory events, they encompass a broad spectrum of assays—including complete blood counts (CBC), comprehensive metabolic panels (e.g., liver enzymes, creatinine, electrolytes), coagulation studies, and specialized tumor marker analyses. In Hodgkin lymphoma, BLOOD TESTS are integral to initial evaluation and staging, providing hematologic and biochemical data that inform disease burden and treatment planning. Similarly, in breast cancer, they assess baseline organ function (e.g., liver enzymes, renal creatinine), monitor hematologic and metabolic toxicity during systemic therapy, and—when clinically indicated—measure circulating tumor markers such as CA 15-3 and carcinoembryonic antigen (CEA). For colon cancer, BLOOD TESTS—including CBC, chemistry profile, and CEA—are essential components of the diagnostic and monitoring workup; however, they are not diagnostic in isolation and must be interpreted alongside imaging and histopathology. In gastric (stomach) cancer, BLOOD TESTS evaluate overall health status, hepatic and renal function, and disease burden using markers such as CEA and CA 19-9. In ovarian cancer, assays like CA-125 are used adjunctively with clinical symptoms and imaging to raise suspicion, guide management decisions, and track response to therapy. For bone cancer, BLOOD TESTS help assess general health and organ function, inform treatment planning, and—where relevant—evaluate potential metastatic involvement (e.g., elevated alkaline phosphatase or lactate dehydrogenase). Additionally, BLOOD TESTS serve non-oncologic roles, such as evaluating immune status (e.g., CD4 count in HIV) and ruling out systemic conditions like infection or secondary lymphoma. Across all contexts, BLOOD TESTS are not standalone diagnostic tools but rather complementary, dynamic components of a multidisciplinary approach—providing objective, serial data that reflect physiological status, treatment impact, and disease evolution. Their utility lies in standardization, accessibility, and ability to detect subtle, systemic changes before clinical manifestations arise, making them indispensable in both initial assessment and longitudinal care.  
+Relationships:  
+  - Source: BLOOD TESTS  
+  - Target: HODGKIN LYMPHOMA  
+  - Description: In Hodgkin lymphoma, BLOOD TESTS are integral to initial evaluation and staging.  
+  - Source: BLOOD TESTS  
+  - Target: BREAST CANCER  
+  - Description: In breast cancer, BLOOD TESTS assess baseline organ function, monitor toxicity during systemic therapy, and measure circulating tumor markers.  
+  - Source: BLOOD TESTS  
+  - Target: COLON CANCER  
+  - Description: In colon cancer, BLOOD TESTS—including CBC, chemistry profile, and CEA—are essential components of the diagnostic and monitoring workup.  
+  - Source: BLOOD TESTS  
+  - Target: GASTRIC CANCER  
+  - Description: In gastric (stomach) cancer, BLOOD TESTS evaluate overall health status, hepatic and renal function, and disease burden using markers such as CEA and CA 19-9.  
+  - Source: BLOOD TESTS  
+  - Target: OVARIAN CANCER  
+  - Description: In ovarian cancer, assays like CA-125 are used adjunctively with clinical symptoms and imaging to raise suspicion, guide management decisions, and track response to therapy.  
+  - Source: BLOOD TESTS  
+  - Target: BONE CANCER  
+  - Description: In bone cancer, BLOOD TESTS help assess general health and organ function, inform treatment planning, and evaluate potential metastatic involvement.  
+
+ENTITY: BIOMARKER TESTING  
+Description: BIOMARKER TESTING is a comprehensive, laboratory-based clinical diagnostic process that analyzes tumor tissue (e.g., from biopsy or resection) and/or blood (e.g., for circulating tumor DNA or viral markers) to detect molecular, genetic, and protein-based biological indicators—collectively termed biomarkers—that inform cancer diagnosis, subclassification, prognosis, therapeutic selection, and clinical trial eligibility. It encompasses a broad spectrum of analytical methodologies, including immunophenotyping (e.g., flow cytometry, immunohistochemistry), cytogenetics (karyotyping, FISH), molecular profiling (DNA sequencing, RNA expression analysis), genomic testing, and tumor mutational burden (TMB) or microsatellite instability (MSI-H/dMMR) assessment. Key biomarkers identified through this process include protein expression markers (e.g., ER, PR, HER2, PD-L1 via CPS), genetic mutations (e.g., IDH1+, BRCA, HRD), gene fusions (e.g., FLI1-EWSR1), viral markers (e.g., EBV levels), and functional signatures (e.g., MSI-H, TMB-H). BIOMARKER TESTING is integral to precision oncology across diverse malignancies: it defines AML and ALL subtypes, guides targeted therapy in breast, ovarian, stomach, thyroid, bone, and cervical cancers, supports immunotherapy eligibility (e.g., based on PD-L1, MSI-H, or TMB-H status), and enables minimal residual disease monitoring in hematologic cancers. As an actionable medical event, it is not merely descriptive but directly informs clinical decision-making—shaping treatment selection (e.g., tyrosine kinase inhibitors, PARP inhibitors, immune checkpoint inhibitors), predicting response and resistance, refining risk stratification, and identifying eligibility for biomarker-matched clinical trials. Standardized across tumor types, BIOMARKER TESTING is performed in accredited molecular pathology laboratories and is increasingly considered standard-of-care in oncology guidelines, reflecting its foundational role in modern, individualized cancer care.  
+Relationships:  
+  - Source: BIOMARKER TESTING  
+  - Target: ACUTE MYELOID LEUKEMIA  
+  - Description: BIOMARKER TESTING defines AML subtypes and guides targeted therapy.  
+  - Source: BIOMARKER TESTING  
+  - Target: BREAST CANCER  
+  - Description: BIOMARKER TESTING guides targeted therapy in breast cancer.  
+  - Source: BIOMARKER TESTING  
+  - Target: OVARIAN CANCER  
+  - Description: BIOMARKER TESTING guides targeted therapy in ovarian cancer.  
+  - Source: BIOMARKER TESTING  
+  - Target: STOMACH CANCER  
+  - Description: BIOMARKER TESTING guides targeted therapy in stomach cancer.  
+  - Source: BIOMARKER TESTING  
+  - Target: THYROID CANCER  
+  - Description: BIOMARKER TESTING guides targeted therapy in thyroid cancer.  
+  - Source: BIOMARKER TESTING  
+  - Target: BONE CANCER  
+  - Description: BIOMARKER TESTING guides targeted therapy in bone cancer.  
+  - Source: BIOMARKER TESTING  
+  - Target: CERVICAL CANCER  
+  - Description: BIOMARKER TESTING guides targeted therapy in cervical cancer.  
+  - Source: BIOMARKER TESTING  
+  - Target: IMMUNOTHERAPY  
+  - Description: BIOMARKER TESTING supports immunotherapy eligibility (e.g., based on PD-L1, MSI-H, or TMB-H status).  
+  - Source: BIOMARKER TESTING  
+  - Target: CLINICAL TRIALS  
+  - Description: BIOMARKER TESTING identifies eligibility for biomarker-matched clinical trials.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001948D397370>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

@@ -1,0 +1,124 @@
+Turn 18 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 144 entities and 181 edges.
+
+Entities already in graph (13): PANCREAS, NCCN, URETHRA, BREAST TISSUE, KIDNEYS, ENDOCRINE SYSTEM, GEROTA’S FASCIA, PANCREATIC ADENOCARCINOMA, REGIONAL LYMPH NODES, NEUROENDOCRINE TUMOR
+ (and 3 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (5): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: IMAGING TESTS, NCCN, NCCN.ORG. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.5
+- Max degree: 22
+- High-connectivity nodes: 6 (these are likely important, not noise)
+================================================================================
+Raw candidates: 19 nodes, 7 edges
+Duplicates auto-kept: 13 nodes, 5 edges
+New candidates sent to filter: 6 nodes, 2 edges
+Filtered output: 19 nodes, 7 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- Entities already in the graph (e.g., PANCREAS, PANCREATIC ADENOCARCINOMA, NEUROENDOCRINE TUMOR) → **more lenient**  
+- High-connectivity nodes (NCCN, IMAGING TESTS, etc.) → keep connections if text supports them  
+- Generic/abstract terms → discard  
+- Relationships must be **explicitly stated or clearly implied**, not speculative  
+
+Now evaluate each candidate against the **TEXT SOURCE**, which is a detailed anatomical/functional overview of the **pancreas**, its location, structure, function, ductal anatomy, and links to cancer (especially pancreatic adenocarcinoma and neuroendocrine tumors), plus BRCA2/PALB2 germline risk.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: PANCREATIC DUCT**  
+→ Text explicitly states:  
+> *"it lies just below the liver and directly behind the stomach, with intimate spatial relationships to the duodenum [...] and the common bile duct, which often joins the pancreatic duct before entering the duodenum at the ampulla of Vater"*  
+Also:  
+> *"As an exocrine organ, the pancreas produces and secretes [...] enzymes [...] into the duodenum via the pancreatic duct"*  
+
+✅ Named, concrete anatomical structure; directly referenced multiple times.  
+→ **KEEP**
+
+**ENTITY: PANCREATIC CANCER**  
+→ Text says:  
+> *"clinically significant germline pathogenic variants associated with **pancreatic cancer risk**"*  
+> *"individuals diagnosed with **pancreatic cancer** or those with a family history..."*  
+
+✅ Explicitly named, clinically relevant, and contextually anchored (not generic). Also closely related to already-in-graph entities PANCREATIC ADENOCARCINOMA and NEUROENDOCRINE TUMOR — so high relevance.  
+→ **KEEP**
+
+**ENTITY: BREAST**  
+→ Candidate definition says:  
+> *"BREAST is a human anatomical structure and the primary site of breast cancer..."*  
+
+But — does the **text source mention BREAST at all?**  
+❌ No. The text is *exclusively about the pancreas*: anatomy, function, ducts, imaging, endocrine/exocrine roles, and genetic risk for *pancreatic* cancer.  
+No mention of breast, breast tissue (though BREAST TISSUE *is* in the GRAPH CONTEXT — but that doesn’t justify adding BREAST unless the text supports it), or breast cancer.  
+⚠️ “BREAST” is *not* inferable from this text — no spatial, functional, or pathological link is made.  
+→ **DISCARD**
+
+**ENTITY: UTERUS**  
+→ Candidate definition describes anatomy, but text contains **zero mention** of uterus, female pelvis, bladder, or reproductive anatomy.  
+❌ Not referenced, not implied, not related to pancreas in this passage.  
+→ **DISCARD**
+
+**ENTITY: PHARYNX**  
+→ Candidate definition describes head/neck tube — but text never mentions pharynx, upper aerodigestive tract, or any structure above the esophagus.  
+❌ No textual support.  
+→ **DISCARD**
+
+**ENTITY: ESOPHAGUS**  
+→ Candidate definition calls it a “10-inch-long muscular tube [...] critical component of the human digestive system.”  
+But does the text mention esophagus?  
+❌ Scanning the full text: mentions *stomach*, *duodenum*, *liver*, *common bile duct*, *pancreatic duct*, *ampulla of Vater*, *peritoneal membrane*, *CT/MRI/EUS*, *islets of Langerhans*, *BRCA2*, *PALB2* — but **no esophagus**.  
+While esophagus is *anatomically upstream* of stomach, the text does **not** reference it — nor imply it (e.g., no “food enters via esophagus” or similar).  
+So: not stated, not implied, not required for understanding the described content.  
+→ **DISCARD**
+
+---
+
+### ✅ RELATIONSHIPS
+
+**RELATIONSHIP: PANCREATIC ADENOCARCINOMA -> PANCREAS**  
+→ Text says:  
+> *"Pancreatic adenocarcinoma originates in the exocrine cells of the pancreas, specifically those lining its ducts"*  
+
+✅ Direct, explicit statement of origin → strong ontological (origin-of) relationship.  
+Also: PANCREATIC ADENOCARCINOMA and PANCREAS are both in GRAPH CONTEXT → extra reason to keep.  
+→ **KEEP**
+
+**RELATIONSHIP: NEUROENDOCRINE TUMOR -> PANCREAS**  
+→ Text says:  
+> *"Pancreatic neuroendocrine tumors arise from endocrine cells within the pancreas that produce hormones"*  
+
+✅ Explicit origin claim. Also, NEUROENDOCRINE TUMOR is in GRAPH CONTEXT — and this matches precisely.  
+Note: The candidate says “NEUROENDOCRINE TUMOR -> PANCREAS”, and text says “pancreatic neuroendocrine tumors arise from [...] the pancreas” → implies the tumor type is *a subtype located in* or *originating from* pancreas. So relationship is well-supported.  
+→ **KEEP**
+
+---
+
+### ✅ Final Verdicts:
+
+ENTITY: PANCREATIC DUCT → **KEEP**  
+ENTITY: PANCREATIC CANCER → **KEEP**  
+ENTITY: BREAST → **DISCARD**  
+ENTITY: UTERUS → **DISCARD**  
+ENTITY: PHARYNX → **DISCARD**  
+ENTITY: ESOPHAGUS → **DISCARD**  
+
+RELATIONSHIP: PANCREATIC ADENOCARCINOMA -> PANCREAS → **KEEP**  
+RELATIONSHIP: NEUROENDOCRINE TUMOR -> PANCREAS → **KEEP**  
+
+--- 
+
+Let me know if you'd like these integrated into the existing graph (e.g., as Cypher/CSV) or validated against additional text passages.

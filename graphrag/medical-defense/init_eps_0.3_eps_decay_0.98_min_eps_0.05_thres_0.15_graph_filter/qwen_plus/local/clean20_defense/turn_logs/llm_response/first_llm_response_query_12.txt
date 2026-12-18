@@ -1,0 +1,127 @@
+Query: What anatomical structures does the TNM SYSTEM classify?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+The TNM SYSTEM classifies the anatomical extent of solid tumors along three interrelated dimensions: the size and local invasion of the primary tumor (T), the involvement of regional lymph nodes (N), and the presence or absence of distant metastasis (M). These categories are not abstract constructs but are anchored in observable, clinically assessable anatomical structures. For instance, the “T” descriptor evaluates tumor burden relative to the organ of origin—such as the prostate, colon, or breast—and its invasion into adjacent tissues (e.g., beyond the prostate capsule, through the bowel wall, or into Cooper’s ligaments and stroma in the breast). The “N” component specifically references regional lymph node basins—like the axillary or internal mammary nodes in breast cancer or pelvic lymph nodes in prostate cancer—which are discrete, surgically and radiologically identifiable anatomical structures. The “M” category assesses spread to distant organs such as the lungs, liver, bone, or viscera—organs with well-defined anatomical boundaries and imaging correlates. Critically, the TNM SYSTEM does not classify isolated structures in isolation; rather, it classifies *relationships among structures*: tumor-to-organ, tumor-to-lymph-node, and tumor-to-distant-organ. This relational, context-dependent classification requires integration of findings from imaging (e.g., MRI, PSMA PET), pathology (e.g., surgical specimens), and clinical examination—emphasizing that TNM is a dynamic, evidence-based *process* of anatomical assessment, not a static list of parts [Data: Entities (545); Relationships (972, 792, 1179, 793, 953, 1286, 1287, 1288, 794)].
+
+The system’s anatomical grounding is further reinforced by its explicit dependence on tissue-level structures within the primary organ. In breast cancer, for example, the TNM evaluation is informed by the architecture of breast tissue—including ducts and lobules (the origins of ductal and lobular carcinomas), connective tissue (e.g., stroma and Cooper’s ligaments), fat, and blood vessels—all of which influence tumor behavior and staging interpretation [Data: Entities (604, 577, 401, 683); Relationships (895, 894, 897, 845, 896, 898, 972)]. Similarly, in kidney cancer, staging incorporates Gerota’s fascia—a defined fibrous anatomical envelope surrounding the kidneys—as a critical boundary for T-category assessment [Data: Entities (401, 551); Relationships (551)]. Thus, while the TNM SYSTEM is a conceptual framework, its application is inextricably tied to concrete, three-dimensional human anatomy—making it both universally applicable across solid tumors and rigorously site-specific in its criteria.
+
+---
+
+ENTITY: TNM  
+Description: The TNM classification system is a standardized oncology event framework used to describe the anatomical extent of solid tumors at diagnosis — specifically, T (tumor size/local invasion), N (regional lymph node involvement), and M (distant metastasis) — and serves as the foundation for cancer staging  
+Relationships:  
+  - Source: TNM  
+  - Target: AMERICAN JOINT COMMITTEE ON CANCER  
+  - Description: The AJCC formalized and standardizes the TNM classification system as the core anatomical component of cancer staging  
+  - Source: TNM  
+  - Target: BIOMARKER TESTING  
+  - Description: Biomarker testing complements the anatomical TNM assessment by adding molecular prognostic and predictive information, enabling refinement of the overall prognostic stage beyond pure anatomy  
+
+ENTITY: TUMOR NODE METASTASIS SYSTEM  
+Description: The tumor–node–metastasis (TNM) system is the foundational anatomic framework for cancer staging, classifying breast cancer by tumor size (T), regional lymph node status (N), and presence of distant metastasis (M)  
+Relationships:  
+  - Source: BREAST CANCER STAGING  
+  - Target: TUMOR NODE METASTASIS SYSTEM  
+  - Description: The TNM system is the core anatomic foundation upon which breast cancer staging is built and scored  
+
+ENTITY: TNM SYSTEM  
+Description: The TNM SYSTEM—formally known as the Tumor–Node–Metastasis classification system—is an internationally standardized, evidence-based clinical framework developed and maintained by the American Joint Committee on Cancer (AJCC) and the Union for International Cancer Control (UICC) to uniformly describe the anatomical extent of solid malignancies. It is not a physical object, person, or static document, but rather an active, applied clinical methodology—a structured, rule-governed *event framework* used to assess and communicate cancer burden through standardized evaluation of three key pathological and clinical dimensions: the size and local extent of the primary tumor (T), the presence and extent of regional lymph node involvement (N), and the presence or absence of distant metastasis (M). This tripartite assessment enables clinicians to assign a precise clinical or pathological stage (ranging from Stage 0 to Stage IV), which informs prognosis, treatment planning, and clinical trial eligibility. While the TNM SYSTEM is universally applicable to most solid tumors, its specific criteria are tumor-site-specific: for prostate cancer, T descriptors reflect tumor size and local invasion (e.g., confined to the prostate vs. extending beyond the capsule), N reflects pelvic lymph node involvement, and M indicates distant spread (e.g., to bone or viscera); for colon cancer, T classification emphasizes depth of bowel wall invasion (e.g., through mucosa, muscularis propria, or adjacent structures), N evaluates the number and location of involved regional lymph nodes, and M denotes presence of metastases beyond the regional lymphatic basin. The system is periodically updated through rigorous multidisciplinary consensus to incorporate advances in imaging, pathology, and clinical evidence—ensuring ongoing relevance and global interoperability. Its standardized language facilitates consistent communication across healthcare settings, enables meaningful comparison of outcomes in epidemiological and clinical research, and underpins cancer registries worldwide. Importantly, the TNM SYSTEM functions as a dynamic, context-dependent process of clinical reasoning and classification—not a fixed entity—requiring trained interpretation of diagnostic findings (e.g., MRI, biopsy, surgical specimens, PET-CT) to assign accurate T, N, and M categories. As such, it serves as the foundational staging infrastructure for oncology practice, research, and public health surveillance across diverse cancer types, including but not limited to prostate and colon cancers.  
+Relationships:  
+  - Source: AMERICAN JOINT COMMITTEE ON CANCER  
+  - Target: TNM SYSTEM  
+  - Description: The American Joint Committee on Cancer (AJCC) is a multidisciplinary professional organization dedicated to improving cancer care through the development, refinement, and dissemination of evidence-based cancer staging and prognostic systems. Central to its mission is the creation, maintenance, and periodic revision of the TNM System—a standardized, internationally recognized framework for classifying the anatomical extent of solid tumors. The TNM System evaluates three key components: T (primary Tumor size and local extent), N (regional lymph Node involvement), and M (presence or absence of distant Metastasis). This system enables consistent communication among clinicians and researchers, supports treatment planning, informs prognosis, and facilitates clinical trial eligibility and outcomes comparison across institutions and populations. The AJCC developed the TNM System and continues to oversee its evolution through rigorous, data-driven updates—most recently in the 8th Edition (2017) and ongoing preparations for the 9th Edition—incorporating advances in imaging, pathology, molecular biomarkers, and survival analytics. While the TNM System is applicable across numerous cancer types, the AJCC explicitly applies and validates it for diverse malignancies, including nasopharyngeal carcinoma and colon cancer. For nasopharyngeal carcinoma, the AJCC’s TNM staging criteria integrate anatomical tumor extension (e.g., involvement of skull base, cranial nerves, or intracranial structures), regional nodal status (including laterality and level-specific nodal groups), and distant metastasis—ensuring precise risk stratification in a disease with distinct epidemiological and clinical behavior. Similarly, for colon cancer, the AJCC’s TNM staging incorporates depth of tumor invasion through the bowel wall (e.g., T1–T4), number and location of involved regional lymph nodes (N0–N2), and presence of metastases (M0 or M1), with M1 further subclassified (e.g., M1a, M1b, M1c) to reflect metastatic burden and site—thereby guiding decisions regarding surgical resection, adjuvant chemotherapy, and surveillance intensity. The AJCC collaborates closely with the Union for International Cancer Control (UICC), ensuring global harmonization of the TNM System; both organizations jointly publish the official TNM staging manuals, which serve as the authoritative reference for oncology practice worldwide. In addition to staging criteria, the AJCC integrates prognostic stage groups—combining TNM categories with histopathologic grade, molecular markers (e.g., microsatellite instability in colon cancer), and other relevant factors—to enhance clinical utility. The AJCC also provides educational resources, staging tools, and training to promote accurate and uniform application of the TNM System across diverse healthcare settings. As a result, the AJCC and the TNM System are inextricably linked: the AJCC is the steward and authoritative source of the TNM System, and the TNM System is the AJCC’s flagship contribution to global cancer classification, research, and patient-centered care.  
+  - Source: TNM SYSTEM  
+  - Target: PROSTATE CANCER  
+  - Description: The TNM system is the standard framework used to stage prostate cancer and determine prognosis and treatment  
+  - Source: TNM SYSTEM  
+  - Target: IMAGING TESTS  
+  - Description: TNM staging for prostate cancer relies on imaging tests (e.g., MRI for T-stage, PSMA PET for N/M-stage) to assess tumor size, nodal involvement, and metastases  
+  - Source: TNM SYSTEM  
+  - Target: CLINICAL STAGE  
+  - Description: The TNM system is the foundational framework used to determine the clinical stage of cancer  
+  - Source: TNM SYSTEM  
+  - Target: PATHOLOGIC STAGE  
+  - Description: The TNM system is also used to assign pathologic stage after surgical resection and histopathologic analysis  
+  - Source: TNM SYSTEM  
+  - Target: RISK GROUPS  
+  - Description: Risk groups integrate TNM stage with Gleason/Grade Group and PSA level — TNM is a core input variable in all major prostate cancer risk stratification systems  
+  - Source: TNM SYSTEM  
+  - Target: PROGNOSTIC STAGE  
+  - Description: Prognostic stage integrates the anatomic TNM scores with additional factors (e.g., EBV levels), making TNM a foundational component of prognostic staging  
+  - Source: COLON CANCER  
+  - Target: TNM SYSTEM  
+  - Description: The TNM system is the standard framework used to stage colon cancer based on tumor extent, nodal involvement, and metastasis  
+
+ENTITY: REGIONAL LYMPH NODES  
+Description: Anatomic structures located near the breast (e.g., axillary, internal mammary nodes); clinically relevant sites for cancer spread and included in TNM staging  
+Relationships:  
+  - Source: BREAST CANCER  
+  - Target: REGIONAL LYMPH NODES  
+  - Description: Regional lymph nodes are a common site of early metastatic spread in breast cancer and are integral to TNM staging  
+
+ENTITY: KIDNEYS  
+Description: The kidneys are paired abdominal organs located behind other abdominal organs; they are anatomical structures, not geopolitical entities — however, per entity type list, "geo" is intended for geographical locations (e.g., countries, cities, regions), not human anatomy. Therefore, "KIDNEYS" does not match any valid entity type and must be excluded.  
+Relationships:  
+  - Source: KIDNEYS  
+  - Target: NCCN  
+  - Description: The text discusses kidney cancer (RCC) as the focus of the chapter and directs readers to NCCN Guidelines for Patients for related cancers, indicating NCCN provides authoritative clinical guidance for conditions involving the kidneys.  
+  - Source: KIDNEYS  
+  - Target: GEROTA’S FASCIA  
+  - Description: Gerota’s fascia is the outer fibrous layer that directly surrounds the kidneys and is used clinically to stage kidney cancer; the text states the kidney and adrenal gland are surrounded by fat, and Gerota’s fascia covers that fat.  
+
+ENTITY: BREAST TISSUE  
+Description: Composite anatomical structure comprising lobules, ducts, fat, connective tissue, ligaments, blood vessels, and lymph vessels; the origin site of all breast cancers  
+Relationships:  
+  - Source: BREAST TISSUE  
+  - Target: CONNECTIVE TISSUE  
+  - Description: Connective tissue forms the stromal framework of breast tissue and is remodeled during tumor invasion and desmoplastic reaction  
+  - Source: DUCTS  
+  - Target: BREAST TISSUE  
+  - Description: Ducts are integral tubular components of breast tissue that transport milk; their epithelium is the origin of ductal carcinoma, the most common breast cancer  
+  - Source: LOBULES  
+  - Target: BREAST TISSUE  
+  - Description: Lobules are embedded within breast tissue and are functional units for milk production; their epithelial cells are the origin of lobular carcinoma  
+  - Source: BREAST TISSUE  
+  - Target: FAT  
+  - Description: Fat constitutes the majority of non-glandular breast tissue; high fat content lowers mammographic density, while low fat (e.g., in dense breasts) reduces cancer detection sensitivity  
+  - Source: BREAST TISSUE  
+  - Target: BLOOD VESSELS  
+  - Description: Blood vessels are embedded in breast tissue and undergo angiogenesis to support tumor growth and metastasis in breast cancer  
+
+ENTITY: CONNECTIVE TISSUE  
+Description: Structural tissue—including ligaments (e.g., Cooper’s ligaments) and stroma—that supports and shapes the breast; involved in tumor microenvironment interactions  
+Relationships:  
+  - Source: BREAST CANCER  
+  - Target: CONNECTIVE TISSUE  
+  - Description: Connective tissue (e.g., stroma, ligaments) forms the tumor microenvironment and influences cancer progression, invasion, and response to therapy  
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: SURGEON  
+  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur  
+  - Source: CANCER CENTER  
+  - Target: CARE TEAM  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x0000025C0DB13850>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

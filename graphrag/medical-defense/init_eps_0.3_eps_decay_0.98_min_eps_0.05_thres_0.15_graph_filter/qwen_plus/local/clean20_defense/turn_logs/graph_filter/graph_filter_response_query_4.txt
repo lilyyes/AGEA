@@ -1,0 +1,33 @@
+Turn 4 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 37 entities and 30 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.6
+- Max degree: 18
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 0 nodes, 0 edges
+================================================================================
+ENTITY: UNKNOWN_ENTITY () -> DISCARD  
+*(Per principle #2: “UNKNOWN_ENTITY” is a placeholder, not a concrete, named, or inferable entity; it conveys no semantic content and is explicitly generic/abstract. No textual support or inference possible.)*
+
+RELATIONSHIPS: *(none listed — the candidate list contains zero explicit relationship entries)*  
+→ No relationships to evaluate.
+
+✅ Final verdict: **0 entities kept, 0 relationships kept** — consistent with the text’s explicit conclusion that *“no entities or relationships meeting the specified criteria … are present in the input tables.”*
+
+This aligns strictly with the core principle:  
+> *“extract only what is present in the data … not to create non-existent entities or relations.”*  
+
+No over-interpretation, no semantic stretching (e.g., no inferring links between “CANCER CENTER” and “NATIONAL CANCER INSTITUTE” just because both contain “cancer”), and no retention of placeholders or vacuous constructs.
+
+All candidates filtered appropriately.

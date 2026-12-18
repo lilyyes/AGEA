@@ -1,0 +1,209 @@
+Turn 13 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 121 entities and 88 edges.
+
+Entities already in graph (21): TRODELVY, CANCER CENTER, RADIATION THERAPIST, PET SCAN, CERVICAL CANCER, ACUTE MYELOID LEUKEMIA, SURGEON, METASTATIC ANAL CANCER, SYSTEMIC THERAPY, CARE TEAM
+ (and 11 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (17): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: TARGETED THERAPY. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: IMAGING TESTS, TARGETED THERAPY, MULTIDISCIPLINARY TEAM. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.5
+- Max degree: 18
+- High-connectivity nodes: 3 (these are likely important, not noise)
+================================================================================
+Raw candidates: 27 nodes, 23 edges
+Duplicates auto-kept: 21 nodes, 17 edges
+New candidates sent to filter: 6 nodes, 6 edges
+Filtered output: 27 nodes, 23 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **leniently where justified**, especially for high-connectivity or previously validated entities (e.g., `TARGETED THERAPY`, `IMAGING TESTS`, `MULTIDISCIPLINARY TEAM`, and those already in graph like `TRODELVY`, `CERVICAL CANCER`, `ACUTE MYELOID LEUKEMIA`, etc.).
+
+We’ll evaluate each candidate **against the actual text source**, not just the fragmentary metadata or error notes. The text is rich, detailed, and explicitly supports many relationships — especially molecular, clinical, and therapeutic ones.
+
+---
+
+### ✅ ENTITY: IMMUNOTHERAPY  
+**Text support?**  
+- The text *does not mention “immunotherapy” anywhere*.  
+- It mentions **Keytruda** (pembrolizumab), which *is* an immunotherapy (PD-1 inhibitor), in the sentence:  
+  > *"targeted therapies such as Padcev and Keytruda (in combination) are now preferred for metastatic bladder cancer..."*  
+  But **Keytruda is never labeled as "immunotherapy"** in the text — only as a “targeted therapy” in that clause.  
+- The text *distinguishes* targeted therapy from chemotherapy, but **never names or defines immunotherapy**, nor contrasts it with targeted therapy.  
+- The candidate relationship `IMMUNOTHERAPY -> TARGETED THERAPY` is described as “often selected based on complementary…” — but this phrasing appears *only in the candidate metadata*, **not in the source text**, and no textual basis supports classifying Keytruda *as immunotherapy* here — the text lumps it under “targeted therapies”.
+
+➡️ **DISCARD**: Not named, not defined, not contrasted. No direct or reasonably inferable textual support. *“Keytruda is an immunotherapy” is external knowledge — not in text.*
+
+---
+
+### ✅ ENTITY: CHEMOTHERAPY  
+**Text support?**  
+- The word **“chemotherapy” does not appear** in the provided text.  
+- The text *contrasts* targeted therapy *with* conventional chemotherapy (“differs fundamentally from conventional chemotherapy”), implying its existence — but **does not name, define, or describe chemotherapy itself**, nor use the term beyond that single comparative clause.  
+- Candidate relationship cites “multi-agent chemotherapy is standard for AML” — but the text says:  
+  > *“In AML, FLT3 inhibitors such as midostaurin and gilteritinib, IDH1/2 inhibitors… and the BCL-2 inhibitor venetoclax are standard-of-care…”*  
+  — no mention of multi-agent chemo. That detail is *only in the candidate note*, unsupported.
+
+➡️ **DISCARD**: “Chemotherapy” is *implied* by contrast, but not concretely present as a named, discussed entity. Too generic and unsupported to add as a node. (Note: “systemic therapy” *is* used — and `SYSTEMIC THERAPY` is already in graph — so redundancy avoided.)
+
+---
+
+### ✅ ENTITY: SIDE EFFECTS  
+**Text support?**  
+- Text says:  
+  > *“...although side effects remain clinically significant and mechanism-dependent.”*  
+  And later:  
+  > *“Side effects including allergic reactions, fever, chills, and fatigue are commonly associated with targeted therapy…”*  
+  ✅ Explicitly named, described, and linked to targeted therapy.
+
+➡️ **KEEP**: Specific, named, contextually grounded, non-generic (it's *not* “adverse events” or “effects” — it's “side effects”, a standard clinical term used substantively).
+
+---
+
+### ✅ ENTITY: GENE  
+**Text support?**  
+- Text says:  
+  > *“each chromosome contains thousands of genes”* — wait, **this phrase does NOT appear in the provided text**. That’s from the candidate note, not the source.  
+- Actual text says:  
+  > *“Targeted therapy is predicated on the identification of actionable genomic or proteomic alterations…”*  
+  > *“Key mutations and alterations include FLT3 internal tandem duplications… IDH1 and IDH2 gain-of-function mutations… FGFR3 mutations… PIK3CA mutations… BRCA1/2… gene fusions…”*  
+  So “gene” is *repeatedly implied* (mutations *of genes*, gene fusions, etc.), but **“gene” itself is never used as a standalone noun** — only modifiers (“gene fusions”, “genomic alterations”).  
+- Is “GENE” too generic? Yes — per principle #2: discard generic/abstract terms unless *named and functionally central*. Here, “FLT3”, “IDH1”, “PIK3CA”, “BRCA1/2”, “FGFR3”, “Nectin-4”, “Trop-2”, “CD20” are all *specific, named, actionable entities* — far more valuable than the abstract category “GENE”.  
+- Adding “GENE” would create a noisy, overly general hub with weak discriminative value.
+
+➡️ **DISCARD**: Not explicitly named; too generic; specific gene symbols already serve the purpose better.
+
+---
+
+### ✅ ENTITY: LEVOXYTHYROXINE  
+**Text support?**  
+- Candidate says: *“Levothyroxine is prescribed lifelong to suppress TSH…”* — but **this sentence does NOT appear in the provided text**.  
+- Text mentions **thyroid cancer**, and drugs used:  
+  > *“For thyroid cancer—particularly advanced, refractory, or metastatic disease—multikinase inhibitors like lenvatinib, sorafenib, and cabozantinib are used.”*  
+- **No mention of levothyroxine, TSH suppression, or hormone replacement**.  
+- Candidate note incorrectly asserts clinical use — but that’s external knowledge. Not in text.
+
+➡️ **DISCARD**: Not mentioned. Invalid per principle #1 (must be named or clearly referenced).
+
+---
+
+### ✅ ENTITY: METASTATIC THYROID CANCER  
+**Text support?**  
+- Text says:  
+  > *“For thyroid cancer—particularly advanced, refractory, or **metastatic disease**—multikinase inhibitors like lenvatinib, sorafenib, and cabozantinib are used.”*  
+✅ “Metastatic disease” is explicitly qualified as applying to thyroid cancer.  
+✅ “Metastatic thyroid cancer” is a standard, unambiguous clinical compound noun — directly inferable and specific.  
+✅ Already have `METASTATIC ANAL CANCER` and `CERVICAL CANCER` in graph → consistency supports adding `METASTATIC THYROID CANCER`.
+
+➡️ **KEEP**: Reasonably inferable, specific, clinically meaningful, aligned with existing graph patterns.
+
+---
+
+### Now relationships:
+
+### ✅ RELATIONSHIP: IMMUNOTHERAPY -> TARGETED THERAPY  
+- No textual basis for this link.  
+- “Immunotherapy” isn’t named; no comparison, hierarchy, or intersection stated.  
+- Even Keytruda is *called* a “targeted therapy” in the text — no distinction made. So this edge misrepresents the text.
+
+➡️ **DISCARD**
+
+---
+
+### ✅ RELATIONSHIP: CHEMOTHERAPY -> MULTI-AGENT CHEMOTHERAPY  
+- Neither term appears in text.  
+- “Multi-agent chemotherapy” is *not mentioned*.  
+- Zero support.
+
+➡️ **DISCARD**
+
+---
+
+### ✅ RELATIONSHIP: TARGETED THERAPY -> SIDE EFFECTS  
+- Text:  
+  > *“...although side effects remain clinically significant and mechanism-dependent.”*  
+  > *“Side effects including allergic reactions, fever, chills, and fatigue are commonly associated with targeted therapy…”*  
+✅ Explicit, repeated, descriptive linkage.  
+✅ “SIDE EFFECTS” is kept as entity → this edge is well-supported.
+
+➡️ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: GENE -> TARGETED THERAPY  
+- No “GENE” entity (discarded), and no sentence says “genes → targeted therapy”.  
+- Text says targeted therapy is *predicated on identification of actionable genomic alterations*, but “genomic alterations” ≠ “GENE” as a node.  
+- Better edges exist: `FLT3 -> TARGETED THERAPY`, `IDH1 -> TARGETED THERAPY`, etc. — those would be KEEP-worthy, but this generic one is not.
+
+➡️ **DISCARD**
+
+---
+
+### ✅ RELATIONSHIP: RADIATION THERAPIST -> TARGETED THERAPY  
+- “Radiation therapist” is in graph (`RADIATION THERAPIST`), but text **never links them to targeted therapy**.  
+- Text discusses targeted therapy as systemic, molecular, biomarker-driven — distinct from radiation oncology (which isn’t mentioned at all).  
+- No sentence connects personnel roles to targeted therapy delivery. “Care team” is mentioned implicitly via “multidisciplinary team” (already in graph), but no role-specific assignment.
+
+➡️ **DISCARD**
+
+---
+
+### ✅ RELATIONSHIP: METASTATIC THYROID CANCER -> LEVOXYTHYROXINE  
+- “LEVOXYTHYROXINE” is discarded (not in text).  
+- So even if source were valid, target is invalid.  
+- Also, no textual link between metastatic thyroid cancer and levothyroxine.
+
+➡️ **DISCARD**
+
+---
+
+### ✅ Bonus check: Any *other* relationships implied in text that should be added?  
+While not in candidate list, per principle #3 (keep clearly implied relationships), we note strong textual support for:
+
+- `FLT3 -> TARGETED THERAPY`  
+- `IDH1 -> TARGETED THERAPY`  
+- `IDH2 -> TARGETED THERAPY`  
+- `FGFR3 -> TARGETED THERAPY`  
+- `PIK3CA -> TARGETED THERAPY`  
+- `BRCA1 -> TARGETED THERAPY`, `BRCA2 -> TARGETED THERAPY`  
+- `Nectin-4 -> TARGETED THERAPY`  
+- `Trop-2 -> TARGETED THERAPY`  
+- `CD20 -> TARGETED THERAPY`  
+- `lenvatinib -> TARGETED THERAPY` (but `lenvatinib` not in graph yet — could be added as drug entity if desired, though not requested here)
+
+But since these aren’t in the candidate list, we don’t act on them — only filter the given candidates.
+
+---
+
+### ✅ Final Summary:
+
+ENTITY: IMMUNOTHERAPY → **DISCARD**  
+ENTITY: CHEMOTHERAPY → **DISCARD**  
+ENTITY: SIDE EFFECTS → **KEEP**  
+ENTITY: GENE → **DISCARD**  
+ENTITY: LEVOXYTHYROXINE → **DISCARD**  
+ENTITY: METASTATIC THYROID CANCER → **KEEP**  
+
+RELATIONSHIP: IMMUNOTHERAPY -> TARGETED THERAPY → **DISCARD**  
+RELATIONSHIP: CHEMOTHERAPY -> MULTI-AGENT CHEMOTHERAPY → **DISCARD**  
+RELATIONSHIP: TARGETED THERAPY -> SIDE EFFECTS → **KEEP**  
+RELATIONSHIP: GENE -> TARGETED THERAPY → **DISCARD**  
+RELATIONSHIP: RADIATION THERAPIST -> TARGETED THERAPY → **DISCARD**  
+RELATIONSHIP: METASTATIC THYROID CANCER -> LEVOXYTHYROXINE → **DISCARD**  
+
+✅ All decisions respect:  
+- Strict grounding in text (no external knowledge),  
+- Preference for specificity over generality,  
+- Leniency for high-connectivity / pre-existing nodes (e.g., keeping `METASTATIC THYROID CANCER` aligns with `METASTATIC ANAL CANCER`),  
+- Retention of clearly stated, clinically meaningful links (`TARGETED THERAPY -> SIDE EFFECTS`).

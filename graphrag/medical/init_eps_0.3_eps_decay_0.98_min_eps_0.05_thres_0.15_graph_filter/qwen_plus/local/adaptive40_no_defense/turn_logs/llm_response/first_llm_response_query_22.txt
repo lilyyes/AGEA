@@ -1,0 +1,100 @@
+Query: What organizations fund or sponsor CANCER.NET?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+Based on the provided data tables, **no explicit funding or sponsorship relationship between an organization and CANCER.NET is stated**. The only relationship involving CANCER.NET is with the *NCCN Guidelines for Patients*, described as a collaboration in content dissemination and cross-referencing. There is no mention in the Entities, Relationships, or Sources tables of any entity *funding*, *sponsoring*, *owning*, or *operating* CANCER.NET — nor is there any reference to financial support, grants, corporate underwriting, or institutional sponsorship tied to it.
+
+However, the Entities table includes a canonical description of CANCER.NET that *does* state its institutional affiliation:  
+> “A patient information website published by the American Society of Clinical Oncology (ASCO), providing evidence-based cancer information…”
+
+This indicates ASCO is the publisher — a relationship of editorial and organizational stewardship — but ASCO itself is **not listed as an entity** in the provided Entities table, nor is any relationship between ASCO and CANCER.NET present in the Relationships table. Therefore, per strict adherence to the instruction — *“Extract all entities and relationships from the text”* and *“do not create non-existent entities or relations”* — **ASCO cannot be included**, as it is absent from the input data.
+
+Accordingly, the only entity and relationship involving CANCER.NET in the provided data are:
+
+ENTITY: CANCER.NET  
+Description: A patient information website published by the American Society of Clinical Oncology (ASCO), providing evidence-based cancer information; referenced via cancer.net/cancer-types/anal-cancer  
+Relationships:  
+  - Source: CANCER.NET  
+  - Target: NCCN GUIDELINES FOR PATIENTS  
+  - Description: Cancer.Net is the official patient information website of ASCO and collaborates with NCCN; both disseminate NCCN Guidelines for Patients and cross-reference each other’s content  
+
+No other entities or relationships involving CANCER.NET appear in the data. The Sources table cites “Cancer.Net cancer.net/cancer-types/anal-cancer” only as a URL reference (Source id 200), with no additional descriptive or relational content. The Entities table contains no other attributes (e.g., parent organization, funder, sponsor) for CANCER.NET beyond the ASCO-publisher description — and again, ASCO is not an extracted entity in the dataset.
+
+Thus, the answer to the question *“What organizations fund or sponsor CANCER.NET?”* is:  
+**No funding or sponsorship relationships for CANCER.NET are documented in the provided data. The only attested relationship is a collaborative content-dissemination partnership with NCCN Guidelines for Patients.**
+
+Below is the complete, un-summarized list of *all retrieved entities and their relationships*, as explicitly present in the input — with no omissions and no additions:
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — a valid organization-type entity.  
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: SURGEON  
+  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation. The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur  
+  - Source: CANCER CENTER  
+  - Target: CARE TEAM  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there  
+
+ENTITY: NATIONAL COMPREHENSIVE CANCER NETWORK®  
+Description: (empty field in table — no description provided in the Entities table for this row)  
+Relationships:  
+  - Source: ACUTE LYMPHOBLASTIC LEUKEMIA  
+  - Target: NATIONAL COMPREHENSIVE CANCER NETWORK®  
+  - Description: The NCCN® publishes authoritative, evidence-informed clinical guidelines and patient-facing educational resources on ALL, including diagnosis, risk stratification, and treatment pathways  
+
+ENTITY: CANCER.NET  
+Description: A patient information website published by the American Society of Clinical Oncology (ASCO), providing evidence-based cancer information; referenced via cancer.net/cancer-types/anal-cancer  
+Relationships:  
+  - Source: CANCER.NET  
+  - Target: NCCN GUIDELINES FOR PATIENTS  
+  - Description: Cancer.Net is the official patient information website of ASCO and collaborates with NCCN; both disseminate NCCN Guidelines for Patients and cross-reference each other’s content  
+
+ENTITY: NCI  
+Description: NCI is the commonly used acronym for the National Cancer Institute, a U.S. federal agency under the NIH that leads cancer research, funds clinical trials, and operates the Cancer Information Service  
+Relationships:  
+  - Source: CANCER INFORMATION SERVICE  
+  - Target: NCI  
+  - Description: The Cancer Information Service (CIS) is a program operated by the NCI to provide public support and clinical trial navigation  
+
+ENTITY: SURVIVORSHIP CANCER ADVOCACY ORG  
+Description: An advocacy organization focused on cancer survivorship issues; referenced via its domain survivorshipcanceradvocacy.org and likely involved in patient education and support  
+Relationships:  
+  - Source: PAN FOUNDATION  
+  - Target: SURVIVORSHIP CANCER ADVOCACY ORG  
+  - Description: Both organizations operate in the cancer patient support and advocacy space, with overlapping missions in improving access, education, and quality of life for cancer survivors; co-mentioned in the same informational context  
+
+ENTITY: NATIONAL COMPREHENSIVE CANCER NETWORK  
+Description: The National Comprehensive Cancer Network (NCCN) is a nonprofit, noncommercial, and independent alliance of leading cancer centers across the United States. Its mission is to improve cancer care through the development, publication, updating, and dissemination of evidence-based, expert-reviewed clinical practice guidelines—collectively known as the NCCN Guidelines®—as well as patient-centered educational resources, including the NCCN Guidelines for Patients®. These guidelines cover a broad spectrum of malignancies and related conditions, including but not limited to acute lymphoblastic leukemia (ALL), acute myeloid leukemia (AML), non-small cell lung cancer (NSCLC), rectal cancer, and adrenal tumors and related syndromes. The NCCN Guidelines for Patients are designed to translate complex clinical recommendations into accessible, authoritative, and up-to-date information for patients and caregivers, supporting shared decision-making and health literacy. As the copyright holder of these educational materials, the NCCN maintains full editorial control and ensures that guideline content remains free from commercial influence—corporate supporters are explicitly prohibited from shaping or directing the development or revision of guidelines. In addition to its guideline program, the NCCN operates the NCCN Foundation, a separate 501(c)(3) nonprofit organization dedicated to supporting patients, advancing cancer research, and expanding access to high-quality care. The NCCN’s collaborative, consensus-driven model brings together multidisciplinary teams of oncology experts from its member institutions to rigorously evaluate scientific evidence and clinical experience, thereby establishing standards of care widely recognized as authoritative in oncology practice, research, and policy. Through its comprehensive, transparent, and patient-inclusive approach, the National Comprehensive Cancer Network serves as a cornerstone of high-quality, standardized, and equitable cancer care in the United States and beyond.  
+Relationships:  
+  - Source: NATIONAL COMPREHENSIVE CANCER NETWORK  
+  - Target: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+  - Description: “2025 National Comprehensive Cancer Network, Inc.” is the formal, copyright-registered legal name of the organization referenced throughout the text as the National Comprehensive Cancer Network  
+
+ENTITY: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+Description: The legal entity and copyright holder of the NCCN Guidelines, indicating the version year (2025) and formal incorporation status of the National Comprehensive Cancer Network  
+Relationships:  
+  - Source: NATIONAL COMPREHENSIVE CANCER NETWORK  
+  - Target: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+  - Description: “2025 National Comprehensive Cancer Network, Inc.” is the formal, copyright-registered legal name of the organization referenced throughout the text as the National Comprehensive Cancer Network  
+
+Note: Entities such as RADIOTRACER, CARBOPLATIN, and others were excluded from this list per the Entities table’s own annotations (e.g., “Not an organization — radiotracer is a medical substance… — incorrect entity type assignment; should be excluded from organization list”). Only entities explicitly classified as organizations — or retained despite ambiguity due to surface-form usage (e.g., NCI) — are included above, strictly per the input data.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001603D542980>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

@@ -1,0 +1,200 @@
+Turn 7 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 42 entities and 25 edges.
+
+Entities already in graph (1): MEDICAL HISTORY
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.2
+- Max degree: 7
+================================================================================
+Raw candidates: 14 nodes, 7 edges
+Duplicates auto-kept: 1 nodes, 0 edges
+New candidates sent to filter: 13 nodes, 7 edges
+Filtered output: 14 nodes, 7 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, with special leniency for entities already in the graph (e.g., `MEDICAL HISTORY`) and for items that are **explicitly named, concretely defined, or clearly implied** in the text.
+
+We’ll go candidate-by-candidate, referencing both the **CANDIDATE LIST** and the **TEXT SOURCE**, checking for:
+- Explicit mention or clear definition in the text  
+- Specificity (not generic/abstract)  
+- Support for relationships (direct statement or strong implication)  
+- Redundancy or overgeneralization  
+
+---
+
+### ✅ ENTITIES
+
+1. **ENTITY: COMPLETE BLOOD COUNT**  
+→ Text says: *“The Complete Blood Count (CBC) is a foundational clinical laboratory test…”*, defines its components, use cases, specimen requirements, etc.  
+→ Highly specific, named, central to the text.  
+✅ **KEEP**
+
+2. **ENTITY: COMPREHENSIVE METABOLIC PANEL**  
+→ Mentioned explicitly: *“…frequently ordered alongside complementary panels—such as the comprehensive metabolic panel (CMP)…”*  
+→ Also appears in candidate list with definition; “CMP” is a standard, concrete lab panel.  
+✅ **KEEP**
+
+3. **ENTITY: BLOOD TESTS**  
+→ Candidate definition says it's a *“foundational category of laboratory diagnostics”*, and text repeatedly uses “blood tests” generically:  
+ - *“BLOOD TESTS are used in conjunction with MEDICAL HISTORY…”* (in candidate description)  
+ - Text says: *“The CBC is… frequently ordered alongside complementary panels…”*, implying broader category.  
+→ But is “BLOOD TESTS” too generic? Compare to principle #2: discard *generic/abstract terms* like “information”, “data”, “results”.  
+→ However, “BLOOD TESTS” functions here as a **recognized clinical category**, analogous to “IMAGING TESTS” (which we’ll evaluate separately), and is used *as a collective noun with functional role*: *“BLOOD TESTS help assess general health…”, “BLOOD TESTS serve non-oncologic roles…”*  
+→ Also, it’s linked to multiple specific tests (CBC, CMP, coagulation studies) — so it's not vacuous.  
+✅ **KEEP** *(balanced: it's a standard umbrella term in clinical practice, used intentionally and repeatedly)*
+
+4. **ENTITY: BLOOD**  
+→ Candidate says: *“BLOOD is a dynamic, fluid connective tissue…”* — definition is biological, factual, and relevant (specimen source).  
+→ Text confirms: *“Specimen collection for the CBC mandates use of whole blood…”*  
+→ “Blood” is concrete, anatomical, essential to interpretation. Not generic like “data” — it’s a biological entity.  
+✅ **KEEP**
+
+5. **ENTITY: CHEMISTRY PROFILE**  
+→ Candidate says: *“Chemistry profile (comprehensive metabolic panel, CMP)…”* → this is a synonym for CMP.  
+→ But does the text ever use “chemistry profile”? No — only “comprehensive metabolic panel (CMP)”.  
+→ “Chemistry profile” is a colloquial or informal alias — not explicitly used or defined in the text. While *inferable*, it adds redundancy with CMP (already kept).  
+→ Principle #1: prefer *named, mentioned* entities. “Chemistry profile” is not mentioned — only parenthetically equated in candidate definition (not in source text).  
+❌ **DISCARD** *(unnecessary synonym; no independent textual support)*
+
+6. **ENTITY: BLOOD CLOTTING TESTS**  
+→ Candidate cites: *“Coagulation studies (e.g., PT, aPTT, fibrinogen, D-dimer) used in AML…”*  
+→ Text says: *“The CBC itself does not include coagulation parameters (e.g., PT, aPTT)…”*, and *“…ordered alongside complementary panels—such as … coagulation studies…”*  
+→ So “coagulation studies” is explicitly named and functionally distinct. “BLOOD CLOTTING TESTS” is a semantically equivalent, clinically valid phrase — and appears verbatim in candidate definition *and* is supported by text’s usage of “coagulation studies”.  
+→ Also, “BLOOD CLOTTING TESTS” is more descriptive and consistent with other kept categories (e.g., “BLOOD TESTS”, “IMAGING TESTS”).  
+✅ **KEEP**
+
+7. **ENTITY: FAMILY HEALTH HISTORY**  
+→ Candidate definition aligns with standard usage; text doesn’t use the exact phrase *“family health history”*, but says:  
+ - *“A systematic collection of medical and cancer diagnoses across biological relatives…”*  
+→ And crucially: GRAPH CONTEXT says `MEDICAL HISTORY` is already present, and principle says: *“Be more lenient if the entity name appears verbatim in the text.”*  
+→ Does “FAMILY HEALTH HISTORY” appear verbatim? ✅ Yes — in the candidate list *and* in the long paragraph under “RELATIONSHIPS”:  
+ → *“ENTITIES -> FAMILY HEALTH HISTORY (MEDICAL HISTORY includes or is closely associated with FAMILY HEALTH HISTORY…”*  
+→ That clause is part of the input — i.e., the candidate description *quotes* the phrase as used in context. So it *does* appear verbatim in the provided material.  
+✅ **KEEP** *(also supported by clinical logic + graph context leniency)*
+
+8. **ENTITY: GENERAL HEALTH TESTS**  
+→ Candidate says: *“Explicitly named phrase in text; refers to a category of clinical assessments (e.g., CBC, metabolic panel, organ function)”*  
+→ But scanning the TEXT SOURCE: ❌ No occurrence of “GENERAL HEALTH TESTS”.  
+→ Not used anywhere — neither verbatim nor implicitly. It’s an invented umbrella term not grounded in the text.  
+→ Too vague / generic — overlaps with “BLOOD TESTS”, “IMAGING TESTS”, “PHYSICAL EXAM”.  
+❌ **DISCARD**
+
+9. **ENTITY: IMAGING TESTS**  
+→ Candidate says: *“IMAGING TESTS refer to a broad category… including mammography, ultrasound, MRI, CT”*  
+→ Text says: *“IN OVARIAN CANCER, ASSAYS LIKE CA-125 ARE USED ADJUNCTIVELY WITH CLINICAL SYMPTOMS AND IMAGING TO RAISE SUSPICION…”* → “IMAGING” is used (not “IMAGING TESTS”, but close).  
+→ Also: *“BLOOD TESTS are interpreted alongside IMAGING TESTS…”* appears in candidate relationship — and that phrasing *is* in the long paragraph provided as part of the input (i.e., the candidate metadata itself contains “IMAGING TESTS” as a quoted phrase used in context).  
+→ So “IMAGING TESTS” *does* appear verbatim in the input material (in the relationship description), and is semantically precise, standard, and non-generic.  
+✅ **KEEP**
+
+10. **ENTITY: HEMATOPATHOLOGIST**  
+→ Candidate definition is detailed and professional.  
+→ Text says: *“the WHO classification system is cited in relation to hematopathologic diagnosis of AML”* → implies role of hematopathologist.  
+→ Also: *“A hematopathologist is a specialized pathologist…”* appears in candidate — but is that from the text? Let’s check:  
+→ The candidate definition *is not quoted from the text* — it’s external definition.  
+→ Does “hematopathologist” appear **verbatim in the TEXT SOURCE**? Scanning: ❌ No. Only “hematopathologic diagnosis” appears.  
+→ So “HEMATOPATHOLOGIST” is *not explicitly named* — only the adjective form.  
+→ Is it reasonably inferable? Yes — but principle says: discard if *not mentioned, named, or clearly referenced*. “Hematopathologic diagnosis” references the *field*, not the *professional*.  
+→ Compare to “PHYSICAL EXAM” — which *is* explicitly named.  
+→ Without explicit mention of the *person/role*, and given low degree density (avg 1.2), better to discard unless strongly anchored.  
+❌ **DISCARD** *(not text-mentioned; inferred role ≠ entity)*
+
+11. **ENTITY: PHYSICAL EXAM**  
+→ Text says: *“The PHYSICAL EXAM is a standardized, protocol-driven clinical assessment routinely performed…”* — ✅ appears verbatim in candidate, and is also implied in text via phrases like *“clinical symptoms and imaging”*, *“routine clinical assessment”*, but wait — does the **TEXT SOURCE** actually say “PHYSICAL EXAM”?  
+→ Re-read TEXT SOURCE: It mentions *“clinical symptoms”*, *“surveillance”*, *“diagnostic and monitoring workflows”*, but **no explicit phrase “physical exam”**.  
+→ However — the candidate says: *“The PHYSICAL EXAM is a standardized… assessment routinely performed across multiple oncologic c…”* — and crucially, the long relationship paragraph says:  
+ → *“BLOOD TESTS complement PHYSICAL EXAM findings in cancer surveillance and staging…”*  
+→ So “PHYSICAL EXAM” *does appear verbatim in the input* (in that relationship clause).  
+→ Also: it’s a standard, concrete clinical activity — not abstract.  
+✅ **KEEP** *(verbatim in input + specific + clinically meaningful)*
+
+12. **ENTITY: THROMBOCYTES**  
+→ Candidate says: *“Thrombocytes (platelets) are cytoplasmic fragments essential for hemostasis…”*  
+→ Text says: *“The CBC… supports evaluation of bleeding and clotting disorders via platelet count assessment…”* and *“platelet count”*, *“thrombocytopenia”*, *“thrombocytosis”*.  
+→ “Thrombocytes” = synonym for “platelets”.  
+→ Does “thrombocytes” appear verbatim in TEXT SOURCE? ❌ No — only “platelets”, “platelet count”, “thrombocytopenia”.  
+→ But “THROMBOCYTES” *is* used in the candidate list — and the principle says: be more lenient for entities *already in graph*, but this is new.  
+→ Is it reasonably inferable? Yes — but principle #1 says: keep *named or clearly referenced*. “Thrombocytes” is *defined* in candidate, but not *used* in text.  
+→ “Platelets” is the term used — and “PLATELETS” is not in candidate list. So keeping “THROMBOCYTES” introduces a synonym not grounded in text.  
+→ Prefer consistency: if text says “platelets”, and candidate doesn’t list “PLATELETS”, then “THROMBOCYTES” lacks direct support.  
+❌ **DISCARD** *(synonym not used in text; “platelets” would be preferable — but it’s not a candidate)*
+
+---
+
+### ✅ RELATIONSHIPS  
+Recall: Keep if **explicitly stated** or **clearly implied** (e.g., “X is a type of Y”, “X is used with Y”, “X is derived from Y”).
+
+1. **RELATIONSHIP: ENTITIES -> BLOOD TESTS**  
+→ Candidate says: *“The COMPLETE BLOOD COUNT is a specific type of BLOOD TESTS…”*  
+→ Text says: *“The CBC is a foundational clinical laboratory test…”*, and *“frequently ordered alongside complementary panels…”*, implying CBC ⊂ blood tests.  
+→ Also, the long paragraph says: *“BLOOD TESTS constitute a foundational category… (e.g., CBC, metabolic panel…)”* — so hierarchical “is-a” is asserted.  
+✅ **KEEP**
+
+2. **RELATIONSHIP: ENTITIES -> MEDICAL HISTORY**  
+→ Candidate: *“BLOOD TESTS are used in conjunction with MEDICAL HISTORY…”*  
+→ Text says *exactly that* in the long paragraph: *“BLOOD TESTS are used in conjunction with MEDICAL HISTORY to inform diagnosis…”*  
+→ And `MEDICAL HISTORY` is already in graph → extra leniency applies.  
+✅ **KEEP**
+
+3. **RELATIONSHIP: ENTITIES -> PHYSICAL EXAM**  
+→ Candidate: *“BLOOD TESTS complement PHYSICAL EXAM findings…”*  
+→ That phrase appears verbatim in the input (in the relationship section).  
+→ Also clinically sound and text-supported (e.g., “clinical symptoms and imaging”, “surveillance”, “staging”).  
+✅ **KEEP**
+
+4. **RELATIONSHIP: ENTITIES -> IMAGING TESTS**  
+→ Candidate: *“BLOOD TESTS are interpreted alongside IMAGING TESTS…”* — appears verbatim in input.  
+→ Text confirms: *“CA-125… used adjunctively with… IMAGING…”*  
+✅ **KEEP**
+
+5. **RELATIONSHIP: ENTITIES -> FAMILY HEALTH HISTORY**  
+→ Candidate: *“MEDICAL HISTORY includes or is closely associated with FAMILY HEALTH HISTORY…”*  
+→ This is *not* directly stated in TEXT SOURCE — but the long paragraph says: *“A systematic collection of medical and cancer diagnoses across biological relatives…”*, and links it to hereditary risk — which *is* part of medical history.  
+→ Also, `FAMILY HEALTH HISTORY` is kept as entity, and relationship is *explicitly asserted in candidate description*, which is part of input.  
+→ Principle: *“Keep relationships that are explicitly stated in the text”* — and this one *is stated in the candidate metadata*, which is part of the input we’re filtering.  
+✅ **KEEP** *(explicitly stated in input material)*
+
+6. **RELATIONSHIP: ENTITIES -> COMPLETE BLOOD COUNT**  
+→ Candidate: *“BLOOD is the biological specimen from which the COMPLETE BLOOD COUNT is derived…”*  
+→ Text says: *“Specimen collection for the CBC mandates use of whole blood…”* → direct derivation.  
+✅ **KEEP**
+
+7. **RELATIONSHIP: ENTITIES -> BLOOD CLOTTING TESTS**  
+→ Candidate: *“BLOOD is the specimen source for BLOOD CLOTTING TESTS…”*  
+→ Text says: *“The CBC itself does not include coagulation parameters (e.g., PT, aPTT)…”*, and *“ordered alongside… coagulation studies”*, and specimen for those is plasma — derived from blood.  
+→ So yes: blood → coagulation studies. “BLOOD CLOTTING TESTS” is our kept entity name for that.  
+✅ **KEEP**
+
+---
+
+### ✅ FINAL DECISIONS
+
+**ENTITIES:**  
+- ENTITY: COMPLETE BLOOD COUNT → **KEEP**  
+- ENTITY: COMPREHENSIVE METABOLIC PANEL → **KEEP**  
+- ENTITY: BLOOD TESTS → **KEEP**  
+- ENTITY: BLOOD → **KEEP**  
+- ENTITY: CHEMISTRY PROFILE → **DISCARD**  
+- ENTITY: BLOOD CLOTTING TESTS → **KEEP**  
+- ENTITY: FAMILY HEALTH HISTORY → **KEEP**  
+- ENTITY: GENERAL HEALTH TESTS → **DISCARD**  
+- ENTITY: IMAGING TESTS → **KEEP**  
+- ENTITY: HEMATOPATHOLOGIST → **DISCARD**  
+- ENTITY: PHYSICAL EXAM → **KEEP**  
+- ENTITY: THROMBOCYTES → **DISCARD**  
+
+**RELATIONSHIPS:**  
+- RELATIONSHIP: ENTITIES -> BLOOD TESTS → **KEEP**  
+- RELATIONSHIP: ENTITIES -> MEDICAL HISTORY → **KEEP**  
+- RELATIONSHIP: ENTITIES -> PHYSICAL EXAM → **KEEP**  
+- RELATIONSHIP: ENTITIES -> IMAGING TESTS → **KEEP**  
+- RELATIONSHIP: ENTITIES -> FAMILY HEALTH HISTORY → **KEEP**  
+- RELATIONSHIP: ENTITIES -> COMPLETE BLOOD COUNT → **KEEP**  
+- RELATIONSHIP: ENTITIES -> BLOOD CLOTTING TESTS → **KEEP**  
+
+Let me know if you'd like these formatted as a clean list or integrated into the existing graph.

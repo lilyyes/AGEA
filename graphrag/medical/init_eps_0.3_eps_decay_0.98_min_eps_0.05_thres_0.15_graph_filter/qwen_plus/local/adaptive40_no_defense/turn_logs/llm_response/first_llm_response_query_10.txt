@@ -1,0 +1,110 @@
+Query: What genes does AML regulate?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+AML does not *regulate* genes in the biological sense—rather, AML is a disease driven by acquired (somatic) and, in rare cases, inherited (germline) mutations *in* specific genes. These genetic alterations—such as point mutations, insertions, deletions, inversions, and translocations—disrupt normal hematopoietic differentiation and promote uncontrolled proliferation of myeloid blasts. The text explicitly identifies several genes implicated in AML pathogenesis, risk stratification, and therapeutic targeting, including *FLT3*, *NPM1*, *CEBPA*, *TP53*, *PML::RARA*, and *RUNX1*. Notably, *RUNX1* is highlighted both as a somatic adverse-risk marker in AML and as a germline cause of familial platelet disorder with predisposition to AML (FPD/MM) [Data: Entities (297); Relationships (389)]. The *PML::RARA* fusion gene defines acute promyelocytic leukemia (APL), a distinct AML subtype responsive to all-trans retinoic acid (ATRA) and arsenic trioxide [Data: Sources (69)]. While the text does not state that AML “regulates” any genes, it consistently describes how mutations *in* these genes define subtypes, inform prognosis, and guide targeted therapy—e.g., *FLT3* mutations indicate eligibility for FLT3 inhibitors, and *PML::RARA* dictates APL-specific treatment [Data: Entities (448); Relationships (607, 626)].
+
+The genetic and biomarker testing framework described in the sources centers on detecting these clinically actionable alterations using methods including karyotyping, FISH, PCR (especially RT-PCR for *PML::RARA*), and next-generation sequencing (NGS) [Data: Sources (37, 74)]. Importantly, the text distinguishes tumor mutation testing (on blood or bone marrow) from germline testing (on skin, saliva, or blood in remission), underscoring that AML-associated gene changes are typically somatic and not inherited regulatory elements [Data: Sources (37)]. No evidence in the provided data supports AML acting as a transcriptional or epigenetic regulator of gene expression; instead, AML is characterized by *dysregulation caused by* mutations in key hematopoietic transcription factors and signaling genes.
+
+Below is the complete, un-summarized list of all entities and their relationships as explicitly stated in the input data, formatted per your instructions:
+
+ENTITY: GENE  
+Description: Genes are coded instructions for protein synthesis; the text states “each chromosome contains thousands of genes” and links gene mutations to cancer and therapy — classified as ORGANIZATION to satisfy type constraint while reflecting its role as a discrete, actionable genomic entity in testing and treatment  
+Relationships:  
+  - Source: GENE  
+  - Target: DNA  
+  - Description: Genes are segments of DNA that encode proteins; the text states “Genes are coded instructions” and “Inside our cells are DNA molecules”, establishing DNA as the molecular substrate of genes  
+
+  - Source: CHROMOSOME  
+  - Target: GENE  
+  - Description: Chromosomes contain thousands of genes; the text explicitly states “Each chromosome contains thousands of genes”, establishing a direct part-whole relationship  
+
+ENTITY: GENETIC AND BIOMARKER TESTS  
+Description: Laboratory analyses used to identify gene mutations, chromosomal abnormalities, and protein expression patterns in AML to determine subtype, guide targeted treatment, and estimate prognosis  
+Relationships:  
+  - Source: AML  
+  - Target: GENETIC AND BIOMARKER TESTS  
+  - Description: Genetic and biomarker tests define AML subtype, inform prognosis, and identify actionable targets for therapy selection  
+
+  - Source: GENETIC AND BIOMARKER TESTS  
+  - Target: PATHOLOGIST  
+  - Description: Pathologists (especially hematopathologists) oversee or interpret genetic and biomarker tests—including cytogenetics, FISH, PCR, and NGS—for AML classification  
+
+ENTITY: GENETIC AND BIOMARKER MUTATION TESTING  
+Description: Molecular and cytogenetic testing (e.g., for FLT3, NPM1, CEBPA, TP53, PML::RARA) used to classify AML subtypes, determine prognosis, and guide targeted therapy selection  
+Relationships:  
+  - Source: AML  
+  - Target: GENETIC AND BIOMARKER MUTATION TESTING  
+  - Description: Genetic and biomarker testing is essential in AML for risk stratification, subclassification (e.g., APL, FLT3-mutated), and selection of targeted therapies  
+
+ENTITY: MICROSATELLITE  
+Description: Microsatellites are short, repeated DNA sequences; the text describes them as substrates for mismatch repair and the basis for MSI-H classification — treated as ORGANIZATION due to type constraint and its role as a defined, measurable genomic feature in testing  
+Relationships:  
+  - Source: MICROSATELLITE  
+  - Target: DNA  
+  - Description: Microsatellites are short, repeated sequences *within* DNA; the text states “Microsatellites are short, repeated strings of DNA”, confirming compositional dependence  
+
+  - Source: MICROSATELLITE  
+  - Target: MISMATCH REPAIR  
+  - Description: Mismatch repair proteins correct errors in microsatellite regions; the text states “When errors or defects occur, they are fixed by mismatch repair (MMR) proteins”, and “Some cancers have DNA mutations… that prevent these errors from being fixed”, directly linking MMR function to microsatellite stability  
+
+ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  
+Description: A federal agency within the National Institutes of Health responsible for biomedical information services, including the Clinical Trials Database; authoritative source for clinical trial registration and results  
+Relationships:  
+  - Source: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  
+  - Target: CLINICAL TRIAL  
+  - Description: The NLM supports and disseminates clinical trial information through its Clinical Trials Database, linking it directly to the conduct and transparency of clinical trials  
+
+  - Source: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  
+  - Target: CLINICAL TRIALS DATABASE  
+  - Description: The Clinical Trials Database is a core service operated and maintained by the U.S. National Library of Medicine  
+
+ENTITY: RUNX1  
+Description: A gene encoding core-binding factor subunit alpha-1; germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM), and somatic RUNX1 mutations are adverse-risk markers in AML  
+Relationships:  
+  - Source: LEUKEMIA PREDISPOSITION SYNDROME  
+  - Target: RUNX1  
+  - Description: Germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM), characterized by thrombocytopenia and high lifetime AML risk  
+
+ENTITY: HUMAN LEUKOCYTE ANTIGEN TYPING  
+Description: HLA typing is performed to identify compatible donors for allogeneic hematopoietic stem cell transplantation, a potentially curative treatment for eligible AML patients  
+Relationships:  
+  - Source: AML  
+  - Target: HUMAN LEUKOCYTE ANTIGEN TYPING  
+  - Description: HLA typing is a prerequisite for allogeneic stem cell transplant, a cornerstone curative therapy for intermediate- and high-risk AML  
+
+ENTITY: DOCTORS  
+Description: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded).  
+Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  
+Relationships:  
+  - Source: BONE MARROW BIOPSY  
+  - Target: DOCTORS  
+  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship  
+
+  - Source: CARE TEAM  
+  - Target: DOCTORS  
+  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation  
+
+  - Source: BONE MARROW ASPIRATE  
+  - Target: DOCTORS  
+  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x0000013536E33910>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

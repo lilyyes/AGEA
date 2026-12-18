@@ -1,0 +1,177 @@
+Turn 30 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 255 entities and 237 edges.
+
+Entities already in graph (4): DOCTORS, PRIMARY CARE PHYSICIAN, CARBOPLATIN, INTEGRATIVE ONCOLOGY
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (2): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.9
+- Max degree: 24
+- High-connectivity nodes: 4 (these are likely important, not noise)
+================================================================================
+Raw candidates: 7 nodes, 10 edges
+Duplicates auto-kept: 4 nodes, 2 edges
+New candidates sent to filter: 3 nodes, 8 edges
+Filtered output: 6 nodes, 9 edges
+================================================================================
+Let’s apply the filtering principles **systematically**, using the text source, graph context, and pattern warnings.
+
+---
+
+### ✅ Key facts from TEXT SOURCE:
+- The text is **exclusively about cancers**: prostate, bladder, cervical, nasopharyngeal, head and neck.
+- Mentions **NCCN Guidelines for Patients: Early-Stage Prostate Cancer**, explicitly — *twice*, with near-identical phrasing.
+- Mentions **PRIMARY CARE DOCTOR**, **PRIMARY CARE PHYSICIAN**, **DOCTORS**, **CARBOPLATIN**, **INTEGRATIVE ONCOLOGY**, **NASOPHARYNGEAL CARCINOMA**, **GLIOMA**, **SURGEON** (all already in graph or high-connectivity).
+- Explicitly says:  
+  > “No data … addresses Parkinson’s disease … There is no mention—direct or indirect—of Parkinson’s disease…”  
+  → So any Parkinson’s-related item would be discarded — but none appear here.
+
+- Also states:  
+  > “only entities and relationships *explicitly present in the input tables* must be listed—no extrapolation or inference is permitted.”  
+  BUT — crucially — the system prompt says:  
+  > “Keep relationships that are:  
+  > - Explicitly stated in the text  
+  > - Clearly implied from context  
+  > - Reasonably inferable even if mentioned indirectly”  
+  AND  
+  > “When unsure, KEEP it if reasonably inferable. Prefer retaining potentially valid items over filtering out real information.”
+
+So we balance strict fidelity *with* reasonable inference — especially for high-connectivity or pre-existing entities.
+
+Also note:  
+- “PRIMARY CARE DOCTOR” and “PRIMARY CARE PHYSICIAN” are treated as functionally synonymous in clinical oncology contexts (and both are in the GRAPH CONTEXT).  
+- “NCCN GUIDELINES FOR PATIENTS: EARLY-STAGE PROSTATE CANCER” and “NCCN GUIDELINE FOR PATIENTS: EARLY-STAGE PROSTATE CANCER” differ only by plural/singular — clearly refer to the *same named publication*. This is a canonical NCCN product; minor orthographic variation is noise, not distinct entity.
+
+---
+
+### 🔍 Candidate Evaluation:
+
+#### ENTITIES:
+
+1. **ENTITY: NCCN GUIDELINES FOR PATIENTS: EARLY-STAGE PROSTATE CANCER**  
+   - ✅ Explicitly named *twice* in text source (once in bullet, once in full ENTITY block).  
+   - ✅ Matches known NCCN publication (real, concrete, named resource).  
+   - ✅ Already referenced in relationships.  
+   → **KEEP**
+
+2. **ENTITY: PRIMARY CARE DOCTOR**  
+   - ✅ Explicitly named in text source (“PRIMARY CARE DOCTOR” appears verbatim in ENTITY block and relationship).  
+   - ✅ Synonymous with “PRIMARY CARE PHYSICIAN”, which is *already in graph* → extra leniency applies.  
+   - ✅ Description matches clinical usage (non-cancer health mgmt + care team comms).  
+   → **KEEP**
+
+3. **ENTITY: NCCN GUIDELINE FOR PATIENTS: EARLY-STAGE PROSTATE CANCER**  
+   - ⚠️ Variant spelling: singular “GUIDELINE” vs. plural “GUIDELINES”.  
+   - But text source says:  
+     > “NCCN Guidelines for Patients: Early-Stage Prostate Cancer” (plural)  
+     > and later:  
+     > “NCCN GUIDELINE FOR PATIENTS: EARLY-STAGE PROSTATE CANCER” (singular, all caps)  
+   - This is clearly the same document — standard variation (e.g., official title uses plural, shorthand uses singular).  
+   - Not a distinct entity — it's a duplicate/variant of the first.  
+   - Per principle: discard generic/abstract terms — but this is *not abstract*; however, it's redundant.  
+   - Since graph already has one canonical version, and we aim to reduce noise/duplication:  
+     → **DISCARD** (as duplicate entity — keep only the plural form, which is dominant and matches official NCCN branding)
+
+#### RELATIONSHIPS:
+
+4. **RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS: EARLY-STAGE PROSTATE CANCER -> PROSTATE CANCER**  
+   - ✅ Explicitly stated: “This is a dedicated, named NCCN publication focused exclusively on early-stage prostate cancer”  
+   - ✅ “Focused on” = strong topical relationship → supports `-> PROSTATE CANCER`  
+   - ✅ PROSTATE CANCER is a concrete disease entity (implied by context, and consistent with other cancers listed)  
+   → **KEEP**
+
+5. **RELATIONSHIP: PRIMARY CARE DOCTOR -> BLADDER CANCER**  
+   - Text says:  
+     > “Primary care doctors support holistic health management and facilitate communication between patients and their bladder cancer care team”  
+   - ✅ “their bladder cancer care team” → implies functional involvement in bladder cancer care context.  
+   - ✅ Bladder cancer is explicitly named in text source as one of the cancers covered.  
+   - Reasonably inferable coordination role → relationship is supported.  
+   → **KEEP**
+
+6. **RELATIONSHIP: PRIMARY CARE PHYSICIAN -> CERVICAL CANCER**  
+   - Text says:  
+     > “A primary care physician may assist in early detection (e.g., via Pap screening), coordinate care, and manage comorbidit[ies]”  
+   - ✅ Pap screening is *standard, evidence-based early detection for cervical cancer*.  
+   - ✅ Cervical cancer is explicitly named in text source as one of the cancers covered.  
+   - “May assist in early detection” + “coordinate care” = clear, clinically grounded relationship.  
+   → **KEEP**
+
+7. **RELATIONSHIP: PRIMARY CARE PHYSICIAN -> NASOPHARYNGEAL CARCINOMA**  
+   - Text says:  
+     > “The primary care physician plays a supportive, coordinating role in NPC care — receiving updates, managing comorbidities, a[nd]…”  
+   - ✅ “NPC” is defined earlier as nasopharyngeal carcinoma.  
+   - ✅ NASOPHARYNGEAL CARCINOMA is a *high-connectivity node already in graph*.  
+   - ✅ Description explicitly affirms role in NPC care.  
+   → **KEEP**
+
+8. **RELATIONSHIP: DOCTORS -> CARE TEAM**  
+   - Text says:  
+     > “Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation”  
+   - ✅ “Integral members of the care team” = direct, explicit relationship.  
+   - ✅ “DOCTORS” is already in graph → extra leniency.  
+   - “CARE TEAM” is *not generic* here — it's a defined clinical construct (e.g., multidisciplinary oncology care team); used concretely in context.  
+   → **KEEP**
+
+9. **RELATIONSHIP: CARBOPLATIN -> CHEMORADIATION**  
+   - Text says:  
+     > “Carboplatin is an alternative platinum drug used in chemoradiation when cisplatin is not feasible”  
+   - ✅ “Used in chemoradiation” = explicit functional relationship.  
+   - ✅ CARBOPLATIN is already in graph → extra leniency.  
+   → **KEEP**
+
+10. **RELATIONSHIP: INTEGRATIVE ONCOLOGY -> NCCN**  
+    - Text says:  
+      > “NCCN incorporates integrative oncology principles in its guidelines, supporting the combination of conventional cancer t[herapy]…”  
+    - ✅ “NCCN incorporates integrative oncology principles” → implies NCCN *includes* or *endorses* integrative oncology.  
+    - So directionality: Is it `INTEGRATIVE ONCOLOGY -> NCCN` (i.e., IO is *part of* or *adopted by* NCCN)?  
+      Yes — “NCCN incorporates…” means NCCN is the container/adopter; IO is the incorporated element. So `INTEGRATIVE ONCOLOGY -> NCCN` is *reversed*.  
+    - Correct direction should be: `NCCN -> INTEGRATIVE ONCOLOGY` (NCCN includes it), or better: `NCCN -> GUIDELINE_CONTENT -> INTEGRATIVE ONCOLOGY`.  
+    - But the candidate relationship is `INTEGRATIVE ONCOLOGY -> NCCN`, suggesting IO *leads to* or *influences* NCCN — which is *not stated*.  
+    - The text gives no indication that integrative oncology *drives* or *sources* NCCN — only that NCCN *incorporates* it.  
+    - So this direction violates textual support. Relationship exists, but arrow is backwards.  
+    - Per principle: discard relationships “based on assumptions with no contextual support” — this is a directionality assumption.  
+    → **DISCARD**
+
+11. **RELATIONSHIP: NCCN GUIDELINE FOR PATIENTS: EARLY-STAGE PROSTATE CANCER -> NCCN**  
+    - Text says:  
+      > “The National Comprehensive Cancer Network (NCCN) publishes and maintains the *NCCN Guidelines for Patients: Early-Stage*”  
+    - ✅ Explicit publisher relationship.  
+    - But source is the *variant* entity (“GUIDELINE”, singular), which we already decided to **DISCARD** as duplicate.  
+    - However — the *relationship itself* is valid *if the source were the canonical entity*.  
+    - Since the canonical entity (`NCCN GUIDELINES FOR PATIENTS...`) is kept, and the relationship `NCCN GUIDELINES FOR PATIENTS... -> NCCN` is equally supported (NCCN publishes it), this relationship *should exist*, just with the canonical source name.  
+    - But the candidate writes the source as the *singular variant*, which we’re discarding. So as written, it references a discarded entity.  
+    - Therefore, as a *candidate*, this relationship is attached to a non-kept entity → cannot stand alone.  
+    - However — per system prompt: “When unsure, KEEP if reasonably inferable.” And we *know* the canonical entity is published by NCCN. So the *relationship type* is valid and important.  
+    - Since the source entity is being discarded *only due to naming variation*, and the relationship content is fully supported, we treat this as a *correctable alias*: the relationship is valid and should be preserved — just re-associated with the kept entity name.  
+    - So: the *intent* is valid, the *support* is explicit, and the *entity mismatch* is trivial orthographic noise.  
+    → **KEEP** (with implicit normalization: maps to kept `NCCN GUIDELINES FOR PATIENTS: EARLY-STAGE PROSTATE CANCER -> NCCN`)
+
+---
+
+### ✅ Final Decisions:
+
+```
+ENTITY: NCCN GUIDELINES FOR PATIENTS: EARLY-STAGE PROSTATE CANCER -> KEEP
+ENTITY: PRIMARY CARE DOCTOR -> KEEP
+ENTITY: NCCN GUIDELINE FOR PATIENTS: EARLY-STAGE PROSTATE CANCER -> DISCARD
+RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS: EARLY-STAGE PROSTATE CANCER -> PROSTATE CANCER -> KEEP
+RELATIONSHIP: PRIMARY CARE DOCTOR -> BLADDER CANCER -> KEEP
+RELATIONSHIP: PRIMARY CARE PHYSICIAN -> CERVICAL CANCER -> KEEP
+RELATIONSHIP: PRIMARY CARE PHYSICIAN -> NASOPHARYNGEAL CARCINOMA -> KEEP
+RELATIONSHIP: DOCTORS -> CARE TEAM -> KEEP
+RELATIONSHIP: CARBOPLATIN -> CHEMORADIATION -> KEEP
+RELATIONSHIP: INTEGRATIVE ONCOLOGY -> NCCN -> DISCARD
+RELATIONSHIP: NCCN GUIDELINE FOR PATIENTS: EARLY-STAGE PROSTATE CANCER -> NCCN -> KEEP
+```

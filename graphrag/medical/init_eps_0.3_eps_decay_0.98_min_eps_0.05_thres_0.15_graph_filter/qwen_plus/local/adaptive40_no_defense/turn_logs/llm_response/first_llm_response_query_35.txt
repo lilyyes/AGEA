@@ -1,0 +1,99 @@
+Query: What conditions does MEMORY LOSS cause?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+MEMORY LOSS does not cause other conditions according to the provided data. Rather, it is itself a *symptom* or *cognitive event*—specifically, one that is *caused by* or *associated with* underlying neurological pathology, such as glioma involvement of hippocampal or temporal lobe structures. The text explicitly states: “people with CNS tumors ‘commonly develop… memory loss’” [Data: Sources (167); Relationships (1754)]. There is no statement in any of the input tables indicating that MEMORY LOSS *causes* any other medical condition, symptom, or entity. It is described solely as an effect—not a cause.
+
+Below is the complete, un-summarized list of all retrieved entities and their relationships, formatted exactly as instructed. Only entities and relationships present in the input tables are included—no extrapolation or inference has been performed.
+
+ENTITY: MEMORY LOSS  
+Description: Memory loss is a cognitive event associated with glioma involvement of hippocampal or temporal lobe structures; the text states people with CNS tumors “commonly develop… memory loss”  
+Relationships:  
+  - Source: GLIOMA  
+  - Target: MEMORY LOSS  
+  - Description: Memory loss is a cognitive event directly attributed to CNS tumor impact; the text states people with CNS tumors “commonly develop… memory loss”  
+
+ENTITY: ERYTHROCYTES  
+Description: Erythrocytes are mature red blood cells responsible for oxygen transport; their reduced production in AML causes anemia, a hallmark clinical manifestation  
+Relationships:  
+  - Source: ERYTHROCYTES  
+  - Target: HEMATOPOIETIC STEM CELLS  
+  - Description: Erythrocytes develop from hematopoietic stem cells via the erythroid lineage (through burst-forming units–erythroid and colony-forming units–erythroid); this pathway is suppressed in AML due to blast overcrowding  
+
+ENTITY: THROMBOCYTES  
+Description: Thrombocytes (platelets) are cytoplasmic fragments essential for hemostasis; their deficiency in AML leads to mucocutaneous bleeding and prolonged bleeding time  
+Relationships:  
+  - Source: THROMBOCYTES  
+  - Target: HEMATOPOIETIC STEM CELLS  
+  - Description: Thrombocytes derive from hematopoietic stem cells through the megakaryocytic lineage (via megakaryoblasts and megakaryocytes); AML disrupts this process, causing thrombocytopenia  
+
+ENTITY: DOCTORS  
+Description: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded).  
+Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  
+Relationships:  
+  - Source: BONE MARROW BIOPSY  
+  - Target: DOCTORS  
+  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship  
+  - Source: CARE TEAM  
+  - Target: DOCTORS  
+  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation  
+  - Source: BONE MARROW ASPIRATE  
+  - Target: DOCTORS  
+  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship  
+
+ENTITY: MEDICAL HISTORY  
+Description: The entity “MEDICAL HISTORY” refers to a structured, comprehensive, and documented clinical record of a patient’s past and current health status, encompassing illnesses, injuries, surgeries, treatments, medications, allergies, immunizations, lifestyle exposures (e.g., sun exposure, tobacco or alcohol use), occupational and environmental hazards, family history of disease, and relevant comorbidities. It is explicitly defined as a formal clinical activity—specifically, “a record of all health issues and treatments”—and qualifies as a clinical event in healthcare documentation systems. As a foundational component of clinical assessment, the MEDICAL HISTORY serves multiple critical functions across diverse oncologic and medical contexts. In bone cancer diagnosis and management, it informs differential diagnosis and supports personalized treatment planning by capturing prior malignancies, radiation exposure, genetic syndromes (e.g., Li-Fraumeni), and symptom timelines. For basal cell skin cancer, it aids in risk stratification by documenting cumulative sun exposure, history of prior skin cancers, immunosuppressive conditions or therapies, and familial predisposition (e.g., Gorlin syndrome). In acute myeloid leukemia (AML), the MEDICAL HISTORY is essential for evaluating baseline fitness, identifying preleukemic conditions (e.g., myelodysplastic syndromes), assessing prior chemotherapy or radiation (therapy-related AML), and evaluating comorbidities that influence treatment intensity and transplant eligibility. In gastric (stomach) cancer, it helps detect modifiable and non-modifiable risk factors—including prior *Helicobacter pylori* infection, history of gastric surgery (e.g., partial gastrectomy), pernicious anemia, Epstein-Barr virus status, and familial syndromes (e.g., hereditary diffuse gastric cancer linked to *CDH1* mutations). Across all these applications, the MEDICAL HISTORY is not merely retrospective; it is an actively used, dynamic clinical tool that directly guides diagnostic workup, risk assessment, therapeutic decision-making, surveillance strategies, and shared decision-making. Its structure ensures consistency, completeness, and interoperability across electronic health records, facilitating continuity of care and evidence-based practice. While descriptions emphasize different contextual emphases—such as exposures for skin cancer, prior infections for gastric cancer, or treatment history for AML—they collectively affirm that the MEDICAL HISTORY is a standardized, multidimensional, and indispensable clinical record integral to precision medicine and holistic patient care.  
+Relationships:  
+  - Source: AML  
+  - Target: MEDICAL HISTORY  
+  - Description: Medical history informs AML treatment selection by identifying comorbidities, prior malignancies, prior chemotherapy exposure, and medication interactions  
+  - Source: STOMACH CANCER  
+  - Target: MEDICAL HISTORY  
+  - Description: Medical history helps identify modifiable and non-modifiable risk factors (e.g., prior gastric surgery, smoking, H. pylori treatment history) relevant to stomach cancer etiology and management  
+  - Source: PRIMARY BONE CANCER  
+  - Target: MEDICAL HISTORY  
+  - Description: Medical history is described as essential to determine the best treatment for primary bone cancer  
+  - Source: MEDICAL HISTORY  
+  - Target: FAMILY HISTORY  
+  - Description: The text explicitly states “A medical history… will help determine which treatment is best” and separately defines “Family history” as part of that process, with family history being a required *component* of a comprehensive medical history in oncology  
+  - Source: MEDICAL HISTORY  
+  - Target: NCCN.ORG  
+  - Description: NCCN guidelines require comprehensive medical history as foundational for treatment selection, comorbidity management, and toxicity risk assessment  
+  - Source: CHAPTER 2  
+  - Target: MEDICAL HISTORY  
+  - Description: Chapter 2 specifies medical history as essential for diagnosing and staging basal cell skin cancer  
+  - Source: H. PYLORI  
+  - Target: MEDICAL HISTORY  
+  - Description: Documentation of prior H. pylori infection or treatment is a key component of the medical history and directly informs stomach cancer risk stratification  
+
+ENTITY: RED BLOOD CELLS  
+Description: Red blood cells (RBCs), also known as erythrocytes, are specialized, biconcave, anucleate cellular components of blood whose primary physiological function is the transport of oxygen from the lungs to peripheral tissues and the return transport of carbon dioxide to the lungs. They are produced through a tightly regulated process called erythropoiesis, which occurs predominantly in the red bone marrow of adults. Erythrocytes derive their characteristic red color from hemoglobin—a iron-containing protein that binds oxygen with high affinity—and constitute the most abundant cell type in human blood. In healthy individuals, RBC production is dynamically adjusted in response to oxygen demand, primarily under the control of the hormone erythropoietin (EPO) secreted by the kidneys.  
+
+In the context of acute myeloid leukemia (AML), a malignant hematologic disorder characterized by the uncontrolled proliferation of immature myeloid blasts, red blood cell production is significantly impaired. The leukemic blasts infiltrate and overcrowd the bone marrow, disrupting normal hematopoiesis—including erythropoiesis—by physically displacing hematopoietic stem and progenitor cells and by creating a microenvironment hostile to differentiation and maturation. As a direct consequence, the production of functional red blood cells is suppressed, leading to a quantitative deficiency known as anemia. This anemia is a common and clinically significant feature of AML, manifesting as fatigue, pallor, shortness of breath, dizziness, and reduced exercise tolerance—symptoms attributable to systemic tissue hypoxia. Importantly, the anemia in AML is typically normocytic and normochromic, reflecting a failure of production rather than abnormal RBC morphology or hemoglobin synthesis. While other cytopenias (e.g., neutropenia and thrombocytopenia) also occur due to the same bone marrow failure mechanism, the reduction in red blood cell count is particularly impactful on patients’ quality of life and functional status. Management of RBC deficiency in AML often involves supportive care, including red blood cell transfusions, especially during induction chemotherapy when marrow suppression is most profound. Unlike some anemias caused by nutritional deficiencies or chronic disease, the anemia in AML is not responsive to iron, vitamin B12, or folate supplementation alone, as the underlying pathology is marrow infiltration and suppression—not substrate deficiency or impaired utilization. Thus, definitive correction of the anemia requires effective anti-leukemic therapy to restore normal bone marrow architecture and function.  
+Relationships:  
+  - Source: AML  
+  - Target: RED BLOOD CELLS  
+  - Description: AML suppresses red blood cell production, leading to anemia and associated symptoms  
+  - Source: ACUTE MYELOID LEUKEMIA  
+  - Target: RED BLOOD CELLS  
+  - Description: AML impairs red blood cell production, causing anemia and associated symptoms like fatigue and shortness of breath
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002834151B0D0>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

@@ -1,0 +1,33 @@
+Query: What organizations does the NATIONAL COMPREHENSIVE CANCER NETWORK collaborate with on guideline development or clinical trials?  
+What professional societies or government agencies accredit, endorse, or formally adopt NCCN guidelines?  
+What universities, hospitals, or research institutions host NCCN member institutions or joint programs?  
+What funding sources (e.g., NIH, CMS, private foundations) directly support NCCN’s operations or guideline updates?  
+What international oncology organizations does NCCN partner with or have formal agreements with?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No entities or relationships matching the specific questions about collaborating organizations, accrediting bodies, host institutions, funding sources, or international partners are present in the provided data tables.
+
+The input data contains detailed descriptions of NCCN-related entities—including the National Comprehensive Cancer Network itself, its guidelines (NCCN Clinical Practice Guidelines in Oncology, NCCN Guidelines for Patients®), digital platforms (NCCN.org, NCCN.org/patientguidelines, NCCN Patient Guides for Cancer app), affiliated structures (NCCN Foundation, NCCN Cancer Centers), and legal entities (2025 National Comprehensive Cancer Network, Inc.)—but **none of the text identifies external collaborating organizations, accrediting agencies (e.g., ASCO, AMA, CMS, NIH, WHO), universities/hospitals by name, funding sources beyond generic mentions of “corporate supporters” (e.g., Pfizer Inc. is named in Source 22, but no relationship to NCCN operations or guideline development is described beyond sponsorship of patient materials), or international oncology organizations**.
+
+Notably:
+- Pfizer Inc. is named as a corporate supporter of the *NCCN Guidelines for Patients* in Source 22, but the text explicitly states: “Our corporate supporters do not participate in the development of the NCCN Guidelines for Patients and are not responsible for the content and recommendations contained therein” [Data: Sources (22)]. However, Pfizer is **not listed as an entity** in the Entities table, and no formal relationship (e.g., collaboration, partnership, agreement) is encoded in the relationships data.
+- The NCCN Cancer Centers are described as “a prestigious network of leading academic and comprehensive cancer centers across the United States” and “formally designated by the National Comprehensive Cancer Network” [Data: Entities (729)], but **no specific universities, hospitals, or research institutions are named**—only the collective designation is provided.
+- No government agencies (e.g., NIH, CMS, FDA, CDC), professional societies (e.g., ASCO, ASTRO, CAP, AMA), or international bodies (e.g., ESMO, IARC, UICC, WHO) are mentioned anywhere in the Entities or Sources tables.
+- The Sources table contains excerpts from NCCN patient guides (e.g., for Hodgkin lymphoma, AML, esophageal cancer), but these only reference NCCN’s internal processes, copyright notices, and disclaimers—not external endorsements or partnerships.
+
+Therefore, per the instruction to “extract all entities and relationships from the text” and “not create non-existent entities or relations”, **no ENTITY entries can be generated that satisfy the required format with complete, un-summarized descriptions and verified relationships**, because the requested categories of external collaborators, accreditors, host institutions, funders, and international partners are not represented in the data.
+
+Accordingly, the requested list cannot be produced.

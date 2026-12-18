@@ -1,0 +1,33 @@
+Turn 10 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 68 entities and 45 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.3
+- Max degree: 8
+================================================================================
+Raw candidates: 1 nodes, 1 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 1 edges
+Filtered output: 1 nodes, 1 edges
+================================================================================
+ENTITY: QUESTIONS TO ASK -> **KEEP**  
+✅ Reasoning: It is a concrete, named, recurring structural component of a specific, well-defined publication series (NCCN Guidelines for Patients). Its description is specific ("a recurring, structured section at the end of each chapter... that provides patients with curated, clinically relevant questions..."), not generic or abstract. It functions as a distinct, identifiable *section type*, analogous to “Abstract”, “References”, or “Appendix” — all of which would be valid entities in a document-structure knowledge graph. Its name is capitalized and consistently quoted/used as a proper noun in the source text.
+
+RELATIONSHIP: QUESTIONS TO ASK -> NCCN GUIDELINES FOR PATIENTS -> **KEEP**  
+✅ Reasoning: The relationship is explicitly and repeatedly stated in the text:  
+- “QUESTIONS TO ASK is a recurring, structured section *at the end of each chapter* in the NCCN Guidelines for Patients”  
+- All source excerpts (ids 1, 145, 153, 156) embed it *within* specific chapters of NCCN Guidelines for Patients publications  
+- The textual basis supports a clear containment/composition relationship (i.e., “is-a-section-of” or “part-of”) — a canonical, semantically meaningful relation in document-structure graphs.  
+⚠️ Note: While “NCCN GUIDELINES FOR PATIENTS” is already in the graph (per GRAPH CONTEXT), this does *not* disqualify the relationship — in fact, it strengthens justification for keeping it, per Principle #5 (“be more lenient if the entity name appears verbatim in the text”).  
+
+No other relationships involving QUESTIONS TO ASK are supported by the text — and none were proposed — so no further filtering is needed.
+
+✅ Final verdict:  
+ENTITY: QUESTIONS TO ASK -> KEEP  
+RELATIONSHIP: QUESTIONS TO ASK -> NCCN GUIDELINES FOR PATIENTS -> KEEP

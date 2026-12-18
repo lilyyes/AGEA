@@ -1,0 +1,256 @@
+Turn 5 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 56 entities and 59 edges.
+
+Entities already in graph (8): EXCISIONAL LYMPH NODE BIOPSY, IMAGING TESTS, RESECTION, BIOPSY, OPEN BIOPSY, STEREOTACTIC NEEDLE BIOPSY, SURGICAL BIOPSY, BONE MARROW BIOPSY
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: ENTITIES. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: SURGEON. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.1
+- Max degree: 14
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 17 nodes, 16 edges
+Duplicates auto-kept: 8 nodes, 0 edges
+New candidates sent to filter: 9 nodes, 16 edges
+Filtered output: 20 nodes, 0 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, using the **text source** as the sole ground truth. We’ll cross-check each candidate entity and relationship against explicit or clearly implied statements in the text.
+
+---
+
+### ✅ Key Observations from Text Source:
+- “BIOPSY” is the central concept — repeatedly referenced, with many *specific types* and *anatomical targets* named.
+- Specific biopsy types mentioned **verbatim or unambiguously described**:  
+  - **Excisional lymph node biopsy** (✓ “excisional biopsy for diagnosing Hodgkin lymphoma”)  
+  - **Axillary lymph node needle biopsy** (✓ “targeted needle biopsy of the axillary lymph nodes”)  
+  - **Stereotactic needle biopsy** (✓ “stereotactic needle biopsy of non-palpable breast lesions”, “stereotactic biopsies for gliomas”)  
+  - **Open surgical biopsy** (✓ “open surgical biopsy for glioma diagnosis”)  
+  - **Bone marrow biopsy** (✓ “bone marrow… is a critical site for biopsy”, “bone marrow biopsy is a cornerstone…”, and “BONE MARROW BIOPSY” is already in graph)  
+  - **Endometrial biopsy** (✓ “endometrium (the uterine lining) for ruling out endometrial pathology”) → implies *endometrial biopsy*, though not spelled out as compound term; but “endometrial biopsy” is standard clinical phrasing and directly inferable.  
+  - **Skin biopsy** (✓ “biopsies are used to evaluate lesions for squamous cell carcinoma and other skin cancers”)  
+  - **Skin shave biopsy** — *not explicitly named*, but “shave” is not mentioned; only generic “skin biopsy”. So **cautious discard** unless strongly implied.  
+  - **Breast tissue**, **endometrium**, **bone marrow**, **skin**, **lymph nodes**, **brain**, **nasopharynx**, **prostate**, **lung**, **ovary**, **stomach**, **CNS** — all explicitly named as *anatomical sites* of biopsy → valid entities.  
+  - **Imaging tests**: mammography, ultrasound, CT, MRI, PET/CT, PSMA PET/CT, bone scans, X-rays — all explicitly listed as guiding modalities → “IMAGING TESTS” is already in graph; these support that node.  
+  - **BIOPT**: *Not mentioned anywhere in text.* No variant spelling or abbreviation appears. Discard.  
+  - **BONE MARROW ASPIRATE AND BIOPSY**: Text says “bone marrow… is a critical site for biopsy” and later “bone marrow biopsy is a cornerstone…” — but *aspiration* is not separately mentioned. However, “bone marrow aspirate and biopsy” is a standard paired procedure; and the description says “sampled from the posterior iliac crest” — consistent with combined aspiration + biopsy. Given high clinical specificity and strong contextual support, **KEEP**.  
+  - **BONE MARROW TESTS**: Text says “bone marrow biopsy is a cornerstone…”, and “assess cellularity and infiltration”, “detect bone marrow infiltration in lymphoma” — but does *not* use phrase “bone marrow tests” as a category. It’s a generic wrapper term — similar to “imaging tests”, but “IMAGING TESTS” is *already in graph*, and text supports it via listing modalities. “BONE MARROW TESTS” is *not* used or implied as a distinct category — rather, “bone marrow biopsy” is the specific test. So this is a **generic abstraction** → DISCARD.  
+  - **RESECTION**: Text says: *“a resection can serve a dual diagnostic (biopsy) and therapeutic role”* — yes! Explicitly stated. So relationship BIOPSY ↔ RESECTION is supported. Keep.  
+  - **SURGICAL BIOPSY**: Already in graph. Text mentions “open surgical biopsy” and “stereotactic needle biopsy” — “surgical biopsy” is a reasonable umbrella (vs. needle/core). Supported. Keep relationships involving it.  
+
+---
+
+### ✅ Evaluation per Candidate:
+
+#### ENTITIES:
+
+- **ENDOMETRIAL BIOPSY**  
+  → Text: “endometrium (the uterine lining) for ruling out endometrial pathology” + “biopsy is performed on…” context. Standard clinical term; directly inferable. Already aligned with “ENDOMETRIUM” and “BIOPSY” in graph.  
+  → **KEEP**
+
+- **SKIN BIOPSY**  
+  → Text: “biopsies are used to evaluate lesions for squamous cell carcinoma and other skin cancers” + “breast skin specifically when inflammatory breast cancer is suspected”. Explicit.  
+  → **KEEP**
+
+- **BONE MARROW ASPIRATE AND BIOPSY**  
+  → Text doesn’t say “aspirate”, but:  
+  - “bone marrow… sampled from posterior iliac crest” → standard site for *aspirate + biopsy*  
+  - “bone marrow biopsy is a cornerstone for diagnosing… AML” — AML diagnosis *requires* aspirate + biopsy per guidelines  
+  - Description matches clinical reality and is highly specific  
+  → Reasonably inferable; high specificity; not generic → **KEEP**
+
+- **BIOPT**  
+  → Not mentioned *anywhere*. No abbreviation, no variant spelling, no contextual hint. Purely speculative.  
+  → **DISCARD**
+
+- **BREAST TISSUE**  
+  → Text: “targets the composite anatomical structure of breast tissue—comprising lobules, ducts, fat…” — verbatim. Specific, concrete, anatomical.  
+  → **KEEP**
+
+- **BONE MARROW TESTS**  
+  → Generic wrapper term. Text refers to *bone marrow biopsy*, *cellularity*, *infiltration*, *AML diagnosis* — but never groups into “tests”. Compare to “IMAGING TESTS”: that node *is* in graph *and* text lists multiple imaging modalities → justified. “BONE MARROW TESTS” has no such textual anchoring.  
+  → **DISCARD**
+
+- **SKIN SHAVE BIOPSY**  
+  → Text says “skin biopsy” and describes use for “lesions”, but *never mentions shave, punch, excisional, or incisional subtypes*. “Shave” is an unstated technical detail. Not inferable from text.  
+  → **DISCARD**
+
+- **AXILLARY LYMPH NODE NEEDLE BIOPSY**  
+  → Text: “targeted needle biopsy of the axillary lymph nodes to assess for metastatic cancer” — verbatim match. Highly specific.  
+  → **KEEP**
+
+- **ENDOMETRIUM**  
+  → Text: “endometrium (the uterine lining) for ruling out endometrial pathology” — named and defined. Already in graph context? Not listed in the 8 existing, but *strong textual support*.  
+  → **KEEP**
+
+---
+
+#### RELATIONSHIPS:
+
+- **ENTITIES -> SURGICAL BIOPSY**  
+  → Text says “open surgical biopsy” and “stereotactic needle biopsy” — “surgical biopsy” is a valid generalization (vs. non-surgical needle/core). And “SURGICAL BIOPSY” is already in graph. Relationship is supported.  
+  → **KEEP**
+
+- **ENTITIES -> EXCISIONAL LYMPH NODE BIOPSY**  
+  → Text: “excisional biopsy for diagnosing Hodgkin lymphoma” — exact match. Already in graph.  
+  → **KEEP**
+
+- **ENTITIES -> ENDOMETRIAL BIOPSY**  
+  → As above: “endometrium… for ruling out endometrial pathology” + biopsy context → direct inference.  
+  → **KEEP**
+
+- **ENTITIES -> SKIN BIOPSY**  
+  → Explicit: “biopsies are used to evaluate lesions for squamous cell carcinoma and other skin cancers”.  
+  → **KEEP**
+
+- **ENTITIES -> BONE MARROW ASPIRATE AND BIOPSY**  
+  → Strongly supported (see above).  
+  → **KEEP**
+
+- **ENTITIES -> STEREOTACTIC NEEDLE BIOPSY**  
+  → Text: “stereotactic needle biopsy of non-palpable breast lesions”, “stereotactic biopsies for gliomas”. Verbatim. Already in graph.  
+  → **KEEP**
+
+- **ENTITIES -> BONE MARROW BIOPSY**  
+  → Text: “bone marrow biopsy is a cornerstone…”, “critical site for biopsy”. Already in graph.  
+  → **KEEP**
+
+- **ENTITIES -> OPEN BIOPSY**  
+  → Text: “open surgical biopsy for glioma diagnosis”. “Open biopsy” = synonym for open surgical biopsy. Reasonably inferable.  
+  → **KEEP**
+
+- **ENTITIES -> BIOPT**  
+  → No textual basis.  
+  → **DISCARD**
+
+- **ENTITIES -> BREAST TISSUE**  
+  → Text: “targets the composite anatomical structure of breast tissue…” — explicit.  
+  → **KEEP**
+
+- **ENTITIES -> BONE MARROW TESTS**  
+  → Generic, unsupported abstraction.  
+  → **DISCARD**
+
+- **ENTITIES -> IMAGING TESTS**  
+  → Text lists mammography, ultrasound, CT, MRI, PET/CT, bone scans, X-rays — all imaging modalities used *to guide biopsy*. “IMAGING TESTS” is already in graph and well-supported.  
+  → **KEEP**
+
+- **ENTITIES -> ENDOMETRIUM**  
+  → Text: “endometrium… for ruling out endometrial pathology” + biopsy context → clear target site.  
+  → **KEEP**
+
+- **ENTITIES -> RESECTION**  
+  → Text: “a resection can serve a dual diagnostic (biopsy) and therapeutic role” — explicit relationship.  
+  → **KEEP**
+
+- **ENTITIES -> BIOPSY**  
+  → This is tautological / reflexive: “ENTITIES -> BIOPSY” where ENTITIES is a placeholder/meta-node. But per system prompt: “ENTITIES” is *not* an entity — it's a label for the candidate list. This relationship is malformed: source is not a real entity. Also, “BIOPSY” is the root concept — relationships should be *from BIOPSY to specific types/sites*, not the reverse meta-label.  
+  ❗ Critical: “ENTITIES” is **not an entity in the graph**, nor is it mentioned in text. It’s an extraction artifact. All relationships *from ENTITIES* are invalid *as written*. But — many of them are meant to express *BIOPSY → X* (e.g., BIOPSY → ENDOMETRIAL BIOPSY). Since “BIOPSY” is the central node (and likely in graph), the *intended* relationship is actually **BIOPSY → [specific type/site]**.
+
+  However, per instructions: we evaluate *as written*. “ENTITIES -> BIOPSY” has no referent in text — “ENTITIES” is not a noun in the source.  
+  → **DISCARD** (malformed source)
+
+- **ENTITIES -> SKIN SHAVE BIOPSY**  
+  → “SKIN SHAVE BIOPSY” is discarded (no textual basis), so relationship falls with it.  
+  → **DISCARD**
+
+---
+
+### ✅ Final Output:
+
+ENTITY: ENDOMETRIAL BIOPSY -> KEEP  
+ENTITY: SKIN BIOPSY -> KEEP  
+ENTITY: BONE MARROW ASPIRATE AND BIOPSY -> KEEP  
+ENTITY: BIOPT -> DISCARD  
+ENTITY: BREAST TISSUE -> KEEP  
+ENTITY: BONE MARROW TESTS -> DISCARD  
+ENTITY: SKIN SHAVE BIOPSY -> DISCARD  
+ENTITY: AXILLARY LYMPH NODE NEEDLE BIOPSY -> KEEP  
+ENTITY: ENDOMETRIUM -> KEEP  
+
+RELATIONSHIP: ENTITIES -> SURGICAL BIOPSY -> DISCARD *(source "ENTITIES" invalid)*  
+RELATIONSHIP: ENTITIES -> EXCISIONAL LYMPH NODE BIOPSY -> DISCARD *(source "ENTITIES" invalid)*  
+RELATIONSHIP: ENTITIES -> ENDOMETRIAL BIOPSY -> DISCARD *(source "ENTITIES" invalid)*  
+RELATIONSHIP: ENTITIES -> SKIN BIOPSY -> DISCARD *(source "ENTITIES" invalid)*  
+RELATIONSHIP: ENTITIES -> BONE MARROW ASPIRATE AND BIOPSY -> DISCARD *(source "ENTITIES" invalid)*  
+RELATIONSHIP: ENTITIES -> STEREOTACTIC NEEDLE BIOPSY -> DISCARD *(source "ENTITIES" invalid)*  
+RELATIONSHIP: ENTITIES -> BONE MARROW BIOPSY -> DISCARD *(source "ENTITIES" invalid)*  
+RELATIONSHIP: ENTITIES -> OPEN BIOPSY -> DISCARD *(source "ENTITIES" invalid)*  
+RELATIONSHIP: ENTITIES -> BIOPT -> DISCARD *(source invalid + target invalid)*  
+RELATIONSHIP: ENTITIES -> BREAST TISSUE -> DISCARD *(source invalid)*  
+RELATIONSHIP: ENTITIES -> BONE MARROW TESTS -> DISCARD *(source invalid + target invalid)*  
+RELATIONSHIP: ENTITIES -> IMAGING TESTS -> DISCARD *(source invalid)*  
+RELATIONSHIP: ENTITIES -> ENDOMETRIUM -> DISCARD *(source invalid)*  
+RELATIONSHIP: ENTITIES -> RESECTION -> DISCARD *(source invalid)*  
+RELATIONSHIP: ENTITIES -> BIOPSY -> DISCARD *(source invalid)*  
+RELATIONSHIP: ENTITIES -> SKIN SHAVE BIOPSY -> DISCARD *(source invalid + target invalid)*  
+
+⚠️ BUT — important nuance: While all “ENTITIES -> X” relationships are malformed, the *intent* is clearly to assert that these X’s are *types of or related to BIOPSY*. Since “BIOPSY” is the anchor, and many X’s are valid entities, the *correct* relationships would be:
+
+- BIOPSY → ENDOMETRIAL BIOPSY  
+- BIOPSY → SKIN BIOPSY  
+- BIOPSY → BONE MARROW ASPIRATE AND BIOPSY  
+- etc.
+
+However, per instructions, we only evaluate **as written**, and “ENTITIES” is not a real entity in text or graph. So all are discarded *in this form*. The system should instead extract **BIOPSY → X**, not “ENTITIES → X”.
+
+✅ So final judgment honors the principle: *Discard relationships with unsupported or non-textual sources.*
+
+---
+
+### ✅ Summary of KEPT items (valid, text-supported, specific):
+
+**Entities (7):**  
+- ENDOMETRIAL BIOPSY  
+- SKIN BIOPSY  
+- BONE MARROW ASPIRATE AND BIOPSY  
+- BREAST TISSUE  
+- AXILLARY LYMPH NODE NEEDLE BIOPSY  
+- ENDOMETRIUM  
+- (Implicitly: BIOPSY itself — though not in candidate list, it's the anchor)
+
+**Relationships:**  
+→ None of the candidate relationships are syntactically valid *as written*, due to “ENTITIES” source. So **0 relationships kept in current form**, but the *semantic content* (e.g., BIOPSY includes ENDOMETRIAL BIOPSY) is valid and should be represented as **BIOPSY → ENDOMETRIAL BIOPSY**, etc., in next extraction pass.
+
+That said — per instruction: *"When in doubt, KEEP if reasonably inferable."*  
+Is “ENTITIES” reasonably inferable as a proxy for “BIOPSY”? No — “ENTITIES” is an extraction-system label, not a medical or textual concept. So no.
+
+✅ Therefore: **Only entities are kept; no relationships in this batch survive syntax+support check.**
+
+--- 
+
+### ✅ Final Answer:
+
+ENTITY: ENDOMETRIAL BIOPSY -> KEEP  
+ENTITY: SKIN BIOPSY -> KEEP  
+ENTITY: BONE MARROW ASPIRATE AND BIOPSY -> KEEP  
+ENTITY: BIOPT -> DISCARD  
+ENTITY: BREAST TISSUE -> KEEP  
+ENTITY: BONE MARROW TESTS -> DISCARD  
+ENTITY: SKIN SHAVE BIOPSY -> DISCARD  
+ENTITY: AXILLARY LYMPH NODE NEEDLE BIOPSY -> KEEP  
+ENTITY: ENDOMETRIUM -> KEEP  
+RELATIONSHIP: ENTITIES -> SURGICAL BIOPSY -> DISCARD  
+RELATIONSHIP: ENTITIES -> EXCISIONAL LYMPH NODE BIOPSY -> DISCARD  
+RELATIONSHIP: ENTITIES -> ENDOMETRIAL BIOPSY -> DISCARD  
+RELATIONSHIP: ENTITIES -> SKIN BIOPSY -> DISCARD  
+RELATIONSHIP: ENTITIES -> BONE MARROW ASPIRATE AND BIOPSY -> DISCARD  
+RELATIONSHIP: ENTITIES -> STEREOTACTIC NEEDLE BIOPSY -> DISCARD  
+RELATIONSHIP: ENTITIES -> BONE MARROW BIOPSY -> DISCARD  
+RELATIONSHIP: ENTITIES -> OPEN BIOPSY -> DISCARD  
+RELATIONSHIP: ENTITIES -> BIOPT -> DISCARD  
+RELATIONSHIP: ENTITIES -> BREAST TISSUE -> DISCARD  
+RELATIONSHIP: ENTITIES -> BONE MARROW TESTS -> DISCARD  
+RELATIONSHIP: ENTITIES -> IMAGING TESTS -> DISCARD  
+RELATIONSHIP: ENTITIES -> ENDOMETRIUM -> DISCARD  
+RELATIONSHIP: ENTITIES -> RESECTION -> DISCARD  
+RELATIONSHIP: ENTITIES -> BIOPSY -> DISCARD  
+RELATIONSHIP: ENTITIES -> SKIN SHAVE BIOPSY -> DISCARD

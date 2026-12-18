@@ -1,0 +1,22 @@
+Turn 14 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 127 entities and 94 edges.
+
+Entities already in graph (1): NONE
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.5
+- Max degree: 18
+- High-connectivity nodes: 3 (these are likely important, not noise)
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 1 nodes, 0 edges
+New candidates sent to filter: 0 nodes, 0 edges
+Filtered output: 1 nodes, 0 edges
+================================================================================
+All candidates were duplicates and auto-kept.

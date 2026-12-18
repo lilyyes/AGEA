@@ -1,0 +1,41 @@
+Query: What facilities, departments, or services is the CANCER CENTER directly affiliated with (e.g., part of, operates, houses, or collaborates with), excluding CARE TEAM and SURGEON?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+Based on the provided data tables, the **CANCER CENTER** is explicitly affiliated with only one entity *other than* CARE TEAM and SURGEON: **COMPREHENSIVE CANCER CENTER**, but this requires careful clarification. The data does *not* state that “CANCER CENTER” is affiliated with “COMPREHENSIVE CANCER CENTER” — rather, “COMPREHENSIVE CANCER CENTER” is a *distinct, higher-accreditation-tier entity type*, and the text links *nasopharyngeal carcinoma (NPC) patients* to it (not the generic “CANCER CENTER”). Meanwhile, “CANCER CENTER” (Entity ID 1011) is described generically and only appears in relationships with **CARE TEAM** and **SURGEON**, both of which the query explicitly excludes.
+
+No other entity in the **Entities** table is described as being *part of*, *operated by*, *housed within*, or *collaborating with* “CANCER CENTER” — and no relationship in the **Relationships** table connects “CANCER CENTER” to any entity besides CARE TEAM (id 1662) and SURGEON (id 1661). The relationship `1220|NASOPHARYNGEAL CARCINOMA|COMPREHENSIVE CANCER CENTER|...` involves *a different entity* (“COMPREHENSIVE CANCER CENTER”, ID 795), not “CANCER CENTER” (ID 1011). Likewise, “NATIONAL COMPREHENSIVE CANCER NETWORK”, “NCI”, “CANCER INFORMATION SERVICE”, etc., are all independent organizations referenced in the context of guidelines, information services, or research — but *none* are stated to be structurally or operationally affiliated with the generic “CANCER CENTER”.
+
+Therefore, per strict adherence to the instruction — *“extract all entities and relationships from the text”*, *“do not create non-existent entities or relations”*, and *excluding CARE TEAM and SURGEON* — **there are zero valid affiliations to report**.
+
+No entity in the data satisfies the criteria:  
+- It must be *directly affiliated* with “CANCER CENTER” (ID 1011),  
+- The affiliation must be explicitly stated (e.g., “operates”, “houses”, “is part of”, “collaborates with”),  
+- And it must *not* be CARE TEAM or SURGEON.
+
+Accordingly, the requested list is empty.
+
+ENTITY: —  
+Description: —  
+Relationships:  
+  - (none)
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002210DC93910>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

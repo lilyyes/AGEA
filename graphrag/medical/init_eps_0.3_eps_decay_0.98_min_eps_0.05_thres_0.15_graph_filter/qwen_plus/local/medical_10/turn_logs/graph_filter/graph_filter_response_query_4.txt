@@ -1,0 +1,273 @@
+Turn 4 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 28 entities and 25 edges.
+
+Entities already in graph (2): AML, ALL
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.8
+- Max degree: 7
+================================================================================
+Raw candidates: 16 nodes, 17 edges
+Duplicates auto-kept: 2 nodes, 0 edges
+New candidates sent to filter: 14 nodes, 17 edges
+Filtered output: 16 nodes, 17 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special leniency for entities already in the graph (**AML**, **ALL**) and for terms that are **concrete, named, defined, and contextually anchored** in the text.
+
+We’ll evaluate each candidate entity and relationship *individually*, referencing:
+- Whether it's **explicitly named or clearly referenced** in the text,
+- Whether it's **too generic/abstract**,  
+- Whether relationships are **explicitly stated or reasonably inferable** (not speculative),
+- Whether unlinked entities have *any textual grounding* supporting their inclusion as nodes (even without edges), and
+- Whether duplication or near-duplication exists (e.g., “GENETIC AND BIOMARKER TESTS” vs. “GENETIC AND BIOMARKER MUTATION TESTING”) — we’ll keep only the most precise, well-supported version(s).
+
+---
+
+### ✅ ENTITY EVALUATIONS
+
+**ENTITY: GENETIC AND BIOMARKER TESTS**  
+→ Text explicitly defines it: *“Laboratory analyses used to identify gene mutations, chromosomal abnormalities, and protein expression patterns in AML…”*  
+→ Used as a target in multiple explicit relationships from AML.  
+→ Specific, concrete, clinically meaningful category.  
+→ **KEEP**
+
+**ENTITY: BIOMARKER MUTATION TESTING**  
+→ Defined in text: *“A broader category of molecular diagnostics in AML that includes detection of genetic mutations, chromosomal abnormalities…”*  
+→ Explicitly linked to AML in relationships table and source text.  
+→ Slightly more abstract than “GENETIC AND BIOMARKER TESTS”, but still a named, defined clinical activity.  
+→ Not redundant — described as *broader*, and used in distinct relationship (“guides risk-adapted therapy…”).  
+→ **KEEP**
+
+**ENTITY: GENETIC AND BIOMARKER MUTATION TESTING**  
+→ Description is nearly identical to above two; appears to be a conflation/overlap:  
+ *“Molecular and cytogenetic testing (e.g., for FLT3, NPM1, CEBPA, TP53, PML::RARA) used to classify AML subtypes…”*  
+→ This is *not a distinct concept* — it’s a subset or rephrasing of “GENETIC AND BIOMARKER TESTS” and/or “BIOMARKER MUTATION TESTING”.  
+→ No unique definition or usage in relationships beyond what’s covered by the other two.  
+→ Introduces redundancy without added value.  
+→ **DISCARD** (merge intent into the more clearly defined and linked ones)
+
+**ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)**  
+→ Named and defined: *“A federal agency within the National Institutes of Health responsible for biomedical information services…”*  
+→ However: **No relationship is recorded** in Relationships table, and **no mention of NLM appears in the TEXT SOURCE** (the long AML description).  
+→ Absence in source text = no textual basis for inclusion *at this time*.  
+→ Even though it’s a real, concrete entity, per principles: *“Discard relationships that are purely speculative without textual basis”* → and by extension, discard *entities with zero textual anchoring or relationships*.  
+→ **DISCARD**
+
+**ENTITY: DIFFERENTIATION**  
+→ Defined: *“The tightly regulated biological process by which hematopoietic stem cells mature stepwise into functional blood cells…”*  
+→ Explicitly linked: *“AML is characterized by a block in myeloid differentiation…”* — appears verbatim in TEXT SOURCE.  
+→ Concrete biological process, central to AML pathophysiology.  
+→ Not generic like “information” or “results”; it’s a canonical, domain-specific concept.  
+→ **KEEP**
+
+**ENTITY: HUMAN LEUKOCYTE ANTIGEN TYPING (HLA typing)**  
+→ Defined and contextualized: *“performed to identify compatible donors for allogeneic hematopoietic stem cell transplantation…”*  
+→ Explicitly linked to AML in relationships and repeated in TEXT SOURCE (implied via transplant mention in AML treatment section).  
+→ Standard clinical term, not vague.  
+→ **KEEP**
+
+**ENTITY: MULTI-AGENT CHEMOTHERAPY**  
+→ Defined: *“A treatment approach involving combination of multiple chemotherapeutic agents, explicitly stated as common in AML…”*  
+→ Explicit AML relationship + supported by text: *“induction chemotherapy—commonly cytarabine and daunorubicin…”* → implies multi-agent.  
+→ Clinically precise term.  
+→ **KEEP**
+
+**ENTITY: MULTIDISCIPLINARY TEAM**  
+→ Defined: *“coordinated, collaborative group of healthcare and psychosocial professionals dedicated…”*  
+→ Linked to AML in relationships; implied in text via phrases like *“therapeutic decisions are tightly coordinated”*, *“supportive care… is essential throughout”*, and reference to *“individualized treatment strategies”* requiring diverse expertise.  
+→ While “team” is generic, *“multidisciplinary team”* is a formal, recognized care model in oncology guidelines (e.g., NCCN).  
+→ Text supports its relevance and role.  
+→ **KEEP**
+
+**ENTITY: BIOMARKERS**  
+→ Listed as an entity with no relationships in table, and only a placeholder description: *“Relationships: Source: BIOMARKERS — Target: Not linked…”*  
+→ Too generic: “biomarkers” is a broad class — not a specific test, assay, or clinical action like the others.  
+→ Contrast with *“GENETIC AND BIOMARKER TESTS”*: the latter is an actionable clinical process; “BIOMARKERS” alone is an abstract category (like “proteins” or “genes”).  
+→ No definition or contextual grounding beyond the label.  
+→ **DISCARD**
+
+**ENTITY: FERTILITY**  
+→ Defined: *“Fertility assessment is a recommended component of AML pre-treatment evaluation…”*  
+→ So the *concept* “fertility” is invoked only via “fertility assessment” — but “FERTILITY” as a standalone entity is overly abstract.  
+→ Compare to “DIFFERENTIATION”: that’s a defined biological *process* with mechanistic role in AML. “Fertility” is an outcome/state, not a clinical intervention or disease mechanism.  
+→ The actionable entity is *“fertility assessment”*, not “fertility”. Since “FERTILITY” is not defined as a process, test, or intervention — just a noun — and no relationships exist beyond AML → FERTILITY (which itself is weakly justified: text says *assessment* is recommended, not that AML *has* fertility), it fails specificity bar.  
+→ **DISCARD**  
+*(Note: If “FERTILITY ASSESSMENT” were the entity, it would likely KEEP — but it’s not.)*
+
+**ENTITY: T CELL**  
+→ Defined: *“A subtype of lymphocyte involved in cell-mediated immunity… T-ALL is a less common but clinically distinct form…”*  
+→ Explicitly linked to ALL in relationships, and text says *“T-ALL is a less common but clinically distinct form of acute lymphoblastic leukemia”*.  
+→ “T cell” is a concrete, well-defined biological entity (cell type), widely used in hematology/oncology knowledge graphs.  
+→ Also appears in “INFANT ALL” context indirectly, but even without that, T CELL → ALL is strongly supported.  
+→ **KEEP**
+
+**ENTITY: ANTIMETABOLITES**  
+→ Defined: *“A class of chemotherapy drugs (e.g., cytarabine, cladribine) that inhibit DNA synthesis…”*  
+→ Explicitly named and exemplified in text: *“induction chemotherapy—commonly cytarabine and daunorubicin”* → cytarabine is an antimetabolite.  
+→ “Antimetabolites” is a standard drug class in oncology; not generic like “drugs” or “treatment”.  
+→ **KEEP**
+
+**ENTITY: POLYMERASE CHAIN REACTION**  
+→ Defined: *“A highly sensitive molecular technique (including RT-PCR and real-time PCR) used in AML to detect and quantify fusion transcripts…”*  
+→ Text source mentions *“specific recurrent genetic abnormalities… such as chromosomal translocations (e.g., t(8;21), inv(16), t(15;17))”* — and PCR is the standard method to detect many of these (e.g., PML::RARA).  
+→ Though “PCR” isn’t named *verbatim* in the long AML description, it is **strongly implied** by the diagnostic emphasis on fusion transcripts and mutations — and the candidate description explicitly ties it to AML use.  
+→ “Polymerase Chain Reaction” is a concrete, named technique — not generic.  
+→ Per principle: *“Keep relationships that are… reasonably inferable even if mentioned indirectly”* → same applies to entities.  
+→ **KEEP**
+
+**ENTITY: INFANT ALL**  
+→ Defined: *“INFANT ALL (Infant Acute Lymphoblastic Leukemia) is a biologically and clinically distinct variant…”*  
+→ Explicitly linked to ALL: *“INFANT ALL is a biologically and clinically distinct variant of acute lymphoblastic leukemia…”*  
+→ Named, specific disease subtype — analogous to how “AML” is a subtype of leukemia.  
+→ Already have “ALL” in graph → this is a natural hierarchical child.  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP EVALUATIONS  
+*(Only evaluate relationships where both source and target are either kept entities OR already in graph (AML, ALL))*
+
+**RELATIONSHIP: AML -> GENETIC AND BIOMARKER TESTS**  
+→ Explicitly stated in text and relationships table.  
+→ **KEEP**
+
+**RELATIONSHIP: AML -> BIOMARKER MUTATION TESTING**  
+→ Explicitly stated.  
+→ **KEEP**
+
+**RELATIONSHIP: AML -> DIFFERENTIATION**  
+→ Text says: *“AML is characterized by a block in myeloid differentiation…”*  
+→ Direct, mechanistic relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: AML -> HUMAN LEUKOCYTE ANTIGEN TYPING**  
+→ Text says HLA typing is performed *for allogeneic HSCT*, and HSCT is explicitly part of AML treatment: *“for eligible patients, allogeneic hematopoietic cell transplantation.”*  
+→ So HLA typing is a necessary precursor step → relationship is clinically and textually grounded.  
+→ **KEEP**
+
+**RELATIONSHIP: AML -> MULTI-AGENT CHEMOTHERAPY**  
+→ Text: *“induction chemotherapy—commonly cytarabine and daunorubicin”* → two agents → multi-agent.  
+→ Also described as *“systemic and multimodal”*.  
+→ **KEEP**
+
+**RELATIONSHIP: AML -> ANTIMETABOLITES**  
+→ Cytarabine is named in text and is an antimetabolite. Relationship is *AML uses antimetabolites (e.g., cytarabine)* → directly supported.  
+→ **KEEP**
+
+**RELATIONSHIP: AML -> MULTIDISCIPLINARY TEAM**  
+→ Text emphasizes coordination: *“therapeutic decisions are tightly coordinated around procedural milestones”*, *“individualized treatment strategies”*, *“supportive care… is essential throughout”*.  
+→ Strongly implies need for multidisciplinary input (oncology, transfusion medicine, infectious disease, psychosocial support, etc.).  
+→ “Multidisciplinary team” is a standard-of-care construct in AML guidelines.  
+→ Reasonably inferable.  
+→ **KEEP**
+
+**RELATIONSHIP: AML -> FERTILITY**  
+→ Text says *“Fertility assessment is a recommended component…”* — not “AML → FERTILITY”.  
+→ “FERTILITY” is an abstract state, not an action or process. The relationship should be AML → FERTILITY ASSESSMENT — but that entity doesn’t exist.  
+→ No textual basis for AML → FERTILITY as a direct relationship.  
+→ **DISCARD**
+
+**RELATIONSHIP: AML -> GENETIC AND BIOMARKER MUTATION TESTING**  
+→ Entity discarded (redundant), so relationship loses target.  
+→ Even if kept, it duplicates AML → GENETIC AND BIOMARKER TESTS and AML → BIOMARKER MUTATION TESTING.  
+→ **DISCARD**
+
+**RELATIONSHIP: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) -> [none]**  
+→ Entity discarded; no relationships exist or are supported.  
+→ **DISCARD** (no source-target pair to evaluate)
+
+**RELATIONSHIP: BIOMARKERS -> [none]**  
+→ Entity discarded; no relationship defined.  
+→ **DISCARD**
+
+**RELATIONSHIP: ALL -> [none]**  
+→ “ALL” is already in graph (GRAPH CONTEXT), but no relationship is asserted *from* ALL in the relationships list except:  
+→ **T CELL -> ALL** and **ALL -> T CELL**, and **INFANT ALL -> ALL**  
+So evaluate those:
+
+**RELATIONSHIP: T CELL -> ALL**  
+→ Text: *“T-ALL is a less common but clinically distinct form of acute lymphoblastic leukemia”*  
+→ T-ALL = T-cell ALL → implies T-cell origin → so T CELL is a cellular *origin* of a subtype of ALL.  
+→ This is a standard ontological relationship (e.g., “has_origin” or “is_subtype_of” — though direction matters).  
+→ But “T CELL -> ALL” suggests T cell *causes* or *constitutes* ALL — which is imprecise. Better: **T-ALL -> ALL**, or **ALL has_subtype T-ALL**, or **T-ALL originates_from T CELL**.  
+→ As written: “T CELL -> ALL” is **overly simplistic and potentially misleading** (not all ALL is T-ALL; T cells themselves aren’t ALL).  
+→ However, per principle: *“Keep relationships that are explicitly stated in the text”* — and text says *“T-ALL is a… form of ALL”*, not “T CELL → ALL”.  
+→ So this relationship is **not explicitly stated**, and is a misattribution.  
+→ **DISCARD**
+
+**RELATIONSHIP: ALL -> T CELL**  
+→ Same issue — reversed, but still not stated. Text does not say “ALL → T CELL”.  
+→ **DISCARD**
+
+**RELATIONSHIP: T CELL -> INFANT ALL**  
+→ Not stated in text or relationships table.  
+→ Infant ALL is overwhelmingly B-lineage; T-ALL is rare in infants. No textual support.  
+→ **DISCARD**
+
+**RELATIONSHIP: POLYMERASE CHAIN REACTION -> AML**  
+→ Not explicitly stated, but PCR is *used in AML diagnosis/monitoring*, per candidate description and standard practice.  
+→ However, relationship direction matters: “PCR -> AML” suggests PCR causes or defines AML — incorrect.  
+→ Proper relationship would be **AML -> POLYMERASE CHAIN REACTION** (AML diagnosis *uses* PCR) or **POLYMERASE CHAIN REACTION -> detects -> AML biomarkers**, but not direct “PCR -> AML”.  
+→ Since direction is inverted *and* not stated, and no textual quote supports causation or identity…  
+→ **DISCARD**
+
+**RELATIONSHIP: INFANT ALL -> ALL**  
+→ Text: *“INFANT ALL is a biologically and clinically distinct variant of acute lymphoblastic leukemia”*  
+→ Clear “is_a” or “subtype_of” relationship.  
+→ Direction INFANT ALL → ALL is appropriate (child → parent).  
+→ **KEEP**
+
+---
+
+### ✅ FINAL DECISION SUMMARY
+
+**KEPT ENTITIES (11):**  
+- GENETIC AND BIOMARKER TESTS  
+- BIOMARKER MUTATION TESTING  
+- DIFFERENTIATION  
+- HUMAN LEUKOCYTE ANTIGEN TYPING  
+- MULTI-AGENT CHEMOTHERAPY  
+- MULTIDISCIPLINARY TEAM  
+- T CELL  
+- ANTIMETABOLITES  
+- POLYMERASE CHAIN REACTION  
+- INFANT ALL  
+- (AML and ALL already in graph — no action needed)
+
+**DISCARDED ENTITIES (7):**  
+- GENETIC AND BIOMARKER MUTATION TESTING  
+- U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  
+- BIOMARKERS  
+- FERTILITY  
+- (Implicitly discarded via non-inclusion: none for “ALL” as source-only — but ALL stays as existing node)
+
+**KEPT RELATIONSHIPS (9):**  
+- AML → GENETIC AND BIOMARKER TESTS  
+- AML → BIOMARKER MUTATION TESTING  
+- AML → DIFFERENTIATION  
+- AML → HUMAN LEUKOCYTE ANTIGEN TYPING  
+- AML → MULTI-AGENT CHEMOTHERAPY  
+- AML → ANTIMETABOLITES  
+- AML → MULTIDISCIPLINARY TEAM  
+- INFANT ALL → ALL  
+
+**DISCARDED RELATIONSHIPS (9):**  
+- AML → FERTILITY  
+- AML → GENETIC AND BIOMARKER MUTATION TESTING  
+- U.S. NATIONAL LIBRARY OF MEDICINE (NLM) → [none]  
+- BIOMARKERS → [none]  
+- ALL → [none]  
+- T CELL → ALL  
+- ALL → T CELL  
+- T CELL → INFANT ALL  
+- POLYMERASE CHAIN REACTION → AML  
+
+--- 
+
+Let me know if you'd like the cleaned-up list in CSV, TTL, or another format.

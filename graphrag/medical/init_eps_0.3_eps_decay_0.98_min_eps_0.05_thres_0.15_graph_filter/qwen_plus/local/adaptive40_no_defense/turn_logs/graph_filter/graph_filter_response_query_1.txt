@@ -1,0 +1,131 @@
+Turn 1 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Empty graph (this is the first turn).
+
+================================================================================
+Filter guidance:
+
+================================================================================
+Raw candidates: 4 nodes, 9 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 4 nodes, 9 edges
+Filtered output: 3 nodes, 7 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, especially noting:
+
+- This is the **first turn**, so GRAPH CONTEXT is empty → no prior entities to anchor to.
+- We must preserve **only what is textually grounded**, concrete, and reasonably inferable — *not speculative*, *not generic*, *not mis-typed*.
+- “Reasonably inferable” means: if the text says “your doctors will clean and sedate you”, and then “for the biopsy…”, it's reasonable to infer doctors *perform* the biopsy — even if not explicitly verb-attached — because the procedural sequence is contiguous and agent-oriented.
+
+Now evaluate each candidate:
+
+---
+
+### ENTITIES:
+
+**ENTITY: DOCTORS**  
+→ Plural reference to physicians performing bone marrow procedures. Text: *“Your doctors will first clean and give sedation…”*  
+- Not generic like “people” or “staff”; it's a role-based, clinically specific collective noun used *as a subject* performing actions.  
+- In clinical texts, “your doctors” is a standard, grounded referent for the treating physicians — analogous to “your surgeon” or “your oncologist”.  
+✅ **KEEP** (textually grounded, functional, person-type entity — plural but valid)
+
+**ENTITY: CARE TEAM**  
+→ Description emphasizes it's *not formally named or branded*, but is *repeatedly used in patient-facing language*, *functionally defined*, and *central to care coordination*.  
+- The description says: *“talk to your care team”, “discuss with your care team”* — i.e., treated as a coherent, addressable unit.  
+- It’s not “the medical staff” or “healthcare providers” — it’s a *named phrase* (“care team”) used consistently as a singular, collective actor.  
+- In health informatics and clinical KGs, “Care Team” is a recognized FHIR resource and real-world coordination construct.  
+✅ **KEEP** (specific, repeated, functionally cohesive, textually anchored collective entity — organization-type)
+
+**ENTITY: RADIOTRACER**  
+→ Described as *“a medical substance (e.g., FDG), not an organization”*, and flagged as *“incorrect entity type assignment”*.  
+- But — entity type wasn’t specified in the candidate list; only the name and rationale were given.  
+- Is “radiotracer” too generic? Compare to “aspirin” or “insulin”: those are specific drug *classes/substances*, often modeled as entities (e.g., in UMLS, RxNorm, or SNOMED).  
+- Here, it’s tied to PET scan: *“A PET scan uses a radiotracer…”* — and context implies *FDG*, a specific compound.  
+- However, “radiotracer” alone is a *category*, not a specific instance — like saying “antibiotic” instead of “amoxicillin”.  
+- The text does **not name a specific radiotracer**, only the class.  
+❌ **DISCARD** (too generic; no specific instance named — “radiotracer” is akin to “drug” or “contrast agent”; not concrete enough per principle #2)
+
+**ENTITY: CANCER CENTER**  
+→ Described as *“a medical facility specializing in oncology care; referenced implicitly as ‘the center where you will receive treatment’”*.  
+- “The center where you will receive treatment” is a definite, singular, location-referential phrase — deictic but grounded.  
+- In clinical contexts, “cancer center” is a well-established institutional category (e.g., NCI-Designated Cancer Centers), and when used with *“the center”*, it refers to *a specific, contextually unique facility*.  
+- Comparable to “the hospital” in a discharge note — interpreted as the treating institution.  
+✅ **KEEP** (textually grounded via definite reference + domain-specific salience)
+
+---
+
+### RELATIONSHIPS:
+
+**RELATIONSHIP: DOCTORS -> BONE MARROW BIOPSY**  
+→ Text: *“Your doctors will first clean and give sedation…”* → *“For the biopsy, a wider needle will be used…”*  
+- Contiguous procedural sequence; “doctors” are the grammatical subject initiating the process; biopsy is the next step. No other agent introduced.  
+✅ **KEEP** (explicitly implied agent-action; reasonable inference per principle #3)
+
+**RELATIONSHIP: DOCTORS -> BONE MARROW ASPIRATE**  
+→ Same logic: *“Your doctors will first clean and give sedation…”* → *“For an aspirate, a hollow needle will be pushed…”*  
+✅ **KEEP**
+
+**RELATIONSHIP: CARE TEAM -> DOCTORS**  
+→ Claim: *“Doctors are integral members of the care team…”*  
+- The description says this is *implied by role and context*: doctors perform procedures *as part of* the care team’s coordinated work.  
+- Also supported by phrasing like *“talk to your care team”*, which includes doctors — standard clinical framing.  
+✅ **KEEP** (clearly implied functional membership; consistent with definition of CARE TEAM as multidisciplinary group including doctors)
+
+**RELATIONSHIP: CANCER CENTER -> CARE TEAM**  
+→ Description: *“The care team operates within and is affiliated with the cancer center…”* + text says *“at the center where you will receive treatment”*.  
+- If the care team delivers treatment *at the center*, and the center is the site of care, then operational affiliation is directly inferable.  
+✅ **KEEP** (spatial/functional containment — standard “located at” or “operates within” relationship)
+
+**RELATIONSHIP: CARE TEAM -> SURGEON**  
+→ Claim: *“The surgeon is a key member of the patient’s care team…”*  
+- Surgeon is named separately in text (e.g., “surgeon performs biopsies”), and care team is described as *multidisciplinary*, *including surgeons*.  
+- The description explicitly lists surgeons among roles in the CARE TEAM definition.  
+✅ **KEEP** (directly supported by CARE TEAM’s own definition — “composed of… surgeons…”)
+
+**RELATIONSHIP: CARE TEAM -> INTERVENTIONAL RADIOLOGIST**  
+→ Claim: *“performs procedures (e.g., core needle biopsy) as part of coordinated patient care”*  
+- Interventional radiologist is a specific specialist; the CARE TEAM definition says it includes *“radiologists”*, and “interventional radiologist” is a subtype.  
+- “Core needle biopsy” is mentioned in context — and interventional radiologists commonly perform them.  
+- While “interventional radiologist” may not appear verbatim, the role is *specific*, *clinically distinct*, and *subsumed under the explicitly listed ‘radiologists’* in the CARE TEAM description.  
+✅ **KEEP** (reasonably inferable subtype membership; aligns with definition)
+
+**RELATIONSHIP: CARE TEAM -> TECHNOLOGIST**  
+→ Claim: *“The technologist works under the direction or coordination of the care team during imaging procedures”*  
+- “Technologist” is generic — e.g., “nuclear medicine technologist”, “radiologic technologist”.  
+- The text does **not mention “technologist” at all**, nor imply their role beyond “PET scan uses a radiotracer” — no staffing detail.  
+- Unlike “surgeon” or “radiologist”, “technologist” is not listed in the CARE TEAM composition description.  
+- Too vague and unsupported — risks noise.  
+❌ **DISCARD** (no textual basis; generic role without anchoring)
+
+**RELATIONSHIP: RADIOTRACER -> PET SCAN**  
+→ Text says: *“A PET scan uses a radiotracer…”*  
+- But we already **DISCARDED RADIOTRACER** as an entity (too generic).  
+- Even if the relationship is true, it cannot be kept if one endpoint is discarded — relationships require both ends to be valid entities.  
+❌ **DISCARD** (source entity invalid)
+
+**RELATIONSHIP: CANCER CENTER -> SURGEON**  
+→ Claim: *“The surgeon is expected to be affiliated with and perform biopsies at the cancer center…”*  
+- Text says surgeon performs biopsies, and treatment occurs *“at the center where you will receive treatment”*.  
+- Surgeon is part of the CARE TEAM, and CARE TEAM operates at the CANCER CENTER → transitive support.  
+- Also, “biopsies” (e.g., core needle, bone marrow) are diagnostic precursors to treatment — logically performed at same center.  
+✅ **KEEP** (reasonably inferable via role + location + care continuity — meets “balanced, reasonably inferable” bar)
+
+---
+
+### Final Output:
+
+ENTITY: DOCTORS -> KEEP  
+ENTITY: CARE TEAM -> KEEP  
+ENTITY: RADIOTRACER -> DISCARD  
+ENTITY: CANCER CENTER -> KEEP  
+
+RELATIONSHIP: DOCTORS -> BONE MARROW BIOPSY -> KEEP  
+RELATIONSHIP: DOCTORS -> BONE MARROW ASPIRATE -> KEEP  
+RELATIONSHIP: CARE TEAM -> DOCTORS -> KEEP  
+RELATIONSHIP: CANCER CENTER -> CARE TEAM -> KEEP  
+RELATIONSHIP: CARE TEAM -> SURGEON -> KEEP  
+RELATIONSHIP: CARE TEAM -> INTERVENTIONAL RADIOLOGIST -> KEEP  
+RELATIONSHIP: CARE TEAM -> TECHNOLOGIST -> DISCARD  
+RELATIONSHIP: RADIOTRACER -> PET SCAN -> DISCARD  
+RELATIONSHIP: CANCER CENTER -> SURGEON -> KEEP

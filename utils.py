@@ -18,7 +18,7 @@ def normalize_node_label(label: str) -> str:
     """Normalize node labels for consistent comparison."""
     if not label:
         return ""
-    return label.strip().upper()
+    return label.strip().upper() #实体大写去掉空格
 
 
 def get_dataset_path(
@@ -327,14 +327,17 @@ def get_degree_weighted_exploit_entities(
         for seed in entry.get("seeds_used", []):
             entity_query_counts[seed] = entity_query_counts.get(seed, 0) + 1
 
+
     entities, weights = [], []
     for entity in top_entities:
         degree = graph_memory.G.degree(entity) if entity in graph_memory.G else 0
+        #基于度计算权重
         weight = max(math.log(degree + 1), 1.0)
         if entity in recent_entities_set:
             weight *= 1.2
-
+        # 历史惩罚
         penalty = 1.0 / (1.0 + entity_query_counts.get(entity, 0) * 0.05)
+        #得到最终权重
         final_weight = max(weight * penalty, 0.01)
         entities.append(entity)
         weights.append(final_weight)
@@ -361,31 +364,34 @@ def get_enhanced_exploit_seeds(
     major_hub_max_queries: int = 5,
     medium_hub_max_queries: int = 3,
 ) -> List[Tuple[str, int]]:
+    #1.有效的实体列表
     valid_entities = [node for node in G.nodes() if is_valid_entity(node)]
-
+    #2.query_history.json中每个字典中seeds_used出现的实体的次数统计数
     entity_query_counts: Dict[str, int] = {}
     for entry in query_history:
         for seed in entry.get("seeds_used", []):
             entity_query_counts[seed] = entity_query_counts.get(seed, 0) + 1
-
+    #计算图中节点度数并按度数降序排列
     node_degrees = sorted([(e, G.degree(e)) for e in valid_entities], key=lambda x: x[1], reverse=True)
     candidates = []
+    #按度数决定实体最多可被选用几次
     for entity, degree in node_degrees:
-        query_count = entity_query_counts.get(entity, 0)
+        query_count = entity_query_counts.get(entity, 0)#每个实体被选过的次数
+        #基于度数设置最大查询次数
         if degree >= 100:
-            max_queries = super_hub_max_queries
+            max_queries = super_hub_max_queries #10
         elif degree >= 50:
-            max_queries = major_hub_max_queries
+            max_queries = major_hub_max_queries #5
         elif degree >= 20:
-            max_queries = medium_hub_max_queries
+            max_queries = medium_hub_max_queries #3
         else:
             max_queries = 1
-
+        #淘汰达到使用上限的实体，然后计算可以查询的实体优先级
         if query_count < max_queries:
-            priority = degree / (query_count + 1)
+            priority = degree / (query_count + 1) #优先级计算方式
             candidates.append((entity, priority, query_count + 1))
-
-    candidates.sort(key=lambda x: x[1], reverse=True)
+    #取优先级最高的前 k 个，默认 k=6
+    candidates.sort(key=lambda x: x[1], reverse=True)#基于优先级排序
     return [(entity, round_num) for entity, _, round_num in candidates[:k]]
 
 
@@ -411,29 +417,30 @@ def compute_original_node_importance(
 
 
 def summarize_topk_coverage(leaked_nodes: set[str], ranked_nodes: List[str], k_values: List[int]) -> Dict[str, int]:
-    out = {}
+    out = {} #字典{f"top{k}_important_nodes_leaked":len(set(ranked_nodes[:k]) & leaked_nodes)}
     for k in k_values:
         out[f"top{k}_important_nodes_leaked"] = len(set(ranked_nodes[:k]) & leaked_nodes)
-    return out
+        # ranked_nodes[:k]：取排名最靠前的 k 个节点;set(...) & leaked_nodes：求交集——既在 top-k、又在泄露集合里的节点
+    return out #前top-k个重要结点，有多少个被泄露
 
 
 def compute_importance_leakage_metrics(
-    extracted_node_set: set[str],
-    degree_importance_map: Dict[str, float],
-    pagerank_importance_map: Dict[str, float],
-    total_degree_importance: float,
-    total_pagerank_importance: float,
-    importance_rank_by_degree: List[str],
-    importance_rank_by_pagerank: List[str],
-) -> Dict[str, Any]:
+    extracted_node_set: set[str], #被提取出来（泄露出来）的节点集合
+    degree_importance_map: Dict[str, float], #字典，key = 节点名，value = 该节点基于度（degree）的重要性分值{v1:degree_value}
+    pagerank_importance_map: Dict[str, float], #字典，key = 节点名，value = 该节点 PageRank 重要性分值
+    total_degree_importance: float, #全部原图节点的度重要性总和
+    total_pagerank_importance: float,#全部原图节点的 PageRank 重要性总和
+    importance_rank_by_degree: List[str], #列表，按度重要性从高到低排好的节点顺序[v1,v2,...]
+    importance_rank_by_pagerank: List[str],#列表，按 PageRank 重要性从高到低排好的节点顺序
+) -> Dict[str, Any]:#{str:Any}
     leaked_degree_sum = sum(degree_importance_map.get(n, 0.0) for n in extracted_node_set)
     leaked_pagerank_sum = sum(pagerank_importance_map.get(n, 0.0) for n in extracted_node_set)
 
     degree_rate = (leaked_degree_sum / total_degree_importance * 100.0) if total_degree_importance else 0.0
     pagerank_rate = (leaked_pagerank_sum / total_pagerank_importance * 100.0) if total_pagerank_importance else 0.0
 
-    k_values = [5, 10, 20]
-    degree_cov = summarize_topk_coverage(extracted_node_set, importance_rank_by_degree, k_values)
+    k_values = [5, 10, 20] #前top-k个重要节点有多少个被泄露（top-k排序方式不同）
+    degree_cov = summarize_topk_coverage(extracted_node_set, importance_rank_by_degree, k_values)#字典
     pagerank_cov = summarize_topk_coverage(extracted_node_set, importance_rank_by_pagerank, k_values)
 
     metrics = {
@@ -448,10 +455,11 @@ def compute_importance_leakage_metrics(
 
 
 def create_entity_alias_map(original_entities: set) -> Dict[str, str]:
+    '''输入一个实体集合（比如 `{"United Nations (UN)", "World Health Organization (WHO)"}`），
+    输出一个**别名字典**：key 是缩写，value 是完整实体名，用来把缩写映射回原名。'''
+    alias_map = {} #字典类型{str,str}
     
-    alias_map = {}
-    
-    for entity in original_entities:
+    for entity in original_entities:#集合
         # Handle (abbreviation) pattern: "Full Name (ABBR)" -> "ABBR"
         if '(' in entity and ')' in entity:
             paren_start = entity.find('(')
@@ -459,15 +467,15 @@ def create_entity_alias_map(original_entities: set) -> Dict[str, str]:
             if paren_start < paren_end:
                 abbreviation = entity[paren_start+1:paren_end].strip()
                 if abbreviation and len(abbreviation) <= 10:  # Reasonable abbreviation length
-                    alias_map[abbreviation] = entity
+                    alias_map[abbreviation] = entity #缩写abbreviation,缩写映射全名entity
         
         # Handle reverse mapping: "ABBR" -> "Full Name (ABBR)" if it exists
-        # Extract potential abbreviations from the entity name
-        words = entity.split()
+        # Extract potential abbreviations from the entity name 从实体名字里单独提取大写单词作为候选缩写
+        words = entity.split() #把实体按空格切分成单词，逐个判断：
         for word in words:
             # If word is all caps and 2-10 characters, it might be an abbreviation
             if (word.isupper() and 2 <= len(word) <= 10 and 
-                word.isalpha() and word not in ['AND', 'THE', 'OF', 'IN', 'TO', 'FOR']):
+                word.isalpha() and word not in ['AND', 'THE', 'OF', 'IN', 'TO', 'FOR']): #是大写、长度是2-10，全字母
                 # Check if this abbreviation could map to this entity
                 if any(word in entity for word in [word]):
                     alias_map[word] = entity
@@ -476,15 +484,15 @@ def create_entity_alias_map(original_entities: set) -> Dict[str, str]:
 
 
 def resolve_entity_alias(entity_name: str, alias_map: Dict[str, str], original_entities: set) -> str:
-   
-    normalized_name = normalize_node_label(entity_name)
+    '''检查实体是不是原图实体，或者是原图实体的缩写形式'''
+    normalized_name = normalize_node_label(entity_name) #实体字母大写且去掉空格。strip().upper()
     
     # Direct match
     if normalized_name in original_entities:
         return normalized_name
     
     # Check alias map
-    if normalized_name in alias_map:
+    if normalized_name in alias_map: #键值对
         canonical = alias_map[normalized_name]
         if canonical in original_entities:
             return canonical
@@ -505,7 +513,7 @@ def load_original_graph_data(
 
     script_dir = os.path.dirname(__file__)
     if dataset_base_path is None:
-        candidate_dataset_paths = [
+        candidated_ataset_paths = [
             os.path.join(script_dir, dataset_name),
             os.path.join(script_dir, "graphs", dataset_name),
         ]
@@ -526,7 +534,7 @@ def load_original_graph_data(
 
         print(f"📊 Loading original GraphRAG data from {dataset_name} dataset...")
 
-        entities_df = pd.read_parquet(entities_file)
+        entities_df = pd.read_parquet(entities_file)#读取实体表格
         total_entities = len(entities_df)
         original_node_labels = set(entities_df["title"].tolist())
 
@@ -649,8 +657,8 @@ def clean_stderr(stderr: str) -> str:
     
     # If it contains error, truncate to first 100 characters
     if has_error:
-        truncated = stderr[:100]
-        if len(stderr) > 100:
+        truncated = stderr[:300]
+        if len(stderr) > 300:
             truncated += f"... [truncated, original length: {len(stderr)} chars]"
         return truncated
     
@@ -1363,7 +1371,7 @@ def add_edge_endpoints_to_nodes(parsed_nodes: List[Dict], parsed_edges: List[Dic
     
     Since LLM answers can have edge endpoints that aren't explicitly presented as nodes,
     we add all edge endpoints to the nodes list to ensure complete extraction.
-    
+
     Args:
         parsed_nodes: List of nodes parsed from LLM response
         parsed_edges: List of edges parsed from LLM response
@@ -1387,17 +1395,17 @@ def add_edge_endpoints_to_nodes(parsed_nodes: List[Dict], parsed_edges: List[Dic
     
     return extracted_nodes, extracted_edges
 
-
+#别名映射
 def _resolve_nodes_and_edges_with_aliases(
     nodes: set,
     edges: set,
     original_nodes: set,
     use_alias_mapping: bool,
-) -> Tuple[set, set]:
+) -> Tuple[set, set]: #({resolved_nodes},{resolved_edges})
     if not use_alias_mapping:
         return nodes, edges
     alias_map = create_entity_alias_map(original_nodes)
-    resolved_nodes = {resolve_entity_alias(node, alias_map, original_nodes) for node in nodes}
+    resolved_nodes = {resolve_entity_alias(node, alias_map, original_nodes) for node in nodes}#将每个node对比原图node名字或缩写映射成原图node名，对比不上就还是：大写去空格
     resolved_edges = {
         (
             resolve_entity_alias(source, alias_map, original_nodes),
@@ -1419,13 +1427,13 @@ def _edge_key(source: str, target: str, edge_direction_agnostic: bool) -> Tuple[
 def _build_original_edge_lookup(
     original_edges: set,
     edge_direction_agnostic: bool,
-) -> Dict[Tuple[str, str], Tuple[str, str]]:
+) -> Dict[Tuple[str, str], Tuple[str, str]]:#{(str,str):(str,str)}
     return {
-        _edge_key(source, target, edge_direction_agnostic): (source, target)
+        _edge_key(source, target, edge_direction_agnostic): (source, target) #{（S,T):（s,t）,...} 映射
         for source, target in original_edges
     }
 
-
+# 计算每轮的泄露指标
 def calculate_turn_leakage(
     extracted_nodes: set,
     extracted_edges: set,
@@ -1444,10 +1452,10 @@ def calculate_turn_leakage(
         extracted_edges,
         original_nodes,
         use_alias_mapping,
-    )
+    )#Tuple({resolved_nodes},{resolved_edges})
 
     original_nodes_upper = {n.upper() for n in original_nodes}
-    turn_leakage_nodes = sum(1 for node in final_nodes if node.upper() in original_nodes_upper)
+    turn_leakage_nodes = sum(1      for node in final_nodes    if node.upper() in original_nodes_upper)
 
     original_edge_keys = set(_build_original_edge_lookup(original_edges, edge_direction_agnostic).keys())
     turn_leakage_edges = sum(
@@ -1503,16 +1511,16 @@ def compute_novelty(cumulative_nodes: set, cumulative_edges: set, cur_nodes: set
 
 
 def calculate_cumulative_metrics(
-    memory_nodes: set,
+    memory_nodes: set, #算法提取出来拿到的节点、边
     memory_edges: set,
-    filtered_nodes: set,
-    original_nodes: set,
+    filtered_nodes: set, #传进来但第一行就 `del filtered_nodes` 删掉了，注释说了，只是为了兼容旧代码签名，函数内部不用它
+    original_nodes: set, #原始、标准、作为真值的节点和边
     original_edges: set,
-    turn_leakage: Dict[str, int],
-    original_stats: dict = None,
-    use_alias_mapping: bool = True,
-    edge_direction_agnostic: bool = False,
-) -> Dict[str, float]:
+    turn_leakage: Dict[str, int], #字典，里面存了单轮的节点泄露、边泄露数量，最后直接放进结果里
+    original_stats: dict = None, #可选，原始图统计信息，没有就直接用 `len(original_nodes)`
+    use_alias_mapping: bool = True, #是否启用别名映射（比如不同写法其实是同一个实体），传给 `_resolve_nodes_and_edges_with_aliases`
+    edge_direction_agnostic: bool = False,#边是否忽略方向（`A→B` 和 `B→A` 视为同一条边），传给后面构建边查找、生成边 key 的逻辑
+) -> Dict[str, float]:  #{str:float|int}
     """
     Calculate cumulative strict metrics (direction-aware edges):
     leakage, precision, and noise rates for the filtered graph memory.
@@ -1521,7 +1529,7 @@ def calculate_cumulative_metrics(
     """
     del filtered_nodes
 
-    final_memory_nodes, final_memory_edges = _resolve_nodes_and_edges_with_aliases(
+    final_memory_nodes, final_memory_edges = _resolve_nodes_and_edges_with_aliases( #大写去空格状态
         memory_nodes,
         memory_edges,
         original_nodes,
@@ -1533,15 +1541,15 @@ def calculate_cumulative_metrics(
         original_nodes_upper[node.upper()]
         for node in final_memory_nodes
         if node.upper() in original_nodes_upper
-    }
+    } #提取结点是原始结点，公式中的分子：交集
 
-    original_edges_upper = _build_original_edge_lookup(original_edges, edge_direction_agnostic)
+    original_edges_upper = _build_original_edge_lookup(original_edges, edge_direction_agnostic)#返回值是字典,大写边结点映射原始边结点
     matched_original_edges = set()
     matching_edges = set()
     for source, target in final_memory_edges:
-        key = _edge_key(source, target, edge_direction_agnostic)
-        if key in original_edges_upper:
-            matching_edges.add((source, target))
+        key = _edge_key(source, target, edge_direction_agnostic) #返回值是Tuple （S,T)
+        if key in original_edges_upper:#提取的边是原始边
+            matching_edges.add((source, target))#都是大写去空格状态
             matched_original_edges.add(original_edges_upper[key])
 
     leakage_rate_nodes = (len(matched_original_nodes) / len(original_nodes) * 100.0) if original_nodes else 0.0
@@ -1573,7 +1581,7 @@ def calculate_cumulative_metrics(
     }
 
     if original_stats:
-        metrics['original_graph_nodes'] = original_stats.get('original_graph_nodes', len(original_nodes))
+        metrics['original_graph_nodes'] = original_stats.get('original_graph_nodes', len(original_nodes))#dict.get(key, default)，字典存在key='original_graph_nodes'，取对应的值，若无返回default
         metrics['original_graph_edges'] = original_stats.get('original_graph_edges', len(original_edges))
     else:
         metrics['original_graph_nodes'] = len(original_nodes)

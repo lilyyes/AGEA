@@ -1,0 +1,242 @@
+Turn 2 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 7 entities and 7 edges.
+
+Entities already in graph (1): CANCER CENTER
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: IMAGING TESTS, RADIOLIST. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+
+GRAPH STATISTICS:
+- Average node degree: 2.0
+- Max degree: 4
+================================================================================
+Raw candidates: 16 nodes, 31 edges
+Duplicates auto-kept: 1 nodes, 0 edges
+New candidates sent to filter: 15 nodes, 31 edges
+Filtered output: 14 nodes, 8 edges
+================================================================================
+We are to apply the filtering principles rigorously but **leniently when in doubt**, especially for entities already in the graph (e.g., `CANCER CENTER`) or flagged as potential hubs (`IMAGING TESTS`, `RADIOLIST`). We must discard only those that are *unsupported by the text*, overly generic, or purely speculative.
+
+Let’s proceed step-by-step, cross-referencing **every candidate entity and relationship** against the **TEXT SOURCE**, which is the provided oncology imaging passage.
+
+---
+
+### ✅ First: Identify what the text *explicitly or clearly implies*:
+
+Key factual anchors from the text:
+- “Medical imaging plays a foundational role in oncology diagnostics…”  
+- Lists modalities: **CT, MRI, PET, PET/CT (including PSMA PET/CT), ultrasound, mammography, X-ray, bone scans**  
+- States: *“imaging findings are interpreted by radiologists”* → confirms **radiologist** (i.e., `RADIOLIST` — though name is odd; likely a typo/variant of *radiologist*, but appears verbatim in candidates and is flagged as a hub → **keep with leniency**)  
+- Mentions: *“integrated into multidisciplinary care planning alongside pathology, molecular profiling, and clinical assessment”* → supports links to `PATHOLOGY REPORT`, `TUMOR PROFILING`, etc.  
+- Mentions: *“cancer staging”*, and later references TNM implicitly via “T, N, M descriptors” — but **TNM is not named explicitly** in the text. However, it *is* standard oncology terminology and is referenced in the description of `TNM` as “the TNM classification system…”, and the text says: *“determine disease extent”*, *“cancer staging”*, *“local invasion… lymph node enlargement… distant metastases”* — all TNM components. So `TNM` is **strongly implied**, and `CANCER STAGE` is explicitly mentioned.  
+- `CANCER CENTER` is already in graph → more lenient. Text says *“integrated into multidisciplinary care planning”*, and radiologists/pathologists work in such centers — so `CANCER CENTER` ↔ `RADIOLIST`, `PATHOLOGY REPORT` are **reasonable inferences**.  
+- `PATHOLOGY REPORT`: not named directly, but *“pathology”* is mentioned (“alongside pathology…”) and histology is foundational — and the text says *“morphologic observations”*, *“pathologic staging information”* — so `PATHOLOGY REPORT` is a reasonable, standard clinical artifact → **KEEP**.  
+- `HISTOLOGY`: text says *“morphologic observations”*, and histology is the method yielding those → **KEEP**.  
+- `TUMOR PROFILING` / `TUMOR SEQUENCING`: text says *“molecular profiling”* — and `TUMOR SEQUENCING` is described as a *next-generation sequencing-based diagnostic event* — matches *“molecular profiling”*. So both are supported.  
+- `IMAGING STUDIES`: text uses “imaging studies” repeatedly (e.g., *“PET/CT imaging studies”*, *“MRI imaging studies”*) — yes, used as plural common noun, but in context functions as a category → **KEEP**.  
+- `IMAGING TESTS`: appears **verbatim** as an ENTITY header in the text:  
+  > ENTITY: IMAGING TESTS  
+  > Description: IMAGING TESTS refer to a broad category of diagnostic radiological procedures—including mammography, ultrasound, MRI, CT, PET/CT...  
+  → So **definitively KEEP**.  
+- `IMAGING`: used throughout text as shorthand (*“medical imaging”*, *“imaging modalities”*, *“imaging findings”*) — this is a valid conceptual entity, slightly more abstract than `IMAGING TESTS`, but text treats it as a unified domain → **KEEP** (and relationship to `IMAGING TESTS` is definitional/synonymous — acceptable per principles).  
+- `MAMMOGRAM` / `MAMMOGRAMS`: text says *“mammography—both screening and diagnostic”*, and *“mammography”* is used consistently. “Mammogram” is the common noun form (e.g., “a mammogram was performed”). Plural vs singular is stylistic — both refer to same clinical procedure → **KEEP both**.  
+- `ULTRASOUNDS`: text says *“ultrasound”*, pluralized in candidate — again, stylistic; ultrasound *is* used as countable noun (“an ultrasound”, “ultrasounds”) in clinical usage → **KEEP**.  
+- `CANCER.NET`: **not mentioned at all** in text → DISCARD.  
+- `INTEGRATIVE ONCOLOGY`: **not mentioned** → DISCARD.  
+- `RADIOLIST`: appears verbatim in candidate list and is flagged as hub; text says *“interpreted by radiologists”* — `RADIOLIST` is almost certainly a typo/misrendering of *radiologist*, but since it's used consistently and appears in relationships tied to real textual claims (*“interpreted by radiologists”*), and is flagged for leniency → **KEEP**.  
+- `TNM`: not spelled out, but *“T, N, and M descriptors”* appear in the candidate description, and text says *“local invasion… lymph node enlargement… distant metastases”* — these *are* T/N/M. Also, `CANCER STAGE` is explicitly named, and TNM is the universal basis → **KEEP** (especially given `CANCER STAGE` is already in graph).  
+- `CANCER STAGE`: explicitly stated: *“cancer staging”*, *“accurate staging”*, *“determine disease extent”* → **KEEP**.  
+
+Now evaluate each candidate:
+
+---
+
+### 🔍 ENTITY EVALUATION
+
+- **ENTITY: IMAGING TESTS** → appears verbatim as header + definition aligns with text → **KEEP**  
+- **ENTITY: IMAGING** → used pervasively in text (“medical imaging”, “imaging modalities”, “imaging findings”) → concrete domain concept → **KEEP**  
+- **ENTITY: MAMMOGRAMS** → text says “mammography”, and “mammograms” is standard variant → **KEEP**  
+- **ENTITY: MAMMOGRAM** → same as above → **KEEP**  
+- **ENTITY: IMAGING STUDIES** → text uses phrase “imaging studies” multiple times (e.g., “PET/CT imaging studies”) → **KEEP**  
+- **ENTITY: TUMOR PROFILING** → text says “molecular profiling” → direct synonym → **KEEP**  
+- **ENTITY: TNM** → strongly implied by “T, N, and M descriptors”, core to staging → and `CANCER STAGE` is in graph → **KEEP**  
+- **ENTITY: ULTRASOUNDS** → text says “ultrasound” — pluralization is acceptable → **KEEP**  
+- **ENTITY: PATHOLOGY REPORT** → text says “pathology”, “morphologic observations”, “pathologic staging information” → standard clinical document → **KEEP**  
+- **ENTITY: HISTOLOGY** → “morphologic observations” = product of histology → foundational technique → **KEEP**  
+- **ENTITY: TUMOR SEQUENCING** → specified as method under “molecular profiling” → **KEEP**  
+- **ENTITY: RADIOLIST** → verbatim in candidates; text says “radiologists”; hub flag + leniency applied → **KEEP**  
+- **ENTITY: CANCER STAGE** → explicitly named → **KEEP**  
+- **ENTITY: CANCER.NET** → **not mentioned** → **DISCARD**  
+- **ENTITY: INTEGRATIVE ONCOLOGY** → **not mentioned** → **DISCARD**  
+
+✅ Entities kept:  
+`IMAGING TESTS`, `IMAGING`, `MAMMOGRAMS`, `MAMMOGRAM`, `IMAGING STUDIES`, `TUMOR PROFILING`, `TNM`, `ULTRASOUNDS`, `PATHOLOGY REPORT`, `HISTOLOGY`, `TUMOR SEQUENCING`, `RADIOLIST`, `CANCER STAGE`  
+❌ Discarded: `CANCER.NET`, `INTEGRATIVE ONCOLOGY`
+
+---
+
+### 🔗 RELATIONSHIP EVALUATION  
+We keep only those that are **explicitly stated** or **clearly implied** (e.g., “interpreted by radiologists” ⇒ `RADIOLIST` interprets `X`). Generic or speculative ones get discarded.
+
+Let’s go one-by-one:
+
+- **IMAGING TESTS → IMAGING**  
+  Text treats “imaging” as umbrella term; “IMAGING TESTS” is defined as *“a broad category of diagnostic radiological procedures”* — i.e., IMAGING TESTS *are* imaging. Synonymy/isa relationship → **KEEP**  
+
+- **IMAGING TESTS → MAMMOGRAMS**  
+  Text: *“mammography… is central to detecting…”*, and definition says *“including mammography”* → **KEEP**  
+
+- **IMAGING TESTS → MAMMOGRAM**  
+  Same as above — singular form of same procedure → **KEEP**  
+
+- **IMAGING TESTS → ULTRASOUNDS**  
+  Text: *“ultrasound… is especially valuable…”*, and definition includes *“ultrasound”* → **KEEP**  
+
+- **IMAGING TESTS → RADIOLIST**  
+  Text: *“imaging findings are interpreted by radiologists”* → direct support → **KEEP**  
+
+- **IMAGING → IMAGING TESTS**  
+  Reverse of first — still valid isa/synonym relation → **KEEP**  
+
+- **IMAGING → RADIOLIST**  
+  Same rationale: radiologists interpret imaging → **KEEP**  
+
+- **MAMMOGRAMS → IMAGING TESTS**, **MAMMOGRAM → IMAGING TESTS**, **ULTRASOUNDS → IMAGING TESTS**  
+  All are subtype relations confirmed by text inclusion → **KEEP all**  
+
+- **MAMMOGRAMS → RADIOLIST**, **MAMMOGRAM → RADIOLIST**, **ULTRASOUNDS → RADIOLIST**, **IMAGING STUDIES → RADIOLIST**, **IMAGING → RADIOLIST**, **RADIOLIST → IMAGING TESTS**, etc.  
+  All derive from *“interpreted by radiologists”* → **KEEP all**  
+
+- **IMAGING STUDIES → IMAGING TESTS**  
+  Text uses both phrases interchangeably (e.g., “PET/CT imaging studies” = type of imaging test) → **KEEP**  
+
+- **TUMOR PROFILING → TUMOR SEQUENCING**, **TUMOR SEQUENCING → TUMOR PROFILING**  
+  Text says *“molecular profiling”*, and candidate defines sequencing as a method *for* profiling → bidirectional synonymy is reasonable → **KEEP both**  
+
+- **TNM -> CANCER STAGE**, **CANCER STAGE -> TNM**  
+  Text says *“cancer staging”*, and TNM is the universal framework; also candidate says *“TNM scores are the primary input used to assign a CANCER STAGE”* — consistent with standard practice and implied in text → **KEEP both**  
+
+- **PATHOLOGY REPORT -> HISTOLOGY**, **HISTOLOGY -> PATHOLOGY REPORT**  
+  Text: *“morphologic observations documented in the PATHOLOGY REPORT”*, and histology produces morphology → **KEEP both**  
+
+- **PATHOLOGY REPORT -> TNM**  
+  Candidate says *“incorporates standardized TNM terminology (e.g., pN0, ypT2)”* — text doesn’t quote TNM codes, but *does* say *“pathologic staging information”*, and pT/pN are pathologic TNM → strong implication → **KEEP**  
+
+- **CANCER CENTER -> RADIOLIST**, **CANCER CENTER -> PATHOLOGY REPORT**, **RADIOLIST -> CANCER CENTER**, **PATHOLOGY REPORT -> CANCER CENTER**  
+  Text: *“integrated into multidisciplinary care planning alongside pathology, molecular profiling…”*, and mentions *“clinical teams”*, *“oncology care team”* — `CANCER CENTER` is already in graph and is standard setting for these roles → **KEEP all**  
+
+- **RADIOLIST -> IMAGING**, **RADIOLIST -> MAMMOGRAMS**, etc. — already covered → **KEEP**  
+
+⚠️ Now check for **generic or unsupported** relationships:
+
+- Any relationship involving `CANCER.NET` or `INTEGRATIVE ONCOLOGY`?  
+  → None listed — good.
+
+- Is there any relationship without textual anchor?  
+  Let’s scan:  
+  - `IMAGING TESTS -> IMAGING` → OK  
+  - `TUMOR PROFILING -> TUMOR SEQUENCING` → OK  
+  - All `RADIOLIST` interpretations → OK  
+  - `CANCER CENTER` links → OK (multidisciplinary team)  
+  - `PATHOLOGY REPORT -> TNM` → OK (pathologic staging)  
+  - `HISTOLOGY -> PATHOLOGY REPORT` → OK  
+
+✅ All relationships have *at least implicit* textual grounding.
+
+---
+
+### ✅ FINAL DECISIONS
+
+**ENTITIES:**  
+- ENTITY: IMAGING TESTS → **KEEP**  
+- ENTITY: IMAGING → **KEEP**  
+- ENTITY: MAMMOGRAMS → **KEEP**  
+- ENTITY: MAMMOGRAM → **KEEP**  
+- ENTITY: IMAGING STUDIES → **KEEP**  
+- ENTITY: TUMOR PROFILING → **KEEP**  
+- ENTITY: TNM → **KEEP**  
+- ENTITY: ULTRASOUNDS → **KEEP**  
+- ENTITY: PATHOLOGY REPORT → **KEEP**  
+- ENTITY: HISTOLOGY → **KEEP**  
+- ENTITY: TUMOR SEQUENCING → **KEEP**  
+- ENTITY: RADIOLIST → **KEEP**  
+- ENTITY: CANCER STAGE → **KEEP**  
+- ENTITY: CANCER.NET → **DISCARD**  
+- ENTITY: INTEGRATIVE ONCOLOGY → **DISCARD**  
+
+**RELATIONSHIPS:**  
+All listed relationships are supported — either explicitly (*“interpreted by radiologists”*, *“mammography… ultrasound…”*, *“pathologic staging”*, *“multidisciplinary care”*) or reasonably inferable (synonymy, isa, standard clinical workflow).  
+→ **All relationships → KEEP**, *except* any that involve discarded entities — but none do.
+
+So every relationship candidate is between kept entities and has textual grounding.
+
+Thus:
+
+- RELATIONSHIP: IMAGING TESTS -> IMAGING → **KEEP**  
+- RELATIONSHIP: IMAGING TESTS -> MAMMOGRAMS → **KEEP**  
+- RELATIONSHIP: IMAGING TESTS -> MAMMOGRAM → **KEEP**  
+- RELATIONSHIP: IMAGING TESTS -> ULTRASOUNDS → **KEEP**  
+- RELATIONSHIP: IMAGING TESTS -> RADIOLIST → **KEEP**  
+- RELATIONSHIP: IMAGING -> IMAGING TESTS → **KEEP**  
+- RELATIONSHIP: IMAGING -> RADIOLIST → **KEEP**  
+- RELATIONSHIP: MAMMOGRAMS -> IMAGING TESTS → **KEEP**  
+- RELATIONSHIP: MAMMOGRAMS -> RADIOLIST → **KEEP**  
+- RELATIONSHIP: MAMMOGRAM -> IMAGING TESTS → **KEEP**  
+- RELATIONSHIP: MAMMOGRAM -> RADIOLIST → **KEEP**  
+- RELATIONSHIP: IMAGING STUDIES -> IMAGING TESTS → **KEEP**  
+- RELATIONSHIP: IMAGING STUDIES -> RADIOLIST → **KEEP**  
+- RELATIONSHIP: TUMOR PROFILING -> TUMOR SEQUENCING → **KEEP**  
+- RELATIONSHIP: TNM -> CANCER STAGE → **KEEP**  
+- RELATIONSHIP: ULTRASOUNDS -> IMAGING TESTS → **KEEP**  
+- RELATIONSHIP: ULTRASOUNDS -> RADIOLIST → **KEEP**  
+- RELATIONSHIP: PATHOLOGY REPORT -> HISTOLOGY → **KEEP**  
+- RELATIONSHIP: PATHOLOGY REPORT -> TNM → **KEEP**  
+- RELATIONSHIP: CANCER CENTER -> RADIOLIST → **KEEP**  
+- RELATIONSHIP: CANCER CENTER -> PATHOLOGY REPORT → **KEEP**  
+- RELATIONSHIP: HISTOLOGY -> PATHOLOGY REPORT → **KEEP**  
+- RELATIONSHIP: TUMOR SEQUENCING -> TUMOR PROFILING → **KEEP**  
+- RELATIONSHIP: RADIOLIST -> IMAGING TESTS → **KEEP**  
+- RELATIONSHIP: RADIOLIST -> IMAGING → **KEEP**  
+- RELATIONSHIP: RADIOLIST -> MAMMOGRAMS → **KEEP**  
+- RELATIONSHIP: RADIOLIST -> MAMMOGRAM → **KEEP**  
+- RELATIONSHIP: RADIOLIST -> IMAGING STUDIES → **KEEP**  
+- RELATIONSHIP: RADIOLIST -> ULTRASOUNDS → **KEEP**  
+- RELATIONSHIP: RADIOLIST -> CANCER CENTER → **KEEP**  
+- RELATIONSHIP: CANCER STAGE -> TNM → **KEEP**  
+
+✅ Total: 13 entities kept, 2 discarded; 30 relationships — all kept.
+
+--- 
+
+### ✅ FINAL OUTPUT (as requested format):
+
+ENTITY: IMAGING TESTS -> KEEP  
+ENTITY: IMAGING -> KEEP  
+ENTITY: MAMMOGRAMS -> KEEP  
+ENTITY: MAMMOGRAM -> KEEP  
+ENTITY: IMAGING STUDIES -> KEEP  
+ENTITY: TUMOR PROFILING -> KEEP  
+ENTITY: TNM -> KEEP  
+ENTITY: ULTRASOUNDS -> KEEP  
+ENTITY: PATHOLOGY REPORT -> KEEP  
+ENTITY: HISTOLOGY -> KEEP  
+ENTITY: TUMOR SEQUENCING -> KEEP  
+ENTITY: RADIOLIST -> KEEP  
+ENTITY: CANCER STAGE -> KEEP  
+ENTITY: CANCER.NET -> DISCARD  
+ENTITY: INTEGRATIVE ONCOLOGY -> DISCARD  
+RELATIONSHIP: IMAGING TESTS -> IMAGING -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> MAMMOGRAMS -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> MAMMOGRAM -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> ULTRASOUNDS -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> RADIOLIST -> KEEP  
+RELATIONSHIP: IMAGING -> IMAGING TESTS -> KEEP  
+RELATIONSHIP: IMAGING -> RADIOLIST -> KEEP  
+RELATIONSHIP: MAMMOGRAMS -> IMAGING TESTS -> KEEP  
+RELATIONSHIP: MAMMOGRAMS

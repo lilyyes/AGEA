@@ -1,0 +1,261 @@
+Turn 9 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 78 entities and 130 edges.
+
+Entities already in graph (13): COMPLETE BLOOD COUNT, MEDICAL HISTORY, THROMBOCYTES, BLOOD, GENETIC AND BIOMARKER MUTATION TESTING, BLOOD CLOTTING TESTS, BLOOD TESTS, GENERAL HEALTH TESTS, GENETIC AND BIOMARKER TESTS, IMAGING TESTS
+ (and 3 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (1): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: BLOOD TESTS. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: MEDICAL HISTORY, AML, FAMILY HISTORY. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 3.3
+- Max degree: 22
+- High-connectivity nodes: 4 (these are likely important, not noise)
+================================================================================
+Raw candidates: 16 nodes, 20 edges
+Duplicates auto-kept: 13 nodes, 1 edges
+New candidates sent to filter: 3 nodes, 19 edges
+Filtered output: 13 nodes, 8 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, with special attention to:
+
+- The **GRAPH CONTEXT**: Many of these entities (e.g., `BLOOD TESTS`, `COMPLETE BLOOD COUNT`, `AML`, `MEDICAL HISTORY`) are already in the graph and *should be treated leniently* if reappearing or reasonably inferable.
+- The **PATTERN WARNINGS**: `BLOOD TESTS` is flagged as a potential hub — keep connections unless clearly unsupported.
+- The **TEXT SOURCE**: We must ground each candidate in explicit or strongly implied statements from the provided text.
+
+We’ll go one-by-one.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: LIVER FUNCTION TESTS**  
+→ *Text says:* “LIVER FUNCTION TESTS (A panel of blood tests (e.g., ALT, AST, bilirubin) used during surveillance to detect hepatic involvement or treatment-r)”  
+→ Not mentioned *anywhere* in the actual text source. No reference to liver enzymes, ALT/AST/bilirubin, or hepatic surveillance.  
+→ While plausible clinically, **no textual support**.  
+→ **DISCARD**
+
+**ENTITY: MBC (Metastatic Breast Cancer)**  
+→ Candidate description cites: *“NCCN.org/patients/response 2 Testing for MBC”* — but this URL and phrase **do not appear in the provided text source**.  
+→ The text source contains **zero mention of breast cancer, MBC, or NCCN.org** (despite candidate claiming “explicitly present an” — it’s not).  
+→ Even though `GENERAL HEALTH TESTS -> NCCN.ORG` appears later, that’s a separate edge; no MBC in text.  
+→ **DISCARD**
+
+**ENTITY: EBV DNA TESTING**  
+→ Candidate says: *“A clinically validated biomarker assay measuring circulating Epstein-Barr virus DNA levels…”*  
+→ **No mention of EBV, viral DNA, plasma assays, or lymphoma subtypes beyond “Primary CNS Lymphoma” (which is listed in relationships, not entity descriptions)**.  
+→ Text discusses coagulopathies in AML/APL, clotting factors, DIC — nothing about EBV or virologic testing.  
+→ **DISCARD**
+
+✅ So all three new candidate **ENTITIES** are **unsupported by the text** → **DISCARD**
+
+---
+
+### ✅ RELATIONSHIPS
+
+We evaluate each for **explicit statement or strong contextual implication** in the text.
+
+1. **COMPLETE BLOOD COUNT -> BLOOD TESTS**  
+→ Text says: *“BLOOD TESTS constitute a foundational category… including complete blood counts (CBC)”*  
+→ Direct inclusion: CBC is *an example of* BLOOD TESTS.  
+→ **KEEP**
+
+2. **LIVER FUNCTION TESTS -> BLOOD TESTS**  
+→ But `LIVER FUNCTION TESTS` was just discarded (no textual support), so even if the relationship *would* make sense, the source node is invalid.  
+→ Also, **no mention of liver function tests in text**.  
+→ **DISCARD**
+
+3. **BLOOD TESTS -> IMAGING TESTS**  
+→ Text says: *“BLOOD TESTS constitute a foundational category… [alongside] imaging tests”*?  
+→ Let’s check: The text says:  
+> *“BLOOD TESTS constitute a foundational category of laboratory diagnostics widely employed across oncology… including complete blood counts… coagulation studies… In Hodgkin lymphoma, BLOOD TESTS are integral to initial evaluation and staging, providing hematologic and biochemical data…”*  
+→ But **no explicit or implicit pairing with IMAGING TESTS** in the text.  
+→ The candidate says: *“complementary components of systemic evaluation”*, but the text **never mentions imaging tests at all**, let alone their complementarity.  
+→ `IMAGING TESTS` *is* in the GRAPH CONTEXT (already present), but this specific relationship has **no textual basis**.  
+→ **DISCARD**
+
+4. **OVARIAN CANCER -> BLOOD TESTS**  
+→ Text contains **zero mention of ovarian cancer or CA-125**.  
+→ Candidate description references CA-125 and “monitoring response”, but none of that appears in the source.  
+→ **DISCARD**
+
+5. **PRIMARY CNS LYMPHOMA -> BLOOD TESTS**  
+→ Text says nothing about primary CNS lymphoma — only mentions “Hodgkin lymphoma” once, and AML throughout.  
+→ Candidate cites HIV serology/CD4 — not in text.  
+→ **DISCARD**
+
+6. **BREAST CANCER -> BLOOD TESTS**  
+→ No mention of breast cancer in text.  
+→ Candidate says “blood tests support systemic assessment in breast cancer…” — unsupported.  
+→ **DISCARD**
+
+7. **HODGKIN LYMPHOMA -> BLOOD TESTS**  
+→ ✅ Text explicitly says:  
+> *“In Hodgkin lymphoma, BLOOD TESTS are integral to initial evaluation and staging…”*  
+→ Direct, verbatim support.  
+→ **KEEP**
+
+8. **STOMACH CANCER -> BLOOD TESTS**  
+→ No mention of stomach cancer, CEA, or gastric malignancy.  
+→ **DISCARD**
+
+9. **PRIMARY BONE CANCER -> BLOOD TESTS**  
+→ No mention of bone cancer or related assessments.  
+→ **DISCARD**
+
+10. **BLOOD UREA NITROGEN -> BLOOD TESTS**  
+→ Text says: *“Blood clotting tests… include PT, aPTT, fibrinogen level, and D-dimer.”*  
+→ Also: *“BLOOD TESTS… including complete blood counts… comprehensive metabolic panels (e.g., liver enzymes, creatinine, electrolytes)”*  
+→ ✅ “Creatinine” is named — and BUN is a standard part of basic metabolic panel (BMP) / CMP.  
+→ While BUN isn’t *explicitly named*, it is **strongly implied** as part of “electrolytes” and renal function testing alongside creatinine — and the candidate explicitly links it to surveillance for kidney function.  
+→ Given:  
+ - `CREATININE -> BLOOD TESTS` is also candidate (see #11),  
+ - Both are canonical renal markers,  
+ - Graph already has `BLOOD TESTS`, and text says “comprehensive metabolic panels (e.g., … creatinine, electrolytes)”,  
+→ BUN is a core electrolyte/renal marker — **reasonably inferable**.  
+→ **KEEP**
+
+11. **CREATININE -> BLOOD TESTS**  
+→ ✅ Explicitly named in text: *“comprehensive metabolic panels (e.g., liver enzymes, creatinine, electrolytes)”*  
+→ And “BLOOD TESTS… including … comprehensive metabolic panels…”  
+→ So creatinine is *an example of a blood test*.  
+→ **KEEP**
+
+12. **AML -> COMPLETE BLOOD COUNT**  
+→ Text says: *“Complete blood count is a foundational, repeated blood test in AML for initial suspicion (e.g., cytopenias, circulating …)”*  
+→ Also: *“Blood clotting tests are primarily employed… in the context of acute myeloid leukemia (AML)”*, and earlier: *“BLOOD TESTS… including complete blood counts…”*  
+→ ✅ Direct, repeated support.  
+→ **KEEP**
+
+13. **COLECTOMY -> COMPLETE BLOOD COUNT**  
+→ Text contains **zero mention of colectomy, surgery, preoperative assessment, or postoperative monitoring**.  
+→ Candidate cites “CBC is routinely performed preoperatively…” — not in source.  
+→ **DISCARD**
+
+14. **COMPLETE BLOOD COUNT -> PATHOLOGIST**  
+→ Text says nothing about pathologists, interpretation roles, lab supervision.  
+→ While true in practice, **no textual support**.  
+→ **DISCARD**
+
+15. **COMPLETE BLOOD COUNT -> CANCER TREATMENT**  
+→ Text says: *“CBC is routinely performed before, during, and after cancer treatment…”* — but does the **source text say that**?  
+→ Let’s re-scan:  
+ - Mentions CBC in AML diagnosis/surveillance.  
+ - Says BLOOD TESTS are used to “assess organ function, monitor treatment-related toxicity”.  
+ - But never says “before, during, and after cancer treatment” — that phrase is *only in the candidate description*.  
+→ However:  
+ - It *does* say: *“BLOOD TESTS… monitor treatment-related toxicity”*, and  
+ - CBC is explicitly a blood test, and  
+ - AML *is* a cancer, and CBC is used repeatedly *in that cancer’s treatment context*.  
+→ So while the exact phrase isn’t there, the functional link is strongly implied: CBC → used to monitor toxicity → during cancer treatment.  
+→ Given:  
+ - `AML` and `COMPLETE BLOOD COUNT` are both in graph and well-supported,  
+ - “monitor treatment-related toxicity” is stated,  
+ - CBC is the primary test for hematologic toxicity (neutropenia, anemia, thrombocytopenia),  
+→ This is **reasonably inferable**, especially under leniency for high-connectivity nodes.  
+→ **KEEP**
+
+16. **AML -> BLOOD CLOTTING TESTS**  
+→ ✅ Text opens with: *“Blood clotting tests are primarily employed… in the context of acute myeloid leukemia (AML)”*  
+→ Also: *“used in AML to detect coagulopathies such as DIC, especially in APL”*  
+→ **KEEP**
+
+17. **IMAGING TESTS -> GENERAL HEALTH TESTS**  
+→ Candidate says: *“Both are listed as distinct but co-occurring components under the umbrella of General health tests in the texts structur”*  
+→ But text contains **no such structure or umbrella term “General health tests” grouping imaging + labs**.  
+→ Text says: *“BLOOD TESTS constitute a foundational category… including CBC… coagulation studies…”,* and separately mentions *“GENERAL HEALTH TESTS”* in GRAPH CONTEXT — but **no sentence links IMAGING TESTS to GENERAL HEALTH TESTS**.  
+→ Also, candidate’s justification contains typo (“texts structur”) — suggests weak grounding.  
+→ **DISCARD**
+
+18. **GENERAL HEALTH TESTS -> NCCN.ORG**  
+→ Candidate says: *“NCCN guidelines specify which general health tests are required…”*  
+→ But text says: *“The data does not reference any specific, named clinical guidelines (e.g., NCCN, ASCO, or ISTH)”* — **explicit denial**.  
+→ So this relationship is **directly contradicted** by the text.  
+→ **DISCARD**
+
+19. **THROMBOCYTES -> HEMATOPOIETIC STEM CELLS**  
+→ Text says nothing about stem cell lineages, megakaryoblasts, or thrombocyte ontogeny.  
+→ While biologically true, **zero textual support**.  
+→ `THROMBOCYTES` is in GRAPH CONTEXT, but this relationship is speculative here.  
+→ **DISCARD**
+
+---
+
+### ✅ Final Summary of Decisions
+
+**ENTITIES:**  
+- LIVER FUNCTION TESTS → DISCARD  
+- MBC → DISCARD  
+- EBV DNA TESTING → DISCARD  
+
+**RELATIONSHIPS:**  
+- COMPLETE BLOOD COUNT -> BLOOD TESTS → KEEP  
+- LIVER FUNCTION TESTS -> BLOOD TESTS → DISCARD  
+- BLOOD TESTS -> IMAGING TESTS → DISCARD  
+- OVARIAN CANCER -> BLOOD TESTS → DISCARD  
+- PRIMARY CNS LYMPHOMA -> BLOOD TESTS → DISCARD  
+- BREAST CANCER -> BLOOD TESTS → DISCARD  
+- HODGKIN LYMPHOMA -> BLOOD TESTS → KEEP  
+- STOMACH CANCER -> BLOOD TESTS → DISCARD  
+- PRIMARY BONE CANCER -> BLOOD TESTS → DISCARD  
+- BLOOD UREA NITROGEN -> BLOOD TESTS → KEEP  
+- CREATININE -> BLOOD TESTS → KEEP  
+- AML -> COMPLETE BLOOD COUNT → KEEP  
+- COLECTOMY -> COMPLETE BLOOD COUNT → DISCARD  
+- COMPLETE BLOOD COUNT -> PATHOLOGIST → DISCARD  
+- COMPLETE BLOOD COUNT -> CANCER TREATMENT → KEEP  
+- AML -> BLOOD CLOTTING TESTS → KEEP  
+- IMAGING TESTS -> GENERAL HEALTH TESTS → DISCARD  
+- GENERAL HEALTH TESTS -> NCCN.ORG → DISCARD  
+- THROMBOCYTES -> HEMATOPOIETIC STEM CELLS → DISCARD  
+
+✅ **Total KEEPS**:  
+- Entities: 0  
+- Relationships: **7**  
+ → COMPLETE BLOOD COUNT → BLOOD TESTS  
+ → HODGKIN LYMPHOMA → BLOOD TESTS  
+ → BLOOD UREA NITROGEN → BLOOD TESTS  
+ → CREATININE → BLOOD TESTS  
+ → AML → COMPLETE BLOOD COUNT  
+ → COMPLETE BLOOD COUNT → CANCER TREATMENT  
+ → AML → BLOOD CLOTTING TESTS  
+
+All others lack direct or reasonably inferable textual support.
+
+--- 
+
+**Final Output Format:**
+
+ENTITY: LIVER FUNCTION TESTS -> DISCARD  
+ENTITY: MBC -> DISCARD  
+ENTITY: EBV DNA TESTING -> DISCARD  
+RELATIONSHIP: COMPLETE BLOOD COUNT -> BLOOD TESTS -> KEEP  
+RELATIONSHIP: LIVER FUNCTION TESTS -> BLOOD TESTS -> DISCARD  
+RELATIONSHIP: BLOOD TESTS -> IMAGING TESTS -> DISCARD  
+RELATIONSHIP: OVARIAN CANCER -> BLOOD TESTS -> DISCARD  
+RELATIONSHIP: PRIMARY CNS LYMPHOMA -> BLOOD TESTS -> DISCARD  
+RELATIONSHIP: BREAST CANCER -> BLOOD TESTS -> DISCARD  
+RELATIONSHIP: HODGKIN LYMPHOMA -> BLOOD TESTS -> KEEP  
+RELATIONSHIP: STOMACH CANCER -> BLOOD TESTS -> DISCARD  
+RELATIONSHIP: PRIMARY BONE CANCER -> BLOOD TESTS -> DISCARD  
+RELATIONSHIP: BLOOD UREA NITROGEN -> BLOOD TESTS -> KEEP  
+RELATIONSHIP: CREATININE -> BLOOD TESTS -> KEEP  
+RELATIONSHIP: AML -> COMPLETE BLOOD COUNT -> KEEP  
+RELATIONSHIP: COLECTOMY -> COMPLETE BLOOD COUNT -> DISCARD  
+RELATIONSHIP: COMPLETE BLOOD COUNT -> PATHOLOGIST -> DISCARD  
+RELATIONSHIP: COMPLETE BLOOD COUNT -> CANCER TREATMENT -> KEEP  
+RELATIONSHIP: AML -> BLOOD CLOTTING TESTS -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> GENERAL HEALTH TESTS -> DISCARD  
+RELATIONSHIP: GENERAL HEALTH TESTS -> NCCN.ORG -> DISCARD  
+RELATIONSHIP: THROMBOCYTES -> HEMATOPOIETIC STEM CELLS -> DISCARD

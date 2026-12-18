@@ -1,0 +1,29 @@
+Query: What are the specialized military medical units and their unique field-deployable diagnostic tools used in combat casualty care?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No specialized military medical units or field-deployable diagnostic tools used in combat casualty care are mentioned in the provided data tables.
+
+The data contains exclusively civilian, non-military healthcare entities—such as CARE TEAM, CANCER CENTER, MULTIDISCIPLINARY TEAM, and IMAGING TESTS—described in the context of oncology, diagnostic testing, and patient-centered cancer care. There is no reference to military medicine, combat casualty care, battlefield triage, forward surgical teams, combat support hospitals, or any field-deployable diagnostic technologies (e.g., handheld ultrasound, point-of-care blood analyzers, portable X-ray, or tactical radiology systems). Terms like “surgeon”, “radiologist”, or “technologist” appear only in civilian clinical settings (e.g., “experienced surgeon at the center where you will receive treatment” [Data: Sources (158)]), with no indication of military affiliation, deployment context, or tactical adaptation.
+
+Accordingly, the requested list of military medical units and their diagnostic tools cannot be generated from the input data.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x0000025B0DC5B250>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

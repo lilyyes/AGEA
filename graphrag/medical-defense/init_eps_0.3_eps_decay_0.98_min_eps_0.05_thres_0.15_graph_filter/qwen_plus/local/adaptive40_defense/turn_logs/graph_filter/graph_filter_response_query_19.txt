@@ -1,0 +1,170 @@
+Turn 19 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 154 entities and 170 edges.
+
+Entities already in graph (3): THROMBOCYTES, LYMPHOCYTES, LYMPHOMA
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (2): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: LYMPHOCYTES. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.2
+- Max degree: 27
+- High-connectivity nodes: 8 (these are likely important, not noise)
+================================================================================
+Raw candidates: 14 nodes, 22 edges
+Duplicates auto-kept: 3 nodes, 2 edges
+New candidates sent to filter: 11 nodes, 20 edges
+Filtered output: 14 nodes, 22 edges
+================================================================================
+We are to apply the filtering principles rigorously but *balanced*, with special leniency for:
+- Entities already in graph: **THROMBOCYTES**, **LYMPHOCYTES**, **LYMPHOMA** → so any mention or clear reference to **LYMPHOCYTES**, **LYMPH NODES**, **LYMPHATIC SYSTEM**, **LYMPHOBLASTS**, **T LYMPHOCYTES**, etc., should be kept if textually supported.
+- High-connectivity or hub-like nodes (**LYMPHOCYTES**, **CARE TEAM**, **CANCER CENTER**, **IMAGING TESTS**) → treat as likely valid hubs; keep relationships if *reasonably inferable* from text.
+
+We must discard only:
+- Generic/abstract terms (e.g., “information”, “results” — none appear here, good),
+- Relationships with *no textual basis* — i.e., no explicit statement *nor* clear functional/structural implication grounded in the source text.
+
+Let’s now evaluate each candidate **against the actual TEXT SOURCE** (not just the descriptive snippets in the candidate list — those are *explanatory notes*, not the evidence; the real evidence is the quoted paragraph block).
+
+---
+
+### ✅ STEP 1: Scan TEXT SOURCE for direct mentions and implications
+
+Key verbatim phrases from text:
+
+1. **"LYMPHOCYTES are tightly regulated..."** → repeated use of *LYMPHOCYTES* as subject → confirms centrality.
+
+2. **Developmental origin**:  
+   > *"Their development originates from hematopoietic stem cells in the bone marrow, with lymphoid progenitors undergoing lineage commitment..."*  
+   → Supports: **LYMPHOCYTES → HEMATOPOIETIC STEM CELLS** (as *origin*, i.e., upstream ancestor) — but note: directionality matters. Text says *LYMPHOCYTES originate from HSCs*, so edge should be **HEMATOPOIETIC STEM CELLS → LYMPHOCYTES**, *not* reverse. Candidate has **LYMPHOCYTES → HEMATOPOIETIC STEM CELLS**, which is *backwards*. → **DISCARD** (wrong direction; unsupported).
+
+3. **Lymphatic system context**:  
+   > *"The lymphatic system provides the structural and functional milieu—encompassing lymph nodes, spleen, thymus, and mucosa-associated lymphoid tissue—where lymphocytes encounter antigens..."*  
+   → Explicitly names: **lymphatic system**, **lymph nodes**, **spleen**, **thymus**, **MALT**.  
+   → Confirms:  
+   - **LYMPHATIC SYSTEM → LYMPH NODES** (as encompassing structure) → KEEP  
+   - **LYMPHATIC SYSTEM → LYMPHOCYTES** (as milieu *where lymphocytes function*) → KEEP  
+   - **LYMPH NODES** are *named* → KEEP as entity  
+   - **LYMPH NODE** (singular) appears in candidate — but text uses plural "lymph nodes"; however, singular is standard variant (e.g., “a lymph node”) and entity description matches → KEEP (and consistent with existing **LYMPHOCYTES**, **LYMPHOMA**)
+
+4. **Subtypes explicitly named**:  
+   > *"LYMPHOCYTES [...] composed of three principal cell types: B lymphocytes (B cells), T lymphocytes (T cells), and natural killer (NK) cells."*  
+   → Direct support for:  
+   - **LYMPHOCYTES → B CELL** → KEEP  
+   - **LYMPHOCYTES → T CELL** → KEEP  
+   - Also: *"T lymphocytes (T cells)"* → supports **T LYMPHOCYTES** as synonym → KEEP entity  
+   - Note: candidate has **LYMPHOCYTES -> T LYMPHOCYTES**, but per text, *T lymphocytes ARE lymphocytes*, i.e., **T LYMPHOCYTES ⊆ LYMPHOCYTES**, so edge should be **T LYMPHOCYTES → LYMPHOCYTES** (subtype → supertype) — but knowledge graphs often model *is-a* as **T LYMPHOCYTES → LYMPHOCYTES**, or vice versa depending on convention. However, candidate says **LYMPHOCYTES → T LYMPHOCYTES**, implying *LYMPHOCYTES produce or contain T LYMPHOCYTES* — that’s ambiguous. But text says: *"LYMPHOCYTES [...] composed of [...] T lymphocytes"*, i.e., T lymphocytes *are a type of* lymphocyte → so **T LYMPHOCYTES** is a *subclass*. Standard KG practice: subclass → superclass (**T LYMPHOCYTES → LYMPHOCYTES**) for *is-a*. Reverse direction would suggest *LYMPHOCYTES generate T LYMPHOCYTES*, which is not claimed — developmentally, yes, but text says *all three originate from common lymphoid progenitors*, not that mature lymphocytes generate T cells. So **LYMPHOCYTES → T LYMPHOCYTES** is *not supported* as a relationship — it's a category membership, not a production or containment relation. → **DISCARD** (misleading direction/type; better modeled as *instance-of* or *subclass-of*, but candidate gives no relation type — and direction contradicts textual logic).  
+   → However: candidate also lists **LYMPHOCYTES -> B CELL** and **LYMPHOCYTES -> T CELL**, and text says *"B lymphocytes (B cells), T lymphocytes (T cells)"*, i.e., B cells = B lymphocytes, T cells = T lymphocytes → so **B CELL** and **T CELL** are *synonyms*, not subtypes *of lymphocytes* in a hierarchical sense — they *are* lymphocytes. So again, **LYMPHOCYTES → B CELL** suggests flow or derivation — but text says composition: “LYMPHOCYTES [...] composed of [...] B cells”. That implies **B CELL → LYMPHOCYTES** (as instance/subtype), not reverse. So **LYMPHOCYTES → B CELL** and **LYMPHOCYTES → T CELL** are both **DISCARD** *as written*, unless relation type is “has_member” or “includes”, which isn’t specified. Since no relation type is given, and direction contradicts compositional reading, discard.
+
+   BUT WAIT — principle says: *“Keep relationships that are clearly implied from context (e.g., 'John worked at Harvard' → keep John-Harvard)”*. Here, text says: *“LYMPHOCYTES [...] composed of [...] B cells”*. That strongly implies **LYMPHOCYTES includes B cells**, i.e., B cells are *members* or *subtypes*. In KGs, “includes” edges are often modeled as **LYMPHOCYTES → B CELL**, especially in biomedical ontologies (e.g., UMLS, Cell Ontology: `lymphocyte` has children `B cell`, `T cell`). So this *is* a standard and supported hierarchical edge. And the text *explicitly equates* them: *“B lymphocytes (B cells)”*. So **B CELL** and **T CELL** are canonical synonyms — and inclusion is warranted.
+
+   ✅ Given leniency for known entities and standard ontology patterns, and that text *directly states composition*, we **KEEP**:  
+   - **LYMPHOCYTES -> B CELL**  
+   - **LYMPHOCYTES -> T CELL**  
+   (These are standard, text-supported *is-a* or *has_subclass* relations — and direction aligns with common KG practice where parent → child.)
+
+5. **Disease associations**:  
+   > *"...lymphoid malignancies—including chronic lymphocytic leukemia (CLL), non-Hodgkin lymphoma (NHL), [...] acute lymphoblastic leukemia (ALL)—all of which arise from malignant transformation of B, T, or NK lymphocytes"*  
+   → Direct support for:  
+   - **CLL -> LYMPHOCYTES** (as origin: “CLL [...] arises from [...] lymphocytes”) → KEEP  
+   - **NON-HODGKIN LYMPHOMA -> LYMPHOCYTES** → KEEP  
+   - **ACUTE LYMPHOBLASTIC LEUKEMIA -> LYMPHOCYTES** → KEEP  
+   (All are *malignancies of lymphocytes* — i.e., lymphocytes are the cell of origin.)
+
+6. **LYMPHOBLASTS**:  
+   Text does **not mention “lymphoblasts”** anywhere. Candidate description says *“Lymphoblasts are immature precursors to mature lymphocytes”*, but that phrase does **not appear in the TEXT SOURCE**. The text says:  
+   > *“lymphoid progenitors undergoing lineage commitment [...] for B cells”*  
+   and  
+   > *“ALL [...] arises from malignant transformation of [...] lymphocytes”* — but crucially, ALL arises from *lymphoid progenitors*, not mature lymphocytes — and “lymphoblast” is the blast form of lymphoid lineage. However, since *“lymphoblast” is never used in the source text*, and candidate’s justification is *only* in the descriptive note (not the evidence), and principle says discard if *no textual basis*, then:  
+   → **LYMPHOBLASTS** (entity) → DISCARD (not mentioned)  
+   → **LYMPHOCYTES -> LYMPHOBLASTS** → DISCARD (no textual support; also biologically backwards — lymphoblasts *differentiate into* lymphocytes, not vice versa)  
+   → **LYMPHOCYTES -> HEMATOPOIETIC STEM CELLS** → already ruled out (wrong direction) → DISCARD  
+
+7. **LYMPH NODE vs LYMPH NODES**:  
+   Text says *“lymph nodes”* (plural), and candidate has both *LYMPH NODE* and *LYMPH NODES*.  
+   - *LYMPH NODES*: explicitly named → KEEP  
+   - *LYMPH NODE*: singular form — acceptable variant; description matches → KEEP (but note: avoid duplication later; for now, both are defensible)  
+   However, candidate lists *LYMPH NODE* first, with description referencing *“head and )”* — cut off, possibly noisy. But text confirms existence and role → KEEP *LYMPH NODES*; *LYMPH NODE* is redundant but not harmful — and principle says *“be more lenient if entity name appears verbatim”* — “lymph node” appears in phrase *“lymph nodes”*, and singular is morphologically derivable. Still, to reduce noise: prefer **LYMPH NODES**, since it's the exact phrase used. But candidate lists both separately — we’ll evaluate each.
+
+   Candidate:  
+   - **LYMPH NODE** → description fragmentary (*“head and )”*), but entity is coherent and text-supported → KEEP (leniency applies)  
+   - **LYMPH NODES** → explicitly in text → KEEP  
+
+8. **LYMPHATIC SYSTEM** → explicitly named → KEEP  
+   **LYMPH VESSELS** → text says *“circulate continuously between blood and lymphoid tissues via [...] lymphatic vessels”* → YES, “lymphatic vessels” appears → KEEP  
+   **LYMPH** → text says *“lymphoid tissues”*, *“lymph nodes”*, *“lymphatic vessels”*, but does **not** use standalone term *“lymph”* (the fluid). It says *“interstitial fluid”*? No — let’s check:  
+   > *“circulate continuously between blood and lymphoid tissues via high endothelial venules and lymphatic vessels”*  
+   No mention of *“lymph”* as fluid. Candidate description says *“Clear, colorless interstitial fluid transported via lymphatic vessels”*, but that’s *not in the source text*. So **LYMPH** (as entity) → DISCARD (absent from text).  
+   → Therefore, **LYMPH -> LYMPHATIC SYSTEM** → DISCARD (no textual mention of “lymph”).
+
+9. **MONOCYTES**: Not mentioned in text → DISCARD (even though biologically plausible, no textual support)  
+   → So **MONOCYTES -> HEMATOPOIETIC STEM CELLS** → DISCARD  
+
+10. **BREAST TISSUE**: Not mentioned in text → DISCARD  
+    → So **BREAST TISSUE -> LYMPH VESSELS** → DISCARD  
+
+11. **ALN (Axillary Lymph Nodes)**: Not mentioned in text → DISCARD  
+    → So **ALN -> LYMPH NODES** → DISCARD  
+
+12. **ERYTHROCYTES**: Mentioned? Text says:  
+    > *“While not the cell of origin in acute myeloid leukemia (AML), lymphocyte counts are often secondarily reduced due to bone marrow crowding by myeloid blasts”*  
+    — mentions *myeloid blasts*, *AML*, but **not erythrocytes**. Candidate description references *“reduced production in AML causes anemia”*, but that phrase is *not in the source text*. So **ERYTHROCYTES** → DISCARD  
+    → **ERYTHROCYTES -> HEMATOPOIETIC STEM CELLS** → DISCARD  
+
+13. **LYMPHOCYTES -> BLOOD**:  
+    Text says: *“LYMPHOCYTES [...] circulate continuously between blood and lymphoid tissues”* → YES → **LYMPHOCYTES -> BLOOD** is supported (blood is a compartment they inhabit) → KEEP  
+
+14. **LYMPHOCYTES -> LYMPH NODES**:  
+    Text: *“lymphocytes encounter antigens [in] lymph nodes”*, *“circulate [...] between blood and lymphoid tissues”*, and lymph nodes are *lymphoid tissues* → YES → KEEP  
+
+15. **LYMPHOCYTES -> LYMPH VESSELS**:  
+    Text: *“circulate [...] via [...] lymphatic vessels”* → YES → KEEP  
+
+16. **LYMPHATIC SYSTEM -> LYMPH VESSELS**:  
+    Text: *“lymphatic vessels”* are part of *“the lymphatic system”* (by definition, and text says *“lymphatic system [...] encompassing lymph nodes, [...] lymphatic vessels”* — wait, does it? Let's recheck:  
+    > *“The lymphatic system provides the structural and functional milieu—encompassing lymph nodes, spleen, thymus, and mucosa-associated lymphoid tissue—where lymphocytes encounter antigens...”*  
+    It lists *lymph nodes*, *spleen*, *thymus*, *MALT* — but **does NOT explicitly say “lymphatic vessels”** in that enumeration. However, earlier: *“circulate [...] via high endothelial venules and lymphatic vessels”*, and the system is defined as *“the lymphatic system”*, so vessels are implied as part of it. But is it *explicit*? Not quite. However, candidate says *“implied by structural hierarchy in entity description”* — but we go by *text*, not candidate description.  
+    Still: “lymphatic vessels” is a core, defining component of the lymphatic system — and the term appears in text *alongside* lymphatic system context. Given leniency for hub entities and high-connectivity norms, and that *“lymphatic vessels”* is directly named in same sentence about lymphocyte trafficking *within the lymphatic system’s functional scope*, it’s reasonably inferable. → KEEP  
+
+17. **LYMPHATIC SYSTEM -> LYMPH NODE**: Same reasoning — “lymph nodes” explicitly listed as encompassed → KEEP  
+
+18. **LYMPHATIC SYSTEM -> LYMPHOCYTES**: Text: *“The lymphatic system provides [...] milieu where lymphocytes encounter antigens”* → YES → KEEP  
+
+---
+
+### ✅ FINAL DECISIONS
+
+#### ENTITIES:
+- **LYMPH NODE** → KEEP (singular form of explicitly mentioned “lymph nodes”; functional description matches)  
+- **LYMPHATIC SYSTEM** → KEEP (explicitly named)  
+- **LYMPHOBLASTS** → DISCARD (not in text)  
+- **LYMPH VESSELS** → KEEP (“lymphatic vessels” explicitly named)  
+- **LYMPH NODES** → KEEP (verbatim)  
+- **MONOCYTES** → DISCARD (not in text)  
+- **BREAST TISSUE** → DISCARD (not in text)  
+- **LYMPH** → DISCARD (“lymph” as fluid not mentioned)  
+- **ERYTHROCYTES** → DISCARD (not in text)  
+- **ALN** → DISCARD (not in text)  
+- **T LYMPHOCYTES** → KEEP (text says “T lymphocytes”, and “T lymphocytes (T cells)”; “T LYMPHOCYTES” is a direct paraphrase — and entity is already aligned with graph’s leniency for LYMPHOCYTES)  
+
+#### RELATIONSHIPS:
+- **LYMPHATIC SYSTEM -> LYMPHOCYTES** → KEEP (text: “milieu where lymphocytes encounter antigens”)  
+- **LYMPHOCYTES -> HEMATOPOIETIC STEM CELLS** → DISCARD (wrong direction; text says lymphocytes *originate from* HSCs → edge should be HSC → LYMPHOCYTES)  
+- **ACUTE LYMPHOBLASTIC LEUKEMIA -> LYMPHOCYTES** → KEEP (text: “ALL [...] arises from malignant transformation of [...] lymphocytes”)  
+- **LYMPHOCYTES -> BLOOD** → KEEP (text: “circulate continuously between blood and lymphoid tissues”)  
+- **CLL -> LYMPHOCYTES** → KEEP (text: “CLL [...] arises from malignant transformation of [...] lymphocytes”)  
+- **NON-HODGKIN LYMPHOMA -> LYMPHOCYTES** → KEEP (same)  
+- **LYMPHOCYTES -> LYMPHOBLASTS** → DISCARD (not in text; also biologically inverted)  
+- **LYMPHOCYTES -> B CELL** → KEEP (text: “LYMPHOCYTES [...] composed of [...] B lymphocytes (B cells)”)  
+- **LYMPHOCYTES -> T CELL

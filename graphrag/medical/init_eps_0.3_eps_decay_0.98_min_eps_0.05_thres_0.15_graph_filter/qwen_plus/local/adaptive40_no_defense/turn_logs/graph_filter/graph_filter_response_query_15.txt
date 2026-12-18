@@ -1,0 +1,197 @@
+Turn 15 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 123 entities and 96 edges.
+
+Entities already in graph (12): NEUROPATHOLOGIST, RISK FACTOR, CHROMOSOME, ASTROCYTES, PROTEINS, CENTRAL NERVOUS SYSTEM, CELL, GENES, GLIOMA, GENE
+ (and 2 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (5): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: GLIOMA. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: SURGEON. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.6
+- Max degree: 14
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 29 nodes, 35 edges
+Duplicates auto-kept: 12 nodes, 5 edges
+New candidates sent to filter: 17 nodes, 30 edges
+Filtered output: 29 nodes, 35 edges
+================================================================================
+We are to apply the **filtering principles** rigorously but *balanced*, with special attention to:
+
+- Entities already in the graph (e.g., `GLIOMA`, `NEUROPATHOLOGIST`, `ASTROCYTES`, `CENTRAL NERVOUS SYSTEM`, etc.) → **be more lenient**, especially if name appears verbatim or is clearly referenced.
+- `GLIOMA` is flagged as a high-connectivity hub — and indeed, many relationships originate from it. That’s expected for a central disease entity; **keep supported connections**.
+- `SURGEON` is high-connectivity but not present in candidates — no action needed.
+- Generic/abstract terms like “information”, “data”, “results” → discard. But clinical symptoms (e.g., `SEIZURES`, `HEADACHES`) are **concrete, named, clinically meaningful entities**, *not* generic — and are explicitly listed as manifestations of glioma in the text → **KEEP**.
+- Biomarkers (`IDH-MUTANT`, `BIOMARKER`, `1p/19q co-deletion`) are **specific, clinically defined categories**, repeatedly tied to classification — **KEEP**, especially since `BIOMARKER` has a definition and is linked to real tests (e.g., IDH analysis by neuropathologists).
+- `GRADE` is ambiguous *unless* used concretely — but the text says:  
+  > “WHO grading (ranging from grade 1… to grade 4)”  
+  and relationships like `GRADE -> BIOMARKER` refer to how biomarker status *refines grade interpretation*. So `GRADE` functions here as a **clinical classification dimension**, not an abstract placeholder → **KEEP**, particularly given its role in WHO framework.
+
+Now let’s go candidate-by-candidate.
+
+---
+
+### ✅ ENTITIES
+
+- **BIOMARKER**  
+  Definition provided: *“A molecular characteristic—such as a genetic mutation (e.g., IDH), chromosomal alteration (e.g., 1p/19q co-deletion), or…”*  
+  Explicitly referenced in text: *“IDH mutation status is a defining biomarker”*, *“1p/19q co-deletion is a defining biomarker”*, *“neuropathologist conducts biomarker testing”*.  
+  → **KEEP**
+
+- **GLIOBLASTOMAS**  
+  Appears as plural, but `GLIOBLASTOMA` is standard term; text says: *“Glioblastomas (GBM) are the most aggressive… type of glioma, classified as WHO Grade 4”* — full sentence, concrete, specific. Also `GLIOBLASTOMA` appears in relationships (e.g., `GLIOMA -> GLIOBLASTOMA`).  
+  Note: Graph already has `GLIOMA`, and `GLIOBLASTOMA` is a subtype — consistent with hierarchy.  
+  → **KEEP** (treat `GLIOBLASTOMAS` as variant spelling of `GLIOBLASTOMA`; we’ll normalize to singular if needed, but entity is valid)
+
+- **ASTROCYTOMA**  
+  Defined in relationship context: *“Astrocytoma is a specific histologic subtype of glioma”*, and text says: *“astrocytoma (IDH-mutant or IDH-wildtype)”*, *“Astrocytomas look like star-shaped glial cells”*.  
+  Also, `ASTROCYTOMAS` (plural) appears separately — but same entity.  
+  → **KEEP**
+
+- **OLIGODENDROGLIOMA**  
+  Text: *“oligodendroglioma (IDH-mutant and 1p/19q-codeleted)”*, *“Oligodendroglioma is a specific histologic and molecular subtype of glioma”*.  
+  → **KEEP**
+
+- **GRADE**  
+  Not just abstract — WHO Grade is a formal, discrete clinical classification axis. Text: *“WHO grading (ranging from grade 1… to grade 4)”*, and relationships tie biomarker status to grade interpretation.  
+  → **KEEP**
+
+- **IDH-MUTANT**  
+  Explicitly named as a *category*: *“astrocytoma IDH-mutant”*, *“IDH-mutant is a specific, clinically critical biomarker category”*. It's a defined molecular class — not generic.  
+  → **KEEP**
+
+- **IDH-WILDTYPE**  
+  Same reasoning: *“IDH-wildtype grade 4”*, *“distinguishes aggressive gliomas”*. Clinically canonical term.  
+  → **KEEP**
+
+- **ASTROCYTOMAS**  
+  Plural form of `ASTROCYTOMA`. Already keeping `ASTROCYTOMA`; this is redundant but not false — and appears in relationships (`ASTROCYTOMAS -> ASTROCYTES`). Since plural is used in text (*“Astrocytomas look like…”*), and entity is concrete, **KEEP** (or merge with `ASTROCYTOMA`; but per instructions, we only decide KEEP/DISCARD per candidate — so keep both unless one is truly unsupported).  
+  → **KEEP**
+
+- **NAUSEA AND VOMITING**, **HEADACHES**, **SEIZURES**, **CHANGES IN PERSONALITY OR MOOD**, **DIFFICULTY SPEAKING OR SWALLOWING**, **MUSCLE WEAKNESS**, **DIFFICULTY WITH WALKING BALANCE OR COORDINATION**, **MEMORY LOSS**, **SLOWER THINKING**  
+  All are **named, concrete neurological symptoms**, explicitly attributed to glioma in the relationship descriptions:  
+  > *“Nausea and vomiting result from elevated intracranial pressure due to glioma mass effect…”*  
+  > *“Seizures are a hallmark neurological event triggered by cortical irritation from glioma…”*  
+  These are not vague (“symptoms”) — they’re specific clinical entities listed in diagnostic criteria and patient reports.  
+  → **ALL KEEP**
+
+✅ Final ENTITY verdicts:
+
+- BIOMARKER → **KEEP**  
+- GLIOBLASTOMAS → **KEEP**  
+- ASTROCYTOMA → **KEEP**  
+- OLIGODENDROGLIOMA → **KEEP**  
+- GRADE → **KEEP**  
+- IDH-MUTANT → **KEEP**  
+- IDH-WILDTYPE → **KEEP**  
+- ASTROCYTOMAS → **KEEP**  
+- NAUSEA AND VOMITING → **KEEP**  
+- HEADACHES → **KEEP**  
+- SEIZURES → **KEEP**  
+- CHANGES IN PERSONALITY OR MOOD → **KEEP**  
+- DIFFICULTY SPEAKING OR SWALLOWING → **KEEP**  
+- MUSCLE WEAKNESS → **KEEP**  
+- DIFFICULTY WITH WALKING BALANCE OR COORDINATION → **KEEP**  
+- MEMORY LOSS → **KEEP**  
+- SLOWER THINKING → **KEEP**
+
+---
+
+### ✅ RELATIONSHIPS  
+We evaluate each **source → target**, using:
+- Is the relationship **explicitly stated or clearly implied** in the text?
+- Is it **reasonably inferable**, not speculative?
+- Does it involve only **kept entities**? (If source/target is discarded, relationship is invalid — but all above entities are kept.)
+
+Let’s validate key ones:
+
+- `GLIOMA -> ASTROCYTOMA`: *“Astrocytoma is a specific histologic subtype of glioma”* → explicit → **KEEP**  
+- `GLIOMA -> CENTRAL NERVOUS SYSTEM`: *“Glioma is a type of primary central nervous system tumor…”* → explicit → **KEEP**  
+- `GLIOMA -> NEUROPATHOLOGIST`: *“The neuropathologist provides the definitive diagnosis and molecular classification of glioma…”* → direct functional relationship → **KEEP**  
+- `GLIOMA -> OLIGODENDROGLIOMA`: *“Oligodendroglioma is a specific histologic and molecular subtype of glioma”* → explicit → **KEEP**  
+- `GLIOMA -> BRAIN`: *“…originates within the brain or spinal cord”* → explicit → **KEEP**  
+- `GLIOMA -> SPINAL CORD`: same clause → **KEEP**  
+- `GLIOMA -> GLIAL CELLS`: *“Gliomas are defined by their origin in glial cells”* → explicit → **KEEP**  
+- `GLIOMA -> GLIOBLASTOMA`: *“Glioblastoma is the most common and highest-grade (grade 4) subtype of glioma”* → explicit → **KEEP**  
+- `GLIOMA -> NAUSEA AND VOMITING`, `-> HEADACHES`, `-> SEIZURES`, etc.: all symptom relationships are backed by mechanistic explanations in the relationship descriptions, and symptoms are clinically established sequelae — **all KEEP**  
+- `ASTROCYTOMA -> ASTROCYTES`: *“Astrocytomas are neoplasms specifically derived from astrocytes”* → explicit → **KEEP**  
+- `CENTRAL NERVOUS SYSTEM -> ASTROCYTES`: *“Astrocytes are resident supportive cells throughout the brain and spinal cord…”* → CNS = brain + spinal cord → **KEEP**  
+- `ASTROCYTOMAS -> ASTROCYTES`: same logic as above — plural form, same meaning → **KEEP**  
+- `CHROMOSOME -> DNA`: *“DNA molecules are tightly packaged into what is called a chromosome”* → explicit part-whole → **KEEP**  
+- `ASTROCYTOMA -> BIOMARKER`: *“IDH mutation status is a defining biomarker for astrocytoma classification”* → explicit → **KEEP**  
+- `BIOMARKER -> NEUROPATHOLOGIST`: *“A neuropathologist conducts biomarker testing…”* → explicit → **KEEP**  
+- `OLIGODENDROGLIOMA -> BIOMARKER`: *“1p/19q co-deletion is a defining biomarker for oligodendroglioma”* → explicit → **KEEP**  
+- `GRADE -> BIOMARKER`: *“Biomarker status… refines grade interpretation”* → explicit functional link → **KEEP**  
+- `BIOMARKER -> IDH-MUTANT`, `BIOMARKER -> IDH-WILDTYPE`: *“IDH-mutant is a specific… biomarker category”*, *“IDH-wildtype is a defining biomarker status”* → explicit categorization → **KEEP**  
+- `CELL -> GENES`: *“Genes are located within the nucleus of every human cell”* → explicit → **KEEP**  
+- `PROTEINS -> GENES`: *“Genes provide instructions for making proteins”* → explicit → **KEEP**  
+- `CENTRAL NERVOUS SYSTEM -> GLIOMA`: *“Gliomas develop from glial cells in the central nervous system…”* → explicit origin → **KEEP**
+
+All relationships are **explicitly supported**, many verbatim from text or logically entailed (e.g., “derived from astrocytes” ⇒ `ASTROCYTOMA -> ASTROCYTES`). No speculation. No generic links.
+
+✅ All relationships → **KEEP**
+
+---
+
+### ✅ FINAL OUTPUT
+
+ENTITY: BIOMARKER -> KEEP  
+ENTITY: GLIOBLASTOMAS -> KEEP  
+ENTITY: ASTROCYTOMA -> KEEP  
+ENTITY: OLIGODENDROGLIOMA -> KEEP  
+ENTITY: GRADE -> KEEP  
+ENTITY: IDH-MUTANT -> KEEP  
+ENTITY: IDH-WILDTYPE -> KEEP  
+ENTITY: ASTROCYTOMAS -> KEEP  
+ENTITY: NAUSEA AND VOMITING -> KEEP  
+ENTITY: HEADACHES -> KEEP  
+ENTITY: SEIZURES -> KEEP  
+ENTITY: CHANGES IN PERSONALITY OR MOOD -> KEEP  
+ENTITY: DIFFICULTY SPEAKING OR SWALLOWING -> KEEP  
+ENTITY: MUSCLE WEAKNESS -> KEEP  
+ENTITY: DIFFICULTY WITH WALKING BALANCE OR COORDINATION -> KEEP  
+ENTITY: MEMORY LOSS -> KEEP  
+ENTITY: SLOWER THINKING -> KEEP  
+
+RELATIONSHIP: GLIOMA -> ASTROCYTOMA -> KEEP  
+RELATIONSHIP: GLIOMA -> CENTRAL NERVOUS SYSTEM -> KEEP  
+RELATIONSHIP: GLIOMA -> NEUROPATHOLOGIST -> KEEP  
+RELATIONSHIP: GLIOMA -> OLIGODENDROGLIOMA -> KEEP  
+RELATIONSHIP: GLIOMA -> BRAIN -> KEEP  
+RELATIONSHIP: GLIOMA -> SPINAL CORD -> KEEP  
+RELATIONSHIP: GLIOMA -> GLIAL CELLS -> KEEP  
+RELATIONSHIP: GLIOMA -> GLIOBLASTOMA -> KEEP  
+RELATIONSHIP: GLIOMA -> NAUSEA AND VOMITING -> KEEP  
+RELATIONSHIP: GLIOMA -> HEADACHES -> KEEP  
+RELATIONSHIP: GLIOMA -> SEIZURES -> KEEP  
+RELATIONSHIP: GLIOMA -> CHANGES IN PERSONALITY OR MOOD -> KEEP  
+RELATIONSHIP: GLIOMA -> DIFFICULTY SPEAKING OR SWALLOWING -> KEEP  
+RELATIONSHIP: GLIOMA -> MUSCLE WEAKNESS -> KEEP  
+RELATIONSHIP: GLIOMA -> DIFFICULTY WITH WALKING BALANCE OR COORDINATION -> KEEP  
+RELATIONSHIP: GLIOMA -> MEMORY LOSS -> KEEP  
+RELATIONSHIP: GLIOMA -> SLOWER THINKING -> KEEP  
+RELATIONSHIP: ASTROCYTOMA -> ASTROCYTES -> KEEP  
+RELATIONSHIP: CENTRAL NERVOUS SYSTEM -> ASTROCYTES -> KEEP  
+RELATIONSHIP: ASTROCYTOMAS -> ASTROCYTES -> KEEP  
+RELATIONSHIP: CHROMOSOME -> DNA -> KEEP  
+RELATIONSHIP: ASTROCYTOMA -> BIOMARKER -> KEEP  
+RELATIONSHIP: BIOMARKER -> NEUROPATHOLOGIST -> KEEP  
+RELATIONSHIP: OLIGODENDROGLIOMA -> BIOMARKER -> KEEP  
+RELATIONSHIP: GRADE -> BIOMARKER -> KEEP  
+RELATIONSHIP: BIOMARKER -> IDH-MUTANT -> KEEP  
+RELATIONSHIP: BIOMARKER -> IDH-WILDTYPE -> KEEP  
+RELATIONSHIP: CELL -> GENES -> KEEP  
+RELATIONSHIP: PROTEINS -> GENES -> KEEP  
+RELATIONSHIP: CENTRAL NERVOUS SYSTEM -> GLIOMA -> KEEP

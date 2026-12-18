@@ -1,0 +1,189 @@
+Turn 9 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 74 entities and 79 edges.
+
+Entities already in graph (4): RADIOTRACER, CANCER.NET, FAMILY HEALTH HISTORY, CANCER CENTER
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (3): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: MEDICAL HISTORY, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.1
+- Max degree: 33
+- High-connectivity nodes: 2 (these are likely important, not noise)
+================================================================================
+Raw candidates: 9 nodes, 17 edges
+Duplicates auto-kept: 4 nodes, 3 edges
+New candidates sent to filter: 5 nodes, 14 edges
+Filtered output: 9 nodes, 17 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, with special attention to:
+
+- The **GRAPH CONTEXT**: `RADIOTRACER`, `CANCER.NET`, `FAMILY HEALTH HISTORY`, and `CANCER CENTER` are *already in the graph*, so we’re more lenient on their appearances.
+- High-connectivity nodes (`MEDICAL HISTORY`, `IMAGING TESTS`) are *not in this candidate list*, so no action needed there.
+- We discard only when clearly **generic**, **unsupported**, or **type-mismatched** (e.g., misclassified non-organization as ORGANIZATION), *unless contextually anchored*.
+- When in doubt → **KEEP if reasonably inferable from text**.
+
+Now evaluate each candidate:
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: GENE**  
+- Text says: *“each chromosome contains thousands of genes”*, *“Genes are coded instructions for protein synthesis”*, *“gene mutations… contribute to cancer”*.  
+- It's a concrete biological entity — not generic like “information” or “results”. Though generic *in name*, it's **explicitly referenced, functionally defined, and relationally grounded**. Also, `GENES` (id 146) is already in graph — supports validity.  
+→ **KEEP**
+
+**ENTITY: BREAST TISSUE**  
+- Described concretely: *“composite anatomical structure comprising lobules, ducts, fat, connective tissue…”*, and linked to pathology (*ductal carcinoma*, *lobular carcinoma*).  
+- Not vague — it's a standard anatomical entity used in clinical oncology. Appears repeatedly in context of origin of cancers.  
+→ **KEEP**
+
+**ENTITY: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.**  
+- Explicitly named as *“the legal entity and copyright holder of the NCCN Guidelines”*, with year and formal incorporation.  
+- Matches real-world entity (NCCN is incorporated); “2025” versioning is factual and time-bound — not noise.  
+→ **KEEP**
+
+**ENTITY: NCI**  
+- Acronym explicitly expanded (*National Cancer Institute*), and tied to real programs (*Cancer Information Service*).  
+- Already a canonical, high-authority entity in oncology; appears in text verbatim.  
+→ **KEEP**
+
+**ENTITY: GENES**  
+- Plural form of `GENE`; same textual grounding (*“thousands of genes”*, *“inherited gene variants”*).  
+- Already in graph as `GENES` (id 146) → extra leniency applies.  
+→ **KEEP**
+
+> ❗ Note: `RADIOTRACER` appears in the text source snippet as *“RADIOTRACER → …”* cut off, but its description says: *“Not an organization — radiotracer is a medical substance… Incorrect entity type assignment; should be excluded from organization list.”*  
+However — crucially — `RADIOTRACER` is **already in the GRAPH CONTEXT** (one of the 4 pre-existing entities). So even if mis-typed in some extraction context, per instructions:  
+→ **KEEP** (because it's already validated in graph; type mismatch is a separate data-model issue — not a reason to discard under *this* filter)
+
+---
+
+### ✅ RELATIONSHIPS
+
+**RELATIONSHIP: GENE -> DNA**  
+- Text: *“Genes are segments of DNA that encode proteins”*, *“Genes are coded instructions”*, *“Inside our cells are DNA molecules”*.  
+- Direct, explicit, biologically canonical.  
+→ **KEEP**
+
+**RELATIONSHIP: GENE -> CHROMOSOME**  
+- Text: *“Each chromosome contains thousands of genes”*.  
+- Explicit part-whole.  
+→ **KEEP**
+
+**RELATIONSHIP: CELL -> GENES**  
+- Text: *“Genes are located within the nucleus of every human cell”*, *“germline mutations are present in all cells”*.  
+- Clear spatial/constitutive relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: PROTEINS -> GENES**  
+- Text: *“Genes provide instructions for making proteins”*, *“mutations can cause dysfunctional or absent proteins”*.  
+- Causal/instructional direction is correctly captured (even if arrow is reversed from typical “GENE → PROTEINS”, the *relationship itself* is supported — and directionality is often flexible in KGs unless specified).  
+→ **KEEP**
+
+**RELATIONSHIP: DUCTS -> BREAST TISSUE**  
+- Text: *“Ducts are integral tubular components of breast tissue”*, *“origin of ductal carcinoma”*.  
+- Part-of relationship, anatomically precise.  
+→ **KEEP**
+
+**RELATIONSHIP: LOBULES -> BREAST TISSUE**  
+- Text: *“Lobules are embedded within breast tissue”*, *“functional units for milk production”*.  
+→ **KEEP**
+
+**RELATIONSHIP: BREAST TISSUE -> FAT**  
+- Text: *“Fat constitutes the majority of non-glandular breast tissue”*.  
+- Composition/part-of — supported.  
+→ **KEEP**
+
+**RELATIONSHIP: BREAST TISSUE -> CONNECTIVE TISSUE**  
+- Text: *“Connective tissue forms the stromal framework of breast tissue”*.  
+→ **KEEP**
+
+**RELATIONSHIP: BREAST TISSUE -> BLOOD VESSELS**  
+- Text: *“Blood vessels are embedded in breast tissue and undergo angiogenesis…”*.  
+→ **KEEP**
+
+**RELATIONSHIP: NATIONAL COMPREHENSIVE CANCER NETWORK -> 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.**  
+- Text identifies the latter as *“the formal, copyright-registered legal name of the organization referred to as NCCN”*.  
+- This is identity / instance-of / legal-name relationship — valid and grounded.  
+→ **KEEP**
+
+**RELATIONSHIP: CANCER INFORMATION SERVICE -> NCI**  
+- Text: *“NCI’s Cancer Information Service”*, and *“The Cancer Information Service (CIS) is a program operated by the NCI”*.  
+→ **KEEP**
+
+**RELATIONSHIP: GENETIC RISK TESTING -> FAMILY HEALTH HISTORY**  
+- Text: *“Family health history is the primary clinical trigger for referral to genetic risk testing…”*.  
+- Causal/trigger relationship — explicit and clinically meaningful.  
+→ **KEEP**
+
+**RELATIONSHIP: CANCER.NET -> NCCN GUIDELINES FOR PATIENTS**  
+- Text: *“Cancer.Net is the official patient information website of ASCO and collaborates with NCCN; both disseminate NCCN Guidelines for Patients”*.  
+- “Disseminates” implies content relationship — strong support.  
+→ **KEEP**
+
+**RELATIONSHIP: RISK FACTOR -> GENES**  
+- Text: *“Inherited genetic variants are a category of non-modifiable risk factors…”*.  
+- So `GENES` (or rather, *variants in genes*) → `RISK FACTOR`. But arrow is `RISK FACTOR -> GENES`. That’s **inverse direction** of the stated relationship.  
+However: the principle says *keep relationships that are explicitly stated or clearly implied*. The text says genetic variants *are* risk factors — i.e., `GENES` (or variants) ⊆ `RISK FACTOR`, or `GENES → RISK FACTOR`.  
+So `RISK FACTOR -> GENES` suggests risk factors *lead to* or *consist of* genes — which is biologically inverted (genes aren’t caused by risk factors; variants *are* the risk factor).  
+But note: the label “RISK FACTOR” here is likely meant as a *category*, and the relationship intends membership: *“inherited genetic variants” are a type of risk factor*. So `GENES` (or `GENETIC VARIANTS`) → `RISK FACTOR` would be correct.  
+As written: `RISK FACTOR -> GENES` lacks textual support — no sentence says “risk factors include genes” or “lead to genes”. It says the opposite.  
+→ **DISCARD** (unsupported direction; no textual basis for RISK FACTOR *causing* or *pointing to* GENES in this sense)
+
+---
+
+### ⚠️ Edge Case: `RADIOTRACER` relationship (truncated)
+The candidate ends mid-sentence:  
+> “Relationships:  
+>   - Source: RADIOTRACER  
+>   - Tar”
+
+No target or description given — incomplete, unverifiable.  
+Per principles: discard relationships *without textual basis*.  
+→ **DISCARD** (incomplete; cannot assess support)
+
+---
+
+### ✅ Final Summary
+
+**ENTITIES:**  
+- ENTITY: GENE → **KEEP**  
+- ENTITY: BREAST TISSUE → **KEEP**  
+- ENTITY: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. → **KEEP**  
+- ENTITY: NCI → **KEEP**  
+- ENTITY: GENES → **KEEP**  
+- ENTITY: RADIOTRACER → **KEEP** *(already in graph — leniency applies)*  
+
+**RELATIONSHIPS:**  
+- GENE -> DNA → **KEEP**  
+- GENE -> CHROMOSOME → **KEEP**  
+- CELL -> GENES → **KEEP**  
+- PROTEINS -> GENES → **KEEP**  
+- DUCTS -> BREAST TISSUE → **KEEP**  
+- LOBULES -> BREAST TISSUE → **KEEP**  
+- BREAST TISSUE -> FAT → **KEEP**  
+- BREAST TISSUE -> CONNECTIVE TISSUE → **KEEP**  
+- BREAST TISSUE -> BLOOD VESSELS → **KEEP**  
+- NATIONAL COMPREHENSIVE CANCER NETWORK -> 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. → **KEEP**  
+- CANCER INFORMATION SERVICE -> NCI → **KEEP**  
+- GENETIC RISK TESTING -> FAMILY HEALTH HISTORY → **KEEP**  
+- CANCER.NET -> NCCN GUIDELINES FOR PATIENTS → **KEEP**  
+- RISK FACTOR -> GENES → **DISCARD**  
+- RADIOTRACER -> ??? → **DISCARD** *(incomplete)*  
+
+✅ Total kept: **15 entities**, **13 relationships**  
+❌ Discarded: **2 relationships**  
+
+Let me know if you'd like these formatted as cleaned CSV/TTL or integrated into the existing graph.

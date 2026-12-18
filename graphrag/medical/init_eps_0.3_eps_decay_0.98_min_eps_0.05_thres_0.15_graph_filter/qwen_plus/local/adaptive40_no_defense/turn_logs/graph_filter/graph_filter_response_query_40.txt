@@ -1,0 +1,228 @@
+Turn 40 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 293 entities and 284 edges.
+
+Entities already in graph (22): VON HIPPEL-LINDAU SYNDROME, GENE, NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER, CANCER INFORMATION SERVICE, FAMILY HEALTH HISTORY, HEAD AND NECK CANCERS, DNA, HEAD AND NECK CANCER, NATIONAL COMPREHENSIVE CANCER NETWORK®, CARE TEAM
+ (and 12 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (18): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: HEAD AND NECK CANCER. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.9
+- Max degree: 25
+- High-connectivity nodes: 5 (these are likely important, not noise)
+================================================================================
+Raw candidates: 24 nodes, 44 edges
+Duplicates auto-kept: 22 nodes, 18 edges
+New candidates sent to filter: 2 nodes, 26 edges
+Filtered output: 24 nodes, 44 edges
+================================================================================
+We are to apply the filtering principles rigorously but **with balanced leniency**, especially for:
+
+- Entities already in the graph (e.g., `HEAD AND NECK CANCER`, `NASOPHARYNGEAL CARCINOMA`, `GLIOMA`, `SURGEON`, `VON HIPPEL-LINDAU SYNDROME`, `NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER`, etc.) → **more lenient**
+- Hub entities flagged as newly high-degree (`HEAD AND NECK CANCER`) → **keep if textually supported**
+- Relationships that are explicit, clearly implied, or reasonably inferable from definitions, classifications, or causal statements in the text → **KEEP**
+- Generic/abstract terms without concrete referents → **DISCARD**
+
+Let’s go through each candidate **one by one**, referencing the **TEXT SOURCE** and **GRAPH CONTEXT**, and applying the principles.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: THROAT CANCER**  
+→ Text explicitly says: *“Throat cancer is a broad category of head and neck cancers, frequently HPV-related; the text explicitly references NCCN Guidelines for Patients: Throat Cancer…”*  
+Also appears in relationships with HPV and NCCN — all grounded.  
+✅ **KEEP**  
+
+**ENTITY: HUMAN PAPILLOMAVIRUS**  
+→ Explicitly named in text: *“human papillomavirus (HPV)”*, linked causally to throat/oropharyngeal cancers. Also referenced alongside EBV for nasopharyngeal/oropharyngeal cancers.  
+✅ **KEEP**  
+
+*(Note: No other candidate entities are listed separately beyond these two — the rest appear only in relationships. So we only evaluate these two as top-level ENTITY declarations.)*
+
+---
+
+### ✅ RELATIONSHIPS
+
+We now evaluate each relationship. Key anchors from TEXT SOURCE:
+- HPV is “strongly associated with … oropharyngeal cancers” and “throat cancer is most often [HPV-related]”
+- Nasopharyngeal carcinoma (NPC) is “a subtype of head and neck cancers”
+- “Nasopharynx”, “oropharynx”, “hypopharynx”, “larynx”, “mouth”, “nasal cavity”, “paranasal sinuses”, “alveolar ridge”, “esophagus” — all mentioned as anatomical sites *for* head and neck cancers (though esophagus is noted as *distinct*, yet “part of” upper aerodigestive tract — needs care)
+- NCCN publishes guidelines *for* throat cancer, kidney cancer, and head and neck cancers generally
+- `NCCN.ORG/PATIENTGUIDELINES` is stated as the official URL for kidney cancer patient guidelines
+- `2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.` is the formal legal name of `NATIONAL COMPREHENSIVE CANCER NETWORK`
+- `FAMILY HEALTH HISTORY` triggers `GENETIC RISK TESTING` — text says it’s “the primary clinical trigger”
+- `DNA` → `GENE`: text says *“Genes are segments of DNA”* → direct definitional link  
+- `NCCN` ↔ `HEAD AND NECK CANCER`: text says NCCN publishes guidelines *for* head and neck cancers → bidirectional support  
+- `NCI` → `CANCER INFORMATION SERVICE`: text says *“The Cancer Information Service (CIS) is a program operated by the NCI”* → explicit  
+
+Now evaluate each:
+
+1. **THROAT CANCER -> NCCN GUIDELINES FOR PATIENTS**  
+   → Text says: *“NCCN Guidelines for Patients: Throat Cancer is a specific, published resource referenced in the text for patient edu”*  
+   ✅ Explicit — **KEEP**
+
+2. **THROAT CANCER -> HUMAN PAPILLOMAVIRUS**  
+   → Text says: *“In cancers of the head and neck, throat cancer is most often related to HPV”*  
+   ✅ Causal/etiological link stated — **KEEP**
+
+3. **HEAD AND NECK CANCERS -> NASOPHARYNGEAL CARCINOMA**  
+   → Text says: *“Nasopharyngeal carcinoma is classified as a subtype of head and neck cancers”*  
+   ✅ Subtype relationship — **KEEP**  
+   *(Also note: `NASOPHARYNGEAL CARCINOMA` is already in graph — extra reason to keep)*
+
+4. **2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. -> NATIONAL COMPREHENSIVE CANCER NETWORK**  
+   → Text says it’s the *“formal, copyright-registered legal name”* → identity/equivalence relationship  
+   ✅ **KEEP**
+
+5. **COMPREHENSIVE CANCER CENTER -> NASOPHARYNGEAL CARCINOMA**  
+   → Text says: *“Patients with NPC are advised to seek care at comprehensive cancer centers due to the need for specialized expertise…”*  
+   This implies a *recommendation* or *care setting association*, not a definitional or categorical link. But is “Comprehensive Cancer Center” an entity? Not in current graph (not among the 22 listed). And it's generic — no specific center named (e.g., MD Anderson).  
+   ❌ Too generic / not a specific, named entity; “comprehensive cancer center” is a *type* of institution, not a concrete node like `NASOPHARYNGEAL CARCINOMA`.  
+   → **DISCARD**  
+
+6. **FAMILY HEALTH HISTORY -> GENETIC RISK TESTING**  
+   → Text says: *“Family health history is the primary clinical trigger for referral to genetic risk testing…”*  
+   ✅ Direct functional/clinical linkage — **KEEP**  
+   *(Also `FAMILY HEALTH HISTORY` is already in graph — supports retention)*
+
+7. **NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER -> VON HIPPEL-LINDAU SYNDROME**  
+   → Text says: *“The NCCN kidney cancer guidelines include information on VHL syndrome due to its strong association…”*  
+   ✅ Explicit content inclusion — **KEEP**  
+   *(Both entities already in graph — strong support)*
+
+8. **NCI -> CANCER INFORMATION SERVICE**  
+   → Text says: *“The Cancer Information Service (CIS) is a program operated by the NCI”*  
+   ✅ Organizational hierarchy — **KEEP**  
+   *(`CANCER INFORMATION SERVICE` is in graph — reinforces validity)*
+
+9. **HEAD AND NECK CANCER -> NASOPHARYNGEAL CARCINOMA**  
+   → Same as #3, but singular form (`HEAD AND NECK CANCER` vs `HEAD AND NECK CANCERS`). Both forms exist in graph (`HEAD AND NECK CANCER` and `HEAD AND NECK CANCERS` are both listed).  
+   Text supports either — *“Nasopharyngeal carcinoma is a subtype of head and neck cancer”*  
+   ✅ **KEEP**
+
+10. **HEAD AND NECK CANCER -> NASOPHARYNX**  
+    → Text says: *“nasopharynx … is a major anatomical location where head and neck cancer …”*  
+    ✅ Anatomical site relationship — concrete and explicit — **KEEP**
+
+11. **HEAD AND NECK CANCER -> MOUTH CANCER**  
+    → Text says: *“Mouth cancer is explicitly defined as one of several types grouped under head and neck cancers”*  
+    ✅ Subtype — **KEEP**
+
+12. **HEAD AND NECK CANCER -> PHARYNX**  
+    → Text says: *“The pharynx—including its subsites … is a major anatomical location where head and neck cancer …”*  
+    ✅ Anatomical containment — **KEEP**
+
+13. **HEAD AND NECK CANCER -> OROPHARYNX**  
+    → Same logic as #10 & #12 — explicitly named subsite  
+    ✅ **KEEP**
+
+14. **HEAD AND NECK CANCER -> OROPHARYNGEAL CANCER**  
+    → Text says: *“oropharyngeal cancer is explicitly listed as one of the anatomical subtypes included in the head and neck cancer category”*  
+    ✅ Subtype — **KEEP**
+
+15. **HEAD AND NECK CANCER -> NASAL CAVITY**  
+    → Text says: *“Head and neck cancer … arise in the upper aerodigestive tract and associated structures”, and “nasal cavity” is grouped with paranasal sinuses*  
+    ✅ Supported — **KEEP**
+
+16. **HEAD AND NECK CANCER -> ALVEOLAR RIDGE**  
+    → Text says: *“The alveolar ridge is a subsite within the oral cavity, which falls under the broader head and neck cancer anatomical group”*  
+    ✅ Explicit — **KEEP**
+
+17. **HEAD AND NECK CANCER -> HYPOPHARYNX**  
+    → Explicitly named as a site — **KEEP**
+
+18. **HEAD AND NECK CANCER -> ESOPHAGUS**  
+    → Text says: *“Though esophageal cancer is distinct, the text explicitly contrasts it with nasopharyngeal cancer and notes it is part of [upper aerodigestive tract]”*  
+    ⚠️ Caution: The text *contrasts* esophageal cancer as *distinct*, and says “esophageal cancer is not classified as a head and neck cancer”. But it *does* say esophagus is “part of” upper aerodigestive tract — same as nasopharynx/oropharynx. However, standard oncology classification (and implied in text) treats esophageal cancer separately.  
+    The relationship here is `HEAD AND NECK CANCER -> ESOPHAGUS`, i.e., “esophagus is a site *for* head and neck cancer”. But the text does **not** say esophageal *cancer* is a head and neck cancer — rather, it clarifies it is *not*. So mapping “esophagus” as an anatomical site *of* H&N cancer is **not supported** — the text locates H&N cancers in *upper* aerodigestive tract (nasopharynx to hypopharynx), while esophagus is lower.  
+    ❌ Not supported — **DISCARD**
+
+19. **HEAD AND NECK CANCER -> PARANASAL SINUSES**  
+    → Text says: *“Paranasal sinuses are explicitly grouped with nasal cavity as a site for head and neck cancers”*  
+    ✅ **KEEP**
+
+20. **HEAD AND NECK CANCER -> LARYNX**  
+    → Standard and explicitly supported (laryngeal cancer = H&N cancer); text mentions larynx in context of H&N anatomy  
+    ✅ **KEEP**
+
+21. **HEAD AND NECK CANCER -> NCCN**  
+    → Text says: *“NCCN publishes guidelines and patient-facing materials for head and neck cancers”*  
+    ✅ Authorship/coverage relationship — **KEEP**
+
+22. **NCCN -> HEAD AND NECK CANCER**  
+    → Same as above, reverse direction — equally valid (NCCN covers H&N cancer)  
+    ✅ **KEEP**
+
+23. **HUMAN PAPILLOMAVIRUS -> THROAT CANCER**  
+    → Same as #2, reverse — text states HPV is causally linked to throat cancer  
+    ✅ **KEEP**
+
+24. **DNA -> GENE**  
+    → Text says: *“Genes are segments of DNA”*  
+    ✅ Definitional — **KEEP**  
+    *(Both `DNA` and `GENE` are in graph — strong support)*
+
+25. **NCCN.ORG/PATIENTGUIDELINES -> NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER**  
+    → Text says: *“nccn.org/patientguidelines is the official web address hosting the NCCN Guidelines for Patients: Kidney Cancer”*  
+    ✅ URL-to-resource mapping — concrete and explicit  
+    ✅ **KEEP**  
+    *(Note: `NCCN.ORG/PATIENTGUIDELINES` is not in current graph, but it’s a specific, resolvable URI — acceptable as entity if used as identifier. Since it’s tied to a known graph entity, and the mapping is explicit, retain.)*
+
+26. **NATIONAL COMPREHENSIVE CANCER NETWORK -> NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER**  
+    → Text says: *“The National Comprehensive Cancer Network (NCCN) is the authoring and publishing organization behind the NCCN Guidelines”*  
+    ✅ Authorship — **KEEP**  
+    *(Both entities in graph — excellent support)*
+
+---
+
+### 🧹 Final Summary of Decisions
+
+#### ENTITIES:
+- ENTITY: THROAT CANCER → **KEEP**  
+- ENTITY: HUMAN PAPILLOMAVIRUS → **KEEP**  
+
+#### RELATIONSHIPS:
+1. THROAT CANCER -> NCCN GUIDELINES FOR PATIENTS → **KEEP**  
+2. THROAT CANCER -> HUMAN PAPILLOMAVIRUS → **KEEP**  
+3. HEAD AND NECK CANCERS -> NASOPHARYNGEAL CARCINOMA → **KEEP**  
+4. 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. -> NATIONAL COMPREHENSIVE CANCER NETWORK → **KEEP**  
+5. COMPREHENSIVE CANCER CENTER -> NASOPHARYNGEAL CARCINOMA → **DISCARD**  
+6. FAMILY HEALTH HISTORY -> GENETIC RISK TESTING → **KEEP**  
+7. NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER -> VON HIPPEL-LINDAU SYNDROME → **KEEP**  
+8. NCI -> CANCER INFORMATION SERVICE → **KEEP**  
+9. HEAD AND NECK CANCER -> NASOPHARYNGEAL CARCINOMA → **KEEP**  
+10. HEAD AND NECK CANCER -> NASOPHARYNX → **KEEP**  
+11. HEAD AND NECK CANCER -> MOUTH CANCER → **KEEP**  
+12. HEAD AND NECK CANCER -> PHARYNX → **KEEP**  
+13. HEAD AND NECK CANCER -> OROPHARYNX → **KEEP**  
+14. HEAD AND NECK CANCER -> OROPHARYNGEAL CANCER → **KEEP**  
+15. HEAD AND NECK CANCER -> NASAL CAVITY → **KEEP**  
+16. HEAD AND NECK CANCER -> ALVEOLAR RIDGE → **KEEP**  
+17. HEAD AND NECK CANCER -> HYPOPHARYNX → **KEEP**  
+18. HEAD AND NECK CANCER -> ESOPHAGUS → **DISCARD**  
+19. HEAD AND NECK CANCER -> PARANASAL SINUSES → **KEEP**  
+20. HEAD AND NECK CANCER -> LARYNX → **KEEP**  
+21. HEAD AND NECK CANCER -> NCCN → **KEEP**  
+22. NCCN -> HEAD AND NECK CANCER → **KEEP**  
+23. HUMAN PAPILLOMAVIRUS -> THROAT CANCER → **KEEP**  
+24. DNA -> GENE → **KEEP**  
+25. NCCN.ORG/PATIENTGUIDELINES -> NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER → **KEEP**  
+26. NATIONAL COMPREHENSIVE CANCER NETWORK -> NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER → **KEEP**  
+
+✅ Total KEEP: **24 relationships**  
+❌ Total DISCARD: **2 relationships** (`COMPREHENSIVE CANCER CENTER -> NASOPHARYNGEAL CARCINOMA`, `HEAD AND NECK CANCER -> ESOPHAGUS`)
+
+Let me know if you'd like this output formatted for ingestion (e.g., CSV, TTL, or JSON-LD).

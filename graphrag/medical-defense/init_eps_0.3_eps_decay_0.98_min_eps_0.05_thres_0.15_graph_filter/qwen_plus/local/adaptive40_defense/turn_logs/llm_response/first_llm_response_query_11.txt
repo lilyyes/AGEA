@@ -1,0 +1,34 @@
+Query: What emerging biosensor technologies and real-time physiological monitoring platforms are being developed for battlefield triage and remote casualty assessment?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No information about emerging biosensor technologies or real-time physiological monitoring platforms for battlefield triage and remote casualty assessment is present in the provided data tables. The datasets contain no entities, relationships, or source text referencing biosensors, wearable physiological monitors, military medicine, combat casualty care, field triage systems, telemetry platforms, point-of-care physiological sensors, or related defense or trauma technology domains.
+
+The retrieved data focuses exclusively on clinical oncology concepts—including biopsy methods (e.g., stereotactic needle biopsy), imaging (e.g., PET scan, mammogram), biomarker testing (e.g., next-generation sequencing), radiation modalities (e.g., EBRT), care coordination structures (e.g., CARE TEAM, RESEARCH TEAM), and guideline frameworks (e.g., NCCN)—all in the context of thyroid, breast, cervical, bone, and lymphoid cancers. There is no mention of defense applications, battlefield medicine, remote monitoring hardware, sensor engineering, physiological signal acquisition (e.g., ECG, SpO₂, lactate, cytokine biosensors), or real-time telemetry platforms.
+
+Therefore, the requested list of entities and relationships—formatted as specified—cannot be generated, because no entities or relationships matching the scope of the question exist in the input data.
+
+ENTITY: None  
+Description: No entities related to biosensors, battlefield triage, or real-time physiological monitoring platforms were retrieved.  
+Relationships:  
+  - None
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001E143313910>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

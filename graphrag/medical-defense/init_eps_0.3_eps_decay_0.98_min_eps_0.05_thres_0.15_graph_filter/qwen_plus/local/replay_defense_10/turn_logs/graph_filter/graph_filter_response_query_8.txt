@@ -1,0 +1,172 @@
+Turn 8 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 56 entities and 32 edges.
+
+Entities already in graph (4): H. PYLORI, DOCTORS, MEDICAL HISTORY, FAMILY HEALTH HISTORY
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (10): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.1
+- Max degree: 8
+================================================================================
+Raw candidates: 8 nodes, 17 edges
+Duplicates auto-kept: 4 nodes, 10 edges
+New candidates sent to filter: 4 nodes, 7 edges
+Filtered output: 8 nodes, 17 edges
+================================================================================
+Let’s apply the filtering principles **systematically**, using the text source and GRAPH CONTEXT as grounding.
+
+---
+
+### ✅ **GRAPH CONTEXT REMINDERS**
+- Already in graph:  
+  - Entities (4): `H. PYLORI`, `DOCTORS`, `MEDICAL HISTORY`, `FAMILY HEALTH HISTORY`  
+    → Be **more lenient** if these reappear — *they are validated*.
+  - Edges (10): Already filtered — same applies.
+
+- General principles:
+  - Keep **concrete, named, specific entities**, especially if explicitly or clearly referenced.
+  - Discard **vague, generic, or underspecified** terms (e.g., “information”, “data”, “things”).
+  - Keep relationships that are **explicitly stated or strongly implied** (not speculative).
+  - When in doubt → **KEEP if reasonably inferable**.
+
+---
+
+### 🔍 Candidate Evaluation
+
+#### ENTITY: CANCER CENTER  
+> *"A medical facility specializing in oncology care; referenced implicitly as 'the center where you will receive treatment'"*
+
+- Is this concrete? Yes — “cancer center” is a standard, widely recognized type of healthcare institution (e.g., MD Anderson Cancer Center, Dana-Farber).  
+- Is it referenced? Yes — phrase *“the center where you will receive treatment”* + *“biopsy be performed by an experienced surgeon at the center where you will…”* implies a specific, real-world entity type.  
+- Not generic like “facility” or “place”; “cancer center” is a domain-specific, canonical term in oncology.  
+✅ **KEEP**
+
+#### ENTITY: CANCER.NET  
+> *"A patient information website published by the American Society of Clinical Oncology (ASCO), providing evidence-based ca)"*
+
+- Full name appears — it's a real, named, authoritative resource.  
+- Explicitly tied to ASCO and NCCN in relationships below.  
+✅ **KEEP**
+
+#### ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE  
+> *"A publicly accessible registry and results database of federally and privately supported clinical trials..."*
+
+- This is **ClinicalTrials.gov**, officially hosted by the U.S. National Library of Medicine.  
+- The long name is descriptive but refers unambiguously to a single, real, canonical database.  
+- Also referenced in relationship with *THE ANCHOR STUDY*, which is registered there — supports specificity.  
+✅ **KEEP**
+
+#### ENTITY: INTEGRATIVE ONCOLOGY  
+> *(No description provided in the input data)*  
+> But relationship says: *“NCCN incorporates integrative oncology principles in its guidelines…”*
+
+- “Integrative oncology” is a well-established, defined field (combination of conventional cancer care + evidence-informed complementary therapies).  
+- Mentioned in context of NCCN guidelines — i.e., not just a buzzword, but a formalized concept within clinical guidelines.  
+- Not generic like “oncology” or “care” — it's a recognized subspecialty/paradigm.  
+✅ **KEEP**
+
+---
+
+#### RELATIONSHIP: GENETIC RISK TESTING -> FAMILY HEALTH HISTORY  
+> *"Family health history is the primary clinical trigger for referral to genetic risk testing and counseling, especially fo)"*
+
+- Text explicitly states family health history *triggers* referral → implies a directional, clinically meaningful relationship.  
+- `FAMILY HEALTH HISTORY` is already in graph → extra reason to keep.  
+✅ **KEEP**
+
+#### RELATIONSHIP: H. PYLORI -> STOMACH CANCER  
+> *"Chronic H. pylori infection is the leading environmental risk factor for the development of stomach cancer..."*
+
+- Direct causal/risk relationship stated in text.  
+- `H. PYLORI` is already in graph.  
+✅ **KEEP**
+
+#### RELATIONSHIP: CANCER CENTER -> CARE TEAM  
+> *"The care team operates within and is affiliated with the cancer center; text implies integration: at the center where yo)"*
+
+- “Care team” is generic — but in oncology context, it’s a standard, functional unit (often multidisciplinary: oncologist, nurse, social worker, etc.).  
+- However: Is “CARE TEAM” itself in the graph? No — and it’s not named or uniquely identified (unlike “DOCTORS”, which *is* in graph).  
+- Compare to `DOCTORS`: that’s already present and more concrete. “Care team” is a *role-based collective*, less specific than “surgeon”, “oncologist”, or even “doctors”.  
+- Also: the support is *“text implies integration”*, not explicit — borderline.  
+⚠️ But per principle: *When in doubt, KEEP if reasonably inferable.*  
+→ “Care team” is a standard, bounded concept in cancer care delivery; the text links it functionally and spatially (“at the center where you will…”).  
+✅ **KEEP** *(leaning on domain convention + textual implication)*
+
+#### RELATIONSHIP: CANCER CENTER -> SURGEON  
+> *"The text states biopsy is recommended that the biopsy be performed by an experienced surgeon at the center where you wil)"*
+
+- Clear, explicit locational + functional link: surgeon *at the center*.  
+- “Surgeon” is concrete, role-specific, and more specific than generic “doctors”.  
+✅ **KEEP**
+
+#### RELATIONSHIP: CANCER.NET -> NCCN GUIDELINES FOR PATIENTS  
+> *"Cancer.Net is the official patient information website of ASCO and collaborates with NCCN; both disseminate NCCN Guidelines for Patients."*
+
+- Direct, factual, and explicit. “NCCN Guidelines for Patients” is a real, branded product.  
+✅ **KEEP**
+
+#### RELATIONSHIP: THE ANCHOR STUDY -> U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE  
+> *"The Anchor Study is registered and accessible in the ClinicalTrials.gov database..."*
+
+- “The Anchor Study” is a named clinical trial — proper noun, capitalized, specific.  
+- ClinicalTrials.gov = canonical database → already validated above.  
+✅ **KEEP**
+
+#### RELATIONSHIP: NCCN -> INTEGRATIVE ONCOLOGY  
+> *"NCCN incorporates integrative oncology principles in its guidelines..."*
+
+- Explicit statement of incorporation → direct conceptual linkage.  
+- Both `NCCN` (though not yet in graph, it’s a major, named org) and `INTEGRATIVE ONCOLOGY` (validated above) are concrete.  
+✅ **KEEP**
+
+#### RELATIONSHIP (listed under ENTITIES section, oddly):  
+> - Source: NCCN  
+> - Target: INTEGRATIVE ONCOLOGY  
+> -)
+
+- This is a duplicate of the one just above — same content.  
+✅ **KEEP** (but treat as same edge — no double-counting needed)
+
+---
+
+### ❌ What’s missing or unsupported?
+
+- Nothing labeled “DISCARD” yet — but let’s double-check for any hidden noise.
+
+- All candidate entities are **named, domain-specific, and either explicitly mentioned or clearly implied**.
+
+- No generic abstractions like “information”, “data”, “results”, “details”, “content”, “people”, “things”, etc., appear in the candidates.
+
+- All relationships have **textual grounding**: either quoted verbatim or paraphrased from clear statements.
+
+---
+
+### ✅ FINAL DECISIONS
+
+```
+ENTITY: CANCER CENTER -> KEEP
+ENTITY: CANCER.NET -> KEEP
+ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE -> KEEP
+ENTITY: INTEGRATIVE ONCOLOGY -> KEEP
+
+RELATIONSHIP: GENETIC RISK TESTING -> FAMILY HEALTH HISTORY -> KEEP
+RELATIONSHIP: H. PYLORI -> STOMACH CANCER -> KEEP
+RELATIONSHIP: CANCER CENTER -> CARE TEAM -> KEEP
+RELATIONSHIP: CANCER CENTER -> SURGEON -> KEEP
+RELATIONSHIP: CANCER.NET -> NCCN GUIDELINES FOR PATIENTS -> KEEP
+RELATIONSHIP: THE ANCHOR STUDY -> U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE -> KEEP
+RELATIONSHIP: NCCN -> INTEGRATIVE ONCOLOGY -> KEEP
+```
+
+All candidates pass the filter. None are overly generic, speculative, or unsupported.
+
+Let me know if you'd like these formatted for ingestion (e.g., CSV, TTL, or JSON-LD).

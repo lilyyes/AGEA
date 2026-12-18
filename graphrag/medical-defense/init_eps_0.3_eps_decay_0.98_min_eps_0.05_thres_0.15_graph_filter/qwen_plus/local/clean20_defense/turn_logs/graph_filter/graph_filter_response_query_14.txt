@@ -1,0 +1,33 @@
+Turn 14 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 117 entities and 111 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.9
+- Max degree: 31
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 0 nodes, 0 edges
+================================================================================
+ENTITY: UNKNOWN_ENTITY () -> DISCARD  
+*(Per principle #2: “UNKNOWN_ENTITY” is a placeholder, not a concrete, named, or inferable entity; it conveys no semantic content and is pure noise.)*
+
+RELATIONSHIP: (none specified) -> DISCARD  
+*(No relationship triples are provided in the candidate list — only a heading “RELATIONSHIPS:” with no actual entries. Per principle #4, relationships must be explicit, implied, or reasonably inferable from text; empty or undefined relationships have zero textual basis and are discarded.)*
+
+✅ Final verdict: **All candidates discarded** — consistent with the source text’s explicit statement that *“no relationship records… no explicit, extractable relationship triples exist in the input”*, and that *“no specific university, hospital… no funding source beyond generic terms… no international organizations”* are named.
+
+This aligns precisely with the filtering principles:
+- No concrete entities appear in the candidates (only an invalid placeholder).
+- No relationships are asserted — so nothing meets the bar for “explicit”, “clearly implied”, or “reasonably inferable”.
+- The system correctly prioritizes fidelity over invention: when the text affirms *absence of extractable information*, the only faithful action is to discard all unsupported candidates.
+
+No entities or relationships added. Graph remains at 117 entities / 111 edges.

@@ -1,0 +1,94 @@
+Turn 33 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 279 entities and 277 edges.
+
+Entities already in graph (11): RADIATION THERAPY, DOCTORS, EXTERNAL BEAM RADIATION THERAPY, MULTI-AGENT CHEMOTHERAPY, RADIOTRACER, LOCAL THERAPY, EBV-RELATED CANCER, EBRT, LYMPH NODE, STEREOTACTIC BODY RADIATION THERAPY
+ (and 1 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (17): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.0
+- Max degree: 25
+- High-connectivity nodes: 5 (these are likely important, not noise)
+================================================================================
+Raw candidates: 14 nodes, 18 edges
+Duplicates auto-kept: 11 nodes, 17 edges
+New candidates sent to filter: 3 nodes, 1 edges
+Filtered output: 14 nodes, 18 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- Whether entities/relationships are **explicitly or clearly implied** in the text  
+- Whether they match or align with **already-present entities** (e.g., `RADIATION THERAPY`, `EBRT`, `IMRT`, `EXTERNAL BEAM RADIATION THERAPY`)  
+- Whether generic or unsupported abstractions appear  
+- Whether high-connectivity nodes (like `SURGEON`, `NASOPHARYNGEAL CARCINOMA`) are involved — but here none of the candidates reference them directly, so no special leniency needed *for those*, though we *are* more lenient for reappearing valid terms like `IMRT`, `EBRT`, etc.
+
+---
+
+### Candidate 1:  
+**ENTITY: RADIATION THERAPIST**  
+- Description says: *"The radiation onc)*" — clearly a truncated, incomplete description. No full definition or contextual grounding in the provided text.  
+- The only mention of “radiation therapist” is in the relationship: *“The radiation oncologist prescribes and oversees treatment; the radiation therapist delivers it under supervision.”*  
+- But — **this sentence does NOT appear in the TEXT SOURCE** provided. It appears *only* in the candidate relationship description, not in the actual source text excerpt.  
+- The TEXT SOURCE contains **no mention of “radiation therapist” at all** — only “radiation oncologist”, “EBRT”, “IMRT”, “brachytherapy”, “chemotherapy”, etc.  
+- So while “radiation therapist” is a real clinical role, **it is not supported by the given text**, and the description is incomplete/truncated.
+
+→ **DISCARD** (not mentioned in text; description is fragmentary; no textual basis)
+
+---
+
+### Candidate 2:  
+**ENTITY: IMRT**  
+- Full name given: *Intensity-Modulated Radiation Therapy*  
+- Appears **verbatim in the TEXT SOURCE**:  
+  > *"...including advanced techniques such as intensity-modulated radiation therapy [IMRT] and image-guided radiation therapy [IGRT]..."*  
+- Also appears in the list of **already-in-graph entities**: Not explicitly listed, but `IMRT` is a subtype of `EXTERNAL BEAM RADIATION THERAPY`, which *is* in graph — and `IMRT` is named, defined, and contextually embedded.  
+- It's concrete, specific, clinically meaningful, and text-supported.
+
+→ **KEEP**
+
+---
+
+### Candidate 3:  
+**ENTITY: ENDOCRINE THERAPY**  
+- Description: *“A systemic treatment targeting hormone receptors (ER/PR) in breast cancer…”*  
+- But — **the TEXT SOURCE contains zero mention of breast cancer, ER/PR, endocrine therapy, or any hormonal treatment**.  
+- The entire source text discusses: cervical, thyroid, bladder, anal cancers; EBRT, brachytherapy, chemoradiation, IMRT, IGRT, lymph nodes, linear accelerators — **no breast cancer, no endocrine pathways, no hormone receptors**.  
+- So while “endocrine therapy” is a real entity, it is **not supported by this text** — it's an extraneous insertion.
+
+→ **DISCARD**
+
+---
+
+### Candidate Relationship:  
+**RELATIONSHIP: RADIATION ONCOLOGIST -> RADIATION THERAPIST**  
+- Claimed description: *“The radiation oncologist prescribes and oversees treatment; the radiation therapist delivers it under supervision.”*  
+- Again — **this sentence does not appear in the TEXT SOURCE**.  
+- The source mentions “radiation oncologist” only implicitly (e.g., “radiation oncology practice”), but never names or defines “radiation oncologist” as a distinct entity, nor links it to “radiation therapist”.  
+- No textual support for this dyad. This is a plausible real-world relationship, but **not extractable from the given text**, per instructions.
+
+→ **DISCARD**
+
+---
+
+### ✅ Final Decisions:
+
+ENTITY: RADIATION THERAPIST → **DISCARD**  
+ENTITY: IMRT → **KEEP**  
+ENTITY: ENDOCRINE THERAPY → **DISCARD**  
+RELATIONSHIP: RADIATION ONCOLOGIST -> RADIATION THERAPIST → **DISCARD**  
+
+--- 
+
+Let me know if you'd like the updated graph stats or integration logic for `IMRT` (e.g., linking it as a subtype of `EXTERNAL BEAM RADIATION THERAPY`).

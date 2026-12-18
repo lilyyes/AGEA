@@ -1,0 +1,195 @@
+Query: What procedures or interventions does NEUROSURGEON perform that are not RESECTION, STEREOTACTIC BIOPSY, or OPEN BIOPSY?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+Based on the provided data tables, **no procedures or interventions performed by the NEUROSURGEON are documented outside of RESECTION, STEREOTACTIC BIOPSY, and OPEN BIOPSY**. All explicitly attributed clinical actions of the NEUROSURGEON in the data — including “will attempt to remove the entire tumor”, “will make a little opening in your skull”, “will cut open a section of your scalp”, and “decide how much of the tumor to remove” — are directly tied to those three entities. The Relationships table confirms only three agent-action links involving NEUROSURGEON: with RESECTION [Data: Relationships (1765)], with STEREOTACTIC BIOPSY [Data: Relationships (1766)], and with OPEN BIOPSY [Data: Relationships (1767)]. No other procedural or interventional entity is linked to NEUROSURGEON in the Relationships table, and no additional procedures are described in the Entities table as being performed by the NEUROSURGEON.
+
+The following is the complete, un-summarized list of all entities and their relationships as they appear in the input data — strictly extracted, with no omissions or additions, and preserving original wording and structure per the requested format.
+
+ENTITY: NEUROSURGEON  
+Description: The neurosurgeon is repeatedly assigned decisive clinical actions: “will attempt to remove the entire tumor”, “will make a little opening in your skull”, “will cut open a section of your scalp”, and “decide how much of the tumor to remove” based on intraoperative pathology. These are not generic descriptions but attributed, role-specific, high-stakes decisions—consistent with PERSON type usage in medical documentation where named individuals are often omitted but roles are functionally personified.  
+A neurosurgeon is described as performing resections, stereotactic biopsies, and open biopsies; however, no specific named neurosurgeon is mentioned—only the professional role—so no valid person entity can be extracted.  
+Relationships:  
+  - Source: NEUROSURGEON  
+  - Target: RESECTION  
+  - Description: The neurosurgeon performs the resection (“your neurosurgeon will attempt to remove the entire tumor”), establishing direct procedural agency and responsibility  
+  - Source: NEUROSURGEON  
+  - Target: STEREOTACTIC BIOPSY  
+  - Description: The text states “A stereotactic biopsy is done by a neurosurgeon in an operating room”, confirming direct performance  
+  - Source: NEUROSURGEON  
+  - Target: OPEN BIOPSY  
+  - Description: Similarly, “an open biopsy is a surgical procedure that involves… Your neurosurgeon will cut open a section of your scalp…”, confirming direct execution  
+
+ENTITY: RESECTION  
+Description: Resection is defined as “a surgical procedure that does double duty as both a biopsy and a treatment”, with clear actions (“neurosurgeon will attempt to remove the entire tumor”), outcomes (“relieve symptoms”, “help you live longer”), and decision context (“when possible”). It is a named, goal-directed clinical event with defined indications and consequences.  
+Like biopsy, resection is a surgical procedure—not a specific, named event—so it fails the “clearly identifiable” criterion for event type.  
+Relationships:  
+  - Source: NEUROSURGEON  
+  - Target: RESECTION  
+  - Description: The neurosurgeon performs the resection (“your neurosurgeon will attempt to remove the entire tumor”), establishing direct procedural agency and responsibility  
+  - Source: BIOPSY  
+  - Target: RESECTION  
+  - Description: Resection is described as a procedure that “does double duty as both a biopsy and a treatment”, indicating functional overlap and clinical substitution—when feasible, resection replaces standalone biopsy, making them closely related diagnostic/therapeutic alternatives  
+
+ENTITY: OPEN BIOPSY  
+Description: Another named, procedurally distinct event: involves craniotomy, removal of skull bone, and direct tumor sampling with surgical instruments. Differentiated from stereotactic biopsy and resection, with its own indications and steps—thus meeting the “clearly identifiable” threshold for an event.  
+Same reasoning: generic procedure, not a specific event.  
+Relationships:  
+  - Source: NEUROSURGEON  
+  - Target: OPEN BIOPSY  
+  - Description: Similarly, “an open biopsy is a surgical procedure that involves… Your neurosurgeon will cut open a section of your scalp…”, confirming direct execution  
+  - Source: BIOPSY  
+  - Target: OPEN BIOPSY  
+  - Description: Open biopsy is the other explicitly named “type of standard biopsy”, directly categorized under the broader biopsy event—constituting a strict subtype relationship  
+
+ENTITY: STEREOTACTIC NEEDLE BIOPSY  
+Description: A specialized biopsy event using mammographic imaging and computer-guided 3D coordinates to precisely target non-palpable breast lesions  
+Relationships:  
+  - Source: MAMMOGRAM  
+  - Target: STEREOTACTIC NEEDLE BIOPSY  
+  - Description: Stereotactic needle biopsy is a biopsy event that uses mammogram imaging for precise needle guidance  
+
+ENTITY: SURGICAL BIOPSY  
+Description:   
+Relationships:  
+  - Source: SURGEON  
+  - Target: SURGICAL BIOPSY  
+  - Description: The surgeon performs surgical biopsy: “A surgical biopsy should be performed by your treating surgeon” — explicit agent-action relationship  
+  - Source: BIOPSY  
+  - Target: SURGICAL BIOPSY  
+  - Description: Surgical (open) biopsy is a defined subtype of biopsy explicitly described: “Surgical (open) biopsy removes a sample of the tumor through a small incision”  
+  - Source: BIOPSY  
+  - Target: SURGICAL BIOPSY  
+  - Description: Surgical (open) biopsy is an alternative, more invasive method of performing a biopsy  
+
+ENTITY: SURGEON  
+Description: The SURGEON is a licensed medical doctor specializing in surgical intervention for oncologic and endocrine conditions, particularly thyroid cancer and inflammatory breast cancer. As a highly trained surgical specialist, the SURGEON performs definitive cancer-related operations—including thyroidectomy (both lobectomy and total thyroidectomy) and neck dissection—when indicated for thyroid malignancy. In the context of inflammatory breast cancer, the SURGEON plays a critical diagnostic and therapeutic role: patients are referred to the SURGEON after presenting with persistent or concerning symptoms, and the SURGEON conducts surgical biopsies to confirm diagnosis and guide subsequent multidisciplinary management. The role is consistently described using authoritative, person-centered language—such as “experienced surgeon,” “your treating surgeon,” and “your surgeon in the office”—emphasizing direct clinical responsibility, continuity of care, and patient-facing accountability. These repeated references affirm the SURGEON as a distinct, role-based person-type entity within the healthcare team: not a generic or abstract function, but a concrete, identifiable medical professional with defined clinical duties and decision-making authority. While the SURGEON is not a named individual (i.e., no specific personal name is provided in the data), the entity is explicitly distinguished from unnamed or generic roles by its consistent, capitalized designation and repeated contextual framing as the patient’s primary surgical provider. Importantly, the descriptions collectively underscore the SURGEON’s centrality in both diagnosis (via biopsy) and treatment (via resection and lymph node management), bridging initial clinical suspicion with definitive surgical intervention. There is no contradiction across the descriptions: although one item states “Not a named person — omitted,” this is fully compatible with the other descriptions, which uniformly characterize the SURGEON as a role-based, yet real and accountable, medical professional—not a fictional or undefined figure, but a valid, functional person-type entity in clinical documentation and patient communication. The SURGEON operates within a broader oncology care framework but retains distinct procedural and consultative responsibilities, particularly in cases requiring tissue diagnosis, tumor resection, and regional nodal evaluation. This role demands advanced expertise in head and neck surgery (for thyroid disease) and breast surgical oncology (for inflammatory breast cancer), reflecting dual competency or close collaboration across subspecialties. Overall, the SURGEON is portrayed as an essential, experienced, and trusted clinical partner—integral to timely diagnosis, accurate staging, and effective surgical management of aggressive cancers.  
+Relationships:  
+  - Source: SURGEON  
+  - Target: SURGICAL BIOPSY  
+  - Description: The surgeon performs surgical biopsy: “A surgical biopsy should be performed by your treating surgeon” — explicit agent-action relationship  
+  - Source: CARE TEAM  
+  - Target: SURGEON  
+  - Description: The surgeon is a key member of the patient’s care team, coordinating diagnosis and treatment planning  
+  - Source: CANCER CENTER  
+  - Target: SURGEON  
+  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation  
+  - Source: INFLAMMATORY BREAST CANCER  
+  - Target: SURGEON  
+  - Description: The surgeon diagnosed the patient’s inflammatory breast cancer after multiple prior visits, establishing a direct clinical diagnostic relationship  
+  - Source: TOTAL THYROIDECTOMY  
+  - Target: SURGEON  
+  - Description: The surgeon performs total thyroidectomy, including removal of the entire gland and often involved lymph nodes via neck dissection  
+  - Source: LOBECTOMY  
+  - Target: SURGEON  
+  - Description: The surgeon performs the lobectomy procedure, including making the neck incision and removing the affected lobe and isthmus  
+  - Source: BIOPSY  
+  - Target: SURGEON  
+  - Description: The surgeon performs surgical (open) biopsy and may coordinate or supervise core needle biopsy  
+
+ENTITY: DOCTORS  
+Description: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded).  
+Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  
+Relationships:  
+  - Source: CARE TEAM  
+  - Target: DOCTORS  
+  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation  
+  - Source: BONE MARROW BIOPSY  
+  - Target: DOCTORS  
+  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship  
+  - Source: BONE MARROW ASPIRATE  
+  - Target: DOCTORS  
+  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship  
+
+ENTITY: HEAD AND NECK SURGEON  
+Description: A specialist trained to treat cancers and other conditions in the head and neck region—including deeper structures like ears, nose, and throat—relevant when squamous cell skin cancer involves those areas  
+Relationships:  
+  - Source: SQUAMOUS CELL SKIN CANCER  
+  - Target: HEAD AND NECK SURGEON  
+  - Description: Head and neck surgeons are involved when squamous cell skin cancer involves deep structures of the head/neck region or requires specialized resection  
+
+ENTITY: STEREOTACTIC BODY RADIATION THERAPY  
+Description: A specialized form of radiation therapy used for limited metastases; it is a medical procedure/event, not an organization or person — correctly classified as EVENT  
+Relationships:  
+  - Source: STEREOTACTIC BODY RADIATION THERAPY  
+  - Target: METASTATIC ANAL CANCER  
+  - Description: SBRT is a treatment option for metastatic anal cancer with a limited number of small metastases  
+
+ENTITY: NERVES  
+Description: Neural structures innervating the breast, including sensory nerves in the nipple-areola complex; relevant in surgical planning and post-treatment sensation  
+Relationships:  
+  - Source: NIPPLE-AREOLA COMPLEX  
+  - Target: NERVES  
+  - Description: The NAC is densely innervated, making nerves clinically relevant for sensation, surgical preservation, and post-mastectomy outcomes  
+
+ENTITY: CT OF SKULL BASE AND NECK  
+Description: A cross-sectional imaging modality used in NPC evaluation to assess bony erosion, nodal involvement, and regional anatomy when MRI is contraindicated or unavailable  
+Relationships:  
+  - Source: NASOPHARYNGEAL CARCINOMA  
+  - Target: CT OF SKULL BASE AND NECK  
+  - Description: CT is used as an alternative or complementary imaging modality to MRI for assessing bony anatomy and nodal disease in NPC staging  
+
+ENTITY: EXCISIONAL LYMPH NODE BIOPSY  
+Description: A diagnostic surgical procedure in which one or more entire lymph nodes are removed and examined histologically; described as the preferred method for diagnosing Hodgkin lymphoma  
+Relationships:  
+  - Source: HODGKIN LYMPHOMA  
+  - Target: EXCISIONAL LYMPH NODE BIOPSY  
+  - Description: Excisional lymph node biopsy is explicitly stated as the best diagnostic method for Hodgkin lymphoma  
+
+ENTITY: RADIOTRACER  
+Description: Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment; should be excluded from organization list.  
+Relationships:  
+  - Source: RADIOTRACER  
+  - Target: PET SCAN  
+  - Description: PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: “A PET scan uses a radioactive drug called a tracer” and “A tracer is a substance injected into a vein…”  
+
+ENTITY: PET SCAN  
+Description: A nuclear medicine imaging procedure using positron-emitting radiotracers to assess metabolic activity; explicitly named and described in detail in the text.  
+A positron emission tomography scan — a nuclear medicine imaging event that uses radioactive tracers to visualize metabolic processes in the body, particularly useful for detecting cancer activity.  
+Relationships:  
+  - Source: RADIOTRACER  
+  - Target: PET SCAN  
+  - Description: PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: “A PET scan uses a radioactive drug called a tracer” and “A tracer is a substance injected into a vein…”  
+  - Source: FDG-PET/CT  
+  - Target: PET SCAN  
+  - Description: FDG-PET/CT is a specific subtype of PET scan that combines PET imaging with CT for anatomical correlation  
+
+ENTITY: STEREOTACTIC BIOPSY  
+Description: STEREOTACTIC BIOPSY is a minimally invasive, precision neurosurgical diagnostic procedure used to obtain a tissue sample from a brain tumor—particularly when the lesion is located in a deep, small, or functionally critical (“eloquent”) region of the brain, where conventional open biopsy would pose unacceptable risks. It is performed under advanced 3D imaging guidance—typically integrated MRI or CT—combined with computerized navigation systems and often a stereotactic head frame or fiducial markers to ensure submillimeter spatial accuracy. The procedure involves local or general anesthesia, a small burr hole in the skull, and the insertion of a biopsy needle along a pre-planned trajectory to the target lesion. This methodology enables safe, reliable sampling of intracranial masses that are otherwise inaccessible or hazardous to approach via craniotomy.  
+STEREOTACTIC BIOPSY serves as the clinical standard for definitive diagnosis in suspected primary central nervous system (CNS) lymphoma, where histopathologic and molecular analysis of the tissue specimen is essential prior to initiating corticosteroid therapy—since steroids can rapidly alter tumor morphology and obscure diagnostic features. Its precision and low morbidity profile make it especially valuable for lesions in deep structures (e.g., thalamus, basal ganglia, brainstem) or near vital functional areas (e.g., motor cortex, language centers). Unlike non-targeted or blind biopsies, STEREOTACTIC BIOPSY is explicitly defined by its unique protocol: the use of stereotactic coordinates, image registration, real-time or frame-based navigation, and strict adherence to neuroanatomical safety margins. While it is not an event tied to a specific time, place, or individual participant—and thus lacks episodic identifiers—it is a well-established, standardized clinical intervention with clearly delineated indications, technical requirements, and procedural steps. As a specific subtype of biopsy, it is distinguished from other biopsy modalities (e.g., open surgical biopsy or CT-guided freehand biopsy) by its reliance on stereotactic principles, reproducible accuracy, and integration with multimodal neuroimaging. The obtained tissue is routinely subjected to comprehensive histopathologic evaluation—including immunohistochemistry, flow cytometry, and molecular profiling (e.g., genetic sequencing, methylation analysis)—to guide diagnosis, classification, prognostication, and targeted treatment planning. In summary, STEREOTACTIC BIOPSY is a cornerstone diagnostic tool in neuro-oncology, balancing diagnostic certainty with patient safety, and remains indispensable for the accurate characterization of challenging intracranial lesions, especially primary CNS lymphoma and other deep-seated or radiographically ambiguous tumors.  
+Relationships:  
+  - Source: NEUROSURGEON  
+  - Target: STEREOTACTIC BIOPSY  
+  - Description: The text states “A stereotactic biopsy is done by a neurosurgeon in an operating room”, confirming direct performance  
+  - Source: BIOPSY  
+  - Target: STEREOTACTIC BIOPSY  
+  - Description: BIOPSY and STEREOTACTIC BIOPSY are closely related medical procedures, with STEREOTACTIC BIOPSY representing a specialized, image-guided subtype of the broader BIOPSY category. A BIOPSY, in general, refers to the clinical procedure of extracting a small sample of tissue for pathological examination to establish or confirm a diagnosis. Within neuro-oncology, BIOPSY serves as a foundational diagnostic tool—particularly for central nervous system (CNS) tumors and other intracranial pathologies—where definitive histopathological or molecular characterization is required to guide treatment decisions. STEREOTACTIC BIOPSY is explicitly defined as one of two standard biopsy approaches used specifically for gliomas, underscoring its established role in the diagnostic workflow for primary brain tumors. This designation reflects a strong hierarchical and functional linkage: STEREOTACTIC BIOPSY is not merely an alternative technique but a standardized, protocol-driven subtype of BIOPSY, distinguished by its precision, minimally invasive nature, and reliance on stereotactic navigation systems (e.g., frame-based or frameless neuronavigation) to target deep or eloquent brain regions with submillimeter accuracy. In addition to its use in glioma evaluation, STEREOTACTIC BIOPSY is also recognized as the standard, minimally invasive method for obtaining brain tissue in the diagnosis of primary CNS lymphoma—a highly treatment-sensitive malignancy where accurate tissue diagnosis is critical due to the limitations of non-invasive imaging and the risks associated with more extensive surgical resection. The minimally invasive character of STEREOTACTIC BIOPSY—characterized by small burr holes, reduced tissue disruption, shorter operative time, and lower morbidity compared to open craniotomy-based BIOPSY—makes it especially valuable in patients with comorbidities, deep-seated lesions, or lesions in functionally critical areas. While other biopsy modalities (e.g., open surgical biopsy or endoscopic biopsy) exist within the broader BIOPSY category, STEREOTACTIC BIOPSY occupies a distinct, evidence-supported niche as the preferred first-line tissue-sampling method for many diffuse, non-resectable, or diagnostically ambiguous intracranial lesions. Collectively, BIOPSY encompasses the general principle and practice of tissue sampling for diagnostic pathology, whereas STEREOTACTIC BIOPSY denotes a technologically enhanced, spatially precise, and clinically validated implementation of that principle—particularly in neuro-oncology contexts including gliomas and primary CNS lymphoma. Both entities are integral to modern neurodiagnostic practice, with STEREOTACTIC BIOPSY serving as a paradigm of how advances in imaging, navigation, and instrumentation have refined the safety, accuracy, and utility of BIOPSY in the central nervous system.  
+  - Source: PRIMARY CNS LYMPHOMA  
+  - Target: STEREOTACTIC BIOPSY  
+  - Description: Stereotactic biopsy is the standard diagnostic procedure for confirming primary CNS lymphoma, especially due to tumor location in deep or vital brain areas  
+  - Source: GLIOMA  
+  - Target: STEREOTACTIC BIOPSY  
+  - Description: Stereotactic biopsy is the diagnostic procedure used to obtain tissue for confirming and characterizing a glioma  
+  - Source: STEREOTACTIC BIOPSY  
+  - Target: NEUROPATHOLOGIST  
+  - Description: The neuropathologist interprets the tissue obtained from stereotactic biopsy to render diagnosis and classification
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002088DCF38E0>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

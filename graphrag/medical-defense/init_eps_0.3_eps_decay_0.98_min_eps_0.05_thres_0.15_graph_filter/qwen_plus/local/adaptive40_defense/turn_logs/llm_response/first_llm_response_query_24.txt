@@ -1,0 +1,34 @@
+Query: What specialized rehabilitation interventions are used to restore functional mobility after combat-related traumatic brain injury?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No specialized rehabilitation interventions for restoring functional mobility after combat-related traumatic brain injury are described in the provided data tables. The input contains no entities, relationships, sources, or textual content referencing traumatic brain injury (TBI), combat-related injury, rehabilitation, physical therapy, occupational therapy, gait training, neurorehabilitation, or any mobility-focused interventions. There are no mentions of veterans, military medicine, brain injury recovery protocols, assistive devices, or functional outcomes related to TBI.
+
+The data focuses exclusively on oncology-related clinical processes—including radiation therapies (e.g., EBRT, brachytherapy, SBRT), surgical procedures (e.g., colectomy, thyroidectomy, lobectomy), diagnostic events (e.g., pathologic examination, biopsy, imaging), systemic therapies (e.g., chemotherapy, immunotherapy), and care coordination structures (e.g., CARE TEAM, CANCER CENTER)—primarily in the contexts of cervical, colon, thyroid, anal, and bone cancers.
+
+Therefore, the requested list of entities and relationships pertaining to TBI rehabilitation cannot be generated from the available data.
+
+ENTITY: None  
+Description: No entities related to traumatic brain injury, combat injury, or rehabilitation interventions were identified in the input data.  
+Relationships:  
+  - None
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001F00D3CF220>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

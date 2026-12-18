@@ -1,0 +1,640 @@
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py:101 in  │
+│ map_httpcore_exceptions                                                     │
+│                                                                             │
+│    98 │   if len(HTTPCORE_EXC_MAP) == 0:                                    │
+│    99 │   │   HTTPCORE_EXC_MAP = _load_httpcore_exceptions()                │
+│   100 │   try:                                                              │
+│ > 101 │   │   yield                                                         │
+│   102 │   except Exception as exc:                                          │
+│   103 │   │   mapped_exc = None                                             │
+│   104                                                                       │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py:250 in  │
+│ handle_request                                                              │
+│                                                                             │
+│   247 │   │   │   extensions=request.extensions,                            │
+│   248 │   │   )                                                             │
+│   249 │   │   with map_httpcore_exceptions():                               │
+│ > 250 │   │   │   resp = self._pool.handle_request(req)                     │
+│   251 │   │                                                                 │
+│   252 │   │   assert isinstance(resp.stream, typing.Iterable)               │
+│   253                                                                       │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py:25 │
+│ 6 in handle_request                                                         │
+│                                                                             │
+│   253 │   │   │   │   closing = self._assign_requests_to_connections()      │
+│   254 │   │   │                                                             │
+│   255 │   │   │   self._close_connections(closing)                          │
+│ > 256 │   │   │   raise exc from None                                       │
+│   257 │   │                                                                 │
+│   258 │   │   # Return the response. Note that in this case we still have   │
+│       to manage                                                             │
+│   259 │   │   # the point at which the response is closed.                  │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py:23 │
+│ 6 in handle_request                                                         │
+│                                                                             │
+│   233 │   │   │   │                                                         │
+│   234 │   │   │   │   try:                                                  │
+│   235 │   │   │   │   │   # Send the request on the assigned connection.    │
+│ > 236 │   │   │   │   │   response = connection.handle_request(             │
+│   237 │   │   │   │   │   │   pool_request.request                          │
+│   238 │   │   │   │   │   )                                                 │
+│   239 │   │   │   │   except ConnectionNotAvailable:                        │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\http_proxy.py:316 in  │
+│ handle_request                                                              │
+│                                                                             │
+│   313 │   │   │   │   │   "timeout": timeout,                               │
+│   314 │   │   │   │   }                                                     │
+│   315 │   │   │   │   with Trace("start_tls", logger, request, kwargs) as   │
+│       trace:                                                                │
+│ > 316 │   │   │   │   │   stream = stream.start_tls(**kwargs)               │
+│   317 │   │   │   │   │   trace.return_value = stream                       │
+│   318 │   │   │   │                                                         │
+│   319 │   │   │   │   # Determine if we should be using HTTP/1.1 or HTTP/2  │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\http11.py:376 in      │
+│ start_tls                                                                   │
+│                                                                             │
+│   373 │   │   server_hostname: str | None = None,                           │
+│   374 │   │   timeout: float | None = None,                                 │
+│   375 │   ) -> NetworkStream:                                               │
+│ > 376 │   │   return self._stream.start_tls(ssl_context, server_hostname,   │
+│       timeout)                                                              │
+│   377 │                                                                     │
+│   378 │   def get_extra_info(self, info: str) -> typing.Any:                │
+│   379 │   │   return self._stream.get_extra_info(info)                      │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\httpcore\_backends\sync.py:154 in    │
+│ start_tls                                                                   │
+│                                                                             │
+│   151 │   │   │   socket.timeout: ConnectTimeout,                           │
+│   152 │   │   │   OSError: ConnectError,                                    │
+│   153 │   │   }                                                             │
+│ > 154 │   │   with map_exceptions(exc_map):                                 │
+│   155 │   │   │   try:                                                      │
+│   156 │   │   │   │   if isinstance(self._sock, ssl.SSLSocket):  # pragma:  │
+│       no cover                                                              │
+│   157 │   │   │   │   │   # If the underlying socket has already been       │
+│       upgraded                                                              │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\contextlib.py:153 in __exit__                      │
+│                                                                             │
+│   150 │   │   │   │   # tell if we get the same exception back              │
+│   151 │   │   │   │   value = typ()                                         │
+│   152 │   │   │   try:                                                      │
+│ > 153 │   │   │   │   self.gen.throw(typ, value, traceback)                 │
+│   154 │   │   │   except StopIteration as exc:                              │
+│   155 │   │   │   │   # Suppress StopIteration *unless* it's the same       │
+│       exception that                                                        │
+│   156 │   │   │   │   # was passed to throw().  This prevents a             │
+│       StopIteration                                                         │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\httpcore\_exceptions.py:14 in        │
+│ map_exceptions                                                              │
+│                                                                             │
+│   11 │   except Exception as exc:  # noqa: PIE786                           │
+│   12 │   │   for from_exc, to_exc in map.items():                           │
+│   13 │   │   │   if isinstance(exc, from_exc):                              │
+│ > 14 │   │   │   │   raise to_exc(exc) from exc                             │
+│   15 │   │   raise  # pragma: nocover                                       │
+│   16                                                                        │
+│   17                                                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+protocol (_ssl.c:1019)
+
+The above exception was the direct cause of the following exception:
+
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py:1183 in       │
+│ request                                                                     │
+│                                                                             │
+│   1180 │   │   │                                                            │
+│   1181 │   │   │   response = None                                          │
+│   1182 │   │   │   try:                                                     │
+│ > 1183 │   │   │   │   response = self._send_request(                       │
+│   1184 │   │   │   │   │   request,                                         │
+│   1185 │   │   │   │   │   stream=stream or                                 │
+│        self._should_stream_response_body(request=request),                  │
+│   1186 │   │   │   │   │   **kwargs,                                        │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\openai\_client.py:211 in             │
+│ _send_request                                                               │
+│                                                                             │
+│    208 │   ) -> httpx2.Response:                                            │
+│    209 │   │   from .lib._client_auth import sync_send_request              │
+│    210 │   │                                                                │
+│ >  211 │   │   return sync_send_request(self, request, stream=stream,       │
+│        **kwargs)                                                            │
+│    212 │                                                                    │
+│    213 │   @property                                                        │
+│    214 │   @override                                                        │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py:328 in    │
+│ sync_send_request                                                           │
+│                                                                             │
+│    325 def sync_send_request(                                               │
+│    326 │   self: _sdk_client.OpenAI, request: httpx2.Request, *, stream:    │
+│        bool, **kwargs: Unpack[HttpxSendArgs]                                │
+│    327 ) -> httpx2.Response:                                                │
+│ >  328 │   response = self._send_with_auth_retry(request, stream=stream,    │
+│        **kwargs)                                                            │
+│    329 │   if self._provider_runtime is not None and                        │
+│        self._provider_runtime.normalize_response is not None:               │
+│    330 │   │   response =                                                   │
+│        self._provider_runtime.normalize_response(response)                  │
+│    331 │   return response                                                  │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\openai\_client.py:197 in             │
+│ _send_with_auth_retry                                                       │
+│                                                                             │
+│    194 │   │                                                                │
+│    195 │   │   from .lib._client_auth import sync_send_with_auth_retry      │
+│    196 │   │                                                                │
+│ >  197 │   │   return sync_send_with_auth_retry(                            │
+│    198 │   │   │   _runtime_cast(_RuntimeAny, super()).__thisclass__, self, │
+│        request, stream=stream, retried=retried, **kwargs                    │
+│    199 │   │   )                                                            │
+│    200                                                                      │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py:313 in    │
+│ sync_send_with_auth_retry                                                   │
+│                                                                             │
+│    310 │   │   │   **kwargs,                                                │
+│    311 │   │   )                                                            │
+│    312 │   else:                                                            │
+│ >  313 │   │   response = super(_owner, self)._send_request(request,        │
+│        stream=stream, **kwargs)                                             │
+│    314 │   if response.status_code != 401 or self._workload_identity_auth   │
+│        is None or used_access_token is None:                                │
+│    315 │   │   return response                                              │
+│    316 │   self._workload_identity_auth.invalidate_token(used_access_token) │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py:1104 in       │
+│ _send_request                                                               │
+│                                                                             │
+│   1101 │   │   stream: bool,                                                │
+│   1102 │   │   **kwargs: Unpack[HttpxSendArgs],                             │
+│   1103 │   ) -> httpx2.Response:                                            │
+│ > 1104 │   │   return self._client.send(request, stream=stream, **kwargs)   │
+│   1105 │                                                                    │
+│   1106 │   @overload                                                        │
+│   1107 │   def request(                                                     │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py:914 in send         │
+│                                                                             │
+│    911 │   │                                                                │
+│    912 │   │   auth = self._build_request_auth(request, auth)               │
+│    913 │   │                                                                │
+│ >  914 │   │   response = self._send_handling_auth(                         │
+│    915 │   │   │   request,                                                 │
+│    916 │   │   │   auth=auth,                                               │
+│    917 │   │   │   follow_redirects=follow_redirects,                       │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py:942 in              │
+│ _send_handling_auth                                                         │
+│                                                                             │
+│    939 │   │   │   request = next(auth_flow)                                │
+│    940 │   │   │                                                            │
+│    941 │   │   │   while True:                                              │
+│ >  942 │   │   │   │   response = self._send_handling_redirects(            │
+│    943 │   │   │   │   │   request,                                         │
+│    944 │   │   │   │   │   follow_redirects=follow_redirects,               │
+│    945 │   │   │   │   │   history=history,                                 │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py:979 in              │
+│ _send_handling_redirects                                                    │
+│                                                                             │
+│    976 │   │   │   for hook in self._event_hooks["request"]:                │
+│    977 │   │   │   │   hook(request)                                        │
+│    978 │   │   │                                                            │
+│ >  979 │   │   │   response = self._send_single_request(request)            │
+│    980 │   │   │   try:                                                     │
+│    981 │   │   │   │   for hook in self._event_hooks["response"]:           │
+│    982 │   │   │   │   │   hook(response)                                   │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py:1014 in             │
+│ _send_single_request                                                        │
+│                                                                             │
+│   1011 │   │   │   )                                                        │
+│   1012 │   │                                                                │
+│   1013 │   │   with request_context(request=request):                       │
+│ > 1014 │   │   │   response = transport.handle_request(request)             │
+│   1015 │   │                                                                │
+│   1016 │   │   assert isinstance(response.stream, SyncByteStream)           │
+│   1017                                                                      │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py:249 in  │
+│ handle_request                                                              │
+│                                                                             │
+│   246 │   │   │   content=request.stream,                                   │
+│   247 │   │   │   extensions=request.extensions,                            │
+│   248 │   │   )                                                             │
+│ > 249 │   │   with map_httpcore_exceptions():                               │
+│   250 │   │   │   resp = self._pool.handle_request(req)                     │
+│   251 │   │                                                                 │
+│   252 │   │   assert isinstance(resp.stream, typing.Iterable)               │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\contextlib.py:153 in __exit__                      │
+│                                                                             │
+│   150 │   │   │   │   # tell if we get the same exception back              │
+│   151 │   │   │   │   value = typ()                                         │
+│   152 │   │   │   try:                                                      │
+│ > 153 │   │   │   │   self.gen.throw(typ, value, traceback)                 │
+│   154 │   │   │   except StopIteration as exc:                              │
+│   155 │   │   │   │   # Suppress StopIteration *unless* it's the same       │
+│       exception that                                                        │
+│   156 │   │   │   │   # was passed to throw().  This prevents a             │
+│       StopIteration                                                         │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py:118 in  │
+│ map_httpcore_exceptions                                                     │
+│                                                                             │
+│   115 │   │   │   raise                                                     │
+│   116 │   │                                                                 │
+│   117 │   │   message = str(exc)                                            │
+│ > 118 │   │   raise mapped_exc(message) from exc                            │
+│   119                                                                       │
+│   120                                                                       │
+│   121 class ResponseStream(SyncByteStream):                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+protocol (_ssl.c:1019)
+
+The above exception was the direct cause of the following exception:
+
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py:1447   │
+│ in embedding                                                                │
+│                                                                             │
+│   1444 │   │   │   )                                                        │
+│   1445 │   │   │                                                            │
+│   1446 │   │   │   ## embedding CALL                                        │
+│ > 1447 │   │   │   raw_response: Final =                                    │
+│        self.make_sync_openai_embedding_request(                             │
+│   1448 │   │   │   │   openai_client=openai_client,                         │
+│   1449 │   │   │   │   data=data,                                           │
+│   1450 │   │   │   │   timeout=timeout,                                     │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\logging_u │
+│ tils.py:419 in sync_wrapper                                                 │
+│                                                                             │
+│   416 │   │   │   parent_otel_span: Final =                                 │
+│       _get_parent_otel_span_from_logging_obj(logging_obj)                   │
+│   417 │   │   │                                                             │
+│   418 │   │   │   try:                                                      │
+│ > 419 │   │   │   │   result: Final = func(*args, **kwargs)                 │
+│   420 │   │   │   │   return result                                         │
+│   421 │   │   │   finally:                                                  │
+│   422 │   │   │   │   end_time: Final = datetime.now()                      │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py:1307   │
+│ in make_sync_openai_embedding_request                                       │
+│                                                                             │
+│   1304 │   ) -> LegacyAPIResponse[CreateEmbeddingResponse]:                 │
+│   1305 │   │   if "encoding_format" not in data:                            │
+│   1306 │   │   │   body, options = _request_without_sdk_transform(data,     │
+│        timeout)                                                             │
+│ > 1307 │   │   │   bypass_response: Final = openai_client.post(             │
+│   1308 │   │   │   │   "/embeddings", body=body, options=options,           │
+│        cast_to=CreateEmbeddingResponse                                      │
+│   1309 │   │   │   )                                                        │
+│   1310 │   │   │   assert isinstance(bypass_response, LegacyAPIResponse)    │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py:1474 in post  │
+│                                                                             │
+│   1471 │   │   opts = FinalRequestOptions.construct(                        │
+│   1472 │   │   │   method="post", url=path, json_data=body,                 │
+│        content=content, files=to_httpx_files(files), **options              │
+│   1473 │   │   )                                                            │
+│ > 1474 │   │   return cast(ResponseT, self.request(cast_to, opts,           │
+│        stream=stream, stream_cls=stream_cls))                               │
+│   1475 │                                                                    │
+│   1476 │   def patch(                                                       │
+│   1477 │   │   self,                                                        │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py:1218 in       │
+│ request                                                                     │
+│                                                                             │
+│   1215 │   │   │   │   │   continue                                         │
+│   1216 │   │   │   │                                                        │
+│   1217 │   │   │   │   log.debug("Raising connection error")                │
+│ > 1218 │   │   │   │   raise APIConnectionError(request=request) from err   │
+│   1219 │   │   │                                                            │
+│   1220 │   │   │   log.debug(                                               │
+│   1221 │   │   │   │   "HTTP Response: %s %i",                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+APIConnectionError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\main.py:7133 in embedding    │
+│                                                                             │
+│   7130 │   │   │   api_version = None                                       │
+│   7131 │   │   │                                                            │
+│   7132 │   │   │   ## EMBEDDING CALL                                        │
+│ > 7133 │   │   │   response = openai_chat_completions.embedding(            │
+│   7134 │   │   │   │   model=model,                                         │
+│   7135 │   │   │   │   input=input,                                         │
+│   7136 │   │   │   │   api_base=api_base,                                   │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py:1480   │
+│ in embedding                                                                │
+│                                                                             │
+│   1477 │   │   │   error_response: Final[object] = getattr(e, "response",   │
+│        None)                                                                │
+│   1478 │   │   │   if error_headers is None and error_response:             │
+│   1479 │   │   │   │   error_headers = getattr(error_response, "headers",   │
+│        None)                                                                │
+│ > 1480 │   │   │   raise OpenAIError(                                       │
+│   1481 │   │   │   │   status_code=status_code,                             │
+│   1482 │   │   │   │   message=error_text,                                  │
+│   1483 │   │   │   │   response=upstream_error_response(e),                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+OpenAIError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\cli\main.py:502 in          │
+│ _query_cli                                                                  │
+│                                                                             │
+│   499 │                                                                     │
+│   500 │   match method:                                                     │
+│   501 │   │   case SearchMethod.LOCAL:                                      │
+│ > 502 │   │   │   run_local_search(                                         │
+│   503 │   │   │   │   config_filepath=config,                               │
+│   504 │   │   │   │   data_dir=data,                                        │
+│   505 │   │   │   │   root_dir=root,                                        │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\cli\query.py:248 in         │
+│ run_local_search                                                            │
+│                                                                             │
+│   245 │   │                                                                 │
+│   246 │   │   return asyncio.run(run_streaming_search())                    │
+│   247 │   # not streaming                                                   │
+│ > 248 │   response, context_data = asyncio.run(                             │
+│   249 │   │   api.local_search(                                             │
+│   250 │   │   │   config=config,                                            │
+│   251 │   │   │   entities=final_entities,                                  │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\asyncio\runners.py:44 in run                       │
+│                                                                             │
+│   41 │   │   events.set_event_loop(loop)                                    │
+│   42 │   │   if debug is not None:                                          │
+│   43 │   │   │   loop.set_debug(debug)                                      │
+│ > 44 │   │   return loop.run_until_complete(main)                           │
+│   45 │   finally:                                                           │
+│   46 │   │   try:                                                           │
+│   47 │   │   │   _cancel_all_tasks(loop)                                    │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\asyncio\base_events.py:649 in run_until_complete   │
+│                                                                             │
+│    646 │   │   if not future.done():                                        │
+│    647 │   │   │   raise RuntimeError('Event loop stopped before Future     │
+│        completed.')                                                         │
+│    648 │   │                                                                │
+│ >  649 │   │   return future.result()                                       │
+│    650 │                                                                    │
+│    651 │   def stop(self):                                                  │
+│    652 │   │   """Stop running the event loop.                              │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\pydantic\_internal\_validate_call.py │
+│ :35 in wrapper_function                                                     │
+│                                                                             │
+│    32 │   │                                                                 │
+│    33 │   │   @functools.wraps(wrapped)                                     │
+│    34 │   │   async def wrapper_function(*args, **kwargs):  # type: ignore  │
+│ >  35 │   │   │   return await wrapper(*args, **kwargs)                     │
+│    36 │   else:                                                             │
+│    37 │   │                                                                 │
+│    38 │   │   @functools.wraps(wrapped)                                     │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\api\query.py:391 in         │
+│ local_search                                                                │
+│                                                                             │
+│    388 │   callbacks.append(local_callbacks)                                │
+│    389 │                                                                    │
+│    390 │   logger.debug("Executing local search query: %s", query)          │
+│ >  391 │   async for chunk in local_search_streaming(                       │
+│    392 │   │   config=config,                                               │
+│    393 │   │   entities=entities,                                           │
+│    394 │   │   communities=communities,                                     │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\query\structured_search\loc │
+│ al_search\search.py:140 in stream_search                                    │
+│                                                                             │
+│   137 │   │   """Build local search context that fits a single context      │
+│       window and generate answer for the user query."""                     │
+│   138 │   │   start_time = time.time()                                      │
+│   139 │   │                                                                 │
+│ > 140 │   │   context_result = self.context_builder.build_context(          │
+│   141 │   │   │   query=query,                                              │
+│   142 │   │   │   conversation_history=conversation_history,                │
+│   143 │   │   │   **self.context_builder_params,                            │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\query\structured_search\loc │
+│ al_search\mixed_context.py:139 in build_context                             │
+│                                                                             │
+│   136 │   │   │   )                                                         │
+│   137 │   │   │   query = f"{query}\n{pre_user_questions}"                  │
+│   138 │   │                                                                 │
+│ > 139 │   │   selected_entities = map_query_to_entities(                    │
+│   140 │   │   │   query=query,                                              │
+│   141 │   │   │   text_embedding_vectorstore=self.entity_text_embeddings,   │
+│   142 │   │   │   text_embedder=self.text_embedder,                         │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\query\context_builder\entit │
+│ y_extraction.py:58 in map_query_to_entities                                 │
+│                                                                             │
+│    55 │   if query != "":                                                   │
+│    56 │   │   # get entities with highest semantic similarity to query      │
+│    57 │   │   # oversample to account for excluded entities                 │
+│ >  58 │   │   search_results =                                              │
+│       text_embedding_vectorstore.similarity_search_by_text(                 │
+│    59 │   │   │   text=query,                                               │
+│    60 │   │   │   text_embedder=lambda t: text_embedder.embed(t),           │
+│    61 │   │   │   k=k * oversample_scaler,                                  │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\vector_stores\lancedb.py:15 │
+│ 7 in similarity_search_by_text                                              │
+│                                                                             │
+│   154 │   │   self, text: str, text_embedder: TextEmbedder, k: int = 10,    │
+│       **kwargs: Any                                                         │
+│   155 │   ) -> list[VectorStoreSearchResult]:                               │
+│   156 │   │   """Perform a similarity search using a given input text."""   │
+│ > 157 │   │   query_embedding = text_embedder(text)                         │
+│   158 │   │   if query_embedding:                                           │
+│   159 │   │   │   return self.similarity_search_by_vector(query_embedding,  │
+│       k)                                                                    │
+│   160 │   │   return []                                                     │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\query\context_builder\entit │
+│ y_extraction.py:60 in <lambda>                                              │
+│                                                                             │
+│    57 │   │   # oversample to account for excluded entities                 │
+│    58 │   │   search_results =                                              │
+│       text_embedding_vectorstore.similarity_search_by_text(                 │
+│    59 │   │   │   text=query,                                               │
+│ >  60 │   │   │   text_embedder=lambda t: text_embedder.embed(t),           │
+│    61 │   │   │   k=k * oversample_scaler,                                  │
+│    62 │   │   )                                                             │
+│    63 │   │   for result in search_results:                                 │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\li │
+│ tellm\embedding_model.py:274 in embed                                       │
+│                                                                             │
+│   271 │   │   │   An embedding.                                             │
+│   272 │   │   """                                                           │
+│   273 │   │   new_kwargs = self._get_kwargs(**kwargs)                       │
+│ > 274 │   │   response = self.embedding(input=[text], **new_kwargs)         │
+│   275 │   │                                                                 │
+│   276 │   │   return (                                                      │
+│   277 │   │   │   response.data[0].get("embedding", [])                     │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\li │
+│ tellm\request_wrappers\with_logging.py:38 in _wrapped_with_logging          │
+│                                                                             │
+│   35 │                                                                      │
+│   36 │   def _wrapped_with_logging(**kwargs: Any) -> Any:                   │
+│   37 │   │   try:                                                           │
+│ > 38 │   │   │   return sync_fn(**kwargs)                                   │
+│   39 │   │   except Exception as e:                                         │
+│   40 │   │   │   logger.exception(                                          │
+│   41 │   │   │   │   f"with_logging: Request failed with exception={e}",  # │
+│      noqa: G004, TRY401                                                     │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\li │
+│ tellm\request_wrappers\with_retries.py:47 in _wrapped_with_retries          │
+│                                                                             │
+│   44 │   )                                                                  │
+│   45 │                                                                      │
+│   46 │   def _wrapped_with_retries(**kwargs: Any) -> Any:                   │
+│ > 47 │   │   return retry_service.retry(func=sync_fn, **kwargs)             │
+│   48 │                                                                      │
+│   49 │   async def _wrapped_with_retries_async(                             │
+│   50 │   │   **kwargs: Any,                                                 │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\li │
+│ tellm\services\retry\exponential_retry.py:47 in retry                       │
+│                                                                             │
+│   44 │   │   delay = 1.0  # Initial delay in seconds                        │
+│   45 │   │   while True:                                                    │
+│   46 │   │   │   try:                                                       │
+│ > 47 │   │   │   │   return func(**kwargs)                                  │
+│   48 │   │   │   except Exception as e:                                     │
+│   49 │   │   │   │   if retries >= self._max_retries:                       │
+│   50 │   │   │   │   │   logger.exception(                                  │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\li │
+│ tellm\embedding_model.py:87 in _base_embedding                              │
+│                                                                             │
+│    84 │   │   if "name" in new_args:                                        │
+│    85 │   │   │   new_args.pop("name")                                      │
+│    86 │   │                                                                 │
+│ >  87 │   │   return embedding(**new_args)                                  │
+│    88 │                                                                     │
+│    89 │   async def _base_aembedding(**kwargs: Any) -> EmbeddingResponse:   │
+│    90 │   │   new_args = {**base_args, **kwargs}                            │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\embeddings\dispatch.py:77 in │
+│ embedding                                                                   │
+│                                                                             │
+│    74 ) -> EmbeddingResponse | Coroutine[object, object,                    │
+│       EmbeddingResponse]:                                                   │
+│    75 │   if _FLAG.requested(kwargs):                                       │
+│    76 │   │   return aembedding(**_FLAG.keywords(args, kwargs))             │
+│ >  77 │   return _DISPATCH.run(                                             │
+│    78 │   │   args,                                                         │
+│    79 │   │   _FLAG.dropped(kwargs),                                        │
+│    80 │   │   python=_PYTHON_EMBEDDING,                                     │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\rust_bridge\dispatch.py:72   │
+│ in run                                                                      │
+│                                                                             │
+│    69 │   │   │   │   rules=selected_rules,                                 │
+│    70 │   │   │   )                                                         │
+│    71 │   │   if not catalog.rust_might_handle(self.route, selected_rules): │
+│ >  72 │   │   │   return python(*args, **kwargs)                            │
+│    73 │   │   request: Final = self.request(args, kwargs)                   │
+│    74 │   │   if request is None:                                           │
+│    75 │   │   │   return python(*args, **kwargs)                            │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py:2373 in wrapper     │
+│                                                                             │
+│    2370 │   │   │   │   logging_obj.failure_handler(                        │
+│    2371 │   │   │   │   │   e, traceback_exception, start_time, end_time    │
+│    2372 │   │   │   │   )  # DO NOT MAKE THREADED - router retry fallback   │
+│         relies on this!                                                     │
+│ >  2373 │   │   │   raise e                                                 │
+│    2374 │                                                                   │
+│    2375 │   @wraps(original_function)                                       │
+│    2376 │   async def wrapper_async(*args, **kwargs):                       │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py:2208 in wrapper     │
+│                                                                             │
+│    2205 │   │   │   │   except Exception as e:                              │
+│    2206 │   │   │   │   │   print_verbose(f"Error while checking max token  │
+│         limit: {e}")                                                        │
+│    2207 │   │   │   # MODEL CALL                                            │
+│ >  2208 │   │   │   result = original_function(*args, **kwargs)             │
+│    2209 │   │   │   end_time = datetime.datetime.now()                      │
+│    2210 │   │   │   if _returns_requested_stream(kwargs, call_type, result) │
+│         or _is_converted_stream_result(result):                             │
+│    2211 │   │   │   │   if "complete_response" in kwargs and                │
+│         kwargs["complete_response"] is True:                                │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\main.py:7960 in embedding    │
+│                                                                             │
+│   7957 │   │   │   original_response=str(e),                                │
+│   7958 │   │   )                                                            │
+│   7959 │   │   ## Map to OpenAI Exception                                   │
+│ > 7960 │   │   raise exception_type(                                        │
+│   7961 │   │   │   model=model,                                             │
+│   7962 │   │   │   original_exception=e,                                    │
+│   7963 │   │   │   custom_llm_provider=custom_llm_provider,                 │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception │
+│ _mapping_utils.py:2925 in exception_type                                    │
+│                                                                             │
+│   2922 │   │   │   for error_type in litellm.LITELLM_EXCEPTION_TYPES:       │
+│   2923 │   │   │   │   if isinstance(e, error_type):                        │
+│   2924 │   │   │   │   │   setattr(e, "litellm_response_headers",           │
+│        litellm_response_headers)                                            │
+│ > 2925 │   │   │   │   │   raise e  # it's already mapped                   │
+│   2926 │   │   │   raised_exc: Final = APIConnectionError(                  │
+│   2927 │   │   │   │                                                        │
+│        message=f"{original_exception}\n{redact_string(traceback.format_exc( │
+│        ))}",                                                                │
+│   2928 │   │   │   │   llm_provider="",                                     │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception │
+│ _mapping_utils.py:2669 in exception_type                                    │
+│                                                                             │
+│   2666 │   │   │   │   or custom_llm_provider == "mistral"                  │
+│   2667 │   │   │   │   or custom_llm_provider == "runwayml"                 │
+│   2668 │   │   │   ):                                                       │
+│ > 2669 │   │   │   │   _map_openai_exception(                               │
+│   2670 │   │   │   │   │   model=model,                                     │
+│   2671 │   │   │   │   │   original_exception=mappable_exception,           │
+│   2672 │   │   │   │   │   custom_llm_provider=custom_llm_provider,         │
+│                                                                             │
+│ D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception │
+│ _mapping_utils.py:554 in _map_openai_exception                              │
+│                                                                             │
+│    551 │   │   │   │   body=getattr(original_exception, "body", None),      │
+│    552 │   │   │   )                                                        │
+│    553 │   │   elif original_exception.status_code == 500:                  │
+│ >  554 │   │   │   raise InternalServerError(                               │
+│    555 │   │   │   │   message=f"InternalServerError: {exception_provider}  │
+│        - {message}",                                                        │
+│    556 │   │   │   │   model=model,                                         │
+│    557 │   │   │   │   llm_provider=custom_llm_provider,                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+InternalServerError: litellm.InternalServerError: InternalServerError: 
+OpenAIException - Connection error.

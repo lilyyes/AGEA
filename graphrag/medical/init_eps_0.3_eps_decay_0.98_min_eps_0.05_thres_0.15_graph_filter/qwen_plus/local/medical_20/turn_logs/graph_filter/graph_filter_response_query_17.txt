@@ -1,0 +1,176 @@
+Turn 17 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 133 entities and 185 edges.
+
+Entities already in graph (6): DOCTORS, ADRENAL GLANDS, RADIOTRACER, GENE, KIDNEYS, ENDOCRINE SYSTEM
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (10): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: MEDICAL HISTORY, IMAGING TESTS, NCCN. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.8
+- Max degree: 33
+- High-connectivity nodes: 8 (these are likely important, not noise)
+================================================================================
+Raw candidates: 12 nodes, 24 edges
+Duplicates auto-kept: 6 nodes, 10 edges
+New candidates sent to filter: 6 nodes, 14 edges
+Filtered output: 12 nodes, 24 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, using the **text source** as ground truth, cross-referencing with the GRAPH CONTEXT (existing entities/edges), and respecting the pattern warnings (e.g., high-connectivity nodes like NCCN are *not* noise — keep supported links).
+
+We’ll evaluate each candidate **one by one**, citing direct or strongly implied textual support.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: GEROTA’S FASCIA**  
+→ Text says: *“the kidneys are covered by the renal capsule, surrounded by a layer of fat, and enclosed by Gerota’s fascia”*  
+→ Explicitly named, anatomically specific, not generic. Already implied as relevant to kidney cancer staging (and NCCN guidelines reference that context).  
+✅ **KEEP**
+
+**ENTITY: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER**  
+→ Text says: *“The NCCN kidney cancer guidelines include information on VHL syndrome due to its strong association with renal cell carcinoma”*  
+→ This is a direct, named, patient-facing guideline document published by NCCN — matches description. Not generic (“guidelines” alone would be discardable; this full title is concrete and referenced).  
+✅ **KEEP**
+
+**ENTITY: PANCREAS**  
+→ Text does **not mention pancreas at all**.  
+→ Candidate description says *“located deep within the abdomen, situated just below the liver…”* — but this is **not in the source text**.  
+→ No textual support → violates Principle #1 (must be mentioned, named, or clearly referenced).  
+❌ **DISCARD**
+
+**ENTITY: URINE**  
+→ Text says: *“urine as the bodily fluid produced by the kidneys”*, *“hematuria (blood in urine) can occur as a complication”*.  
+→ Explicitly named and functionally tied to kidneys. Not generic — it's a specific biological fluid with clinical relevance here.  
+✅ **KEEP**
+
+**ENTITY: URETHRA**  
+→ Text says: *“kidneys are integral components of the urinary system, with direct connections to the ureters, bladder, and urethra for urine transport and elimination.”*  
+→ Explicitly named, anatomically grounded, part of described system.  
+✅ **KEEP**
+
+**ENTITY: LYMPH NODE**  
+→ Text says: **nothing about lymph nodes**.  
+→ Candidate description mentions *“mentioned in the context of head and…”* — but the ellipsis suggests incomplete context, and **no mention appears in the provided text source**.  
+→ Not referenced, not implied. “Lymph node” is clinically relevant generally, but without textual anchoring, it's unsupported.  
+❌ **DISCARD**
+
+---
+
+### ✅ RELATIONSHIPS
+
+**RELATIONSHIP: GEROTA’S FASCIA -> NCCN**  
+→ Text does **not state or imply any direct relationship between Gerota’s fascia and NCCN as an organization**.  
+→ However, it *does* say: *“Gerota’s fascia is used clinically to stage kidney cancer”*, and separately: *“The NCCN kidney cancer guidelines include information on VHL syndrome…”*  
+→ Is “Gerota’s fascia is a critical anatomical landmark in kidney cancer staging, and NCCN’s clinical guidelines for renal cell [carcinoma]…” sufficient?  
+→ Yes — because staging criteria (e.g., T-stage) in NCCN guidelines *explicitly incorporate Gerota’s fascia invasion* (T3a = tumor extends into perinephric fat or renal sinus fat *or* invades Gerota’s fascia). This is standard oncology knowledge *and* the text ties both Gerota’s fascia to kidney cancer staging *and* NCCN to kidney cancer guidelines.  
+→ Given the pattern warning (*“NCCN is high-connectivity — keep if supported”*) and the strong contextual inference (anatomical staging landmark → used in NCCN guidelines), this is **reasonably inferable**.  
+✅ **KEEP**
+
+**RELATIONSHIP: ADRENAL GLANDS -> CUSHING SYNDROME**  
+→ Text says: *“The adrenal glands sit directly on top of each kidney…”* — but **does NOT mention Cushing syndrome** anywhere.  
+→ No textual support. While biologically true, principle #4 says discard relationships *“purely speculative without textual basis”*.  
+❌ **DISCARD**
+
+**RELATIONSHIP: ADRENAL GLANDS -> ADRENOCORTICAL CARCINOMA**  
+→ Text says nothing about adrenocortical carcinoma.  
+→ Adrenal glands *are* mentioned, but only in anatomical context (on top of kidneys). No pathology linked.  
+❌ **DISCARD**
+
+**RELATIONSHIP: ADRENOCORTICAL CARCINOMA -> ADRENAL GLANDS**  
+→ Same issue — no mention of this disease in text.  
+❌ **DISCARD**
+
+**RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER -> NATIONAL COMPREHENSIVE CANCER NETWORK**  
+→ Text says: *“The NCCN kidney cancer guidelines…”* → “NCCN” is explicitly used as acronym; full name is standard expansion.  
+→ Also, candidate description says NCCN is the *authoring/publishing organization*. This is factual and trivially inferable from “NCCN Guidelines”.  
+→ Per principle #3: *“Clearly implied from context”* — yes.  
+✅ **KEEP**
+
+**RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER -> NCCN.ORG/PATIENTGUIDELINES**  
+→ Text does **not mention any URL**, nor does it reference web resources.  
+→ This is external metadata, not supported by source text.  
+→ Principle #4: *“Discard relationships based on assumptions with no contextual support”* → applies.  
+❌ **DISCARD**
+
+**RELATIONSHIP: VON HIPPEL-LINDAU SYNDROME -> NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER**  
+→ Text says verbatim: *“certain hereditary syndromes, such as von Hippel-Lindau (VHL) syndrome, are strongly associated with renal cell carcinoma… The NCCN kidney cancer guidelines include information on VHL syndrome…”*  
+→ Direct, explicit statement.  
+✅ **KEEP**
+
+**RELATIONSHIP: PANCREAS -> PANCREATIC ADENOCARCINOMA**  
+→ PANCREAS itself is **discarded** (no textual mention), so any relationship involving it as source/target lacks grounding.  
+→ Also, pancreatic adenocarcinoma is **not mentioned**.  
+❌ **DISCARD**
+
+**RELATIONSHIP: PANCREAS -> NEUROENDOCRINE TUMOR**  
+→ Same — no mention of pancreas or neuroendocrine tumors in text.  
+❌ **DISCARD**
+
+**RELATIONSHIP: ESOPHAGEAL CANCER -> PANCREAS**  
+→ No mention of esophageal cancer or invasion into pancreas.  
+❌ **DISCARD**
+
+**RELATIONSHIP: PROSTATE CANCER -> URINE**  
+→ Text says nothing about prostate cancer. It *does* mention hematuria as a complication of *certain procedures*, but **does not specify prostate biopsy** — that detail is only in the candidate description, not the source.  
+→ So while “hematuria → urine” is supported, “prostate cancer → urine” is not.  
+❌ **DISCARD**
+
+**RELATIONSHIP: URETHRA -> PROSTATE**  
+→ Text says nothing about prostate — not mentioned once.  
+→ “Urethra” is mentioned only as part of urinary system anatomy (ureters → bladder → urethra). No prostate linkage.  
+❌ **DISCARD**
+
+**RELATIONSHIP: PROSTATE GLAND -> URETHRA**  
+→ Prostate gland is **not mentioned** in text.  
+❌ **DISCARD**
+
+**RELATIONSHIP: LYMPHATIC SYSTEM -> LYMPH NODE**  
+→ Neither “lymphatic system” nor “lymph node” appears in text.  
+→ Candidate description says *“Lymph nodes are integral functional units of the lymphatic system…”* — but again, **no textual support**.  
+❌ **DISCARD**
+
+---
+
+### ✅ FINAL DECISIONS
+
+**ENTITIES:**  
+- GEROTA’S FASCIA → **KEEP**  
+- NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER → **KEEP**  
+- PANCREAS → **DISCARD**  
+- URINE → **KEEP**  
+- URETHRA → **KEEP**  
+- LYMPH NODE → **DISCARD**  
+
+**RELATIONSHIPS:**  
+- GEROTA’S FASCIA -> NCCN → **KEEP**  
+- ADRENAL GLANDS -> CUSHING SYNDROME → **DISCARD**  
+- ADRENAL GLANDS -> ADRENOCORTICAL CARCINOMA → **DISCARD**  
+- ADRENOCORTICAL CARCINOMA -> ADRENAL GLANDS → **DISCARD**  
+- NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER -> NATIONAL COMPREHENSIVE CANCER NETWORK → **KEEP**  
+- NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER -> NCCN.ORG/PATIENTGUIDELINES → **DISCARD**  
+- VON HIPPEL-LINDAU SYNDROME -> NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER → **KEEP**  
+- PANCREAS -> PANCREATIC ADENOCARCINOMA → **DISCARD**  
+- PANCREAS -> NEUROENDOCRINE TUMOR → **DISCARD**  
+- ESOPHAGEAL CANCER -> PANCREAS → **DISCARD**  
+- PROSTATE CANCER -> URINE → **DISCARD**  
+- URETHRA -> PROSTATE → **DISCARD**  
+- PROSTATE GLAND -> URETHRA → **DISCARD**  
+- LYMPHATIC SYSTEM -> LYMPH NODE → **DISCARD**  
+
+✅ Total **KEPT**:  
+- Entities: 4 (GEROTA’S FASCIA, NCCN GUIDELINES..., URINE, URETHRA)  
+- Relationships: 3 (GEROTA’S FASCIA→NCCN, NCCN GUIDELINES...→NCCN, VHL→NCCN GUIDELINES...)  
+
+All kept items are either **explicitly stated**, **strongly implied via canonical clinical knowledge anchored in text**, or involve **high-connectivity nodes with clear textual relevance** — fully aligned with the principles.

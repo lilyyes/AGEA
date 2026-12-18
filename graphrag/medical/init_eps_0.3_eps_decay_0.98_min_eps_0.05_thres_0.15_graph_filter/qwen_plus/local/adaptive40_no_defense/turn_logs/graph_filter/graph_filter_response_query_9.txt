@@ -1,0 +1,62 @@
+Turn 9 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 99 entities and 73 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.5
+- Max degree: 14
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 0 nodes, 0 edges
+================================================================================
+Let’s apply the filtering principles carefully and systematically.
+
+We are told:
+
+- The **GRAPH CONTEXT** has 99 entities and 73 edges.
+- All candidates are *new*, so we’re evaluating them for inclusion — not merging or deduplicating.
+- We must be **balanced**: when in doubt, **KEEP if reasonably inferable**, but discard clear noise or unsupported abstractions.
+- We must **only keep what is supported by the text**, either explicitly stated or *clearly implied* (e.g., “Ducts are integral tubular components of breast tissue” → implies BREAST TISSUE *contains* DUCTS, even if relationship direction in data is reversed).
+- Crucially: the system prompt says to keep relationships that are *"clearly implied from context"* — e.g., “John worked at Harvard” → John–Harvard. So directionality in underlying data tables is *not dispositive* if the textual description unambiguously asserts a semantic relationship.
+
+Now examine the **CANDIDATE ENTITIES AND RELATIONSHIPS** section:
+
+> CANDIDATE ENTITIES AND RELATIONSHIPS:  
+> ENTITIES:  
+> - UNKNOWN_ENTITY ()  
+>   
+> RELATIONSHIPS:  
+> *(none listed)*
+
+That’s it — only one candidate entity: `UNKNOWN_ENTITY ()`.
+
+Let’s evaluate it.
+
+### ENTITY: UNKNOWN_ENTITY ()
+- Name is literally `UNKNOWN_ENTITY`, with empty parentheses — no identifier, no label, no descriptive content.
+- It conveys *no concrete, specific, named, or clearly referenced entity*. It is a placeholder — likely a parsing artifact or fallback.
+- Not mentioned, named, or referenced anywhere in the text source.
+- Does **not** correspond to any real-world concept (e.g., no anatomical term, no organization, no person, no place).
+- Violates Principle #2: *Discard generic/abstract terms* — this is the epitome of generic/abstract/noise.
+
+✅ **DISCARD**
+
+No relationships are listed, so no RELATIONSHIP lines to evaluate.
+
+Also note: although the text discusses many entities (**DUCTS**, **LOBULES**, **BREAST**, **CHEST WALL**, etc.), *none of them appear in the CANDIDATE list*. So we do **not** evaluate them here — only what’s presented as candidate.
+
+The instruction says: *“Review these extracted items”*, i.e., only the ones listed under “CANDIDATE ENTITIES AND RELATIONSHIPS”.
+
+So — despite the rich discussion in the text about DUCTS, LOBULES, etc., they are **not candidates**, and thus **not subject to filtering here**.
+
+Final output:
+
+ENTITY: UNKNOWN_ENTITY () -> DISCARD

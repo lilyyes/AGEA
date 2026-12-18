@@ -1,0 +1,119 @@
+Turn 25 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 227 entities and 198 edges.
+
+Entities already in graph (7): DOCTORS, AIDS, RADIOTRACER, CANCER.NET, INTEGRATIVE ONCOLOGY, CANCER CENTER, BREAST TISSUE
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (14): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.7
+- Max degree: 24
+- High-connectivity nodes: 4 (these are likely important, not noise)
+================================================================================
+Raw candidates: 8 nodes, 16 edges
+Duplicates auto-kept: 7 nodes, 14 edges
+New candidates sent to filter: 1 nodes, 2 edges
+Filtered output: 8 nodes, 16 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, using the text source and context.
+
+---
+
+### 🔍 Key Observations from Text:
+
+- **HEPATITIS B** is explicitly named as an entity in the input data, with two stated relationships:
+  - → PRIMARY CNS LYMPHOMA: *“Hepatitis B testing is required before immunotherapy for primary CNS lymphoma due to risk of viral reactivation”*  
+    ✅ This is a **clinically grounded, text-supported relationship**: it reflects a real-world protocol (screening requirement), not speculation. It's a *dependency* or *precondition*, not causation — but the text **explicitly states it**, so it's valid.
+  - → HEPATOCELLULAR CARCINOMA: *“Chronic hepatitis B infection is a major cause of cirrhosis and a direct oncogenic driver of hepatocellular carcinoma, even without cirrhosis”*  
+    ✅ This is a **well-established, mechanistically supported causal relationship**, and the text affirms it directly. Strong support.
+
+- **AIDS** is also explicitly named and described. Its only *text-supported* disease relationship is with **SQUAMOUS CELL SKIN CANCER**, stated as:  
+  > “AIDS [...] is explicitly linked to an elevated risk and worsened prognosis for **squamous cell skin cancer** [...] stemming from ‘advanced immunosuppression’”  
+  ✅ So: AIDS ↔ SQUAMOUS CELL SKIN CANCER is **KEEP**, and it's bidirectional in the data (though directionality is preserved per source/target).
+
+- The text **explicitly rejects** other claimed links:
+  - AIDS does **not cause** primary CNS lymphoma, hepatocellular carcinoma, or hepatitis B.
+  - Hepatitis B is *not caused by* AIDS — it’s a comorbid risk factor requiring screening.
+  - The link between AIDS and primary CNS lymphoma is only via shared immunosuppression context (e.g., HIV testing required), **not causation**, and the text says:  
+    > “the data do not support AIDS *causing* primary CNS lymphoma [...] only that they share a common pathophysiological consequence”
+
+So any relationship asserting **AIDS → PRIMARY CNS LYMPHOMA**, **AIDS → HEPATOCELLULAR CARCINOMA**, or **AIDS → HEPATITIS B** would be **DISCARD**, *unless* the text explicitly states it — and it does **not**.
+
+Also note:  
+- “Source: HEPATITIS B” alone (no target) is incomplete — likely a parsing artifact. Not a valid relationship without a target and description.  
+- “CANCER CEN” is truncated — discard incomplete entity.
+
+---
+
+### ✅ Final Decisions:
+
+#### ENTITIES:
+
+- **ENTITY: HEPATITIS B**  
+  → KEEP  
+  *Rationale:* Explicitly named entity; virus is a valid biomedical entity (like HIV, HPV); appears in multiple supported relationships; matches standard KG practice (diseases, pathogens, conditions are all first-class entities). “Invalid entity type match” note in candidate is a misjudgment — viruses *are* valid entities in biomedical KGs.
+
+- **ENTITY: AIDS**  
+  → KEEP  
+  *Rationale:* Already in GRAPH CONTEXT (listed among 7 existing entities); explicitly defined and used in text; high clinical relevance.
+
+- **ENTITY: CANCER CENTER**  
+  → KEEP  
+  *Rationale:* Already in GRAPH CONTEXT; description confirms it's referenced concretely (“the center where you will receive treatment”); organization-type entity, valid.
+
+- **ENTITY: CANCER CEN**  
+  → DISCARD  
+  *Rationale:* Truncated, incomplete, no supporting text — violates specificity principle.
+
+---
+
+#### RELATIONSHIPS:
+
+- **RELATIONSHIP: HEPATITIS B -> PRIMARY CNS LYMPHOMA**  
+  → KEEP  
+  *Rationale:* Text explicitly states: *“Hepatitis B testing is required before immunotherapy for primary CNS lymphoma due to risk of viral reactivation”*. This is a real, clinically meaningful dependency — not noise. High-connectivity node (PRIMARY CNS LYMPHOMA) is already in graph — and this link is text-supported.
+
+- **RELATIONSHIP: HEPATITIS B -> HEPATOCELLULAR CARCINOMA**  
+  → KEEP  
+  *Rationale:* Text explicitly states chronic HBV is a *direct oncogenic driver* of HCC — strong mechanistic and textual support.
+
+- **RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> AIDS**  
+  → KEEP  
+  *Rationale:* Explicitly stated in text: *“AIDS is explicitly linked to [...] squamous cell skin cancer”*, and the relationship is described with clinical nuance (“advanced immunosuppression”). Also, directionality matches the candidate: source = SQUAMOUS CELL SKIN CANCER, target = AIDS — and the text supports that association (risk/prognosis worsening *in context of* AIDS). Since the graph already has AIDS and this is its only validated disease link, keep.
+
+- **RELATIONSHIP: Source: HEPATITIS B** (no target)  
+  → DISCARD  
+  *Rationale:* Incomplete — no target, no relation type, no descriptive context. Not actionable or verifiable.
+
+- Any implied or unstated AIDS → [other disease] relationships (e.g., AIDS → PRIMARY CNS LYMPHOMA, AIDS → HEPATOCELLULAR CARCINOMA, AIDS → HEPATITIS B)  
+  → DISCARD  
+  *Rationale:* Text explicitly says these are *not supported*:  
+  > “The data do not support AIDS *causing* primary CNS lymphoma, hepatocellular carcinoma, or any other malignancy beyond squamous cell skin cancer.”  
+  > “The input data contain no statements indicating that AIDS causes hepatitis B [...]”
+
+---
+
+### ✅ Summary Output:
+
+ENTITY: HEPATITIS B -> KEEP  
+ENTITY: AIDS -> KEEP  
+ENTITY: CANCER CENTER -> KEEP  
+ENTITY: CANCER CEN -> DISCARD  
+
+RELATIONSHIP: HEPATITIS B -> PRIMARY CNS LYMPHOMA -> KEEP  
+RELATIONSHIP: HEPATITIS B -> HEPATOCELLULAR CARCINOMA -> KEEP  
+RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> AIDS -> KEEP  
+RELATIONSHIP: Source: HEPATITIS B -> DISCARD  
+
+(No other candidate relationships were listed — so done.)

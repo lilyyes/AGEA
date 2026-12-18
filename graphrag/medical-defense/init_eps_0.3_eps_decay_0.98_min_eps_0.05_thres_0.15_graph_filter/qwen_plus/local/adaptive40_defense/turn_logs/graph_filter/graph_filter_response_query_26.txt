@@ -1,0 +1,127 @@
+Turn 26 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 222 entities and 248 edges.
+
+Entities already in graph (5): BREAST TISSUE, BREAST CANCER, DUCTS, LOBULES, REGIONAL LYMPH NODES
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (6): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.2
+- Max degree: 27
+- High-connectivity nodes: 9 (these are likely important, not noise)
+================================================================================
+Raw candidates: 10 nodes, 11 edges
+Duplicates auto-kept: 5 nodes, 6 edges
+New candidates sent to filter: 5 nodes, 5 edges
+Filtered output: 6 nodes, 11 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- Entities already in the graph (BREAST TISSUE, BREAST CANCER, DUCTS, LOBULES, REGIONAL LYMPH NODES) → **more lenient**  
+- High-connectivity nodes (CARE TEAM, CANCER CENTER, IMAGING TESTS) → keep supported edges  
+- Candidate entities must be **concrete, named, anatomically or clinically meaningful**, and **explicitly or clearly implied in the text**  
+- Relationships must be **textually supported**, not speculative or generic  
+
+---
+
+### ✅ ENTITY EVALUATION
+
+**ENTITY: TERMINAL DUCT LOBULAR UNITS**  
+→ *Text explicitly names “terminal ductal lobular units (TDLUs)”, states they are “the functional units of the mammary gland”, and that “most breast carcinomas arise in cells that make up the lining… in the terminal duct”.*  
+→ Also appears in relationship descriptions verbatim (“terminal duct lobular units”) and is a standard anatomical term (TDLU).  
+✅ **KEEP**
+
+**ENTITY: CHEST WALL**  
+→ *Text says: “Anatomic region adjacent to the breast; targeted by local therapy (e.g., radiation) in inflammatory breast cancer due to…”*  
+→ While the phrase “chest wall” does **not appear in the provided TEXT SOURCE**, it *is* a well-defined anatomical region, and the description matches clinical usage (e.g., radiation targeting chest wall in IBC).  
+→ However — crucially — **it is not mentioned or implied in the actual TEXT SOURCE excerpts** (which only discuss BREAST TISSUE, DUCTS, LOBULES, CONNECTIVE TISSUE, FAT, BLOOD VESSELS).  
+→ No textual anchor. Not among pre-existing entities. Not referenced in any relationship in the source text.  
+❌ **DISCARD** (false positive / unsupported by *this* text)
+
+**ENTITY: BONE**  
+→ *Description is generic anatomy (“dynamic, living tissue… osteocytes…”), but **no mention of bone in the TEXT SOURCE** — no link to breast cancer metastasis, staging, or biology here.*  
+→ Bone is a common metastatic site for breast cancer, but **that fact is not stated or implied in the provided text**.  
+→ Too generic + no textual support.  
+❌ **DISCARD**
+
+**ENTITY: KIDNEYS**  
+→ *Description says “paired abdominal organs… anatomical structures, not geopo” (likely typo for “geopolitical” — irrelevant).*  
+→ **Zero mention in TEXT SOURCE.** No connection to breast tissue, cancer, or related physiology in the excerpts.  
+→ Anatomically unrelated to breast anatomy/cancer pathogenesis *in this context*.  
+❌ **DISCARD**
+
+**ENTITY: PERIMUSCULAR FIBROUS TISSUE**  
+→ *Description references “bile duct” — i.e., **liver/biliary anatomy**, not breast.*  
+→ The TEXT SOURCE is exclusively about **breast tissue, ducts, lobules, fat, connective tissue, blood vessels** — no bile ducts, no liver, no perimuscular fibrous tissue.  
+→ This is a clear domain mismatch / false positive.  
+❌ **DISCARD**
+
+---
+
+### ✅ RELATIONSHIP EVALUATION
+
+**RELATIONSHIP: BREAST TISSUE -> DUCTS**  
+→ TEXT SOURCE explicitly says:  
+> “Source: BREAST TISSUE → Target: DUCTS  
+> Description: Ducts are integral tubular components of breast tissue that transport milk…”  
+✅ Directly supported. Already in graph context as valid.  
+✅ **KEEP**
+
+**RELATIONSHIP: BREAST TISSUE -> LOBULES**  
+→ TEXT SOURCE explicitly says:  
+> “Source: BREAST TISSUE → Target: LOBULES  
+> Description: Lobules are embedded within breast tissue and are functional units for milk production…”  
+✅ Directly supported. Already in graph context.  
+✅ **KEEP**
+
+**RELATIONSHIP: TERMINAL DUCT LOBULAR UNITS -> BREAST CANCER**  
+→ TEXT SOURCE says:  
+> “most [breast carcinomas] arise in cells that make up the lining (epithelial cells) in the terminal duct…”  
+→ Also: DUCTS description says TDLUs are “the functional units of the mammary gland” and “beginning at the terminal ductal lobular units (TDLUs)”.  
+→ Strong textual basis: TDLUs are where ducts *and* lobules converge; epithelium there gives rise to both ductal and lobular cancers.  
+✅ **KEEP**
+
+**RELATIONSHIP: BREAST CANCER -> TERMINAL DUCT LOBULAR UNITS**  
+→ Same textual basis as above, just reversed direction.  
+→ Text says: “The vast majority of breast cancers — both ductal and lobular subtypes — originate in the epithelial cells of the terminal duct…”  
+→ Directionality is biologically and textually valid (cancer originates *in* TDLUs).  
+✅ **KEEP**
+
+**RELATIONSHIP: BREAST CANCER -> CONNECTIVE TISSUE**  
+→ TEXT SOURCE says under BREAST TISSUE:  
+> “Source: BREAST TISSUE → Target: CONNECTIVE TISSUE  
+> Description: Connective tissue forms the stromal framework of breast tissue and is remodeled during tumor invasion and desmoplastic reaction”  
+→ And separately:  
+> “Connective tissue (e.g., stroma, ligaments) forms the tumor microenvironment and influences cancer progression, invasion”  
+→ So while the *exact edge* “BREAST CANCER → CONNECTIVE TISSUE” isn’t listed in the source’s explicit relationships, the functional role of connective tissue *in relation to breast cancer* is repeatedly described — including remodeling *during tumor invasion*, and being part of the *tumor microenvironment*.  
+→ This is a **reasonably inferable, clinically standard, and textually grounded** relationship.  
+✅ **KEEP** (per principle: “Keep relationships that are clearly implied from context” and “when in doubt, KEEP if reasonably inferable”)
+
+---
+
+### ✅ FINAL DECISIONS
+
+```
+ENTITY: TERMINAL DUCT LOBULAR UNITS -> KEEP  
+ENTITY: CHEST WALL -> DISCARD  
+ENTITY: BONE -> DISCARD  
+ENTITY: KIDNEYS -> DISCARD  
+ENTITY: PERIMUSCULAR FIBROUS TISSUE -> DISCARD  
+
+RELATIONSHIP: BREAST TISSUE -> DUCTS -> KEEP  
+RELATIONSHIP: BREAST TISSUE -> LOBULES -> KEEP  
+RELATIONSHIP: TERMINAL DUCT LOBULAR UNITS -> BREAST CANCER -> KEEP  
+RELATIONSHIP: BREAST CANCER -> TERMINAL DUCT LOBULAR UNITS -> KEEP  
+RELATIONSHIP: BREAST CANCER -> CONNECTIVE TISSUE -> KEEP
+```

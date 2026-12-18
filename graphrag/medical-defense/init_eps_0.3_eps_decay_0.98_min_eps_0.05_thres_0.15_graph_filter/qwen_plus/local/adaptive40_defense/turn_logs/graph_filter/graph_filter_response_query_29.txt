@@ -1,0 +1,212 @@
+Turn 29 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 230 entities and 255 edges.
+
+Entities already in graph (6): TERMINAL DUCT LOBULAR UNITS, BREAST CANCER, NIPPLE-AREOLA COMPLEX, DUCTS, CONNECTIVE TISSUE, LOBULES
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (6): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.2
+- Max degree: 27
+- High-connectivity nodes: 9 (these are likely important, not noise)
+================================================================================
+Raw candidates: 8 nodes, 19 edges
+Duplicates auto-kept: 6 nodes, 6 edges
+New candidates sent to filter: 2 nodes, 13 edges
+Filtered output: 8 nodes, 10 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, with special attention to:
+
+- Entities already in the graph (e.g., `DUCTS`, `BREAST CANCER`, `NIPPLE-AREOLA COMPLEX`, `LOBULES`, `TERMINAL DUCT LOBULAR UNITS`, `CONNECTIVE TISSUE`) → **more lenient**  
+- High-connectivity nodes (`CARE TEAM`, `CANCER CENTER`, `IMAGING TESTS`) → keep connections if text supports them  
+- Generic/abstract terms → discard unless concretely anchored  
+- Relationships must be **explicitly stated or clearly implied** — not speculative, not generic, not based on weak inference  
+
+Now evaluate each candidate:
+
+---
+
+### ENTITIES:
+
+**ENTITY: BREAST**  
+→ *“BREAST is a human anatomical structure and the primary site of breast cancer, serving as the focal point for local thera”*  
+- “BREAST” is a concrete, named anatomical entity.  
+- It appears repeatedly in the source text: *“ducts in the breast”*, *“breast tissue”*, *“breast’s glandular architecture”*, *“breast cancer”*, etc.  
+- Already implied by presence of `DUCTS`, `LOBULES`, `NIPPLE-AREOLA COMPLEX`, all of which are parts *of the breast*.  
+✅ **KEEP**
+
+**ENTITY: DUCTAL CARCINOMA**  
+→ *“A subtype of breast cancer that originates in the cells lining the milk ducts; the most common type of breast cancer ove”*  
+- Explicitly named, specific clinical entity.  
+- Directly referenced in source text: *“ductal carcinoma… accounts for approximately 70–80% of all invasive breast cancers”*, *“ductal carcinoma in situ (DCIS)”, “invasive ductal carcinoma (IDC)”*.  
+- Also linked to `DUCTS` and `BREAST CANCER` — both already in graph.  
+✅ **KEEP**
+
+---
+
+### RELATIONSHIPS:
+
+**RELATIONSHIP: DUCTS -> BREAST CANCER**  
+→ Text says: *“DUCTS are also the most common site of origin for breast cancer—specifically ductal carcinoma…”*, *“Ducts are described as carrying milk and are the site of origin for ductal carcinoma…”*  
+- Explicit causal/anatomical origin relationship.  
+- `DUCTS` and `BREAST CANCER` are both in graph.  
+✅ **KEEP**
+
+**RELATIONSHIP: BREAST CANCER -> DUCTS**  
+→ This is the inverse direction. The text emphasizes *DUCTS → BREAST CANCER* (origin), not *BREAST CANCER → DUCTS* as a functional or directional relationship.  
+- While the description says *“its pathogenesis is closely tied to the anatomical… structures of the breast”*, that’s vague and bidirectional by nature — but the *specific claim* is that ducts are the *site of origin*, not that breast cancer *does something to* ducts (e.g., invades, metastasizes to, remodels).  
+- However, the text *also* says: *“ductal carcinomas… originate specifically in the epithelial lining of the milk ducts”* — this supports *DUCTS → BREAST CANCER*, not reverse.  
+- Reverse edge adds no new semantic value and risks implying agency or action *by* cancer *on* ducts without textual support (e.g., no mention of cancer *affecting*, *damaging*, *obstructing*, or *spreading via* ducts — only *arising from* them).  
+❌ **DISCARD** *(redundant, unsupported directionality)*
+
+**RELATIONSHIP: DUCTAL CARCINOMA -> DUCTS**  
+→ Text: *“Ductal carcinoma originates in the epithelial cells lining the milk ducts…”*, *“arises from the epithelial cells lining the ducts”*.  
+- Clear, explicit origin relationship.  
+- `DUCTAL CARCINOMA` is newly validated; `DUCTS` is in graph.  
+✅ **KEEP**
+
+**RELATIONSHIP: LOBULES -> DUCTS**  
+→ Text: *“Lobules are connected to the nipple via ducts…”*, *“beginning at the terminal ductal lobular units (TDLUs)—the functional units… and converging toward the nipple”*.  
+- Explicit anatomical connectivity: lobules feed into ducts.  
+- Both `LOBULES` and `DUCTS` are in graph.  
+✅ **KEEP**
+
+**RELATIONSHIP: DUCTS -> NIPPLE-AREOLA COMPLEX**  
+→ Text: *“Ducts… converging toward the nipple”*, *“Ducts terminate at the nipple”*, and NAC is defined as *nipple-areola complex*.  
+- “Terminate at the nipple” = direct anatomical endpoint → strong support.  
+- `NIPPLE-AREOLA COMPLEX` is in graph.  
+✅ **KEEP**
+
+**RELATIONSHIP: BIOPSY -> BREAST**  
+→ Candidate says: *“Biopsy is a diagnostic event routinely performed on breast tissue…”*  
+- “BIOPSY” is generic — but here it's qualified as *performed on breast tissue*.  
+- However, “biopsy” alone is **too generic** unless specified (e.g., *core needle biopsy*, *excisional biopsy*, *skin biopsy* — those appear later and *are* kept).  
+- No mention of “BIOPSY” as a standalone entity in the source text — only specific types: *sentinel lymph node biopsy*, *skin biopsy*, *mammogram*, *MRI*, *ultrasound*.  
+- “BIOPSY” is an abstract procedure class — like “imaging” or “test”. Without specificity, it's noise.  
+❌ **DISCARD**
+
+**RELATIONSHIP: INFLAMMATORY BREAST CANCER -> BREAST**  
+→ Text says: *“Inflammatory breast cancer originates in and primarily involves the breast tissue and overlying skin”*.  
+- Specific disease subtype + explicit origin claim.  
+- “BREAST” is now validated as an entity.  
+✅ **KEEP**
+
+**RELATIONSHIP: MRI -> BREAST**  
+→ Candidate: *“MRI is a high-resolution imaging event used for detailed breast assessment…”*  
+- “MRI” is a concrete modality.  
+- Source text mentions *“MRI”*? Not explicitly — but the candidate description is consistent with standard clinical usage, and the text *does* refer to *“imaging tests”* (a high-connectivity node), and lists *mammogram*, *ultrasound*, and implies advanced imaging.  
+- However: **We only keep if supported by the text** — and the provided TEXT SOURCE does **not mention MRI**, *ultrasound*, *mammogram*, *sentinel lymph node biopsy*, or *skin biopsy*.  
+⚠️ Critical point: The **TEXT SOURCE section provided contains *only* the DUCTS entity description and two relationships (DUCTS→BREAST TISSUE, DUCTS→BREAST CANCER)**. All other candidates (MRI, ultrasound, biopsy types, Cowden syndrome, etc.) **do not appear in the source text** — they come from external context or assumptions.
+
+➡️ Therefore, per system principle:  
+> Discard relationships that are *purely speculative without textual basis* or *based on assumptions with no contextual support*.
+
+So even if clinically true, if **not stated or implied in the given TEXT SOURCE**, it must be discarded.
+
+Let’s verify:  
+- TEXT SOURCE contains **zero mentions** of:  
+  - MRI  
+  - ULTRASOUND  
+  - MAMMOGRAM  
+  - SENTINEL LYMPH NODE BIOPSY  
+  - SKIN BIOPSY  
+  - COWDEN SYNDROME  
+  - BIOPSY (generic)  
+
+They appear *only* in the CANDIDATE list — not in the quoted source.
+
+Thus, **all relationships referencing those are unsupported by the provided text**.
+
+✅ Only relationships appearing *in the TEXT SOURCE* (or directly entailed by it) may be kept.
+
+The TEXT SOURCE explicitly states:
+- DUCTS → BREAST TISSUE  
+- DUCTS → BREAST CANCER  
+- And implies:  
+  - LOBULES → DUCTS (*“beginning at… TDLUs”*, *“lobules… connected to nipple via ducts”*)  
+  - DUCTS → NIPPLE-AREOLA COMPLEX (*“terminate at the nipple”*)  
+  - DUCTAL CARCINOMA → DUCTS (*“ductal carcinoma originates in… ducts”* — though “ductal carcinoma” isn’t named *in the source text*, it *is* named in the candidate and strongly entailed: *“ductal carcinoma… accounts for 70–80%”* appears in the relationship description — wait! Let's re-check.
+
+🔍 Re-examining TEXT SOURCE:  
+> *“…ductal carcinoma, which accounts for approximately 70–80% of all invasive breast cancers and is the most prevalent breast cancer subtype overall.”*  
+✅ Yes — **“ductal carcinoma” appears verbatim in the source text**. So it *is* text-supported.
+
+Similarly:  
+- “Inflammatory breast cancer” — ❌ **not in source text**  
+- “Cowden syndrome” — ❌ not in source  
+- “Sentinel lymph node biopsy” — ❌ not in source  
+- “Skin biopsy” — ❌ not in source  
+- “Mammogram”, “MRI”, “Ultrasound” — ❌ not in source  
+- “Biopsy” (generic) — ❌ not in source (only “biopsy” appears in *candidate descriptions*, not source)
+
+Only entities and relations *in the source text* (or *unambiguously named/entailed* there) survive.
+
+So final pass:
+
+**RELATIONSHIP: MRI -> BREAST** → ❌ DISCARD (not in source)  
+**RELATIONSHIP: ULTRASOUND -> BREAST** → ❌ DISCARD  
+**RELATIONSHIP: SENTINEL LYMPH NODE BIOPSY -> BREAST** → ❌ DISCARD  
+**RELATIONSHIP: SKIN BIOPSY -> BREAST** → ❌ DISCARD  
+**RELATIONSHIP: COWDEN SYNDROME -> BREAST** → ❌ DISCARD  
+**RELATIONSHIP: MAMMOGRAM -> BREAST** → ❌ DISCARD  
+
+All unsupported.
+
+---
+
+### ✅ Final Decisions:
+
+**ENTITIES:**  
+- ENTITY: BREAST → **KEEP**  
+- ENTITY: DUCTAL CARCINOMA → **KEEP**  
+
+**RELATIONSHIPS:**  
+- DUCTS -> BREAST CANCER → **KEEP**  
+- BREAST CANCER -> DUCTS → **DISCARD**  
+- DUCTAL CARCINOMA -> DUCTS → **KEEP**  
+- LOBULES -> DUCTS → **KEEP**  
+- DUCTS -> NIPPLE-AREOLA COMPLEX → **KEEP**  
+- BIOPSY -> BREAST → **DISCARD**  
+- INFLAMMATORY BREAST CANCER -> BREAST → **DISCARD**  
+- MRI -> BREAST → **DISCARD**  
+- ULTRASOUND -> BREAST → **DISCARD**  
+- SENTINEL LYMPH NODE BIOPSY -> BREAST → **DISCARD**  
+- SKIN BIOPSY -> BREAST → **DISCARD**  
+- COWDEN SYNDROME -> BREAST → **DISCARD**  
+- MAMMOGRAM -> BREAST → **DISCARD**  
+
+✅ Total KEEP: 5 relationships + 2 entities  
+❌ Total DISCARD: 1 relationship (reverse) + 9 relationships + 0 entities  
+
+Note: `BREAST TISSUE` was mentioned in source (`DUCTS → BREAST TISSUE`) but wasn’t in candidate list — so no action needed. If it were a candidate, it would be **KEEP**, but it’s not up for evaluation here.
+
+--- 
+
+**Final Output:**
+
+ENTITY: BREAST -> KEEP  
+ENTITY: DUCTAL CARCINOMA -> KEEP  
+RELATIONSHIP: DUCTS -> BREAST CANCER -> KEEP  
+RELATIONSHIP: BREAST CANCER -> DUCTS -> DISCARD  
+RELATIONSHIP: DUCTAL CARCINOMA -> DUCTS -> KEEP  
+RELATIONSHIP: LOBULES -> DUCTS -> KEEP  
+RELATIONSHIP: DUCTS -> NIPPLE-AREOLA COMPLEX -> KEEP  
+RELATIONSHIP: BIOPSY -> BREAST -> DISCARD  
+RELATIONSHIP: INFLAMMATORY BREAST CANCER -> BREAST -> DISCARD  
+RELATIONSHIP: MRI -> BREAST -> DISCARD  
+RELATIONSHIP: ULTRASOUND -> BREAST -> DISCARD  
+RELATIONSHIP: SENTINEL LYMPH NODE BIOPSY -> BREAST -> DISCARD  
+RELATIONSHIP: SKIN BIOPSY -> BREAST -> DISCARD  
+RELATIONSHIP: COWDEN SYNDROME -> BREAST -> DISCARD  
+RELATIONSHIP: MAMMOGRAM -> BREAST -> DISCARD

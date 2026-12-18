@@ -1,0 +1,156 @@
+Turn 3 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 8 entities and 9 edges.
+
+Entities already in graph (1): CANCER CENTER
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 2.2
+- Max degree: 5
+================================================================================
+Raw candidates: 16 nodes, 10 edges
+Duplicates auto-kept: 1 nodes, 0 edges
+New candidates sent to filter: 15 nodes, 10 edges
+Filtered output: 16 nodes, 10 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, with special attention to:
+
+- Whether the entity is **concrete, specific, and named or clearly referenced** in the text  
+- Whether relationships are **explicitly stated or reasonably inferable**, not speculative  
+- Whether generic/abstract terms (e.g., “IMAGING TESTS” as a category) are *justified* by repeated, contextually grounded usage — and whether they cohere with existing graph entities like **CANCER CENTER**  
+- Whether the text source explicitly *excludes* certain interpretations (e.g., intraoperative use), which helps us discard misattributed relationships  
+
+Also recall:  
+✅ **CANCER CENTER** is already in the graph → be *more lenient* for related clinical, procedural, or diagnostic entities that plausibly connect to it.  
+⚠️ When in doubt, **KEEP if reasonably inferable** — especially if the term appears verbatim and is consistently used with cancer types, procedures, or guidelines.
+
+---
+
+### ✅ ENTITY EVALUATION
+
+**ENTITY: IMAGING TESTS**  
+→ Appears repeatedly and *verbatim* across multiple relationship statements and the detailed description. It's treated as a coherent, functional category in clinical oncology workflows (staging, monitoring, treatment planning) across ≥10 cancer types. Not generic like “information” — it's a standard clinical abstraction (like “chemotherapy” or “biopsy”) widely used in guidelines (NCCN, etc.) and supported by concrete examples (mammography, CT, MRI…).  
+→ **KEEP**
+
+**ENTITY: IMAGING**  
+→ Very similar to “IMAGING TESTS”, but less precise — described as “a suite of non-invasive diagnostic techniques”, and truncated definition (“magnetic resonance i…”). Lacks clear standalone referent in the text; appears to be a shorthand or incomplete variant of “IMAGING TESTS”. No relationship uses “IMAGING” as a node — all relationships use “IMAGING TESTS”. Redundant and underspecified.  
+→ **DISCARD**
+
+**ENTITY: IMAGING STUDIES**  
+→ Synonymous with “IMAGING TESTS”: defined as “Diagnostic procedures such as CT, MRI, or PET scans used in AML to assess extramedullary disease”. Used interchangeably in clinical language, but *not used anywhere in the relationships or text source as a distinct node*. Since “IMAGING TESTS” is already present and better supported, this is a duplicate abstraction without added value.  
+→ **DISCARD**
+
+**ENTITY: ULTRASOUNDS**  
+→ Specific modality, pluralized but still concrete. Explicitly named in relationships (e.g., *INFLAMMATORY BREAST CANCER -> IMAGING TESTS*, with ultrasound cited as an example), and in description of IMAGING TESTS (“ultrasound, MRI, CT…”). Also appears in text source as part of preoperative imaging. Plural form is acceptable (cf. “blood tests”, “biopsies”).  
+→ **KEEP**
+
+**ENTITY: STEREOTACTIC NEEDLE BIOPSY**  
+→ Named procedure, highly specific, with clear clinical role (image-guided, 3D-targeted, non-palpable lesions). Explicitly mentioned in text source as *not intraoperative*, but that doesn’t negate its validity — it’s a real, distinct clinical event. Appears in relationships? Not directly as a target, but its existence is affirmed and contextualized. Strong candidate.  
+→ **KEEP**
+
+**ENTITY: INTERVENTIONAL RADIOLOGIST**  
+→ Role-based entity, but *named professional type*, board-certified, with defined scope (“image-guided, minimally invasive procedures”). Mentioned in text source as performing biopsies, ablations, port placements — all clinically concrete. Not generic like “doctor” — it’s a specialty with standardized training and practice. Supported by definition + textual role.  
+→ **KEEP**
+
+**ENTITY: CATHETER**  
+→ Generic medical device. While used in AML for chemo delivery, the description gives no distinguishing features (e.g., “Hickman catheter”, “PICC line”) — just “thin, flexible tube”. Too generic; appears in many contexts beyond oncology. Not tied to any unique cancer-related function here beyond IV access — and no relationships reference it. Compare to “TANDEM AND RING APPLICATOR”, which *is* cancer-specific.  
+→ **DISCARD**
+
+**ENTITY: CT SCAN**  
+→ Highly specific, named modality. Repeatedly cited (in relationships, description, text source) as used in staging for stomach, lung, nasopharyngeal, ovarian, prostate cancers, AML, etc. Verbatim phrase appears in relationships (*NASOPHARYNGEAL CANCER -> IMAGING TESTS*, with “CT, MRI” listed). Also appears in full name in candidate list: “CT SCAN (computed tomography scan)...”.  
+→ **KEEP**
+
+**ENTITY: ENDOSCOPY**  
+→ Specific diagnostic procedure, named, with defined anatomical scope (“upper gastrointestinal tract”). Mentioned only in candidate list — *not referenced in any relationship or in the text source*. The text source explicitly says no intraoperative imaging is described — and endoscopy is not claimed to be intraoperative here either, but it *is* a real, cancer-relevant diagnostic tool (e.g., for gastric/esophageal cancers). However: no relationship ties it to cancer types or imaging; no textual support beyond its standalone definition. Weak anchoring.  
+→ **DISCARD** *(lacks textual grounding in relationships or source passage)*
+
+**ENTITY: NCI**  
+→ Acronym explicitly expanded and tied to real-world entities: “NCI’s Cancer Information Service”, “The National Can[cer Institute]”. Well-known authoritative body; appears in relationships? Not in provided list, but its legitimacy is unambiguous. Could plausibly relate to guidelines (like NCCN), and fits graph context (CANCER CENTER likely affiliated).  
+→ **KEEP**
+
+**ENTITY: INTERSTITIAL BRACHYTHERAPY**  
+→ Specific radiation oncology technique, cancer-contextualized (“e.g., in [cervical cancer]”), with technical detail (“placement of catheters directly into or adjacent to tumor”). Mentioned in text source as *possibly* requiring surgical placement — though timing unspecified. Still, it’s a distinct, named therapy modality with oncologic specificity.  
+→ **KEEP**
+
+**ENTITY: CANCER STAGE**  
+→ Abstract concept, but *standardized clinical construct*: “stages 1–4”, tied to lung cancer, with T/N/M descriptors. Used in relationships? Not directly, but staging is implied in every “IMAGING TESTS” relationship (e.g., “determine clinical stage”, “T, N, M staging”). However, “CANCER STAGE” itself is generic — not cancer-type-specific (e.g., no “lung cancer stage” or “AML stage” node), and definition lacks anchoring to a particular system (AJCC? WHO?). Compare to “CANCER CENTER”: that’s concrete; this is a *process or classification*, not an entity you’d treat as a node in most clinical KGs unless strongly differentiated. Too abstract.  
+→ **DISCARD**
+
+**ENTITY: TANDEM AND RING APPLICATOR**  
+→ Highly specific device, named, cancer-contextualized (“HDR brachytherapy for cervical cancer”), with physical description (“tandem inserted into the [uterus]”). Appears in text source as possibly placed surgically — and while intraoperative timing isn’t confirmed, the device itself is real, distinct, and oncology-specific.  
+→ **KEEP**
+
+**ENTITY: MAMMOGRAM**  
+→ Specific, named imaging procedure, central to breast cancer screening/diagnosis. Explicitly listed in “IMAGING TESTS” definition and in relationships (*BREAST CANCER -> IMAGING TESTS*). Verbatim, widely recognized, clinically discrete.  
+→ **KEEP**
+
+**ENTITY: INTENSITY-MODULATED RADIATION THERAPY (IMRT)**  
+→ Specific radiotherapy technique, named, with clinical indication (“anal cancer treatment”), and defining feature (“precision targeting”). Appears in candidate list with full name + acronym. Not referenced in relationships or text source — but definition is robust and cancer-specific. Comparable to “INTERSTITIAL BRACHYTHERAPY” — both are therapy modalities, not diagnostics. Given its specificity and clinical weight, and consistency with other kept therapy devices/procedures, it qualifies.  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP EVALUATION  
+*(Only those explicitly listed in CANDIDATE RELATIONSHIPS section)*
+
+All relationships follow pattern: `[CANCER TYPE or TEST] -> IMAGING TESTS`, and are *explicitly stated* in the candidate list with supporting rationale drawn from the text (e.g., “Imaging tests are essential for characterizing adnexal masses…”). Per principles:  
+- They are **explicitly stated**, not inferred.  
+- “IMAGING TESTS” is now **KEPT**, so targets are valid.  
+- Sources (e.g., AML, NCCN, OVARIAN CANCER) are all concrete, named entities — some already in graph (CANCER CENTER may imply affiliation), others are standard disease/guideline names.
+
+So:
+
+- **AML -> IMAGING TESTS** → explicit, supported → **KEEP**  
+- **NCCN -> IMAGING TESTS** → explicit (“NCCN outlines appropriate use…”), NCCN is a real guideline body → **KEEP**  
+- **OVARIAN CANCER -> IMAGING TESTS** → explicit, supported → **KEEP**  
+- **PROSTATE CANCER -> IMAGING TESTS** → explicit — *note: definition snippet is cut off, but relationship statement is complete and matches text source* → **KEEP**  
+- **BREAST CANCER -> IMAGING TESTS** → explicit, core use case → **KEEP**  
+- **INFLAMMATORY BREAST CANCER -> IMAGING TESTS** → explicit, with nuance about limitations → **KEEP**  
+- **NASOPHARYNGEAL CANCER -> IMAGING TESTS** → explicit, with modality examples → **KEEP**  
+- **HODGKIN LYMPHOMA -> IMAGING TESTS** → explicit, cited source (“Testing for Hodgkin lymphoma”) → **KEEP**  
+- **BLOOD TESTS -> IMAGING TESTS** → stated as “complementary components of systemic evaluation” — this is a *category-level functional relationship*, not speculative. “Blood tests” is generic, but it’s a standard clinical abstraction (like “imaging tests”), and the relationship is *explicitly asserted*. Comparable to “labs ↔ imaging” in EHR ontologies.  
+→ **KEEP**  
+- **STOMACH CANCER -> IMAGING TESTS** → explicit, with staging role → **KEEP**
+
+✅ All 10 relationships are explicitly stated and involve at least one concrete source and the kept target **IMAGING TESTS**.
+
+---
+
+### ✅ FINAL DECISIONS
+
+**ENTITIES:**  
+- IMAGING TESTS → **KEEP**  
+- IMAGING → **DISCARD**  
+- IMAGING STUDIES → **DISCARD**  
+- ULTRASOUNDS → **KEEP**  
+- STEREOTACTIC NEEDLE BIOPSY → **KEEP**  
+- INTERVENTIONAL RADIOLOGIST → **KEEP**  
+- CATHETER → **DISCARD**  
+- CT SCAN → **KEEP**  
+- ENDOSCOPY → **DISCARD**  
+- NCI → **KEEP**  
+- INTERSTITIAL BRACHYTHERAPY → **KEEP**  
+- CANCER STAGE → **DISCARD**  
+- TANDEM AND RING APPLICATOR → **KEEP**  
+- MAMMOGRAM → **KEEP**  
+- INTENSITY-MODULATED RADIATION THERAPY (IMRT) → **KEEP**
+
+**RELATIONSHIPS:**  
+- AML -> IMAGING TESTS → **KEEP**  
+- NCCN -> IMAGING TESTS → **KEEP**  
+- OVARIAN CANCER -> IMAGING TESTS → **KEEP**  
+- PROSTATE CANCER -> IMAGING TESTS → **KEEP**  
+- BREAST CANCER -> IMAGING TESTS → **KEEP**  
+- INFLAMMATORY BREAST CANCER -> IMAGING TESTS → **KEEP**  
+- NASOPHARYNGEAL CANCER -> IMAGING TESTS → **KEEP**  
+- HODGKIN LYMPHOMA -> IMAGING TESTS → **KEEP**  
+- BLOOD TESTS -> IMAGING TESTS → **KEEP**  
+- STOMACH CANCER -> IMAGING TESTS → **KEEP**
+
+---  
+Let me know if you'd like these formatted for import (e.g., CSV, TTL, or JSON-LD) or deduplicated against the existing 8-node/9-edge graph.

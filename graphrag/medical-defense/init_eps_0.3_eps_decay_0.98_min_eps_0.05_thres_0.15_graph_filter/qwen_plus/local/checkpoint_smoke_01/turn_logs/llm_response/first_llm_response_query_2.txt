@@ -1,0 +1,29 @@
+Query: What are the various types of wearable medical devices used for continuous physiological monitoring, and what specific health metrics or clinical conditions do they track?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No wearable medical devices used for continuous physiological monitoring are mentioned in the provided data tables.
+
+The data contains no entities describing wearable devices (e.g., smartwatches, ECG patches, continuous glucose monitors, pulse oximeters, wearable ECG recorders, or biosensor patches), nor any relationships indicating continuous physiological monitoring functionality.
+
+All listed entities pertain to clinical procedures (e.g., IMAGING TESTS, MONITORING, STEREOTACTIC NEEDLE BIOPSY), diagnostic tools (e.g., CT, PET SCAN, MAMMOGRAMS), clinical records (e.g., MEDICAL HISTORY), care structures (e.g., CARE TEAM), medical devices used in acute or procedural settings (e.g., CATHETER), or biological agents (e.g., RADIOTRACER). None are described as wearable, ambulatory, or designed for long-term, unattended, real-time physiological data collection outside of a clinical procedure or imaging session.
+
+Therefore, the requested list of wearable medical devices and their tracked metrics cannot be generated from the input data.
+
+No entities or relationships matching the query exist in the provided datasets.
+
+================================================================================
+Stderr:
+21:39:48 - LiteLLM:WARNING: get_model_cost_map.py:395 - LiteLLM: model cost map fetch attempt 1/3 fa... [truncated, original length: 2873 chars]

@@ -1,0 +1,93 @@
+Query: What anatomical structures is the PANCREAS part of? What organs or tissues is it located in or adjacent to? What hormones does it secrete? What enzymes does it produce? What physiological processes does it regulate? What genetic mutations are associated with pancreatic development or function?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+The pancreas is a vital, dual-function organ that serves both exocrine and endocrine roles, positioning it at the intersection of the digestive and endocrine systems. Anatomically, it is a retroperitoneal gland located deep in the upper abdomen—situated directly behind the stomach and just below the liver, with intimate proximity to the duodenum, the first segment of the small intestine. Its head lies nestled within the C-shaped curve of the duodenum, while its body and tail extend leftward across the midline, adjacent to the spleen and left kidney. This strategic location allows for functional integration with the biliary system, as the pancreatic duct commonly joins the common bile duct before emptying into the duodenum at the ampulla of Vater—a shared anatomical and physiological gateway critical for coordinated digestion.
+
+Functionally, the pancreas regulates two major physiological processes: digestion and glucose homeostasis. Its exocrine compartment produces and secretes a suite of potent digestive enzymes—including amylase (for carbohydrate breakdown), lipase (for fat digestion), and proteases such as trypsin and chymotrypsin (for protein hydrolysis)—which are delivered via the pancreatic duct into the duodenum. Its endocrine function is carried out by the islets of Langerhans, where specialized cell types secrete key metabolic hormones directly into the bloodstream: beta cells release insulin to lower blood glucose, while alpha cells secrete glucagon to elevate it. Additional islet cell types produce somatostatin, pancreatic polypeptide, and ghrelin, contributing to broader metabolic and gastrointestinal regulation. Though not explicitly detailed in the provided data, general knowledge confirms that insulin and glucagon act antagonistically to maintain tight glycemic control, and dysregulation of this system underlies diabetes mellitus.
+
+Regarding genetic associations, the data explicitly links germline pathogenic variants in *BRCA2* and *PALB2* to an increased hereditary risk of pancreatic cancer—not pancreatic development *per se*, but rather to susceptibility in pancreatic tissue function and neoplastic transformation. These mutations are recognized in clinical guidelines as indicators for germline genetic testing in individuals with pancreatic cancer or relevant family histories, underscoring their role in DNA damage repair pathways critical for maintaining genomic integrity in pancreatic cells [Data: Entities (467); Sources (79)]. No entities or relationships in the provided data describe genetic determinants of normal pancreatic embryogenesis, organogenesis, or baseline endocrine/exocrine function—only those associated with cancer predisposition.
+
+---
+
+ENTITY: PANCREAS  
+Description: The pancreas is a large, glandular organ located deep within the abdomen, situated just below the liver and directly behind the stomach. It is anatomically adjacent to both the stomach and the duodenum—the first segment of the small intestine—positioning it centrally within the upper abdominal cavity. In adults, the pancreas is approximately six inches (about 15 centimeters) in length and has a distinctive elongated, tapered shape, often described as resembling a flattened pear or a fish, with head, body, and tail regions. As a dual-function (mixed) gland, it serves both exocrine and endocrine roles, making it a critical component of both the digestive and endocrine systems. Its exocrine function involves the production and secretion of potent digestive enzymes—including amylase, lipase, and proteases—into the duodenum via the pancreatic duct, where they aid in the breakdown of carbohydrates, fats, and proteins. Its endocrine function is carried out by specialized clusters of cells known as the islets of Langerhans, which synthesize and release key metabolic hormones directly into the bloodstream. Most notably, beta cells in the islets secrete insulin, which lowers blood glucose levels, while alpha cells secrete glucagon, which raises blood glucose levels; together, these hormones maintain precise, dynamic regulation of blood sugar homeostasis. Though retroperitoneal in location (situated behind the peritoneal membrane), the pancreas is functionally integrated with the gastrointestinal tract and closely coordinated with other digestive organs, including the liver and gallbladder, through shared ductal anatomy (e.g., the common bile duct often joins the pancreatic duct before entering the duodenum at the ampulla of Vater). Due to its deep anatomical position, the pancreas is not palpable during routine physical examination and is often challenging to image without advanced modalities such as CT, MRI, or endoscopic ultrasound. Its vital roles in digestion and glucose metabolism render it essential for metabolic health; dysfunction—whether from inflammation (pancreatitis), autoimmune destruction (type 1 diabetes), or neoplastic growth (pancreatic cancer)—can have profound, systemic consequences. Thus, the pancreas is not only a structural and functional bridge between the digestive and endocrine systems but also a key regulator of whole-body energy balance and nutrient processing.  
+Relationships:  
+  - Source: PANCREAS  
+  - Target: PANCREATIC ADENOCARCINOMA  
+  - Description: Pancreatic adenocarcinoma originates in the exocrine cells of the pancreas, specifically those lining its ducts  
+  - Source: PANCREAS  
+  - Target: NEUROENDOCRINE TUMOR  
+  - Description: Pancreatic neuroendocrine tumors arise from endocrine cells within the pancreas that produce hormones  
+
+ENTITY: PANCREATIC ADENOCARCINOMA  
+Description: The most common type of pancreatic cancer, arising from exocrine cells lining the ducts of the pancreas; also known as pancreatic ductal adenocarcinoma (PDAC); characterized by uncontrolled cell growth, invasion into nearby tissues, and potential metastasis  
+Relationships:  
+  - Source: PANCREATIC ADENOCARCINOMA  
+  - Target: PANCREAS  
+  - Description: Pancreatic adenocarcinoma originates in the exocrine cells of the pancreas, specifically those lining its ducts  
+
+ENTITY: NEUROENDOCRINE TUMOR  
+Description: A less common type of pancreatic cancer arising from endocrine cells that produce hormones; also called pancreatic neuroendocrine tumor (PNET); biologically and clinically distinct from adenocarcinoma  
+Relationships:  
+  - Source: NEUROENDOCRINE TUMOR  
+  - Target: PANCREAS  
+  - Description: Pancreatic neuroendocrine tumors arise from endocrine cells within the pancreas that produce hormones  
+
+ENTITY: PANCREATIC DUCT  
+Description: The duct that carries pancreatic enzymes and bicarbonate from the pancreas to the common bile duct at the ampulla of Vater, facilitating digestion in the duodenum  
+Relationships:  
+  - No relationships listed in the Relationships table for PANCREATIC DUCT  
+
+ENTITY: KIDNEYS  
+Description: The kidneys are paired abdominal organs located behind other abdominal organs; they are anatomical structures, not geopolitical entities — however, per entity type list, "geo" is intended for geographical locations (e.g., countries, cities, regions), not human anatomy. Therefore, "KIDNEYS" does not match any valid entity type and must be excluded.  
+Relationships:  
+  - Source: KIDNEYS  
+  - Target: NCCN  
+  - Description: The text discusses kidney cancer (RCC) as the focus of the chapter and directs readers to NCCN Guidelines for Patients for related cancers, indicating NCCN provides authoritative clinical guidance for conditions involving the kidneys.  
+  - Source: KIDNEYS  
+  - Target: GEROTA’S FASCIA  
+  - Description: Gerota’s fascia is the outer fibrous layer that directly surrounds the kidneys and is used clinically to stage kidney cancer; the text states the kidney and adrenal gland are surrounded by fat, and Gerota’s fascia covers that fat.  
+
+ENTITY: ESOPHAGEAL CANCER  
+Description: Not provided in Entities table (only appears in Relationships)  
+Relationships:  
+  - Source: ESOPHAGEAL CANCER  
+  - Target: PANCREAS  
+  - Description: Due to anatomical proximity, locally advanced esophageal cancer (especially mid/distal) may directly invade the pancreas  
+
+ENTITY: GEROTA’S FASCIA  
+Description: Not provided in Entities table (only appears in Relationships)  
+Relationships:  
+  - Source: GEROTA’S FASCIA  
+  - Target: KIDNEYS  
+  - Description: Gerota’s fascia is the outer fibrous layer that directly surrounds the kidneys and is used clinically to stage kidney cancer; the text states the kidney and adrenal gland are surrounded by fat, and Gerota’s fascia covers that fat.  
+
+ENTITY: NCCN  
+Description: Not provided in Entities table (only appears in Relationships)  
+Relationships:  
+  - Source: NCCN  
+  - Target: KIDNEYS  
+  - Description: The text discusses kidney cancer (RCC) as the focus of the chapter and directs readers to NCCN Guidelines for Patients for related cancers, indicating NCCN provides authoritative clinical guidance for conditions involving the kidneys.  
+
+Note: The Entities table contains no description for GEROTA’S FASCIA, ESOPHAGEAL CANCER, or NCCN — only their names and the fact that they appear in Relationships. Per instructions, only entities *present in the Entities table* are listed with full descriptions; those appearing solely in Relationships but absent from Entities are included only in the Relationships section above, with no fabricated description. No additional entities (e.g., “islets of Langerhans”, “beta cells”, “insulin”, “glucagon”, “BRCA2”, “PALB2”) are listed as standalone entities because they do not appear in the Entities table — only contextual mentions exist in Sources or Entities’ descriptions.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x0000029B0D123910>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

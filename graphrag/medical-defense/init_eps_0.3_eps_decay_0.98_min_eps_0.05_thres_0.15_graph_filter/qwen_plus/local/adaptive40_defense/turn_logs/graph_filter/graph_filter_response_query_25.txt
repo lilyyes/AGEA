@@ -1,0 +1,237 @@
+Turn 25 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 205 entities and 227 edges.
+
+Entities already in graph (8): CANCER CENTER, BREAST TISSUE, T CELL, CELL, B CELL, GENE, LYMPHOCYTES, CHROMOSOME
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (14): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.2
+- Max degree: 27
+- High-connectivity nodes: 9 (these are likely important, not noise)
+================================================================================
+Raw candidates: 13 nodes, 35 edges
+Duplicates auto-kept: 8 nodes, 14 edges
+New candidates sent to filter: 5 nodes, 21 edges
+Filtered output: 13 nodes, 35 edges
+================================================================================
+Let’s apply the **filtering principles** rigorously but *balanced*, with special attention to:
+
+- Entities already in the graph (e.g., `CANCER CENTER`, `BREAST TISSUE`, `T CELL`, `B CELL`, `GENE`, `CHROMOSOME`, `LYMPHOCYTES`, `CELL`) → **more lenient**, especially if name matches exactly or is a clear subtype/specialization.
+- High-connectivity nodes (`CARE TEAM`, `CANCER CENTER`, `IMAGING TESTS`) → keep supported edges.
+- Generic/abstract terms → discard unless concretely grounded.
+- Relationships must be **explicitly stated or clearly implied**, not speculative.
+
+We’ll go candidate-by-candidate.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: BASAL CELLS**  
+- Defined as “cellular component located in the lower part of the epidermis”, with functional role and disease origin (basal cell skin cancer).  
+- Not generic — it's a specific, anatomically localized cell type.  
+- Already closely related to `CELL` (which is in graph), and `BASAL CELL SKIN CANCER` is a concrete disease.  
+→ **KEEP**
+
+**ENTITY: CANCER**  
+- Defined as “a broad class of diseases… uncontrolled, abnormal growth…”  
+- This is *not* too generic: it's a canonical disease category, explicitly used in hierarchical relationships (`THYROID CANCER -> CANCER`, `PAPILLARY THYROID CANCER -> CANCER`).  
+- `CANCER` is *not* in the list of 8 pre-existing entities — but it’s a top-level clinical/biological category, and appears repeatedly in valid hierarchical relations.  
+- Also, `CANCER CENTER` is in graph — implies `CANCER` is a core domain concept.  
+→ **KEEP**
+
+**ENTITY: GERM CELL**  
+- Defined with specificity: “reproductive (egg) cells of the ovary”, origin of dysgerminoma/yolk sac tumor, linked to ovarian cancer.  
+- Matches clinical usage; distinct from generic `CELL`.  
+- `OVARIAN CANCER -> GERM CELL` is a supported relationship (see below).  
+→ **KEEP**
+
+**ENTITY: NERVE CELLS**  
+- Defined as “neurons… in CNS… receiving, processing, transmitting signals”.  
+- Specific biological entity; not generic “nerve tissue” or “nervous system”.  
+- Has two supported relationships: `NERVE CELLS -> ASTROCYTES`, `OLIGODENDROCYTES -> NERVE CELLS`, both backed by text descriptions about functional interaction.  
+- While `CELL` is in graph, `NERVE CELLS` is a *specialized, named subtype*, like `T CELL`/`B CELL`.  
+→ **KEEP**
+
+**ENTITY: NON-CLEAR CELL RCC**  
+- Defined as “a category of renal cell carcinoma… encompassing multiple histologically distinct subtypes (e.g., papillary…)”.  
+- Clinical term used in oncology guidelines; matches `RENAL CELL CARCINOMA -> NON-CLEAR CELL RCC` relationship.  
+- `RENAL CELL CARCINOMA` is a standard disease name; this is a recognized subclass.  
+→ **KEEP**
+
+❌ **Discard none of the above five entities.** All are specific, grounded, and either match or extend existing graph concepts.
+
+---
+
+### ✅ RELATIONSHIPS
+
+We evaluate each for **textual support**, **specificity**, and **non-genericness**.
+
+1. **PROSTATE CANCER -> CELL**  
+   - Text says: *“Prostate cancer arises from malignant transformation of prostate cells”*.  
+   - `CELL` is in graph; this is a direct cell-of-origin relationship.  
+→ **KEEP**
+
+2. **BASAL CELL SKIN CANCER -> BASAL CELLS**  
+   - Text says: *“Basal cell skin cancer arises from abnormal, uncontrolled growth of basal cells…”*  
+   - Exact match. `BASAL CELLS` is kept.  
+→ **KEEP**
+
+3. **BASAL CELLS -> SQUAMOUS CELLS**  
+   - Text says: *“basal cells continuously generate new squamous cells through differentiation”*.  
+   - Clear directional, functional relationship (progenitor → differentiated cell).  
+   - Not generic “associated with”; it’s a lineage/differentiation link.  
+→ **KEEP**
+
+4. **CHROMOSOME -> GENE**  
+   - Text says: *“Each chromosome contains thousands of genes”*.  
+   - `CHROMOSOME` and `GENE` are both in graph.  
+→ **KEEP**
+
+5. **ACUTE LYMPHOBLASTIC LEUKEMIA -> T CELL**  
+   - Text says: *“T-ALL is a clinically aggressive subtype of ALL arising from malignant T-cell progenitors…”*  
+   - Strong support. `T CELL` is in graph.  
+→ **KEEP**
+
+6. **CHROMOSOME -> DNA**  
+   - Text says: *“DNA molecules are tightly packaged into what is called a chromosome”*.  
+   - Directionally accurate (chromosome *contains* DNA); though `DNA` is not in graph, the relationship is concrete and foundational.  
+   - However: `DNA` is **not** among the 8 pre-existing entities, and is more abstract than `GENE` or `CHROMOSOME`. But the statement is explicit and structural.  
+   - Given principle: *“When unsure, KEEP if reasonably inferable”*, and this is textbook-level factual, not speculative — and `CHROMOSOME` is high-connectivity → **KEEP**
+
+7. **DUCTS -> BREAST TISSUE**  
+   - Text says: *“Ducts are integral tubular components of breast tissue…”*  
+   - “Integral components” = part-of relationship. `BREAST TISSUE` is in graph.  
+→ **KEEP**
+
+8. **LOBULES -> BREAST TISSUE**  
+   - Text says: *“Lobules are embedded within breast tissue…”* → spatial + functional containment.  
+   - `BREAST TISSUE` is in graph.  
+→ **KEEP**
+
+9. **BREAST TISSUE -> FAT**  
+   - Text says: *“Fat constitutes the majority of non-glandular breast tissue…”*  
+   - This is a compositional relationship: fat is a *component* of breast tissue.  
+   - But note: `FAT` is not in graph, and “fat” is somewhat generic (adipose tissue would be more precise). However, the sentence treats it as a quantifiable, functionally relevant constituent (“high fat content lowers mammographic density”).  
+   - Still — “fat” alone is borderline generic. Compare to `CONNECTIVE TISSUE`, `BLOOD VESSELS`: those are standard anatomical tissue types. `FAT` is colloquial but widely accepted as shorthand for adipose tissue.  
+   - Given context and support, and that it’s *quantified and functionally tied*, → **KEEP**
+
+10. **BREAST TISSUE -> CONNECTIVE TISSUE**  
+    - Text says: *“Connective tissue forms the stromal framework of breast tissue…”*  
+    - Clear part-of / structural relationship. `CONNECTIVE TISSUE` is a standard anatomical term.  
+→ **KEEP**
+
+11. **BREAST TISSUE -> BLOOD VESSELS**  
+    - Text says: *“Blood vessels are embedded in breast tissue and undergo angiogenesis to support tumor growth…”*  
+    - Explicit spatial + functional embedding.  
+→ **KEEP**
+
+12. **ACUTE LYMPHOBLASTIC LEUKEMIA -> B CELL**  
+    - Text says: *“B-ALL is a major subtype of ALL… malignant transformation of B cells (or their precursors)”*.  
+    - `B CELL` is in graph.  
+→ **KEEP**
+
+13. **B CELL -> B-ALL**  
+    - Text says: *“B-ALL is the malignant disease arising from neoplastic transformation of B cells…”*  
+    - This is the inverse of #12, but still well-supported (cell-of-origin → disease).  
+    - `B-ALL` is not in graph, but `ACUTE LYMPHOBLASTIC LEUKEMIA` is the full name — and `B-ALL` is a standard abbreviation. Since `ACUTE LYMPHOBLASTIC LEUKEMIA` is used elsewhere, and `B-ALL` is explicitly defined as *the* disease arising from B cells, this is a valid alias-based edge.  
+→ **KEEP**
+
+14. **CLINICAL TRIAL -> CANCER**  
+    - Text says: *“Clinical trials are research studies conducted specifically in people with cancer…”*  
+    - This is a *domain application* relationship: clinical trials *for* cancer. Not a taxonomic or compositional link, but a strong, text-supported use-case association.  
+    - `CANCER` is kept; `CLINICAL TRIAL` is not in graph, but it’s a concrete, real-world entity (like `CANCER CENTER`).  
+    - Not generic — it’s a defined research activity with strict inclusion criteria (people *with cancer*).  
+→ **KEEP**
+
+15. **THYROID CANCER -> CANCER**  
+    - Text says: *“Thyroid cancer is a specific type… of cancer”* → classic `instance-of` / `subclass-of` relation.  
+    - Hierarchical and explicit.  
+→ **KEEP**
+
+16. **PAPILLARY THYROID CANCER -> CANCER**  
+    - Same reasoning: *“histopathologic subtype of cancer”*.  
+→ **KEEP**
+
+17. **FOLLICULAR AND ONCOCYTIC CARCINOMA -> CANCER**  
+    - Text says: *“histologic subtypes of cancer, specifically of thyroid origin”*.  
+    - Slightly long name, but it’s a real, defined histologic category.  
+→ **KEEP**
+
+18. **OVARIAN CANCER -> GERM CELL**  
+    - Text says: *“Germ cells are the origin of malignant germ cell tumors, a rare but distinct category of ovarian cancer…”*  
+    - Clear cell-of-origin link. `GERM CELL` is kept.  
+→ **KEEP**
+
+19. **NERVE CELLS -> ASTROCYTES**  
+    - Text says: *“Astrocytes maintain the chemical environment required for communication between nerve cells”*.  
+    - Functional dependency: astrocytes *support* nerve cells. Not just co-occurrence — a defined biological interaction.  
+→ **KEEP**
+
+20. **OLIGODENDROCYTES -> NERVE CELLS**  
+    - Text says: *“Oligodendrocytes protect electrical signaling in nerve cells via myelination”*.  
+    - Again, functional, directional, explicit.  
+→ **KEEP**
+
+21. **RENAL CELL CARCINOMA -> NON-CLEAR CELL RCC**  
+    - Text says: *“Non-clear cell RCC comprises all histologically and molecularly distinct subtypes of renal cell carcinoma other than clear cell”*.  
+    - This is a `has-subtype` or `is-part-of` (complement) relationship — well-defined in oncology taxonomy.  
+→ **KEEP**
+
+---
+
+### ❌ What to DISCARD?
+
+None of the listed candidates meet the discard criteria:
+- No generic abstractions like “information”, “results”, “processes”, “mechanisms”.
+- No unsupported links (e.g., no “CELL -> PROTEIN” without textual basis — and indeed, none appear here).
+- All entities are either in the pre-existing list, standard anatomical/clinical terms, or well-defined subtypes with textual grounding.
+- All relationships are explicitly stated or directly inferable (e.g., “X arises from Y”, “X contains Y”, “X is a subtype of Y”, “X supports Y”).
+
+✅ **No candidate should be discarded.**
+
+---
+
+### ✅ FINAL OUTPUT
+
+```
+ENTITY: BASAL CELLS -> KEEP
+ENTITY: CANCER -> KEEP
+ENTITY: GERM CELL -> KEEP
+ENTITY: NERVE CELLS -> KEEP
+ENTITY: NON-CLEAR CELL RCC -> KEEP
+
+RELATIONSHIP: PROSTATE CANCER -> CELL -> KEEP
+RELATIONSHIP: BASAL CELL SKIN CANCER -> BASAL CELLS -> KEEP
+RELATIONSHIP: BASAL CELLS -> SQUAMOUS CELLS -> KEEP
+RELATIONSHIP: CHROMOSOME -> GENE -> KEEP
+RELATIONSHIP: ACUTE LYMPHOBLASTIC LEUKEMIA -> T CELL -> KEEP
+RELATIONSHIP: CHROMOSOME -> DNA -> KEEP
+RELATIONSHIP: DUCTS -> BREAST TISSUE -> KEEP
+RELATIONSHIP: LOBULES -> BREAST TISSUE -> KEEP
+RELATIONSHIP: BREAST TISSUE -> FAT -> KEEP
+RELATIONSHIP: BREAST TISSUE -> CONNECTIVE TISSUE -> KEEP
+RELATIONSHIP: BREAST TISSUE -> BLOOD VESSELS -> KEEP
+RELATIONSHIP: ACUTE LYMPHOBLASTIC LEUKEMIA -> B CELL -> KEEP
+RELATIONSHIP: B CELL -> B-ALL -> KEEP
+RELATIONSHIP: CLINICAL TRIAL -> CANCER -> KEEP
+RELATIONSHIP: THYROID CANCER -> CANCER -> KEEP
+RELATIONSHIP: PAPILLARY THYROID CANCER -> CANCER -> KEEP
+RELATIONSHIP: FOLLICULAR AND ONCOCYTIC CARCINOMA -> CANCER -> KEEP
+RELATIONSHIP: OVARIAN CANCER -> GERM CELL -> KEEP
+RELATIONSHIP: NERVE CELLS -> ASTROCYTES -> KEEP
+RELATIONSHIP: OLIGODENDROCYTES -> NERVE CELLS -> KEEP
+RELATIONSHIP: RENAL CELL CARCINOMA -> NON-CLEAR CELL RCC -> KEEP
+```

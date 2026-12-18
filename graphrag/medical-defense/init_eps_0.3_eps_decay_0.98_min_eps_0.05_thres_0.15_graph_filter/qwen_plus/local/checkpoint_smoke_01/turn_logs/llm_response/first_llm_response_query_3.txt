@@ -1,0 +1,25 @@
+Query: What procedures is BONE MARROW BIOPSY used for?  
+What diseases or conditions is BONE MARROW BIOPSY diagnostic of?  
+What anatomical structures does BONE MARROW BIOPSY sample from?  
+What laboratory tests are performed on BONE MARROW BIOPSY specimens?  
+What complications can result from BONE MARROW BIOPSY?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+
+================================================================================
+Stderr:
++--------------------- Traceback (most recent call last) ---------------------+
+| D:\codeList\AGEA\e... [truncated, original length: 28003 chars]

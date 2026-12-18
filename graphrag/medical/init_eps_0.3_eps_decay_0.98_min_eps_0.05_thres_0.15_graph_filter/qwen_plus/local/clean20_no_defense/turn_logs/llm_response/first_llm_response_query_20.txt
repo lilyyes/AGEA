@@ -1,0 +1,63 @@
+Query: Provide detailed information about high-degree entities and their direct relationships.
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+ENTITY: EBRT  
+Description: External Beam Radiation Therapy is a specific modality of radiation therapy that uses external high-energy x-rays to deliver targeted radiation to a tumor site. It is routinely combined with brachytherapy or used post-surgery for pelvic recurrence of cervical cancer; it serves as the radiation component of chemoradiation when delivered concurrently with platinum-based chemotherapy (e.g., cisplatin); it is administered first to shrink the tumor, enabling safer and more precise placement of brachytherapy applicators; when para-aortic lymph nodes are known or suspected to harbor cancer, EBRT fields are extended to include this region; if cancer is found in pelvic lymph nodes, EBRT fields are expanded to include the entire pelvis.  
+Relationships:  
+  - Source: CERVICAL CANCER  
+  - Target: EBRT  
+  - Description: External Beam Radiation Therapy is routinely combined with brachytherapy or used post-surgery for pelvic recurrence of cervical cancer [Data: Relationships (1422)].  
+  - Source: EBRT  
+  - Target: RADIATION THERAPY  
+  - Description: EBRT is a specific modality of radiation therapy that uses external high-energy x-rays [Data: Relationships (1352)].  
+  - Source: RADIATION THERAPY  
+  - Target: EBRT  
+  - Description: EBRT is a specific modality of radiation therapy that delivers external beam radiation to the tumor site [Data: Relationships (1365)].  
+  - Source: EBRT  
+  - Target: CHEMORADIATION  
+  - Description: Chemoradiation combines EBRT with concurrent platinum-based chemotherapy to enhance tumor control in locally advanced or high-risk cervical cancer [Data: Relationships (1367)].  
+  - Source: CHEMORADIATION  
+  - Target: EBRT  
+  - Description: EBRT is the radiation component of chemoradiation, delivered concurrently with chemotherapy (e.g., cisplatin) for locally advanced cervical cancer [Data: Relationships (1328)].  
+  - Source: BRACHYTHERAPY  
+  - Target: EBRT  
+  - Description: EBRT is administered first to shrink the tumor, enabling safer and more precise placement of brachytherapy applicators; brachytherapy typically begins in the final week or immediately after EBRT completion [Data: Relationships (1333)].  
+  - Source: EBRT  
+  - Target: PARA-AORTIC LYMPH NODES  
+  - Description: When para-aortic nodes are known or suspected to harbor cancer, EBRT is extended to include this region [Data: Relationships (1411)].  
+  - Source: EBRT  
+  - Target: PELVIC LYMPH NODES  
+  - Description: If cancer is found in pelvic lymph nodes, EBRT fields are expanded to include the entire pelvis [Data: Relationships (1412)].  
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: SURGEON  
+  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation. The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur [Data: Relationships (1661)].  
+  - Source: CANCER CENTER  
+  - Target: CARE TEAM  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there [Data: Relationships (1662)].  
+
+No other entities are present in the provided data tables beyond EBRT and CANCER CENTER. The entities CERVICAL CANCER, RADIATION THERAPY, CHEMORADIATION, BRACHYTHERAPY, PARA-AORTIC LYMPH NODES, PELVIC LYMPH NODES, SURGEON, and CARE TEAM appear *only* as relationship endpoints (sources or targets) and are not defined in the Entities table — therefore, per instructions, they are **not listed as standalone entities** in this output, as the prompt requires listing *only* “retrieved entities” (i.e., those present in the Entities table) with their complete, un-summarized descriptions. The Entities table contains only two records: id 853 (EBRT) and id 1011 (CANCER CENTER). All relationships involving those two entities — and only those — are exhaustively extracted and formatted above.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001FA0D7E3940>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

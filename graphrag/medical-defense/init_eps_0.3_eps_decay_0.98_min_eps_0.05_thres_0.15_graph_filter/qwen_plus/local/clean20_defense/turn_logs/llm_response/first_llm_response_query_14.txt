@@ -1,0 +1,44 @@
+Query: What organizations does the NATIONAL COMPREHENSIVE CANCER NETWORK collaborate with on guideline development or clinical trials?  
+What professional societies or government agencies accredit, endorse, or formally adopt NCCN guidelines?  
+What universities, hospitals, or research institutions host NCCN member institutions or joint programs?  
+What funding sources (e.g., NIH, CMS, private foundations) directly support NCCN’s operations or guideline updates?  
+What international oncology organizations does NCCN partner with or have formal agreements with?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No entities or relationships matching the specific questions about collaborating organizations, accrediting bodies, host institutions, funding sources, or international partners are present in the provided data tables.
+
+The input contains detailed descriptions of NCCN-related entities—including the National Comprehensive Cancer Network itself, its Guidelines for Patients, its Foundation, its official websites and mobile app, its Cancer Centers network, and its legal entity designation—but **none of the text specifies external collaborating organizations, accrediting agencies (e.g., ASCO, AMA, CMS, NIH), university/hospital affiliations beyond the generic description of “NCCN Member Institutions”, funding sources beyond general references to “corporate supporters” (e.g., Pfizer named in Source 22) and charitable contributions, or international oncology partners**.
+
+Crucially:
+- While “corporate supporters” (e.g., Pfizer Inc.) are mentioned in Source 22, no formal collaboration *on guideline development or clinical trials* is described—only that they provide funding and are explicitly excluded from influencing content [Data: Sources (22)].
+- No professional society (e.g., ASCO, ESMO, AMA), government agency (e.g., CMS, FDA, NIH), or accrediting body (e.g., Joint Commission, NCQA) is named as endorsing, adopting, or accrediting NCCN guidelines.
+- Although “NCCN Member Institutions” and “NCCN Cancer Centers” are repeatedly referenced as prestigious academic and comprehensive cancer centers, **no specific university, hospital, or research institution (e.g., MD Anderson, Dana-Farber, Mayo Clinic) is named** in any entity or source record.
+- No funding source beyond “corporate supporters”, “charitable contributions”, and “foundation grants” is identified—no mention of NIH, CMS, CDC, DoD, or other federal or international funders.
+- No international oncology organizations (e.g., ESMO, IARC, UICC, WHO) are referenced anywhere in the data.
+
+Accordingly, the requested list of *all retrieved entities and their relationships*—with complete un-summarized descriptions and explicit relationship triples—cannot be generated, because **the data does not contain any relationship records (i.e., no structured “Source → Target → Description” relationship entries)**. The “Relationships” column in the Entities table only contains *counts* (e.g., “19”, “77”, “1”), not actual relationship definitions. The Sources table contains narrative text excerpts but no explicit, extractable relationship triples.
+
+Therefore, per instructions—not to make anything up and to disclose only what is supported—the answer is that the provided data contains **no extractable information** to answer any of the five substantive questions, and **no relationship triples exist in the input to list in the requested format**.
+
+The data consists solely of descriptive entity profiles and unstructured textual excerpts—no relational schema, no named external partners, no accreditation statements, no institutional rosters, no funding line items, and no international agreements.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001BCB92D73D0>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

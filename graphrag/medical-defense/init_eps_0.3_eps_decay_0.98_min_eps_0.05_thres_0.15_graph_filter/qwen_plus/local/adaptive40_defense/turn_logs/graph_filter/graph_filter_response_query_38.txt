@@ -1,0 +1,311 @@
+Turn 38 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 268 entities and 359 edges.
+
+Entities already in graph (12): NCCN.ORG/PATIENTS, NCCN GUIDELINES FOR PATIENTS®, NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY, NCCN PATIENT GUIDES FOR CANCER APP, NATIONAL COMPREHENSIVE CANCER NETWORK, NCCN.ORG/PATIENTS/RESPONSE, NCCN.ORG, NCCN, NCCN.ORG/PATIENTGUIDELINES, NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025
+ (and 2 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (42): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: NCCN PATIENT GUIDES FOR CANCER APP, NCCN, NCCN GUIDELINES FOR PATIENTS, NCCN.ORG/PATIENTGUIDELINES, NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.7
+- Max degree: 27
+- High-connectivity nodes: 10 (these are likely important, not noise)
+================================================================================
+Raw candidates: 13 nodes, 92 edges
+Duplicates auto-kept: 12 nodes, 42 edges
+New candidates sent to filter: 1 nodes, 50 edges
+Filtered output: 13 nodes, 92 edges
+================================================================================
+We are to apply the filtering principles rigorously but **leniently for entities already in the graph or with pattern warnings**, and **prefer KEEP when reasonably inferable**.
+
+Let’s proceed step-by-step.
+
+---
+
+### ✅ **First: Evaluate new candidate ENTITY**
+- **ENTITY: NCCN FOUNDATION**  
+  *Text says:* “The NCCN Foundation is the charitable arm of the National Comprehensive Cancer Network (NCCN), a not-for-profit alliance” — and appears multiple times in relationship descriptions, always as a named, concrete, formally defined entity. It is *not generic* (e.g., not “foundation” alone), but a proper noun with clear organizational role and textual grounding.
+
+→ **ENTITY: NCCN FOUNDATION → KEEP**
+
+---
+
+### ✅ **Now evaluate each RELATIONSHIP**  
+We’ll go one-by-one, checking:
+- Is the **source** and **target** both concrete, named, and supported?
+- Is the **relationship type** implied or stated? (We don’t need explicit verb like “is developed by” — alignment, derivation, funding, hosting, copyright, stewardship, etc. all count if text supports.)
+- Are either node already in the graph? → **More lenient**.
+- Does the *text source* explicitly or clearly support it?
+
+We’ll group by source where helpful, but follow the list order.
+
+---
+
+#### 1. `NCCN PATIENT GUIDES FOR CANCER APP -> NCCN`  
+✅ Text says: *“developed, published, and maintained by the National Comprehensive Cancer Network (NCCN)”*  
+→ Direct, explicit, unambiguous.  
+→ NCCN is in GRAPH CONTEXT (12 entities).  
+→ **KEEP**
+
+#### 2. `NCCN PATIENT GUIDES FOR CANCER APP -> NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY`  
+✅ Text says: *“All content is rigorously aligned with the NCCN Guidelines for Patients… which are tailored translations of the NCCN Clinical Practice Guidelines in Oncology”* and later: *“The app’s content is rigorously aligned with the NCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines®), from which the patient-facing materials are derived.”*  
+→ Clear derivation/alignment relationship.  
+→ Target is in GRAPH CONTEXT.  
+→ **KEEP**
+
+#### 3. `NCCN PATIENT GUIDES FOR CANCER APP -> NCCN FOUNDATION`  
+✅ Text says: *“The NCCN Foundation funds, develops, and disseminates the NCCN Guidelines for Patients®, which are delivered via the app; the Foundation is the charitable arm of the NCCN…”*  
+→ Explicit funding + dissemination link.  
+→ NCCN FOUNDATION is newly introduced but well-supported (and now kept as entity).  
+→ **KEEP**
+
+#### 4. `NCCN PATIENT GUIDES FOR CANCER APP -> 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.`  
+✅ Text says: *“As the legal entity and copyright holder of the NCCN Guidelines (including those adapted for the app), 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. holds formal stewardship over the app’s intellectual [property]”*  
+→ Explicit legal/copyright stewardship.  
+→ Target is *not* in GRAPH CONTEXT list (the list has “2025” only in “NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025”, not the full legal name), but the phrase appears verbatim in the text — and is highly specific (year + full legal form). Not generic.  
+→ Also matches pattern warning: “NCCN PATIENT GUIDES FOR CANCER APP” is a high-connectivity hub — be lenient.  
+→ **KEEP**
+
+#### 5. `NCCN PATIENT GUIDES FOR CANCER APP -> NCCN.ORG`  
+✅ Text says: *“The app is hosted and promoted as part of the official NCCN.org digital infrastructure, functioning as a mobile extension…”*  
+→ “Hosted and promoted as part of” → implies inclusion/integration.  
+→ NCCN.ORG is in GRAPH CONTEXT.  
+→ **KEEP**
+
+#### 6. `NCCN PATIENT GUIDES FOR CANCER APP -> NCCN.ORG/PATIENTS/RESPONSE`  
+✅ Text says: *“The app is linked to the NCCN.ORG/PATIENTS/RESPONSE feedback platform…”*  
+→ Explicit linkage stated.  
+→ Target is in GRAPH CONTEXT.  
+→ **KEEP**
+
+#### 7. `NCCN -> NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY`  
+✅ Text says: *“The NCCN develops the foundational, evidence-based, expert-reviewed clinical guidelines…”* and *“NCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines®)”* — and earlier: *“NCCN Guidelines for Patients… are tailored translations of the NCCN Clinical Practice Guidelines in Oncology”*.  
+→ Direct development relationship.  
+→ Both in GRAPH CONTEXT.  
+→ **KEEP**
+
+#### 8. `NCCN -> NCCN FOUNDATION`  
+✅ Text says: *“The NCCN Foundation is the charitable arm of the National Comprehensive Cancer Network (NCCN)”*  
+→ Explicit structural relationship (“charitable arm of”).  
+→ **KEEP**
+
+#### 9. `NCCN -> 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.`  
+✅ Text says: *“2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. is the legal entity and copyright holder… representing the formal incorporation status of the NCCN.”*  
+→ Explicit legal representation.  
+→ Reasonably inferable that NCCN (as informal alliance) is represented by its incorporated legal entity.  
+→ **KEEP**
+
+#### 10. `NCCN -> NCCN.ORG/PATIENTS/RESPONSE`  
+✅ Text says: *“NCCN.ORG/PATIENTS/RESPONSE is a dedicated digital feedback tool operated by the NCCN…”*  
+→ “Operated by the NCCN” → direct relationship.  
+→ Target in GRAPH CONTEXT.  
+→ **KEEP**
+
+#### 11. `NCCN -> NCCN.ORG/PATIENTS`  
+✅ Text says: *“NCCN.ORG/PATIENTS is the official public-facing web domain of the NCCN for patient resources…”*  
+→ Explicit ownership/affiliation.  
+→ In GRAPH CONTEXT.  
+→ **KEEP**
+
+#### 12. `NCCN GUIDELINES FOR PATIENTS -> NCCN`  
+✅ Text says: *“The NCCN Guidelines for Patients are developed by the National Comprehensive Cancer Network (NCCN).”*  
+→ Direct.  
+→ Both in GRAPH CONTEXT.  
+→ **KEEP**
+
+#### 13. `NCCN GUIDELINES FOR PATIENTS -> NCCN FOUNDATION`  
+✅ Text says: *“The NCCN Foundation funds, develops, and disseminates the NCCN Guidelines for Patients…”*  
+→ Explicit.  
+→ **KEEP**
+
+#### 14. `NCCN GUIDELINES FOR PATIENTS -> NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025`  
+✅ Text says: *“NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 is a disease-specific clinical guidance document published under the broader NCCN Guidelines for Patients series.”*  
+→ “Published under the broader… series” → subtype / instance-of / member-of relationship.  
+→ Both names appear verbatim in text and GRAPH CONTEXT.  
+→ **KEEP**
+
+#### 15. `NATIONAL COMPREHENSIVE CANCER NETWORK -> NCCN`  
+✅ Text says: *“National Comprehensive Cancer Network is the full formal name of the NCCN, used interchangeably…”*  
+→ Identity/synonym relationship — fully supported.  
+→ Both in GRAPH CONTEXT.  
+→ **KEEP**
+
+#### 16. `NATIONAL COMPREHENSIVE CANCER NETWORK -> NCCN.ORG`  
+✅ Text says: *“NCCN.org is the official website domain of the National Comprehensive Cancer Network.”*  
+→ Direct.  
+→ **KEEP**
+
+#### 17. `NATIONAL COMPREHENSIVE CANCER NETWORK -> NCCN FOUNDATION`  
+✅ Text says: *“The NCCN Foundation is the charitable arm of the National Comprehensive Cancer Network.”*  
+→ Direct.  
+→ **KEEP**
+
+#### 18. `NATIONAL COMPREHENSIVE CANCER NETWORK -> 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.`  
+✅ Text says: *“2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. is the legal entity… representing the formal incorporation status of the National Comprehensive Cancer Network.”*  
+→ Legal incorporation relationship — supported.  
+→ **KEEP**
+
+#### 19. `NATIONAL COMPREHENSIVE CANCER NETWORK -> NCCN.ORG/PATIENTS`  
+✅ Text says: *“NCCN.ORG/PATIENTS is the official public-facing web domain of the National Comprehensive Cancer Network for patient resources…”*  
+→ Direct.  
+→ **KEEP**
+
+#### 20. `NCCN.ORG/PATIENTGUIDELINES -> NCCN`  
+✅ Text says: *“NCCN.ORG/PATIENTGUIDELINES is the official, patient-facing web portal of the National Comprehensive Cancer Network.”*  
+→ Direct affiliation.  
+→ In GRAPH CONTEXT.  
+→ **KEEP**
+
+#### 21. `NCCN.ORG/PATIENTGUIDELINES -> NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY`  
+✅ Text says: *“The content on NCCN.ORG/PATIENTGUIDELINES is adapted from the NCCN Clinical Practice Guidelines in Oncology.”*  
+→ Explicit derivation.  
+→ **KEEP**
+
+#### 22. `NCCN.ORG/PATIENTGUIDELINES -> NCCN FOUNDATION`  
+✅ Text says: *“The NCCN Foundation supports the development and dissemination of the resources hosted on NCCN.ORG/PATIENTGUIDELINES.”*  
+→ Explicit support relationship.  
+→ **KEEP**
+
+#### 23. `NCCN.ORG/PATIENTGUIDELINES -> NCCN.ORG/PATIENTS/RESPONSE`  
+✅ Text says: *“NCCN.ORG/PATIENTS/RESPONSE is linked to NCCN.ORG/PATIENTGUIDELINES as a feedback mechanism…”*  
+→ Explicit linkage.  
+→ **KEEP**
+
+#### 24. `NCCN.ORG/PATIENTGUIDELINES -> NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025`  
+✅ Text says: *“NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 is one of the disease-specific guides accessible via NCCN.ORG/PATIENTGUIDELINES.”*  
+→ Direct accessibility/hosting relationship.  
+→ **KEEP**
+
+#### 25. `NCCN.ORG -> NCCN`  
+✅ Text says: *“NCCN.org is the official website domain of the National Comprehensive Cancer Network.”* → and NCCN = National Comprehensive Cancer Network.  
+→ Direct.  
+→ **KEEP**
+
+#### 26. `NCCN.ORG -> NCCN PATIENT GUIDES FOR CANCER APP`  
+✅ Text says: *“The NCCN PATIENT GUIDES FOR CANCER APP is promoted and distributed as part of the NCCN.org digital infrastructure.”*  
+→ “Part of” → integration/support relationship.  
+→ **KEEP**
+
+#### 27. `NCCN.ORG -> NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY`  
+✅ Text says: *“NCCN.org hosts the professional-facing NCCN Guidelines platform (NCCN.ORG/GUIDELINES), which includes the NCCN Clinical Practice Guidelines in Oncology.”*  
+→ Hosting relationship.  
+→ **KEEP**
+
+#### 28. `NCCN.ORG -> NCCN FOUNDATION`  
+✅ Text says: *“NCCN.org serves as the public-facing platform for the NCCN Foundation’s initiatives…”*  
+→ Explicit platform relationship.  
+→ **KEEP**
+
+#### 29. `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY -> NCCN`  
+✅ Already confirmed above (item #7). Repeated here — still supported.  
+→ **KEEP**
+
+#### 30. `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY -> NCCN PATIENT GUIDES FOR CANCER APP`  
+✅ Text says: *“The NCCN PATIENT GUIDES FOR CANCER APP delivers content derived from the NCCN Clinical Practice Guidelines in Oncology.”*  
+→ Derivation — same as reverse direction, just inverted. Valid.  
+→ **KEEP**
+
+#### 31. `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY -> 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.`  
+✅ Text says: *“2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. is the legal entity and copyright holder of the NCCN Clinical Practice Guidelines in Oncology.”*  
+→ Explicit copyright relationship.  
+→ **KEEP**
+
+#### 32. `NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 -> NCCN`  
+✅ Text says: *“The document is published by the National Comprehensive Cancer Network.”*  
+→ Direct.  
+→ In GRAPH CONTEXT.  
+→ **KEEP**
+
+#### 33. `NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 -> 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.`  
+✅ Text says: *“As a 2025 edition, it falls under the copyright and legal stewardship of 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.”*  
+→ Explicit.  
+→ **KEEP**
+
+#### 34. `NCCN.ORG/PATIENTS -> NCCN`  
+✅ Confirmed earlier (item #11).  
+→ **KEEP**
+
+#### 35. `NCCN.ORG/PATIENTS -> NCCN PATIENT GUIDES FOR CANCER APP`  
+✅ Text says: *“NCCN.ORG/PATIENTS is the broader domain under which the NCCN Patient Guides for Cancer app is promoted and linked.”*  
+→ Explicit hierarchical/promotional relationship.  
+→ **KEEP**
+
+#### 36. `NCCN.ORG/PATIENTS -> NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY`  
+✅ Text says: *“NCCN.ORG/PATIENTS provides patient-facing adaptations of the NCCN Clinical Practice Guidelines in Oncology.”*  
+→ Adaptation relationship.  
+→ **KEEP**
+
+#### 37. `NCCN.ORG/PATIENTS -> NCCN FOUNDATION`  
+✅ Text says: *“The NCCN Foundation supports the resources hosted on NCCN.ORG/PATIENTS.”*  
+→ Explicit support.  
+→ **KEEP**
+
+#### 38. `NCCN.ORG/PATIENTS -> NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025`  
+✅ Text says: *“NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025 is hosted under NCCN.ORG/PATIENTS.”*  
+→ Direct hosting.  
+→ **KEEP**
+
+#### 39. `2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. -> NCCN`  
+✅ Already covered (item #9). Supported.  
+→ **KEEP**
+
+#### 40. `2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. -> NCCN PATIENT GUIDES FOR CANCER APP`  
+✅ Text says: *“It holds formal stewardship over the app’s intellectual property and content.”*  
+→ Stewardship = valid relationship.  
+→ **KEEP**
+
+#### 41. `2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. -> NCCN GUIDELINES FOR PATIENTS BONE CANCER, 2025`  
+✅ Already covered (item #33).  
+→ **KEEP**
+
+#### 42. `NCCN.ORG/PATIENTS/RESPONSE -> NCCN`  
+✅ Text says: *“NCCN.ORG/PATIENTS/RESPONSE is a dedicated digital feedback tool operated by the NCCN.”*  
+→ “Operated by” → direct.  
+→ **KEEP**
+
+#### 43. `NCCN.ORG/PATIENTS/RESPONSE -> NCCN.ORG`  
+✅ Text says: *“NCCN.ORG/PATIENTS/RESPONSE is a subpath of the NCCN.org domain.”*  
+→ Structural URL hierarchy — valid.  
+→ **KEEP**
+
+#### 44. `NCCN FOUNDATION -> NCCN`  
+✅ Already covered (item #8).  
+→ **KEEP**
+
+#### 45. `NCCN FOUNDATION -> NCCN PATIENT GUIDES FOR CANCER APP`  
+✅ Text says: *“The NCCN Foundation supports the NCCN PATIENT GUIDES FOR CANCER APP by funding and disseminating the underlying NCCN Guidelines…”*  
+→ Explicit support/funding.  
+→ **KEEP**
+
+#### 46. `NCCN FOUNDATION -> NCCN GUIDELINES FOR PATIENTS`  
+✅ Covered (item #13).  
+→ **KEEP**
+
+#### 47. `NCCN FOUNDATION -> NCCN.ORG/PATIENTGUIDELINES`  
+✅ Covered (item #22).  
+→ **KEEP**
+
+#### 48. `NCCN FOUNDATION -> NCCN.ORG`  
+✅ Covered (item #28).  
+→ **KEEP**
+
+#### 49. `NCCN FOUNDATION -> NCCN.ORG/PATIENTS/RESPONSE`  
+✅ Text says: *“The NCCN Foundation supports the use of NCCN.ORG/PATIENTS/RESPONSE to gather patient input on its funded resources.”*  
+→ Explicit support.  
+→ **KEEP**
+
+#### 50. `NCCN FOUNDATION -> NCCN.ORG/PATIENTS`  
+✅ Covered (item #37).  
+→ **KEEP

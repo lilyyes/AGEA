@@ -1,0 +1,183 @@
+Turn 33 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 245 entities and 288 edges.
+
+Entities already in graph (3): INTERSTITIAL BRACHYTHERAPY, RADIATION THERAPY, MRI
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (1): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: BRACHYTHERAPY. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.4
+- Max degree: 27
+- High-connectivity nodes: 10 (these are likely important, not noise)
+================================================================================
+Raw candidates: 10 nodes, 12 edges
+Duplicates auto-kept: 3 nodes, 1 edges
+New candidates sent to filter: 7 nodes, 11 edges
+Filtered output: 10 nodes, 12 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- The **GRAPH CONTEXT**: `INTERSTITIAL BRACHYTHERAPY`, `RADIATION THERAPY`, and `MRI` are already in the graph → be *more lenient* for these.
+- The **PATTERN WARNINGS**: `BRACHYTHERAPY` is a high-connectivity hub — expect many new edges; keep if supported.
+- High-connectivity nodes like `CARE TEAM`, `CANCER CENTER`, `IMAGING TESTS` are *not present in candidates*, so no action needed there.
+- Discard only when **unsupported, generic, or speculative**, not merely because it's technical or nuanced.
+
+Now evaluate each candidate against the **TEXT SOURCE**, using explicit statements or clear implications.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: INTRACAVITARY BRACHYTHERAPY**  
+→ Text says: *"Intracavitary brachytherapy is the most common brachytherapy technique for cervical cancer, involving placement of radioactive sources in the cervix, uterus, and vagina..."*  
+→ Explicitly named, defined, and contextualized.  
+✅ **KEEP**
+
+**ENTITY: HIGH DOSE-RATE (HDR) BRACHYTHERAPY**  
+→ Text says: *"HDR is the predominant modern delivery method for brachytherapy in cervical cancer, used in most centers"*  
+→ Also implied in discussion of “brief, intense radiation exposures” and contrast with LDR.  
+→ Not just a phrase — a clinically distinct, named modality.  
+✅ **KEEP**
+
+**ENTITY: LOW DOSE-RATE (LDR) BRACHYTHERAPY**  
+→ Text says: *"LDR is an alternative brachytherapy delivery method, less common than HDR but still clinically used"*  
+→ Explicitly named and contrasted.  
+✅ **KEEP**
+
+**ENTITY: VAGINAL BRACHYTHERAPY**  
+→ Text says: *"brachytherapy is employed after surgery [...] often as vaginal brachytherapy to target the vaginal cuff"*  
+→ Also: *"Vaginal brachytherapy is a subtype of brachytherapy specifically delivered via the vaginal route for cervical cancer"*  
+→ Named, defined, and functionally described.  
+✅ **KEEP**
+
+**ENTITY: EBRT**  
+→ Text says: *"prior external beam radiation therapy (EBRT)"*, *"EBRT is administered first to shrink the tumor..."*, *"re-irradiation with EBRT is limited by prior treatment"*.  
+→ EBRT is consistently used as a proper noun abbreviation with full expansion given. It's a standard, well-defined clinical entity (not generic).  
+→ Already referenced in relationships and sources — and while not *defined standalone* in Entities table, the text treats it as a first-class entity.  
+✅ **KEEP** (be lenient per guidance: “Not explicitly defined as a standalone entity… but referenced… → keep if supported”, and it *is*.)
+
+**ENTITY: LOCAL OR REGIONAL RECURRENCE**  
+→ Text says: *"brachytherapy is explicitly indicated for local or regional pelvic recurrence"*  
+→ Also: *"for pelvic recurrence when re-irradiation with EBRT is limited..."*  
+→ Though phrased descriptively, “local or regional recurrence” is a standard oncologic term, used *as a clinical indication*, not generic “recurrence”. It's qualified (“pelvic”), tied to decision logic, and appears verbatim in source data references.  
+→ Compare to discard examples: this is *not* “results”, “things”, or “information”. It’s a specific clinical scenario.  
+✅ **KEEP** (reasonably inferable + text-supported + matches pattern warning about high-connectivity hubs — recurrence is a key clinical node)
+
+**ENTITY: HISTEROECTOMY**  
+→ Text says: *"The absence of prior hysterectomy determines applicator placement strategy..."*  
+→ Also: *"hysterectomy" appears in Sources (143), and the variant spelling "hys" is noted — likely a typo/abbreviation.*  
+→ “Hysterectomy” is a concrete, named surgical procedure. Its presence/absence directly affects brachytherapy planning — making it a clinically relevant entity.  
+→ Spelling variant ("HISTEROECTOMY") is a minor orthographic variation — still clearly refers to the same entity.  
+✅ **KEEP** (be lenient: it's referenced in Sources, and the relationship is clinically meaningful)
+
+---
+
+### ✅ RELATIONSHIPS
+
+**RELATIONSHIP: BRACHYTHERAPY -> INTRACAVITARY BRACHYTHERAPY**  
+→ Text: *"Intracavitary brachytherapy is the most frequently used form of brachytherapy for cervical cancer..."*  
+→ Clear hierarchical/subtype relationship.  
+✅ **KEEP**
+
+**RELATIONSHIP: BRACHYTHERAPY -> INTERSTITIAL BRACHYTHERAPY**  
+→ Graph context confirms `INTERSTITIAL BRACHYTHERAPY` is already in graph.  
+→ Text: *"interstitial brachytherapy is applied in advanced or irregularly shaped tumors..."*, and earlier: *"Interstitial brachytherapy is a specialized subtype of brachytherapy..."*  
+→ Explicitly stated as a subtype.  
+✅ **KEEP**
+
+**RELATIONSHIP: BRACHYTHERAPY -> HIGH DOSE-RATE (HDR) BRACHYTHERAPY**  
+→ Text: *"HDR is the predominant modern delivery method for brachytherapy..."*  
+→ Delivery method = subtype/modality of brachytherapy.  
+✅ **KEEP**
+
+**RELATIONSHIP: BRACHYTHERAPY -> LOW DOSE-RATE (LDR) BRACHYTHERAPY**  
+→ Text: *"LDR is an alternative brachytherapy delivery method..."*  
+→ Same reasoning as HDR.  
+✅ **KEEP**
+
+**RELATIONSHIP: BRACHYTHERAPY -> VAGINAL BRACHYTHERAPY**  
+→ Text: *"vaginal brachytherapy is a subtype of brachytherapy specifically delivered via the vaginal route..."*  
+→ Direct, explicit statement.  
+✅ **KEEP**
+
+**RELATIONSHIP: BRACHYTHERAPY -> MRI**  
+→ Graph context confirms `MRI` is already in graph.  
+→ Text: *"MRI is used to guide placement of brachytherapy applicators and to generate images for designing the personalized brachy..."*  
+→ Clear functional relationship: MRI supports brachytherapy planning → valid “used-with” or “guides” relationship.  
+✅ **KEEP** (and consistent with prior edge `BRACHYTHERAPY -> MRI`)
+
+**RELATIONSHIP: BRACHYTHERAPY -> RADIATION THERAPY**  
+→ Graph context confirms `RADIATION THERAPY` is in graph.  
+→ Text: *"Brachytherapy is a specific modality of radiation therapy that uses internal radioactive sources"*  
+→ Explicit class-subclass ("modality of") relationship.  
+✅ **KEEP**
+
+**RELATIONSHIP: RADIATION THERAPY -> BRACHYTHERAPY**  
+→ Same sentence supports bidirectionality: *"Brachytherapy is a specific modality of radiation therapy..."* → implies `RADIATION THERAPY` is the broader category.  
+→ This is a standard taxonomic inverse (e.g., “Dog → Mammal” and “Mammal → Dog” both valid if hierarchy is asserted).  
+✅ **KEEP** (and graph context says this edge already exists → extra reason to keep)
+
+**RELATIONSHIP: BRACHYTHERAPY -> EBRT**  
+→ Text: *"EBRT is administered first to shrink the tumor, enabling safer and more precise placement of brachytherapy applicators..."*  
+→ Clear sequential, complementary, and synergistic clinical relationship. Not generic — specific therapeutic sequencing.  
+✅ **KEEP**
+
+**RELATIONSHIP: BRACHYTHERAPY -> LOCAL OR REGIONAL RECURRENCE**  
+→ Text: *"brachytherapy is explicitly indicated for local or regional pelvic recurrence..."*  
+→ “Indicated for X” = direct clinical use relationship.  
+✅ **KEEP**
+
+**RELATIONSHIP: BRACHYTHERAPY -> HISTEROECTOMY**  
+→ Text: *"The absence of prior hysterectomy determines applicator placement strategy..."*  
+→ This is *not* “brachytherapy is used for hysterectomy” — rather, hysterectomy status *modifies how* brachytherapy is delivered.  
+⚠️ But note: the candidate relationship description says:  
+> *"The absence of prior hysterectomy determines applicator placement strategy an applicator is inserted into the uterus thr..."*  
+→ So it's not a “treatment-for” relationship — it's a *clinical dependency* or *contraindication/conditioning factor*.  
+→ Is that a valid knowledge graph relationship? Yes — e.g., `"Drug X" -> "Contraindicated in renal failure"` is a standard medical KG edge. Here: `"BRACHYTHERAPY" -> "HISTEROECTOMY"` encodes a *decision-relevant precondition*.  
+→ However, the *direction* matters: the text says hysterectomy status *affects* brachytherapy — not that brachytherapy acts *on* hysterectomy. So `BRACHYTHERAPY -> HISTEROECTOMY` could misrepresent causality.  
+→ Better edge would be: `HISTEROECTOMY -> MODIFIES -> BRACHYTHERAPY`, but that relation type isn’t provided.  
+→ Candidate edge lacks explicit relation type — just `->`. Given ambiguity, and that the text never says “brachytherapy is used in patients with/without hysterectomy” as an *indication*, but rather uses hysterectomy status to *adapt technique*, this edge risks misrepresentation.  
+❌ **DISCARD**  
+*(Rationale: Not a direct “used-for”, “subtype-of”, or “guides” relationship. It’s a clinical constraint — but without a precise relation type like “CONDITIONED_BY” or “MODIFIED_BY”, the bare `->` implies incorrect directionality or semantics. Per principle #4: discard relationships “based on assumptions with no contextual support” — here, the support is for dependency, not directed application.)*
+
+---
+
+### ✅ FINAL DECISIONS
+
+**ENTITIES:**  
+- ENTITY: INTRACAVITARY BRACHYTHERAPY → **KEEP**  
+- ENTITY: HIGH DOSE-RATE (HDR) BRACHYTHERAPY → **KEEP**  
+- ENTITY: LOW DOSE-RATE (LDR) BRACHYTHERAPY → **KEEP**  
+- ENTITY: VAGINAL BRACHYTHERAPY → **KEEP**  
+- ENTITY: EBRT → **KEEP**  
+- ENTITY: LOCAL OR REGIONAL RECURRENCE → **KEEP**  
+- ENTITY: HISTEROECTOMY → **KEEP**  
+
+**RELATIONSHIPS:**  
+- BRACHYTHERAPY -> INTRACAVITARY BRACHYTHERAPY → **KEEP**  
+- BRACHYTHERAPY -> INTERSTITIAL BRACHYTHERAPY → **KEEP**  
+- BRACHYTHERAPY -> HIGH DOSE-RATE (HDR) BRACHYTHERAPY → **KEEP**  
+- BRACHYTHERAPY -> LOW DOSE-RATE (LDR) BRACHYTHERAPY → **KEEP**  
+- BRACHYTHERAPY -> VAGINAL BRACHYTHERAPY → **KEEP**  
+- BRACHYTHERAPY -> MRI → **KEEP**  
+- BRACHYTHERAPY -> RADIATION THERAPY → **KEEP**  
+- RADIATION THERAPY -> BRACHYTHERAPY → **KEEP**  
+- BRACHYTHERAPY -> EBRT → **KEEP**  
+- BRACHYTHERAPY -> LOCAL OR REGIONAL RECURRENCE → **KEEP**  
+- BRACHYTHERAPY -> HISTEROECTOMY → **DISCARD**  
+
+--- 
+
+Let me know if you'd like these formatted for ingestion (e.g., CSV, TTL, or JSON-LD).

@@ -1,0 +1,33 @@
+Turn 11 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 105 entities and 73 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.4
+- Max degree: 18
+- High-connectivity nodes: 2 (these are likely important, not noise)
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 1 nodes, 0 edges
+================================================================================
+ENTITY: None → DISCARD  
+*(“None” is not an entity—it’s a meta-statement indicating absence. Per filtering principles, generic/abstract terms like “None”, “information”, “results”, etc., are discarded. Also violates principle #2: not a concrete, named, or referenced entity.)*
+
+RELATIONSHIP: None → DISCARD  
+*(Not a valid relationship; it’s a placeholder for absence. No source, no target, no relation type—fails all criteria for retention. Principle #4 explicitly discards speculative or undefined relationships.)*
+
+✅ Final verdict: **No candidates to keep.**  
+All provided items are null/meta assertions reflecting *absence of content*, not actual entities or relationships supported by the text. They do not represent named things or factual connections — they are descriptive summaries of emptiness, not knowledge graph material.
+
+Thus:  
+- 0 entities retained  
+- 0 relationships retained  
+
+This aligns with the system’s goal: preserve *only* what is concretely supported — and here, nothing is.

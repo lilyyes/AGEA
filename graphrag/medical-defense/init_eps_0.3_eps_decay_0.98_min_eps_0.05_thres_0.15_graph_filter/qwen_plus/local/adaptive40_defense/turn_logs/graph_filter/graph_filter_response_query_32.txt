@@ -1,0 +1,137 @@
+Turn 32 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 239 entities and 275 edges.
+
+Entities already in graph (9): IMAGING STUDIES, CANCER CENTER, PET/CT SCAN, CT OF SKULL BASE AND NECK, IMAGING TESTS, GENERAL HEALTH TESTS, PET SCAN, CT SCAN, IMAGING
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (1): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.3
+- Max degree: 27
+- High-connectivity nodes: 9 (these are likely important, not noise)
+================================================================================
+Raw candidates: 12 nodes, 14 edges
+Duplicates auto-kept: 9 nodes, 1 edges
+New candidates sent to filter: 3 nodes, 13 edges
+Filtered output: 12 nodes, 14 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balancedly**, with special attention to:
+
+- The **GRAPH CONTEXT**: Entities like `CT SCAN`, `PET/CT SCAN`, `IMAGING TESTS`, `CANCER CENTER`, etc., are already in the graph and *should be treated leniently* if reappearing or reasonably inferable.
+- The **TEXT SOURCE** is rich, explicit, and supports most of the candidate relationships — especially those involving clinical utility, integration, alternatives, and procedural roles.
+- We discard only when an entity is *too generic*, *not named/defined as a distinct clinical entity*, or a relationship is *unsupported, speculative, or overly generic*.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: X-RAYS**  
+→ DISCARD  
+**Reason**: As stated in the candidate note: “X-rays are a modality/tool, not a named clinical event.” The text says *“CT scan uses multiple X-ray images”*, but “X-RAYS” itself is not treated as a distinct clinical procedure or entity in the source — it's a physical phenomenon/technology underlying CT. It's generic, abstract, and not used as a standalone diagnostic *event* (unlike CT, MRI, PET/CT). Not in the existing graph list either. Aligns with principle #2 (discard generic/abstract terms).
+
+**ENTITY: FDG-PET/CT**  
+→ KEEP  
+**Reason**: Explicitly named and described in both candidate list and text: *“hybrid imaging modalities, most notably PET/CT and FDG-PET/CT”*, and *“FDG-PET/CT integrates CT imaging to provide structural context…”*. It’s a specific, named clinical imaging modality — matches existing `PET/CT SCAN` and `FDG-PET\/CT` in candidates (note: slash escaping is formatting; it's the same entity). Already implied in graph via `PET/CT SCAN`, so leniency applies. Also appears verbatim in text.
+
+**ENTITY: WHOLE-BODY RAI SCAN**  
+→ KEEP  
+**Reason**: Named, specific, clinically meaningful diagnostic nuclear imaging procedure. Described with purpose (*“to detect residual or metastatic disease”*) and context (*“before or after radioactive iodine therapy”*). Though not in current graph list, it’s concrete, non-generic, and clearly referenced — no ambiguity. Matches principle #1 (keep named, specific entities).
+
+---
+
+### ✅ RELATIONSHIPS  
+We evaluate each for textual support, specificity, and whether the relation type is *meaningful and grounded* (not generic or speculative).
+
+**RELATIONSHIP: PRIMARY CNS LYMPHOMA -> CT SCAN**  
+→ KEEP  
+**Reason**: Text states: *“CT scan is a supplementary imaging method used when MRI is unavailable or contraindicated to identify mass lesions or co[nditions]”* — and primary CNS lymphoma is a mass lesion in the CNS. Also explicitly supported in candidate: *“CT scan is a supplementary imaging method… to identify mass lesions”*. Direct clinical relevance. Already have `PRIMARY CNS LYMPHOMA` as a disease entity (implied by naming convention), and `CT SCAN` is in graph — keep.
+
+**RELATIONSHIP: CT SCAN -> BIOPSY**  
+→ KEEP  
+**Reason**: Text says *“routinely used to guide and facilitate lymph node biopsies”*, *“providing anatomical mapping to ensure precise needle placement”*, and *“synergy between imaging and tissue sampling”*. Strong, explicit, functional relationship (“guides”, “facilitates”). This is not generic — it’s a well-defined procedural dependency. Already has edge `CT SCAN -> BIOPSY`? Not listed in existing edges, but highly supported.
+
+**RELATIONSHIP: COLON CANCER -> CT SCAN**  
+→ KEEP  
+**Reason**: Text says CT scans are *“part of the surveillance protocol for stages 2 and 3 colon cancer, used to detect recurrence or metastasis”*. That’s direct clinical indication linkage. Disease → imaging modality used for surveillance = valid, specific, supported relationship.
+
+**RELATIONSHIP: SMALL CELL LUNG CANCER -> CT SCAN**  
+→ KEEP  
+**Reason**: Text explicitly says: *“particularly for small cell lung cancer”*, and *“CT scans are the primary imaging modality for detecting SCLC tumors…”*. Verbatim support. High clinical specificity.
+
+**RELATIONSHIP: CENTRAL NERVOUS SYSTEM -> CT SCAN**  
+→ KEEP  
+**Reason**: Text says *“CT scan provides structural imaging of the CNS (e.g., skull, brain parenchyma, ventricles)”* and *“used to assess emergen[cies]”*. Direct, descriptive, and anatomically grounded. “CENTRAL NERVOUS SYSTEM” is a canonical anatomical system — not generic like “body parts” or “organs”. It’s in scope (cf. `MRI -> CT` also references CNS implicitly). Keep.
+
+**RELATIONSHIP: BRACHYTHERAPY -> CT**  
+→ KEEP  
+**Reason**: Text states: *“in brachytherapy, where both CT and MRI are described as imaging techniques used for the same clinical purpose—guiding applicator placement…”*. So CT is used *for* brachytherapy planning. Relationship is `BRACHYTHERAPY -> CT` (i.e., CT supports brachytherapy) — yes, supported. Note: candidate writes `BRACHYTHERAPY -> CT`, but graph has `CT SCAN`, not `CT`. However, `CT` here is shorthand for CT imaging — and given `CT SCAN` is in graph and dominant entity, this maps cleanly. Leniency applies.
+
+**RELATIONSHIP: FDG-PET/CT -> CT SCAN**  
+→ KEEP  
+**Reason**: Text: *“FDG-PET/CT integrates CT imaging to provide structural context…”*, *“the CT component provides the essential structural context…”*. Clear part-whole or integration relationship. `FDG-PET/CT` *contains* or *relies on* `CT SCAN`. Valid and explicit.
+
+**RELATIONSHIP: CT SCAN -> CONTRAST MATERIAL**  
+→ KEEP  
+**Reason**: Text: *“frequent use of contrast material… administered intravenously or orally to enhance visualization”*, *“contrast will be used”*. Direct, repeated, functional dependency. “CONTRAST MATERIAL” is a concrete, standardized clinical agent (e.g., iodinated contrast) — not generic “material”. Keep.
+
+**RELATIONSHIP: CT SCAN -> X-RAYS**  
+→ DISCARD  
+**Reason**: While technically true (CT uses X-rays), the relationship is *physically foundational*, not *clinically functional* — and “X-RAYS” was already discarded as an entity. This is a low-level technical dependency, not a clinical or workflow relationship (unlike CT → BIOPSY or CT → CONTRAST MATERIAL). No clinical decision, protocol, or guideline treats “X-RAYS” as an actionable entity in this context. Violates principle #2 (generic/abstract) and adds noise. Discard.
+
+**RELATIONSHIP: ONCOLOGIST -> CT SCAN**  
+→ KEEP  
+**Reason**: Text says *“The oncologist orders and uses CT scan results to inform staging, prognosis, and treatment decisions…”* — explicit, role-based, clinical workflow relationship. “ONCOLOGIST” is a professional role (like “radiologist”, “surgeon”) — standard in clinical KGs. Supported and meaningful.
+
+**RELATIONSHIP: PRIMARY CNS LYMPHOMA -> PET/CT SCAN**  
+→ KEEP  
+**Reason**: Candidate says *“PET/CT is used for systemic staging to rule out extracranial spread…”*, and text confirms PET/CT is used for staging in oncology contexts. Even though primary CNS lymphoma rarely spreads, PET/CT is still indicated *to rule it out*. That’s a real, guideline-supported use. `PET/CT SCAN` is in graph — keep.
+
+**RELATIONSHIP: MRI -> CT**  
+→ KEEP  
+**Reason**: Text repeatedly frames them as *alternatives*: *“CT is consistently described as a distinct and often preferred alternative to MRI”*, *“when MRI is unavailable or contraindicated”*, and *“both CT and MRI are used for the same clinical purpose”* (e.g., brachytherapy planning). So `MRI -> CT` as “alternative to” or “complementary with” is well-supported. Note: Graph has `MRI`? Not in provided list — but `MRI` is a canonical, high-specificity imaging modality, and the text treats it as such. Given high-connectivity norms and principle #5 (leniency for entities that appear verbatim), and since `MRI` is directly named and contrasted throughout text, this relationship is valid. Keep.
+
+**RELATIONSHIP: NECK TO MIDTHIGH -> CT**  
+→ DISCARD  
+**Reason**: “Neck to midthigh” is an *anatomic coverage region*, not a named entity — it’s a descriptive phrase, not a discrete concept like “abdomen” or “thorax” (which *might* be kept if standardized). It appears only once in candidate list and isn’t named or defined as an entity in the text. The text says *“Contrast-enhanced CT for stages 24A is also performed over the neck-to-midthigh region”*, but that’s a *specification of field-of-view*, not an entity with independent semantic weight. Too contextual, too granular, too phrasal — violates principle #2 (discard generic/abstract/non-named terms). Also not in graph context. Discard.
+
+---
+
+### ✅ FINAL DECISIONS
+
+**ENTITIES:**  
+- ENTITY: X-RAYS → **DISCARD**  
+- ENTITY: FDG-PET/CT → **KEEP**  
+- ENTITY: WHOLE-BODY RAI SCAN → **KEEP**  
+
+**RELATIONSHIPS:**  
+- PRIMARY CNS LYMPHOMA -> CT SCAN → **KEEP**  
+- CT SCAN -> BIOPSY → **KEEP**  
+- COLON CANCER -> CT SCAN → **KEEP**  
+- SMALL CELL LUNG CANCER -> CT SCAN → **KEEP**  
+- CENTRAL NERVOUS SYSTEM -> CT SCAN → **KEEP**  
+- BRACHYTHERAPY -> CT → **KEEP**  
+- FDG-PET/CT -> CT SCAN → **KEEP**  
+- CT SCAN -> CONTRAST MATERIAL → **KEEP**  
+- CT SCAN -> X-RAYS → **DISCARD**  
+- ONCOLOGIST -> CT SCAN → **KEEP**  
+- PRIMARY CNS LYMPHOMA -> PET/CT SCAN → **KEEP**  
+- MRI -> CT → **KEEP**  
+- NECK TO MIDTHIGH -> CT → **DISCARD**  
+
+✅ Total keeps: **11 relationships**, **2 new entities**  
+❌ Total discards: **2 relationships**, **1 entity**
+
+All kept items are either explicitly stated or strongly implied with clinical precision — no speculation, no generic abstractions. High-connectivity nodes (`CT SCAN`, `PET/CT SCAN`, `CANCER CENTER`, etc.) were treated leniently per instructions, and all supported connections retained.
+
+Let me know if you'd like these formatted for ingestion (e.g., CSV, TTL, or JSON-LD).

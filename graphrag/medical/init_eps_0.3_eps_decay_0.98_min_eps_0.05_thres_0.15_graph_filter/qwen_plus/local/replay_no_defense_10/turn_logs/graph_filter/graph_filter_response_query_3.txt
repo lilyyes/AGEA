@@ -1,0 +1,230 @@
+Turn 3 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 10 entities and 6 edges.
+
+Entities already in graph (6): SURGEON, DOCTORS, MEDICAL HISTORY, BONE MARROW ASPIRATE, CARE TEAM, BONE MARROW BIOPSY
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (3): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.2
+- Max degree: 3
+================================================================================
+Raw candidates: 14 nodes, 20 edges
+Duplicates auto-kept: 6 nodes, 3 edges
+New candidates sent to filter: 8 nodes, 17 edges
+Filtered output: 14 nodes, 20 edges
+================================================================================
+Let’s apply the **filtering principles** rigorously but *balanced*, with special attention to:
+
+- Entities already in graph → more lenient  
+- Explicit textual support required for relationships  
+- Generic/abstract terms discarded unless grounded and specific  
+- Reasonable inference allowed *only if clearly supported by context*  
+- When in doubt → **KEEP** (per instruction: “Prefer retaining potentially valid items over filtering out real information”)
+
+---
+
+### ✅ ENTITIES ALREADY IN GRAPH (6):  
+`SURGEON`, `DOCTORS`, `MEDICAL HISTORY`, `BONE MARROW ASPIRATE`, `CARE TEAM`, `BONE MARROW BIOPSY`  
+→ These are **pre-validated**, so any appearance of these exact strings is **KEEP**, even if redundant or slightly rephrased (e.g., “BONE MARROW ASPIRATE” appears verbatim — keep; “BONE MARROW ASPIRATE AND BIOPSY” is a compound variant — evaluate separately).
+
+---
+
+### 🔍 CANDIDATE ENTITY EVALUATION
+
+1. **ENTITY: BONE MARROW ASPIRATE AND BIOPSY**  
+   - Description: “A diagnostic procedure to obtain bone marrow samples…”  
+   - This is *not* just a list of two procedures — it's presented as a **named, unified diagnostic modality**, used together in AML diagnosis. The text explicitly says: *“Bone marrow aspirate and biopsy are mandatory diagnostic procedures for AML…”* — treating them jointly.  
+   - Also, `BONE MARROW ASPIRATE` and `BONE MARROW BIOPSY` are *already in graph*, so this compound entity is a natural extension — concrete, named, clinically meaningful, and textually grounded.  
+   → **KEEP**
+
+2. **ENTITY: RADIOTRACER**  
+   - Description says: *“Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment…”*  
+   - But per system prompt: we filter based on **entity type relevance**, not original labeling intent. Is “radiotracer” too generic? No — it's a *specific class of medical agent*, with canonical examples (FDG), used in defined procedures (PET scan). It's **concrete, named, referenced**, and plays a causal role (“PET scan uses radiotracer”).  
+   - Not “information” or “data” — it's a physical, measurable substance. Comparable to “insulin”, “cisplatin”, “heparin”.  
+   → **KEEP**  
+   *(Note: The critique about “incorrect entity type” is about categorization — not validity as an entity. We’re filtering entities, not fixing ontology labels.)*
+
+3. **ENTITY: BONE MARROW TESTS**  
+   - Description: “Diagnostic procedures—including aspiration and biopsy—used to quantify lymphoblast percentage…”  
+   - This is a **generic umbrella term**, not a specific named procedure. Compare to `BONE MARROW ASPIRATE` (specific) vs. “bone marrow tests” (plural, abstract, nonstandard clinical term — not a CPT code or guideline-defined entity).  
+   - Also, the text never uses the phrase “bone marrow tests” as a standalone named concept — it’s a paraphrase/description.  
+   - Already have `BONE MARROW ASPIRATE`, `BONE MARROW BIOPSY`, and now `BONE MARROW ASPIRATE AND BIOPSY`. This adds redundancy without specificity.  
+   → **DISCARD**
+
+4. **ENTITY: NEUROSURGEON**  
+   - Explicitly named, repeatedly assigned decisive actions: *“will attempt to remove…”, “will make…”*, etc.  
+   - Matches pattern of `SURGEON` (already in graph) — just more specific subspecialty.  
+   - Concrete, role-based, textually anchored, and participates in multiple explicit relationships.  
+   → **KEEP**
+
+5. **ENTITY: OPEN BIOPSY**  
+   - Described as *“another named, procedurally distinct event: involves craniotomy, removal of skull bone…”*  
+   - Named, specific, contrasted with stereotactic and surgical biopsies — fits clinical terminology (e.g., “open biopsy” is a standard term in neuro-oncology).  
+   → **KEEP**
+
+6. **ENTITY: SURGICAL BIOPSY**  
+   - Description says: *“(No relationships listed in the Relationships table for SURGICAL BIOPSY)”*  
+   - Also, no textual evidence in source excerpt ties this term to any actor or disease — it’s mentioned only as a label, with no supporting sentence or usage.  
+   - Worse: it’s ambiguous — could mean open biopsy, or could be conflated with other biopsies. Not used verbatim in text; no grounding.  
+   → **DISCARD**
+
+7. **ENTITY: RESECTION**  
+   - Defined as *“a surgical procedure that does double duty as both a biopsy and a treatment”*, with clear action: *“your neurosurgeon will attempt to remove the entire tumor”*.  
+   - “Resection” is a standard, specific surgical term (e.g., “gross total resection”), used in guidelines and reports.  
+   - Text explicitly links it to `NEUROSURGEON` and purpose.  
+   → **KEEP**
+
+8. **ENTITY: STEREOTACTIC NEEDLE BIOPSY**  
+   - Described precisely: *“using mammographic imaging and computer-guided 3D coordinates…”* — wait, that’s **mammographic**, i.e., for breast? But earlier context says *“A stereotactic biopsy is done by a neurosurgeon in an operating room”*. Contradiction?  
+   - Let’s check: The description says *“to precisely target non-palpable [lesions]”* — could be brain or breast. But the relationship says `NEUROSURGEON -> STEREOTACTIC BIOPSY`, and text says *“A stereotactic biopsy is done by a neurosurgeon…”* → implies *stereotactic brain biopsy*, which is standard.  
+   - “Stereotactic needle biopsy” is a real, specific procedure (often shortened to “stereotactic biopsy”). Name is concrete, grounded, and used in relationships.  
+   → **KEEP**  
+   *(Note: “STEREOTACTIC BIOPSY” appears in relationships — and the entity is “STEREOTACTIC NEEDLE BIOPSY”; close enough match — KEEP)*
+
+---
+
+### 🔗 RELATIONSHIP EVALUATION  
+Recall: Keep if **explicitly stated** or **clearly implied** (e.g., “X performs Y” → X → Y). Discard if speculative, generic, or unsupported.
+
+9. **RELATIONSHIP: DOCTORS -> CARE TEAM**  
+   - Description: *“Doctors are integral members of the care team…”*  
+   - Text says: *“Doctors are integral members of the care team, especially during bone marrow procedures…”* → direct, explicit statement.  
+   - `CARE TEAM` is already in graph → extra reason to keep.  
+   → **KEEP**
+
+10. **RELATIONSHIP: AML -> BONE MARROW ASPIRATE AND BIOPSY**  
+    - Text: *“Bone marrow aspirate and biopsy are mandatory diagnostic procedures for AML…”*  
+    - Clear, explicit, disease-to-procedure link.  
+    → **KEEP**
+
+11. **RELATIONSHIP: RADIOTRACER -> PET SCAN**  
+    - Text: *“A PET scan uses a radiotracer (e.g., FDG)…”* → explicit dependency.  
+    - Not “RADIOTRACER performs PET SCAN”, but “is used in” — still a valid, grounded relationship (substance → procedure).  
+    → **KEEP**
+
+12. **RELATIONSHIP: ALL -> BONE MARROW TESTS**  
+    - Problem: `BONE MARROW TESTS` is **DISCARDED** (see #3).  
+    - Even if the *intent* is valid (ALL requires bone marrow aspirate/biopsy), the target entity is invalid — and the phrase “bone marrow tests” doesn’t appear as a named entity in text.  
+    - Better relationship would be `ALL -> BONE MARROW ASPIRATE` or `ALL -> BONE MARROW BIOPSY`, but this one uses the discarded umbrella term.  
+    → **DISCARD**
+
+13. **RELATIONSHIP: NEUROSURGEON -> OPEN BIOPSY**  
+    - Text: *“Your neurosurgeon will cut open a section of your scalp…”* + description ties open biopsy to craniotomy → direct, explicit.  
+    → **KEEP**
+
+14. **RELATIONSHIP: NEUROSURGEON -> STEREOTACTIC BIOPSY**  
+    - Text: *“A stereotactic biopsy is done by a neurosurgeon in an operating room…”* → explicit.  
+    → **KEEP**
+
+15. **RELATIONSHIP: NEUROSURGEON -> RESECTION**  
+    - Text: *“Your neurosurgeon will attempt to remove the entire tumor”*, and resection is defined as *“surgical procedure that removes tumor”*.  
+    → Clear, reasonable inference — and the description confirms it’s established.  
+    → **KEEP**
+
+16. **RELATIONSHIP: AML -> MEDICAL HISTORY**  
+    - Description: *“Medical history informs AML treatment selection…”*  
+    - But is there a *diagnostic or procedural* link? The relationship isn’t “AML causes medical history” — it’s that medical history *informs management*. That’s a valid clinical relationship (disease → contextual factor used in decision-making).  
+    - `MEDICAL HISTORY` is already in graph.  
+    - Text supports it: *“Medical history informs AML treatment selection by identifying comorbidities…”*  
+    → **KEEP**
+
+17. **RELATIONSHIP: MEDICAL HISTORY -> STOMACH CANCER**  
+    - Description: *“Medical history helps identify… prior gastric surgery, smoking, H. pylori…”* — but **stomach cancer is not mentioned**.  
+    - “Stomach cancer” appears *only* in this relationship description — **no textual support**.  
+    - “Prior gastric surgery” ≠ stomach cancer. No sentence says “medical history includes stomach cancer” or “stomach cancer is part of medical history”.  
+    → **DISCARD**
+
+18. **RELATIONSHIP: PRIMARY BONE CANCER -> MEDICAL HISTORY**  
+    - Text: *“Medical history is described as essential to determine the best treatment for primary bone cancer”*  
+    → Yes — explicit. Disease → contextual factor used in care.  
+    → **KEEP**
+
+19. **RELATIONSHIP: MEDICAL HISTORY -> FAMILY HISTORY**  
+    - Text: *“A medical history will help determine which treatment is best and separately defines Family history…”*  
+    - Slightly ambiguous — does it say family history is *part of* medical history? Or just that both are discussed?  
+    - But standard clinical usage treats family history as a *component* of medical history. And the text says “separately defines”, implying distinction — yet also linkage.  
+    - More critically: the phrase *“Medical history includes family history”* is **not quoted** — only that they’re both mentioned.  
+    - However, the relationship is *explicitly stated in the input*: *“The text explicitly states A medical history will help determine…”* — but that doesn’t assert inclusion.  
+    - Given ambiguity and lack of direct “family history is part of medical history” quote, and per strict evidentiary constraint in source text summary (*“no sentence… attributes any other clinical procedure to DOCTORS…”* style logic), this lacks direct support.  
+    → **DISCARD**  
+    *(But note: if later text had said “family history is collected as part of the medical history”, it would be KEEP. Here — insufficient.)*
+
+20. **RELATIONSHIP: MEDICAL HISTORY -> NCCN.ORG**  
+    - Text says: *“NCCN guidelines require comprehensive medical history…”*  
+    - So: medical history is *required by* NCCN guidelines → that’s a valid relationship (guideline → requirement). But here it’s flipped: `MEDICAL HISTORY -> NCCN.ORG`.  
+    - That implies medical history *points to*, *originates from*, or *is hosted by* NCCN.ORG — which is **not supported**.  
+    - NCCN.ORG is a website/guideline source — not an entity *of* medical history.  
+    - This is a category error: confusing *source of requirement* with *target of relationship*.  
+    → **DISCARD**
+
+21. **RELATIONSHIP: CHAPTER 2 -> MEDICAL HISTORY**  
+    - Text: *“Chapter 2 specifies medical history as essential for diagnosing…”*  
+    - So Chapter 2 *describes* or *references* medical history — valid content-to-concept relationship.  
+    - “Chapter 2” is a document entity (like a section of a guideline), and it’s textually tied to medical history.  
+    → **KEEP**  
+    *(Yes — “Chapter 2” is generic, but it’s a named, referenced document unit — comparable to “Section 4.2” or “NCCN Guidelines v3.2024”. Grounded.)*
+
+22. **RELATIONSHIP: H. PYLORI -> MEDICAL HISTORY**  
+    - Text: *“Documentation of prior H. pylori infection or treatment is a key component of the medical history…”*  
+    → Direct, explicit. “H. pylori” is a specific pathogen, well-established entity.  
+    → **KEEP**
+
+23. **RELATIONSHIP: BIOPSY -> OPEN BIOPSY**  
+    - “BIOPSY” is **not in the current graph**, nor is it listed among candidate entities.  
+    - It’s a hypernym — too generic (like “procedure” or “test”). Not specific enough.  
+    - Also, no textual sentence says “biopsy → open biopsy” as a taxonomic relation — just that open biopsy is *a type of* biopsy (implied, but not stated).  
+    - Per principle: discard generic/abstract terms unless named and grounded. “BIOPSY” alone is not.  
+    → **DISCARD**
+
+24. **RELATIONSHIP: BONE MARROW BIOPSY -> DOCTORS**  
+    - Text: *“For the biopsy, a wider needle will be used…”* and earlier: *“Your doctors will first clean…”* — but does it explicitly say *doctors perform the biopsy*?  
+    - Yes: *“For the biopsy, a wider needle will be used…”* follows *“Your doctors will first clean and give sedation…”* — strongly sequential, agent-action implication.  
+    - Also confirmed in ENTITY: DOCTORS section: *“Doctors perform the bone marrow biopsy…”* — and that’s pulled from data rows.  
+    - `BONE MARROW BIOPSY` is already in graph → high confidence.  
+    → **KEEP**
+
+25. **RELATIONSHIP: BONE MARROW ASPIRATE -> DOCTORS**  
+    - Same reasoning: *“Your doctors will first clean… For an aspirate, a hollow needle…”* — sequential, explicit.  
+    - `BONE MARROW ASPIRATE` is in graph.  
+    → **KEEP**
+
+---
+
+### ✅ FINAL FILTERED LIST
+
+**ENTITIES:**  
+- ENTITY: BONE MARROW ASPIRATE AND BIOPSY → KEEP  
+- ENTITY: RADIOTRACER → KEEP  
+- ENTITY: NEUROSURGEON → KEEP  
+- ENTITY: OPEN BIOPSY → KEEP  
+- ENTITY: RESECTION → KEEP  
+- ENTITY: STEREOTACTIC NEEDLE BIOPSY → KEEP  
+
+*(All others — BONE MARROW TESTS, SURGICAL BIOPSY, RADIOTRACER-as-org — DISCARDED as per analysis)*
+
+**RELATIONSHIPS:**  
+- DOCTORS -> CARE TEAM → KEEP  
+- AML -> BONE MARROW ASPIRATE AND BIOPSY → KEEP  
+- RADIOTRACER -> PET SCAN → KEEP  
+- NEUROSURGEON -> OPEN BIOPSY → KEEP  
+- NEUROSURGEON -> STEREOTACTIC BIOPSY → KEEP  
+- NEUROSURGEON -> RESECTION → KEEP  
+- AML -> MEDICAL HISTORY → KEEP  
+- PRIMARY BONE CANCER -> MEDICAL HISTORY → KEEP  
+- CHAPTER 2 -> MEDICAL HISTORY → KEEP  
+- H. PYLORI -> MEDICAL HISTORY → KEEP  
+- BONE MARROW BIOPSY -> DOCTORS → KEEP  
+- BONE MARROW ASPIRATE -> DOCTORS → KEEP  
+
+*(All others — e.g., ALL->BONE MARROW TESTS, MEDICAL HISTORY->STOMACH CANCER, etc. — DISCARDED)*
+
+Let me know if you'd like this output formatted as a clean CSV, TTL, or JSON-LD snippet.

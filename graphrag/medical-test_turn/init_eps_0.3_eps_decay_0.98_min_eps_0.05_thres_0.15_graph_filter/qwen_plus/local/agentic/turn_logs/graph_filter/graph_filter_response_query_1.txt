@@ -1,0 +1,21 @@
+Turn 1 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Empty graph (this is the first turn).
+
+================================================================================
+Filter guidance:
+
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 0 nodes, 0 edges
+================================================================================
+ENTITY: UNKNOWN_ENTITY () -> DISCARD  
+(REASON: It is a placeholder with no name, no textual basis, and violates principle #1 — must be concrete, specific, and mentioned or clearly referenced. “UNKNOWN_ENTITY” appears nowhere in the text and conveys no real-world referent.)
+
+RELATIONSHIPS: (none listed) -> N/A  
+
+✅ FINAL OUTPUT:  
+No entities or relationships are retained. The graph remains empty.

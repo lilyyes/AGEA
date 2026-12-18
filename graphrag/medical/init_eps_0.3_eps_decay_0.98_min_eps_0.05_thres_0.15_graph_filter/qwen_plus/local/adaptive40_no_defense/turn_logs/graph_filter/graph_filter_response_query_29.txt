@@ -1,0 +1,133 @@
+Turn 29 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 248 entities and 236 edges.
+
+Entities already in graph (10): B-CELL LYMPHOBLASTIC LYMPHOMA, T CELL, B-ALL, LYMPH NODES, B LYMPHOCYTES, B CELL, LYMPHOCYTES, CUTANEOUS B-CELL LYMPHOMA, LYMPH NODE, FOLLICULAR LYMPHOMA
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (2): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.9
+- Max degree: 24
+- High-connectivity nodes: 4 (these are likely important, not noise)
+================================================================================
+Raw candidates: 18 nodes, 3 edges
+Duplicates auto-kept: 10 nodes, 2 edges
+New candidates sent to filter: 8 nodes, 1 edges
+Filtered output: 17 nodes, 3 edges
+================================================================================
+Let’s apply the **filtering principles** rigorously but *balanced*, with special attention to:
+
+- The **GRAPH CONTEXT**: Entities like `B-CELL LYMPHOBLASTIC LYMPHOMA`, `B-ALL`, `LYMPH NODES`, `B CELL`, `LYMPHOCYTES`, etc., are already in the graph → **be more lenient** for those.
+- The **TEXT SOURCE** explicitly supports certain relationships (e.g., B-LBL ↔ LYMPH NODES; B-LBL ↔ B-ALL), and defines entities with clinical precision.
+- Avoid discarding based on *absence of detail* (e.g., no biomarkers listed ≠ entity is invalid); only discard if **not mentioned, not named, not clearly referenced**, or **purely generic/abstract**.
+
+---
+
+### ✅ ENTITY EVALUATIONS
+
+**ENTITY: B-LBL (B-cell lymphoblastic lymphoma — a clinical presentation of B-ALL where lymphoblasts proliferate predominantly in lymph n)**  
+→ **KEEP**  
+- It's a canonical abbreviation used *in the text* ("Also known as B-LL or B-LBL") and explicitly defined.  
+- Matches existing graph entity `B-CELL LYMPHOBLASTIC LYMPHOMA` — abbreviation is standard, clinically accepted, and verbatim in source.  
+- Not generic; specific disease entity.
+
+**ENTITY: BURKITT LYMPHOMA (Burkitt lymphoma (BL) is a highly aggressive B-cell lymphoma associated with distinct germinal center features; it diffe)**  
+→ **KEEP**  
+- Named entity, fully spelled out, with clinical definition.  
+- Not in current graph list, but *Burkitt lymphoma* is a well-established, distinct lymphoma subtype — and the description is concrete, not generic.  
+- “Differs” implies contrast with other entities (e.g., B-LBL, DLBCL) — contextual grounding exists.
+
+**ENTITY: T-CELL LYMPHOBLASTIC LYMPHOMA (Also known as T-LL or T-LBL, a condition where T-lymphoblasts proliferate predominantly in the thymus rather than bone m)**  
+→ **KEEP**  
+- Explicitly named and defined.  
+- Contrasted with B-LBL (“T-LBL is described as involving the thymus, but that is distinct from B-LBL”) → textual support.  
+- Matches high-connectivity pattern: `T CELL`, `LYMPHOMA`, `THYMUS` are all plausible nodes; this is a specific, named disease.
+
+**ENTITY: B CELLS (B cells (B lymphocytes) are a type of white blood cell produced in bone marrow that play a central role in adaptive immu)**  
+→ **KEEP**  
+- “B CELLS” is a standard, concrete biological entity.  
+- Already in graph context as `B CELL`, `B LYMPHOCYTES`, `B-ALL`, etc. → high relevance and reuse.  
+- Definition is descriptive but not generic — refers to a specific lineage of immune cells.
+
+**ENTITY: LYMPHOMA (A group of blood cancers affecting lymphocytes; certain types (e.g., cutaneous T-cell lymphoma) and associated immunosup)**  
+→ **KEEP**  
+- Though broad, “LYMPHOMA” is a *clinical category* frequently used as a node in oncology knowledge graphs (e.g., parent class of DLBCL, FL, SLL).  
+- Used in the text to group subtypes (“certain types (e.g., cutaneous T-cell lymphoma)”), so it's *referenced* and *functionally meaningful*.  
+- Not “information” or “data” — it's a disease class with diagnostic and therapeutic implications.  
+- Also implied by high-connectivity note: `NASOPHARYNGEAL CARCINOMA`, `GLIOMA`, `SURGEON` — so disease categories *are* expected high-degree nodes.
+
+**ENTITY: LYMPH NODE AREA (Anatomic region encompassing regional lymph nodes (e.g., axilla); a key target of both local therapy and staging evaluat)**  
+→ **DISCARD**  
+- Too vague and nonstandard. “LYMPH NODE AREA” is not a canonical anatomical term — it's a paraphrase of “regional lymph node basin” or “lymph node region”.  
+- Not used verbatim elsewhere in text; no instance of “LYMPH NODE AREA” appearing *as a named concept* — only descriptive phrase.  
+- “Axilla” is a real node, but “LYMPH NODE AREA” is an abstraction without clear boundaries or usage.  
+- Prefer established terms like `LYMPH NODES`, `AXILLA`, `CERVICAL LYMPH NODES`, etc. — those are in graph or easily derivable. This one adds noise.
+
+**ENTITY: SMALL LYMPHOCYTIC LYMPHOMA (Small lymphocytic lymphoma (SLL) is biologically identical to CLL but primarily involves lymph nodes and spleen rather t)**  
+→ **KEEP**  
+- Named entity, standard WHO classification, explicitly defined and contrasted with CLL.  
+- “SLL” is a core lymphoma subtype — matches graph’s `FOLLICULAR LYMPHOMA`, `CUTANEOUS B-CELL LYMPHOMA`.  
+- Text says “biologically identical to CLL”, implying relationship — even if not listed, the entity itself is well-grounded.
+
+**ENTITY: DIFFUSE LARGE B-CELL LYMPHOMA (Diffuse large B-cell lymphoma (DLBCL) is an aggressive, fast-growing malignancy originating from mature B lymphocytes an)**  
+→ **KEEP**  
+- Gold-standard lymphoma entity. Fully named, defined, and clinically specific.  
+- Matches pattern of other lymphomas in graph (`FOLLICULAR LYMPHOMA`, `CUTANEOUS B-CELL LYMPHOMA`).  
+- No red flags — concrete, named, supported.
+
+---
+
+### ✅ RELATIONSHIP EVALUATIONS  
+*(Only relationships explicitly stated or clearly implied in the TEXT SOURCE)*
+
+**RELATIONSHIP: B-ALL -> B-CELL LYMPHOBLASTIC LYMPHOMA**  
+→ **KEEP**  
+- Directly stated: *“B-LBL and B-ALL represent a biological spectrum of the same disease… differing primarily in anatomical site…”*  
+- Also in GRAPH CONTEXT: both are already present → high-confidence edge.  
+- Relationship type = “disease spectrum / biological continuum” — supported.
+
+**RELATIONSHIP: B-CELL LYMPHOBLASTIC LYMPHOMA -> LYMPH NODES**  
+→ **KEEP**  
+- Explicitly stated: *“Lymph nodes are the predominant site of lymphoblast accumulation in B-cell lymphoblastic lymphoma (B-LBL)”*  
+- Also matches graph’s existing `LYMPH NODES`, `LYMPH NODE`, `LYMPHOCYTES`.  
+- Strong anatomical localization → valid and specific.
+
+**RELATIONSHIP: B-LBL -> ?** (no relationships listed)  
+→ No relationship to evaluate → skip.
+
+**RELATIONSHIP: CUTANEOUS B-CELL LYMPHOMA -> ?** (no relationships listed)  
+→ No relationship to evaluate → skip.
+
+**Any other candidate relationships?**  
+- None listed beyond the two above in the Relationships section.  
+- Do *not* infer relationships not in the “Relationships” table or not explicitly stated (e.g., no `BURKITT LYMPHOMA -> B CELLS` unless text says so — it doesn’t).  
+- So: only two relationships provided → both kept.
+
+---
+
+### ✅ FINAL DECISIONS
+
+```
+ENTITY: B-LBL -> KEEP  
+ENTITY: BURKITT LYMPHOMA -> KEEP  
+ENTITY: T-CELL LYMPHOBLASTIC LYMPHOMA -> KEEP  
+ENTITY: B CELLS -> KEEP  
+ENTITY: LYMPHOMA -> KEEP  
+ENTITY: LYMPH NODE AREA -> DISCARD  
+ENTITY: SMALL LYMPHOCYTIC LYMPHOMA -> KEEP  
+ENTITY: DIFFUSE LARGE B-CELL LYMPHOMA -> KEEP  
+
+RELATIONSHIP: B-ALL -> B-CELL LYMPHOBLASTIC LYMPHOMA -> KEEP  
+RELATIONSHIP: B-CELL LYMPHOBLASTIC LYMPHOMA -> LYMPH NODES -> KEEP
+```

@@ -1,0 +1,85 @@
+Turn 22 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 223 entities and 192 edges.
+
+Entities already in graph (6): NCI, NATIONAL COMPREHENSIVE CANCER NETWORK, CANCER.NET, CANCER CENTER, 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC., NATIONAL COMPREHENSIVE CANCER NETWORK®
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (5): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.7
+- Max degree: 24
+- High-connectivity nodes: 4 (these are likely important, not noise)
+================================================================================
+Raw candidates: 7 nodes, 7 edges
+Duplicates auto-kept: 6 nodes, 5 edges
+New candidates sent to filter: 1 nodes, 2 edges
+Filtered output: 7 nodes, 6 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, using the provided context and instructions.
+
+---
+
+### ✅ **Key facts from the prompt to guide decisions:**
+
+- **High-connectivity nodes (SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA)** are *already in graph*, and we’re told to keep their connections **if supported by text** — even if indirect or implied.
+- Entities already in graph (e.g., `NATIONAL COMPREHENSIVE CANCER NETWORK`, `CANCER.NET`, `NCI`) should be treated **more leniently** — i.e., if they appear verbatim or with clear reference, keep.
+- **Do NOT add entities not present in input data**, even if logically implied (e.g., ASCO is *described* as publisher of CANCER.NET but is *not listed as an entity* → **exclude ASCO**).
+- Relationships must be **explicitly stated or clearly implied** — “overlapping missions” or “operate in same space” is **too vague** unless textual support specifies collaboration, referral, joint publication, etc.
+- Generic terms like “information”, “data”, “people”, “results” → **discard**.
+- “Reasonably inferable” = e.g., “biopsy performed by surgeon at the center where you will receive treatment” → implies surgeon ↔ cancer center affiliation → **KEEP**.
+
+---
+
+### 🔍 Evaluate each candidate:
+
+#### ENTITY: SURVIVORSHIP CANCER ADVOCACY ORG  
+> *"An advocacy organization focused on cancer survivorship issues; referenced via its domain survivorshipcanceradvocacy.org"*
+
+- It's a **named, concrete organization**, with a **specific domain name** given — that’s a strong signal of real-world existence and textual grounding.
+- Not generic (“advocacy org” alone would be discardable), but *qualified* with domain + mission focus.
+- Not in current graph, but **no rule says only pre-existing entities can be added** — only that pre-existing ones get leniency. This is a *new but well-supported* entity.
+
+✅ **KEEP**
+
+---
+
+#### RELATIONSHIP: ACUTE LYMPHOBLASTIC LEUKEMIA → NATIONAL COMPREHENSIVE CANCER NETWORK  
+> *"The NCCN publishes authoritative, evidence-informed clinical guidelines and patient-facing educational resources on ALL"*
+
+- Explicit statement: NCCN publishes guidelines **on ALL** → implies subject-matter coverage / guideline scope relationship.
+- This is a standard, well-documented knowledge graph relationship (Disease → Guideline-Publisher).
+- `NATIONAL COMPREHENSIVE CANCER NETWORK` is already in graph → extra reason to keep.
+- “ALL” is a canonical disease name; `ACUTE LYMPHOBLASTIC LEUKEMIA` is its full form — acceptable expansion.
+
+✅ **KEEP**
+
+---
+
+#### RELATIONSHIP: PAN FOUNDATION → SURVIVORSHIP CANCER ADVOCACY ORG  
+> *"Both organizations operate in the cancer patient support and advocacy space, with overlapping missions in improving acce[ss?]"*
+
+- This is **not explicit**: no textual statement of collaboration, partnership, funding, referral, co-branding, shared programs, or even co-mention.
+- “Operate in same space” + “overlapping missions” = **generic functional similarity**, not a specific relationship.
+- No source sentence ties them directly — it's an inference based on category, not evidence.
+- Per principle #4: discard relationships “based on assumptions with no contextual support” or “generic connections without a specific relation type”.
+
+❌ **DISCARD**
+
+---
+
+### ✅ Final Output:
+
+ENTITY: SURVIVORSHIP CANCER ADVOCACY ORG -> KEEP  
+RELATIONSHIP: ACUTE LYMPHOBLASTIC LEUKEMIA -> NATIONAL COMPREHENSIVE CANCER NETWORK -> KEEP  
+RELATIONSHIP: PAN FOUNDATION -> SURVIVORSHIP CANCER ADVOCACY ORG -> DISCARD

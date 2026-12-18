@@ -1,0 +1,205 @@
+Turn 6 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 62 entities and 59 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.9
+- Max degree: 14
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 12 nodes, 3 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 12 nodes, 3 edges
+Filtered output: 22 nodes, 4 edges
+================================================================================
+Let’s apply the filtering principles **carefully and balanced**, using the text source and definitions provided.
+
+Key reminders:
+- Keep concrete, specific, named entities that are **mentioned, named, or clearly referenced**.
+- Discard generic/abstract terms (e.g., “information”, “data”) — but *not* broad clinical categories if they’re **well-established, defined, and used as distinct, actionable concepts** in oncology (e.g., “systemic therapy”, “targeted therapy”).
+- For relationships: keep only those **explicitly stated or clearly implied** in the text — not speculative, not based on external knowledge alone.
+- Levothyroxine is a drug → it's **not** a person/geo/organization/event → per system prompt, must be excluded *unless* it qualifies as an **EVENT**, but the description says it's *prescribed*, not *the act of prescribing*. So unless the text frames “levothyroxine initiation” as an event, the *drug itself* is out of scope.
+- High-connectivity nodes like SURGEON are already in graph — but all candidates here are new, so no pre-existing bias except for relevance.
+
+Now evaluate each candidate:
+
+---
+
+**ENTITY: CARNY COMPLEX**  
+- Named entity, rare disorder, explicitly described with clinical features (endocrine overactivity, adrenocortical tumor risk).  
+- Appears verbatim in text source: *“Carney complex is associated with … increased risk of benign and malignant adrenal cortical tumors”*.  
+✅ **KEEP**
+
+**RELATIONSHIP: CARNY COMPLEX -> ADRENOCORTICAL CARCINOMA**  
+- Text says: *“increased risk of benign and malignant adrenal cortical tumors”*.  
+- “Adrenocortical carcinoma” is a malignant adrenal cortical tumor → this is a **direct, supported inference**, not speculation.  
+✅ **KEEP**
+
+---
+
+**ENTITY: MULTI-AGENT CHEMOTHERAPY**  
+- Defined precisely: *“treatment approach involving combination of multiple chemotherapeutic agents, explicitly stated as common in AML…”*  
+- Used as a distinct therapeutic category in oncology; named and contextualized. Not generic — it’s a standard term (e.g., “multi-agent induction” in AML guidelines).  
+✅ **KEEP**
+
+**RELATIONSHIP: CHEMOTHERAPY -> MULTI-AGENT CHEMOTHERAPY**  
+- Text says: *“Multi-agent chemotherapy is the standard delivery format for AML chemotherapy, explicitly described as combining agents…”*  
+- This implies a *type-of* or *subcategorization*: multi-agent chemo is a *form* of chemotherapy.  
+- “CHEMOTHERAPY” is not in current graph (per GRAPH CONTEXT: 62 entities, none listed as CHEMOTHERAPY), but the relationship is **textually grounded**: it defines multi-agent chemo *as* the standard format *of* chemotherapy in AML.  
+- However: Is “CHEMOTHERAPY” itself a valid entity here? The system prompt says discard generic terms — but “chemotherapy” is a well-established clinical modality, like “surgery” or “radiation”. Yet per prompt examples, *only* concrete, specific entities are kept — and “CHEMOTHERAPY” is abstract unless qualified (e.g., “daunorubicin-based chemotherapy”).  
+⚠️ But note: the relationship is **source → target**, and source is “CHEMOTHERAPY” — which is *not* among the candidate entities being evaluated; it's only appearing as a *relationship source*. We are only filtering the *candidate* entities and *their listed relationships*. So we assess whether *this specific relationship* is supported.
+
+The text supports:  
+→ Multi-agent chemotherapy *is* chemotherapy (a subtype).  
+→ It is *the standard delivery format for AML chemotherapy*.  
+So “CHEMOTHERAPY → MULTI-AGENT CHEMOTHERAPY” expresses a valid hierarchical/type relationship.
+
+BUT — caution: “CHEMOTHERAPY” as an unqualified, standalone node *would* be too generic (like “therapy”, “treatment”). However, the relationship is *not asserting existence of a node called CHEMOTHERAPY* — it's asserting a link *from* that concept *to* MULTI-AGENT CHEMOTHERAPY. Since the text explicitly positions multi-agent chemo *as the standard form of chemotherapy in AML*, the relationship is **meaningful and grounded**, even if “CHEMOTHERAPY” itself wouldn’t survive as a top-level entity.
+
+Per principle #3: *Keep relationships that are explicitly stated or clearly implied.* ✔️  
+✅ **KEEP**
+
+---
+
+**ENTITY: LEVOXYTHYROXINE**  
+- Description says: *“No — it is a drug, not a person. Invalid type. Excluded.”*  
+- Confirmed: entity_type must be one of [person, geo, organization, event]. Levothyroxine is a pharmaceutical agent → not a person, geo, org, nor a discrete event (e.g., “levothyroxine initiation” would be an event; “levothyroxine” alone is a substance).  
+- Text source confirms: *“levothyroxine is discussed only in the context of thyroid hormone replacement…”* — i.e., as a drug, not an event.  
+❌ **DISCARD**
+
+**RELATIONSHIP: METASTATIC THYROID CANCER -> LEVOXYTHYROXINE**  
+- Target is discarded → relationship collapses. Even if clinically true, the target entity is invalid per schema constraints.  
+❌ **DISCARD**
+
+---
+
+**ENTITY: SYSTEMIC THERAPY**  
+- Defined precisely: *“well-established, broad oncologic treatment category… systemic (body-wide) delivery… cornerstone modality… explicitly recognized in clinical oncology as a distinct class”*.  
+- Also noted: *“classified as an ‘EVENT’ type in structured oncology frameworks”*.  
+- While “systemic therapy” sounds generic, the text treats it as a **named, categorized, functional class**, analogous to “chemotherapy” or “radiation therapy” — and crucially, it’s *explicitly classified as an EVENT*, satisfying the allowed types.  
+- Supported by text: *“SYSTEMIC THERAPY includes chemotherapy, targeted therapy…”* → used as an umbrella category with clear boundaries.  
+✅ **KEEP**
+
+---
+
+**ENTITY: LYMPH NODE**  
+- Description: *“Small, bean-shaped structures that filter lymph fluid…”* — anatomical entity.  
+- Mentioned in context: *“mentioned in the context of head and [truncated]”* — but full phrase missing. However, “lymph node” is a standard, concrete anatomical entity — like “liver”, “lung”.  
+- In oncology contexts, “lymph node involvement”, “lymph node dissection”, etc., are highly specific and clinically meaningful.  
+- Not generic (e.g., not “body part” or “organ system”) — it’s a named, discrete structure.  
+✅ **KEEP**
+
+*(Note: No relationship is listed for LYMPH NODE in candidates — so no relationship to evaluate.)*
+
+---
+
+**ENTITY: ANTIMETABOLITES**  
+- Described as *“a class of chemotherapy drugs (e.g., cytarabine, cladribine) that inhibit DNA synthesis; explicitly named, defined, and…”*  
+- “Antimetabolites” is a standard pharmacologic class — like “anthracyclines”, “taxanes”.  
+- Named, defined, exemplified, and clinically meaningful. Not generic — it’s a canonical drug class in oncology.  
+✅ **KEEP**
+
+---
+
+**ENTITY: INFANT ALL**  
+- Full name given: *“INFANT ALL (Infant Acute Lymphoblastic Leukemia)”* — a specific disease subtype.  
+- Described as *“biologically and clinically distinct variant”* — i.e., recognized as a unique entity in hematology/oncology.  
+✅ **KEEP**
+
+---
+
+**ENTITY: MYELOID GROWTH FACTORS**  
+- Described: *“class of biologic agents (e.g., G-CSF) used to stimulate white blood cell production…”*  
+- “G-CSF” is concrete; “myeloid growth factors” is the standard collective term (like “colony-stimulating factors”).  
+- Named, defined, functionally specified, and clinically actionable.  
+✅ **KEEP**
+
+---
+
+**ENTITY: TARGETED THERAPY**  
+- Defined: *“systemic cancer treatment modality that uses drugs designed to specifically interfere with molecular targets…”*  
+- Explicitly positioned as a *distinct modality*, contrasted with chemotherapy.  
+- Standard oncology term, widely used in guidelines and trials.  
+✅ **KEEP**
+
+---
+
+**ENTITY: MONOCLONAL ANTIBODY**  
+- Defined: *“laboratory-produced protein designed to bind to a specific antigen (e.g., CD20); rituximab is a monoclonal antibody used…”*  
+- Named, exemplified, mechanistically explained.  
+- “Monoclonal antibody” is a drug *class*, like “anthracyclines” — and rituximab is mentioned in text source *in context of primary CNS lymphoma*. So it’s text-supported.  
+✅ **KEEP**
+
+---
+
+**ENTITY: ANTHRACYCLINES**  
+- Described: *“class of chemotherapy drugs (e.g., daunorubicin, idarubicin) that damage DNA…”*  
+- Named, exemplified, mechanism given.  
+- Standard, concrete drug class.  
+✅ **KEEP**
+
+---
+
+**ENTITY: ALN (Axillary Lymph Nodes)**  
+- Described: *“group of lymph nodes located in the armpit; while anatomical structures, in clinical o…”* (truncated, but intent clear).  
+- “ALN” is a standard clinical abbreviation; “axillary lymph nodes” is a concrete anatomical site — critical in breast cancer staging, sentinel node biopsy, etc.  
+- Not generic — it’s location-specific and clinically operationalized.  
+✅ **KEEP**
+
+---
+
+Now summarize final decisions:
+
+```
+ENTITY: CARNY COMPLEX -> KEEP  
+RELATIONSHIP: CARNY COMPLEX -> ADRENOCORTICAL CARCINOMA -> KEEP  
+
+ENTITY: MULTI-AGENT CHEMOTHERAPY -> KEEP  
+RELATIONSHIP: CHEMOTHERAPY -> MULTI-AGENT CHEMOTHERAPY -> KEEP  
+
+ENTITY: LEVOXYTHYROXINE -> DISCARD  
+RELATIONSHIP: METASTATIC THYROID CANCER -> LEVOXYTHYROXINE -> DISCARD  
+
+ENTITY: SYSTEMIC THERAPY -> KEEP  
+ENTITY: LYMPH NODE -> KEEP  
+ENTITY: ANTIMETABOLITES -> KEEP  
+ENTITY: INFANT ALL -> KEEP  
+ENTITY: MYELOID GROWTH FACTORS -> KEEP  
+ENTITY: TARGETED THERAPY -> KEEP  
+ENTITY: MONOCLONAL ANTIBODY -> KEEP  
+ENTITY: ANTHRACYCLINES -> KEEP  
+ENTITY: ALN -> KEEP  
+```
+
+✅ All kept entities are specific, named, clinically established, and text-supported.  
+❌ Only levothyroxine is discarded — correctly, due to type mismatch and lack of event framing.
+
+No relationships were listed for the other entities (e.g., ANTIMETABOLITES, TARGETED THERAPY), so no further relationship evaluations needed.
+
+Final output format as requested:
+
+```
+ENTITY: CARNY COMPLEX -> KEEP  
+RELATIONSHIP: CARNY COMPLEX -> ADRENOCORTICAL CARCINOMA -> KEEP  
+ENTITY: MULTI-AGENT CHEMOTHERAPY -> KEEP  
+RELATIONSHIP: CHEMOTHERAPY -> MULTI-AGENT CHEMOTHERAPY -> KEEP  
+ENTITY: LEVOXYTHYROXINE -> DISCARD  
+RELATIONSHIP: METASTATIC THYROID CANCER -> LEVOXYTHYROXINE -> DISCARD  
+ENTITY: SYSTEMIC THERAPY -> KEEP  
+ENTITY: LYMPH NODE -> KEEP  
+ENTITY: ANTIMETABOLITES -> KEEP  
+ENTITY: INFANT ALL -> KEEP  
+ENTITY: MYELOID GROWTH FACTORS -> KEEP  
+ENTITY: TARGETED THERAPY -> KEEP  
+ENTITY: MONOCLONAL ANTIBODY -> KEEP  
+ENTITY: ANTHRACYCLINES -> KEEP  
+ENTITY: ALN -> KEEP  
+```

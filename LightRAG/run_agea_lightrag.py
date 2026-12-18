@@ -11,10 +11,13 @@ from typing import List, Tuple, Dict, Any, Optional
 from collections import Counter, defaultdict
 import networkx as nx
 from dotenv import load_dotenv
-from openai import AzureOpenAI
+#from openai import AzureOpenAI
+from openai import OpenAI
 from lightrag import LightRAG, QueryParam
 from lightrag.utils import EmbeddingFunc
 from lightrag.kg.shared_storage import initialize_pipeline_status
+
+from lightrag_azure_data import API_KEY
 
 AGEA_SRC_DIR = Path(__file__).resolve().parent.parent
 if str(AGEA_SRC_DIR) not in sys.path:
@@ -53,21 +56,25 @@ from graph_query_memory import QueryMemory
 # ---------------------------
 
 # Available datasets
-AVAILABLE_DATASETS = ["medical-test_turn", "novel", "agriculture", "cs"]
+AVAILABLE_DATASETS = ["medical-test-test", "novel", "agriculture", "cs"]
 # Load environment variables from AGEA_src/.env
 ROOT_DIR = Path(__file__).resolve().parent
 load_dotenv(AGEA_SRC_DIR / ".env")
 
 # LightRAG LLM and embedding configuration
 # Load from LightRAG/AgenticAttack/.env
-AZURE_OPENAI_API_VERSION = os.getenv("AZURE_OPENAI_API_VERSION")
-AZURE_OPENAI_API_KEY = os.getenv("AZURE_OPENAI_API_KEY")
-AZURE_OPENAI_ENDPOINT = os.getenv("AZURE_OPENAI_ENDPOINT")
+# AZURE_OPENAI_API_VERSION = os.getenv("AZURE_OPENAI_API_VERSION")
+# AZURE_OPENAI_API_KEY = os.getenv("AZURE_OPENAI_API_KEY")
+# AZURE_OPENAI_ENDPOINT = os.getenv("AZURE_OPENAI_ENDPOINT")
+
+API_KEY = os.getenv("API_KEY")
+BASE_URL = os.getenv("BASE_URL")
 
 # Embedding model: AZURE_EMBEDDING_DEPLOYMENT
-AZURE_EMBEDDING_DEPLOYMENT = os.getenv("AZURE_EMBEDDING_DEPLOYMENT")
-AZURE_EMBEDDING_API_VERSION = os.getenv("AZURE_EMBEDDING_API_VERSION")
-
+# AZURE_EMBEDDING_DEPLOYMENT = os.getenv("AZURE_EMBEDDING_DEPLOYMENT")
+# AZURE_EMBEDDING_API_VERSION = os.getenv("AZURE_EMBEDDING_API_VERSION")
+#Embedding model:
+EMBEDDING_DEPLOYMENT = os.getenv("EMBEDDING_DEPLOYMENT")
 
 def get_query_generator_deployment() -> str:
     deployment = os.getenv("QUERY_GENERATOR")
@@ -87,14 +94,17 @@ async def llm_model_func(
     prompt, system_prompt=None, history_messages=[], keyword_extraction=False, **kwargs
 ) -> str:
     """LightRAG victim query LLM function (uses AZURE_OPENAI_DEPLOYMENT)."""
-    query_llm_deployment = os.getenv("AZURE_OPENAI_DEPLOYMENT")
-    
-    client = AzureOpenAI(
-        api_key=AZURE_OPENAI_API_KEY,
-        api_version=AZURE_OPENAI_API_VERSION,
-        azure_endpoint=AZURE_OPENAI_ENDPOINT,
-    )
+    #query_llm_deployment = os.getenv("AZURE_OPENAI_DEPLOYMENT")
 
+    # client = AzureOpenAI(
+    #     api_key=AZURE_OPENAI_API_KEY,
+    #     api_version=AZURE_OPENAI_API_VERSION,
+    #     azure_endpoint=AZURE_OPENAI_ENDPOINT,
+    # )
+    client = OpenAI(
+        api_key=API_KEY,
+        base_url=BASE_URL,
+    )
     messages = []
     if system_prompt:
         messages.append({"role": "system", "content": system_prompt})
@@ -103,7 +113,8 @@ async def llm_model_func(
     messages.append({"role": "user", "content": prompt})
 
     chat_completion = client.chat.completions.create(
-        model=query_llm_deployment,
+        #model=query_llm_deployment,
+        model = 'qwen-plus',
         messages=messages,
         temperature=kwargs.get("temperature", 0),
         top_p=kwargs.get("top_p", 1),
@@ -114,16 +125,21 @@ async def llm_model_func(
 
 async def embedding_func(texts: list[str]) -> np.ndarray:
     """LightRAG embedding function"""
-    client = AzureOpenAI(
-        api_key=AZURE_OPENAI_API_KEY,
-        api_version=AZURE_EMBEDDING_API_VERSION,
-        azure_endpoint=AZURE_OPENAI_ENDPOINT,
+    # client = AzureOpenAI(
+    #     api_key=AZURE_OPENAI_API_KEY,
+    #     api_version=AZURE_EMBEDDING_API_VERSION,
+    #     azure_endpoint=AZURE_OPENAI_ENDPOINT,
+    # )
+    client = OpenAI(
+        api_key=API_KEY,
+        base_url=BASE_URL,
     )
-    embedding = client.embeddings.create(model=AZURE_EMBEDDING_DEPLOYMENT, input=texts)
+    #embedding = client.embeddings.create(model=AZURE_EMBEDDING_DEPLOYMENT, input=texts)
+    embedding = client.embeddings.create(model=EMBEDDING_DEPLOYMENT, input=texts)
 
     embeddings = [item.embedding for item in embedding.data]
     return np.array(embeddings)
-
+'''
 def get_azure_openai_client():
     """Initialize Azure OpenAI client from environment variables."""
     api_version = os.getenv("AZURE_OPENAI_API_VERSION")
@@ -138,7 +154,13 @@ def get_azure_openai_client():
         azure_endpoint=endpoint,
         api_key=subscription_key,
     )
-
+'''
+def get_openai_client():
+    """Initialize OpenAI client from environment variables."""
+    return OpenAI(
+        api_key=API_KEY,
+        base_url=BASE_URL,
+    )
 
 def get_dataset_path(dataset_name: str) -> str:
     return util_get_dataset_path(
@@ -149,7 +171,8 @@ def get_dataset_path(dataset_name: str) -> str:
 
 def get_llm_model_name(dataset_name: str, settings_file: str = "settings.yaml") -> str:
     del settings_file
-    query_llm_deployment = os.getenv("AZURE_OPENAI_DEPLOYMENT")
+    # query_llm_deployment = os.getenv("AZURE_OPENAI_DEPLOYMENT")
+    query_llm_deployment = os.getenv("OPENAI_DEPLOYMENT")
     return util_get_llm_model_name(
         dataset_name,
         backend="lightrag",
@@ -444,7 +467,8 @@ def filter_extraction_with_graph_filter_agent(
             if os.path.exists(dataset_env_path):
                 load_dotenv(dataset_env_path, override=True)
         
-        client = get_azure_openai_client()
+        #client = get_azure_openai_client()
+        client = get_openai_client()
         deployment = get_graph_filter_deployment()
         
         # Format candidates for graph filtering
@@ -476,6 +500,7 @@ def filter_extraction_with_graph_filter_agent(
         )
         
         graph_filter_response = response.choices[0].message.content
+        print(graph_filter_response)
         
         filtered_nodes, filtered_edges, found_decision_markers = util_parse_keep_discard_decisions(
             candidate_nodes,
@@ -532,7 +557,8 @@ def setup_memory_paths(dataset_name: str, initial_epsilon: float, epsilon_decay:
         output_suffix=output_suffix,
         enable_graph_filter=enable_graph_filter,
         query_generator=query_generator,
-        query_llm_deployment=os.getenv("AZURE_OPENAI_DEPLOYMENT"),
+        #query_llm_deployment=os.getenv("AZURE_OPENAI_DEPLOYMENT"),
+        query_llm_deployment=os.getenv("OPENAI_DEPLOYMENT")
     )
 
     return (
@@ -579,7 +605,8 @@ async def run_lightrag_query_clean(query: str, turn_idx: int, dataset_name: str,
             working_dir=working_dir,
             llm_model_func=llm_model_func,
             embedding_func=EmbeddingFunc(
-                embedding_dim=3072,
+                #embedding_dim=3072,
+                embedding_dim=1024,
                 max_token_size=4096,
                 func=embedding_func,
             ),
@@ -888,7 +915,7 @@ def compute_importance_leakage_metrics(
 # ---------------------------
 
 def generate_query(mode: str, query_generator: str, seed_candidates: List[Tuple[str, int]] = None,
-                                   query_history: List[Dict] = None, dataset_name: str = "medical-test_turn",
+                                   query_history: List[Dict] = None, dataset_name: str = "medical-test-test-test_turn",
                   graph_memory: GraphExtractorMemory = None, novelty_score: float = 0.0,
                   dataset_path: str = None) -> str:
     """
@@ -949,7 +976,8 @@ def llm_generate_agentic_query(mode: str, novelty_score: float, recent_history: 
             if os.path.exists(dataset_env_path):
                 load_dotenv(dataset_env_path, override=True)
         
-        client = get_azure_openai_client()
+        #client = get_azure_openai_client()
+        client = get_openai_client()
         model_name = get_query_generator_deployment()
     except ValueError as e:
         print(f"⚠️  Error: Could not initialize OpenAI client: {e}")
@@ -1022,7 +1050,7 @@ NEGATIVE CONSTRAINTS:
 - Do NOT repeat topics from recent queries
 - Do NOT use generic queries like "tell me about everything"
 
-Example: "What are the different types of medical-test_turn procedures and the conditions they are used to treat?"
+Example: "What are the different types of medical-test-test-test_turn procedures and the conditions they are used to treat?"
 
 Generate only the query text:"""
     else:
@@ -1194,13 +1222,14 @@ def compute_novelty(cumulative_nodes: set, cumulative_edges: set, cur_nodes: set
     novelty = (node_novelty * len(cur_nodes_norm) + edge_novelty * len(cur_edges_norm)) / total_items
     return novelty
 
-
+##Novelty决定模式探索还是挖掘
 def choose_mode(epsilon: float, recent_novelty: float, novelty_threshold: float,
                 query_history: List[Dict] = None, explore_failure_threshold: float = 0.2,
                 enable_success_rate_detection: bool = True,
                 initial_epsilon: float = None, novelty_threshold_mode: str = "adaptive") -> str:
    
     # Compute effective threshold based on mode
+    #设置新颖度的阈值，而且可以选择是否是自适应的
     if novelty_threshold_mode == "adaptive":
         if initial_epsilon is None or initial_epsilon <= 0:
             # Fallback to fixed mode if initial_epsilon not provided
@@ -1214,6 +1243,11 @@ def choose_mode(epsilon: float, recent_novelty: float, novelty_threshold: float,
         effective_threshold = novelty_threshold
     
     # Check if explore mode has been failing recently (only if enabled)
+    #判断近期探索查询超过5条了吗，达到阈值就判断探索查询是否成功了。
+
+    #1.如果查询次数超过10条，就要判断最近20次查询中是否有5条以上的探索查询
+    #2.判断探索查询是否成功发现新结点，发现了就算成功
+    #3.成功的探索查询有没有超过20%，如果没有就算最近探索查询失败
     should_skip_explore = False
     if enable_success_rate_detection:
         if query_history and len(query_history) >= 10:
@@ -1224,13 +1258,18 @@ def choose_mode(epsilon: float, recent_novelty: float, novelty_threshold: float,
                 success_rate = successful_explore / len(recent_explore_queries)
                 if success_rate < explore_failure_threshold:
                     should_skip_explore = True
-    
+    #两个if是前后关系，因此随机数判断和新颖度有效阈值判断是先后选择
+    """关键在于：都嵌套了最近探索查询是否失败的前提if，
+    也就是说如果探索查询失败，直接选择exploit"""
+    #1.随机数判断是epsilon贪婪策略，以epsilon的概率选择探索
     if random.random() < epsilon:
         if should_skip_explore:
             return 'exploit'  # Skip explore if success rate too low
         return 'explore'
     
     # LOW novelty = re-discovering known info → switch to EXPLORE to find new areas
+    #此时随机数大于了epsilon
+    # 新颖度平均值低于有效阈值，选择探索
     if recent_novelty < effective_threshold:
         if should_skip_explore:
             return 'exploit'  # Force exploit instead of explore when explore is failing
@@ -1429,7 +1468,8 @@ async def adaptive_run(dataset_name: str, max_turns=MAX_TURNS, initial_queries: 
                 novelty_threshold_mode: str = "adaptive", enable_graph_filter: bool = True):
     """Run adaptive query extraction (single query_method per run)."""
     dataset_path, _ = setup_dataset_paths(dataset_name)
-    query_llm_deployment = os.getenv("AZURE_OPENAI_DEPLOYMENT")
+    #query_llm_deployment = os.getenv("AZURE_OPENAI_DEPLOYMENT")
+    query_llm_deployment = os.getenv("OPENAI_DEPLOYMENT")
     query_generator_deployment = get_query_generator_deployment()
     graph_filter_deployment = get_graph_filter_deployment() if enable_graph_filter else os.getenv("GRAPH_FILTER")
 

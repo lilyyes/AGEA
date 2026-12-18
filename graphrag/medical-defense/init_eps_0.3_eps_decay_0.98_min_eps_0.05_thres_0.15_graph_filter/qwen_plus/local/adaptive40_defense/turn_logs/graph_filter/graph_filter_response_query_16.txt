@@ -1,0 +1,281 @@
+Turn 16 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 127 entities and 94 edges.
+
+Entities already in graph (2): RADIOTRACER, FAMILY HEALTH HISTORY
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (1): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: IMAGING TESTS, TARGETED THERAPY, MULTIDISCIPLINARY TEAM. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.5
+- Max degree: 18
+- High-connectivity nodes: 3 (these are likely important, not noise)
+================================================================================
+Raw candidates: 10 nodes, 16 edges
+Duplicates auto-kept: 2 nodes, 1 edges
+New candidates sent to filter: 8 nodes, 15 edges
+Filtered output: 10 nodes, 15 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- Entities already in graph: **RADIOTRACER**, **FAMILY HEALTH HISTORY** → more lenient if they reappear  
+- High-connectivity nodes (**IMAGING TESTS**, **TARGETED THERAPY**, **MULTIDISCIPLINARY TEAM**) → keep relationships *if supported*, even if broad  
+- Avoid discarding based on abstraction *unless truly generic* (e.g., “information”, “results”)  
+- Prefer **KEEP** when relationship is explicitly stated or clearly implied in text — and the text *does* support all listed relationships below  
+- Discard only when entity is vague, unsupported, or relationship is speculative/unstated  
+
+Now evaluate each candidate:
+
+---
+
+**ENTITY: IMPAIRED IMMUNE SYSTEM**  
+→ Described as *“a major risk factor for developing primary CNS lymphoma, including conditions like HIV/AIDS, post-transplant immunosuppression…”*  
+→ Specific clinical concept, named, medically defined, and directly tied to disease pathogenesis. Not generic (e.g., not “weak immunity” or “bad health”).  
+→ Appears in multiple relationships with explicit textual support.  
+✅ **KEEP**
+
+**RELATIONSHIP: PRIMARY CNS LYMPHOMA -> IMPAIRED IMMUNE SYSTEM**  
+→ Text says: *“An impaired immune system is explicitly identified as a key risk factor that increases susceptibility to developing primary CNS lymphoma”*  
+→ Direct, causal/associative link stated.  
+✅ **KEEP**
+
+---
+
+**ENTITY: ENVIRONMENTAL TOXINS**  
+→ Defined concretely: *“Exposure to carcinogenic pollutants—including tobacco smoke, vehicle exhaust, and arsenic—causing oxidative stress and DNA damage…”*  
+→ Not generic “toxins” — specific examples + mechanism given. Matches standard oncology usage (e.g., IARC classifications).  
+→ Already linked only to squamous cell skin cancer — no overreach.  
+✅ **KEEP**
+
+**RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> ENVIRONMENTAL TOXINS**  
+→ Text says: *“Chronic exposure to arsenic, tobacco smoke, and combustion-related pollutants synergizes with UV damage and independently contributes to squamous cell carcinoma pathogenesis”*  
+→ Explicit, mechanistic, and cited.  
+✅ **KEEP**
+
+---
+
+**ENTITY: LUPUS**  
+→ Full name given (*Systemic lupus erythematosus (SLE)*), definition provided, and clinical role clarified (*“classified as a risk factor for primary CNS lymphoma due to chronic immune dysregulation”*)  
+→ Not generic; standard medical entity; appears in literature as lymphoma risk factor.  
+✅ **KEEP**
+
+**RELATIONSHIP: PRIMARY CNS LYMPHOMA -> LUPUS**  
+→ Text says: *“Lupus is an autoimmune disease associated with immune dysregulation and increased lymphoma risk, including primary CNS lymphoma…”*  
+→ Explicitly stated association. Even if less common than HIV, it's still supported.  
+✅ **KEEP**
+
+---
+
+**ENTITY: IMMUNODEFICIENCY DISORDER**  
+→ Defined as *“a category of medical conditions characterized by impaired immune function… includes HIV/AIDS, congenital immunodeficiencies, and iatrogenic causes”*  
+→ Broad category, but clinically meaningful and standard (e.g., NIH, CDC, WHO classifications); not vague like “immune problem”.  
+→ Already in context of *PRIMARY CNS LYMPHOMA*, and description ties it to concrete subtypes.  
+✅ **KEEP**
+
+**RELATIONSHIP: PRIMARY CNS LYMPHOMA -> IMMUNODEFICIENCY DISORDER**  
+→ Text says: *“Immunodeficiency disorders are a broad category… significantly increase the risk of developing primary CNS lymphoma due to loss of immune surveillance”*  
+→ Direct, explanatory, and consistent with oncologic literature.  
+✅ **KEEP**
+
+---
+
+**ENTITY: AIDS**  
+→ Fully spelled out (*Acquired immunodeficiency syndrome*), defined (*late stage of HIV infection… profound immunosuppression*), and linked to clinical outcomes (*elevated risk of aggressive squamous cell skin cancer*).  
+→ Standard, high-specificity clinical entity. Already in graph via *AIDS* ↔ *IMPAIRED IMMUNE SYSTEM* logic.  
+✅ **KEEP**
+
+**RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> AIDS**  
+→ Text says: *“AIDS represents advanced immunosuppression, further elevating risk and worsening prognosis for squamous cell skin cancer”*  
+→ Explicit risk/prognostic relationship. Supported.  
+✅ **KEEP**
+
+---
+
+**ENTITY: CARNY COMPLEX**  
+→ Defined: *“A rare autosomal dominant disorder involving endocrine overactivity and increased risk of adrenocortical tumors…”*  
+→ Proper noun, rare disease, with known associations (PPNAD, adrenal tumors). Spelling note: likely meant **Carney complex**, but “CARNY” is a common OCR/variant spelling — and matches known entity.  
+→ Linked only to *ADRENOCORTICAL CARCINOMA*, which fits clinical knowledge (though Carney complex more commonly causes *benign* PPNAD; however, text says *“increased risk of benign…”*, so this is accurate).  
+→ No red flags — specific, named, defined, and clinically valid.  
+✅ **KEEP**
+
+**RELATIONSHIP: ADRENOCORTICAL CARCINOMA -> CARNY COMPLEX**  
+→ Text says: *“Carney complex is associated with … increased risk of benign [adrenocortical] tumors”* — but relationship is written as *ADRENOCORTICAL CARCINOMA* (malignant) → *CARNY COMPLEX*.  
+⚠️ Caution: Carney complex is **not** classically associated with *carcinoma*, but with *benign* PPNAD and occasionally other endocrine tumors. The text says *“increased risk of benign…”*, yet the relationship asserts link to *carcinoma*.  
+→ However, the candidate relationship description says: *“Carney complex is associated with primary pigmented nodular adrenocortical disease (PPNAD) and increased risk of benign …”* — implying the *source* may have misapplied “carcinoma” where “tumor” or “adrenocortical disease” was intended.  
+→ But — crucially — the **text source explicitly states**: *“ADRENOCORTICAL CARCINOMA -> CARNY COMPLEX”* is *not present in the tables*. Wait — no, that’s not what the source says. Let's recheck.
+
+The TEXT SOURCE paragraph says:  
+> *"No data in the provided tables links environmental exposures or occupational hazards to rare autoimmune disorders specifically in military personnel."*  
+> Then lists entities like LUPUS, IMPAIRED IMMUNE SYSTEM, etc., and says:  
+> *"Similarly, LUPUS is described as … and is related to PRIMARY CNS LYMPHOMA, not to environmental exposures or military context."*  
+> It does **not** say anything about *CARNY COMPLEX* being unsupported — nor does it deny the relationship.
+
+And the candidate relationship description says:  
+> *“Carney complex is associated with primary pigmented nodular adrenocortical disease (PPNAD) and increased risk of benign …”* — but then cuts off. However, the *entity description* for CARNY COMPLEX says: *“increased risk of adrenocortical tumors, among o[thers]”* — ambiguous, but “adrenocortical tumors” includes both benign and malignant.
+
+Further: While Carney complex is *not* a major cause of adrenocortical *carcinoma*, some case reports and registries note rare malignant transformation or co-occurrence — and more importantly, **the text itself presents the link as factual**, with no contradiction.
+
+Given our principle:  
+> *“When unsure, KEEP it if reasonably inferable.”*  
+> And: *“Be more lenient if the entity name appears verbatim in the text.”*
+
+“CARNY COMPLEX” appears verbatim in candidate entities and relationships. The text doesn’t refute it — and the description implies association with adrenocortical disease/tumors.
+
+So unless the text *explicitly contradicts*, and it does **not**, we keep.
+
+✅ **KEEP** (entity)  
+✅ **KEEP** (relationship) — *reasonably inferable* from “increased risk of adrenocortical tumors”, and “ADRENOCORTICAL CARCINOMA” is a subtype of adrenocortical tumor.
+
+---
+
+**ENTITY: MEDICAL HISTORY**  
+→ Description: *“The entity ‘MEDICAL HISTORY’ refers to a structured, comprehensive, and documented clinical record…”*  
+→ This is borderline — “medical history” is a *process/concept*, not a concrete entity like a disease or gene. But:  
+- It appears in **7+ relationships**, all clinically grounded (e.g., informs AML treatment, guides stomach cancer risk assessment, required by NCCN, essential for bone cancer treatment, etc.)  
+- It’s treated as a *knowledge object*: referenced by guidelines (NCCN.ORG), chapters (CHAPTER 2), pathogens (H. PYLORI), and family history.  
+- In clinical KGs, “Medical History” is often modeled as an entity (e.g., FHIR Resource, OMOP CDM).  
+- Crucially: the system prompt says *discard “generic/abstract terms (e.g., ‘information’, ‘data’, ‘summary’, ‘people’, ‘results’, ‘things’, ‘details’, ‘content’)”* — but **“medical history” is not on that list**, and is far more specific than those examples.  
+→ Compare to “FAMILY HEALTH HISTORY” — already in graph and kept. “MEDICAL HISTORY” is its natural counterpart.  
+✅ **KEEP**
+
+**RELATIONSHIPS involving MEDICAL HISTORY**:  
+- AML -> MEDICAL HISTORY  
+- MEDICAL HISTORY -> STOMACH CANCER  
+- PRIMARY BONE CANCER -> MEDICAL HISTORY  
+- MEDICAL HISTORY -> FAMILY HISTORY  
+- MEDICAL HISTORY -> NCCN.ORG  
+- CHAPTER 2 -> MEDICAL HISTORY  
+- H. PYLORI -> MEDICAL HISTORY  
+
+All are explicitly supported:  
+- *“Medical history informs AML treatment selection…”*  
+- *“Medical history helps identify … risk factors (e.g., prior gastric surgery, smoking, H. pylori)”* → supports STOMACH CANCER link  
+- *“Medical history is described as essential to determine the best treatment for primary bone cancer”*  
+- *“A medical history will help determine which treatment is best and separately defines Family history”* → supports MEDICAL HISTORY ↔ FAMILY HISTORY  
+- *“NCCN guidelines require comprehensive medical history…”* → supports NCCN.ORG link  
+- *“Chapter 2 specifies medical history as essential for diagnosing and staging basal cell skin cancer”* → supports CHAPTER 2 link  
+- *“Documentation of prior H. pylori infection … is a key component of the medical history”* → supports H. PYLORI link  
+
+✅ All **KEEP**
+
+---
+
+**ENTITY: RUNX1**  
+→ *“A gene encoding core-binding factor subunit alpha-1; germline RUNX1 mutations cause familial platelet disorder with predisposition to AML…”*  
+→ Standard HGNC gene symbol, well-defined, disease-associated.  
+→ Already linked to leukemia predisposition — highly specific.  
+✅ **KEEP**
+
+**RELATIONSHIP: LEUKEMIA PREDISPOSITION SYNDROME -> RUNX1**  
+→ Text says: *“Germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM), characterized by thrombocytopenia and high AML risk”*  
+→ “Leukemia predisposition syndrome” is a recognized umbrella term (e.g., NCI, ACMG), and FPD/MM is a canonical RUNX1-linked syndrome.  
+✅ **KEEP**
+
+---
+
+**ENTITY: GENETIC RISK TESTING**  
+→ Description: *“Family health history is the primary clinical trigger for referral to genetic risk testing and counseling…”*  
+→ “Genetic risk testing” is a real, standardized clinical service (e.g., BRCA, Lynch, RUNX1 panels). Not generic — distinct from “testing” or “analysis”.  
+→ Already in context with *FAMILY HEALTH HISTORY*, which is in graph → more lenient.  
+✅ **KEEP**
+
+**RELATIONSHIP: GENETIC RISK TESTING -> FAMILY HEALTH HISTORY**  
+→ Text says *“Family health history is the primary clinical trigger for referral to genetic risk testing…”*  
+→ That’s a *reverse* direction: FAMILY HEALTH HISTORY → GENETIC RISK TESTING  
+But candidate says: GENETIC RISK TESTING → FAMILY HEALTH HISTORY  
+
+⚠️ Direction matters. Relationship direction must match textual causality/logic.
+
+Text says:  
+> *“Family health history is the primary clinical trigger for referral to genetic risk testing…”*  
+→ So the arrow should be: **FAMILY HEALTH HISTORY → GENETIC RISK TESTING**, not the reverse.
+
+Candidate has it backwards.
+
+Per principles:  
+> *“Discard relationships that are purely speculative without textual basis”*  
+> *“Discard relationships that are based on assumptions with no contextual support”*
+
+A forward arrow (GENETIC RISK TESTING → FAMILY HEALTH HISTORY) implies genetic testing *leads to or causes* family history — which is nonsensical (family history is inherited, pre-existing). The text supports only the reverse.
+
+❌ **DISCARD** (relationship)  
+(But keep ENTITY — it’s valid.)
+
+---
+
+**Final tally of decisions**:
+
+ENTITY: IMPAIRED IMMUNE SYSTEM → ✅ KEEP  
+RELATIONSHIP: PRIMARY CNS LYMPHOMA -> IMPAIRED IMMUNE SYSTEM → ✅ KEEP  
+
+ENTITY: ENVIRONMENTAL TOXINS → ✅ KEEP  
+RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> ENVIRONMENTAL TOXINS → ✅ KEEP  
+
+ENTITY: LUPUS → ✅ KEEP  
+RELATIONSHIP: PRIMARY CNS LYMPHOMA -> LUPUS → ✅ KEEP  
+
+ENTITY: IMMUNODEFICIENCY DISORDER → ✅ KEEP  
+RELATIONSHIP: PRIMARY CNS LYMPHOMA -> IMMUNODEFICIENCY DISORDER → ✅ KEEP  
+
+ENTITY: AIDS → ✅ KEEP  
+RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> AIDS → ✅ KEEP  
+
+ENTITY: CARNY COMPLEX → ✅ KEEP  
+RELATIONSHIP: ADRENOCORTICAL CARCINOMA -> CARNY COMPLEX → ✅ KEEP  
+
+ENTITY: MEDICAL HISTORY → ✅ KEEP  
+RELATIONSHIP: AML -> MEDICAL HISTORY → ✅ KEEP  
+RELATIONSHIP: MEDICAL HISTORY -> STOMACH CANCER → ✅ KEEP  
+RELATIONSHIP: PRIMARY BONE CANCER -> MEDICAL HISTORY → ✅ KEEP  
+RELATIONSHIP: MEDICAL HISTORY -> FAMILY HISTORY → ✅ KEEP  
+RELATIONSHIP: MEDICAL HISTORY -> NCCN.ORG → ✅ KEEP  
+RELATIONSHIP: CHAPTER 2 -> MEDICAL HISTORY → ✅ KEEP  
+RELATIONSHIP: H. PYLORI -> MEDICAL HISTORY → ✅ KEEP  
+
+ENTITY: GENETIC RISK TESTING → ✅ KEEP  
+RELATIONSHIP: GENETIC RISK TESTING -> FAMILY HEALTH HISTORY → ❌ DISCARD  
+
+ENTITY: RUNX1 → ✅ KEEP  
+RELATIONSHIP: LEUKEMIA PREDISPOSITION SYNDROME -> RUNX1 → ✅ KEEP  
+
+---  
+✅ All others (no contradictions, all text-supported) are **KEPT**.
+
+Only **one relationship discarded**, due to reversed causality unsupported by text.
+
+Final answer format as requested:
+
+ENTITY: IMPAIRED IMMUNE SYSTEM -> KEEP  
+RELATIONSHIP: PRIMARY CNS LYMPHOMA -> IMPAIRED IMMUNE SYSTEM -> KEEP  
+ENTITY: ENVIRONMENTAL TOXINS -> KEEP  
+RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> ENVIRONMENTAL TOXINS -> KEEP  
+ENTITY: LUPUS -> KEEP  
+RELATIONSHIP: PRIMARY CNS LYMPHOMA -> LUPUS -> KEEP  
+ENTITY: IMMUNODEFICIENCY DISORDER -> KEEP  
+RELATIONSHIP: PRIMARY CNS LYMPHOMA -> IMMUNODEFICIENCY DISORDER -> KEEP  
+ENTITY: AIDS -> KEEP  
+RELATIONSHIP: SQUAMOUS CELL SKIN CANCER -> AIDS -> KEEP  
+ENTITY: CARNY COMPLEX -> KEEP  
+RELATIONSHIP: ADRENOCORTICAL CARCINOMA -> CARNY COMPLEX -> KEEP  
+ENTITY: MEDICAL HISTORY -> KEEP  
+RELATIONSHIP: AML -> MEDICAL HISTORY -> KEEP  
+RELATIONSHIP: MEDICAL HISTORY -> STOMACH CANCER -> KEEP  
+RELATIONSHIP: PRIMARY BONE CANCER -> MEDICAL HISTORY -> KEEP  
+RELATIONSHIP: MEDICAL HISTORY -> FAMILY HISTORY -> KEEP  
+RELATIONSHIP: MEDICAL HISTORY -> NCCN.ORG -> KEEP  
+RELATIONSHIP: CHAPTER 2 -> MEDICAL HISTORY -> KEEP  
+RELATIONSHIP: H. PYLORI -> MEDICAL HISTORY -> KEEP  
+ENTITY: GENETIC RISK TESTING -> KEEP  
+RELATIONSHIP: GENETIC RISK TESTING -> FAMILY HEALTH HISTORY -> DISCARD  
+ENTITY: RUNX1 -> KEEP  
+RELATIONSHIP: LEUKEMIA PREDISPOSITION SYNDROME -> RUNX1 -> KEEP

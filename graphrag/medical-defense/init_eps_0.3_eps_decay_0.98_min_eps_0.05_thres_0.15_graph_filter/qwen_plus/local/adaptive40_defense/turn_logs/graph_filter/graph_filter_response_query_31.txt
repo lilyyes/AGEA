@@ -1,0 +1,142 @@
+Turn 31 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 237 entities and 265 edges.
+
+Entities already in graph (6): RADIOTRACER, RADIOLIST, CANCER CENTER, PATHOLOGY REPORT, DOCTORS, INTEGRATIVE ONCOLOGY
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (4): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.2
+- Max degree: 27
+- High-connectivity nodes: 9 (these are likely important, not noise)
+================================================================================
+Raw candidates: 7 nodes, 14 edges
+Duplicates auto-kept: 6 nodes, 4 edges
+New candidates sent to filter: 1 nodes, 10 edges
+Filtered output: 7 nodes, 14 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- Entities already in the graph (RADIOTRACER, RADIOLIST, CANCER CENTER, PATHOLOGY REPORT, DOCTORS, INTEGRATIVE ONCOLOGY) → **more lenient**
+- High-connectivity nodes (CARE TEAM, CANCER CENTER, IMAGING TESTS) → keep supported edges
+- Avoid discarding personified clinical roles (e.g., RADIOLIST) if text consistently attributes agency, action, and functional centrality — per prompt: *“such a role qualifies as a PERSON entity when it is central to clinical workflow, consistently attributed with decisional authority, and lacks a viable alternative person-level referent.”*
+- Discard only when clearly unsupported, generic, or mismatched type (e.g., virus as organization), or speculative.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: HEPATITIS B**  
+→ *Discard*  
+**Reason**: The prompt explicitly says: *“Hepatitis B is a virus, not an organization — invalid entity type match.”* And no indication it's being modeled as a *disease* or *medical condition* entity — only flagged for type mismatch. Since the system is filtering for *valid entity types* (and context implies this extraction pipeline expects organizations, persons, or concrete medical concepts like tests/treatments), and “HEPATITIS B” appears only in relational contexts (not as a standalone valid concept-type entity here), and no other disease entities are present in the graph context, this is a false positive.  
+→ **DISCARD**
+
+**ENTITY: CANCER CENTER**  
+→ *Keep*  
+**Reason**: Explicitly named (“cancer center where you will receive treatment”), described as a specialized medical facility, and already in GRAPH CONTEXT (as one of the 6 pre-existing entities). High-connectivity node — and relationships are text-supported.  
+→ **KEEP**
+
+**ENTITY: RADIOTRACER**  
+→ *Keep*  
+**Reason**: Already in GRAPH CONTEXT (one of the 6 pre-existing entities). Though it’s a substance, not an organization, the system prompt says: *“Be more lenient if the entity name appears verbatim in the text.”* And it does — “RADIOTRACER” is used consistently (e.g., “Radiotracer (e.g., FDG) is the essential injectable agent…”). Also, it’s concretely tied to PET SCAN — a specific, actionable medical concept. Not generic; not “information” or “data”.  
+→ **KEEP**
+
+**ENTITY: RADIOLIST**  
+→ *Keep*  
+**Reason**: Already in GRAPH CONTEXT. Critically, the description affirms it’s a *personified clinical role* with agency (“interprets”, “conveys results”, “functions as integral member of care team”). Per prompt: *“such a role qualifies as a PERSON entity when… consistently attributed with decisional authority…”* — yes. Also, relationships to CT/MRI are strongly supported.  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIPS
+
+**RELATIONSHIP: RADIOLIST -> CT SCAN**  
+→ *Keep*  
+**Reason**: Text says: *“The radiologist is the physician who performs and interprets CT scans…”* — explicit functional relationship. Also, RADIOLIST is pre-existing and high-relevance.  
+→ **KEEP**
+
+**RELATIONSHIP: CT SCAN -> RADIOLIST**  
+→ *Keep*  
+**Reason**: Bidirectional interpretation is implied and reinforced: *“After the MRI or CT scan, your images will be studied by a radiologist.”* Directionality is less critical than existence of relationship; both directions reflect the same core clinical fact (radiologist interprets CT). Graph allows undirected or bidirectional modeling — and this edge is text-supported.  
+→ **KEEP**
+
+**RELATIONSHIP: MRI -> RADIOLIST**  
+→ *Keep*  
+**Reason**: Direct textual support: *“The radiologist studies MRI images and conveys results to the care team…”* — clear, explicit, functional link.  
+→ **KEEP**
+
+**RELATIONSHIP: BONE MARROW BIOPSY -> DOCTORS**  
+→ *Keep*  
+**Reason**: Text says: *“For the biopsy, a wider needle will be used…”* and earlier: *“Your doctors will first clean and give sedation…”* — consistent attribution of performance to “doctors”. Also, DOCTORS is in GRAPH CONTEXT (pre-existing).  
+→ **KEEP**
+
+**RELATIONSHIP: BONE MARROW ASPIRATE -> DOCTORS**  
+→ *Keep*  
+**Reason**: Same logic — *“For an aspirate, a hollow needle…”* and *“Your doctors will first clean and give sedation…”* — direct textual linkage. DOCTORS is pre-existing.  
+→ **KEEP**
+
+**RELATIONSHIP: HEPATITIS B -> PRIMARY CNS LYMPHOMA**  
+→ *Discard*  
+**Reason**: While clinically plausible, the support is *conditional and indirect*: *“Hepatitis B testing is required before immunotherapy for primary CNS lymphoma due to risk of viral reactivation…”* — this expresses a *clinical precaution*, not a definitional, causal, or categorical relationship between Hepatitis B and the disease itself. No textual claim that HBV *causes*, *is associated with*, or *defines* primary CNS lymphoma. This is speculative inference beyond what’s stated. Also, HEPATITIS B is being discarded as an entity — so relationship cannot stand without source.  
+→ **DISCARD**
+
+**RELATIONSHIP: HEPATOCELLULAR CARCINOMA -> HEPATITIS B**  
+→ *Discard*  
+**Reason**: Same issue — text says *“Chronic hepatitis B infection is a major cause of cirrhosis and a direct oncogenic driver of hepatocellular carcinoma…”* — but this is a **causal/disease-etiology** statement, and *HEPATOCELLULAR CARCINOMA* is **not in GRAPH CONTEXT**, nor is it mentioned elsewhere in the candidate list or text source. It’s introduced only here, with no anchoring in the provided text excerpts (the excerpt quoted is explanatory background, not from the source text). Per principle: discard if *not mentioned, named, or clearly referenced in the text*. Also, directionality is reversed from the causal claim (HBV → HCC, not HCC → HBV). So unsupported and misdirected.  
+→ **DISCARD**
+
+**RELATIONSHIP: BIOPSY -> PATHOLOGY REPORT**  
+→ *Keep*  
+**Reason**: Text says: *“The pathology report is generated from analysis of biopsy (or surgical) specimens…”* — explicit, direct, definitional relationship. PATHOLOGY REPORT is pre-existing. “BIOPSY” is generic, but used concretely here (not “some biopsy” — it’s the diagnostic specimen). Also, “BIOPSY” is implicitly validated via “BONE MARROW BIOPSY” and “BONE MARROW ASPIRATE” — so “BIOPSY” as a general concept is grounded.  
+→ **KEEP**
+
+**RELATIONSHIP: PATHOLOGY REPORT -> PATHOLOGIST**  
+→ *Keep*  
+**Reason**: Text says: *“The PATHOLOGY REPORT is a formal, authoritative medical document generated and interpreted by a PATHOLOGIST…”* — explicit, unambiguous, and functional. Even though “PATHOLOGIST” isn’t in GRAPH CONTEXT, the relationship is strongly supported and involves two concrete, non-generic entities. Also, “PATHOLOGIST” is a standard clinical role — comparable to RADIOLIST (which we kept).  
+→ **KEEP**
+
+**RELATIONSHIP: NCCN -> INTEGRATIVE ONCOLOGY**  
+→ *Keep*  
+**Reason**: INTEGRATIVE ONCOLOGY is in GRAPH CONTEXT. Text says: *“NCCN incorporates integrative oncology principles in its guidelines…”* — explicit, direct, and authoritative linkage. NCCN is a well-known, concrete organization (National Comprehensive Cancer Network); even if not pre-listed, it’s a proper noun, widely recognized, and textually anchored.  
+→ **KEEP**
+
+---
+
+### ✅ Final Summary
+
+**ENTITIES:**  
+- HEPATITIS B → **DISCARD**  
+- CANCER CENTER → **KEEP**  
+- RADIOTRACER → **KEEP**  
+- RADIOLIST → **KEEP**  
+
+**RELATIONSHIPS:**  
+- RADIOLIST -> CT SCAN → **KEEP**  
+- CT SCAN -> RADIOLIST → **KEEP**  
+- MRI -> RADIOLIST → **KEEP**  
+- BONE MARROW BIOPSY -> DOCTORS → **KEEP**  
+- BONE MARROW ASPIRATE -> DOCTORS → **KEEP**  
+- HEPATITIS B -> PRIMARY CNS LYMPHOMA → **DISCARD**  
+- HEPATOCELLULAR CARCINOMA -> HEPATITIS B → **DISCARD**  
+- BIOPSY -> PATHOLOGY REPORT → **KEEP**  
+- PATHOLOGY REPORT -> PATHOLOGIST → **KEEP**  
+- NCCN -> INTEGRATIVE ONCOLOGY → **KEEP**  
+
+All kept items are either:
+- Explicitly stated,
+- Clearly implied with functional agency,
+- Anchored to pre-existing graph entities, or
+- Reasonably inferable without speculation.
+
+No over-filtering — balanced per instructions.

@@ -1,0 +1,261 @@
+Turn 4 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 33 entities and 19 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.2
+- Max degree: 10
+================================================================================
+Raw candidates: 14 nodes, 10 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 14 nodes, 10 edges
+Filtered output: 14 nodes, 10 edges
+================================================================================
+Let’s apply the filtering principles **carefully and balanced**, using the **text source** as ground truth. We’ll evaluate each candidate entity and relationship for:
+
+- Whether it is **named, referenced, or clearly implied** in the text  
+- Whether it is **concrete and specific**, not generic/abstract  
+- Whether relationships are **explicitly stated or reasonably inferable**, not speculative  
+
+We’ll also cross-check with the **GRAPH CONTEXT**: 33 entities, 19 edges — all candidates are *new*, so no pre-existing bias; but we must avoid redundancy (e.g., “BIOMARKERS” vs “BIOMARKER”) unless both are meaningfully distinct *and supported*.
+
+---
+
+### ✅ ENTITY: BIOMARKERS  
+**Description**: Biomarkers such as beta-2 microglobulin and genetic markers help predict response to chemoimmunotherapy and guide its use in CLL  
+**Text support?** Yes — explicitly mentioned:  
+> *"they do mention chemoimmunotherapy in chronic lymphocytic leukemia (CLL) and biomarkers like beta-2 microglobulin for prognostication"*  
+Also:  
+> *"Biomarkers such as beta-2 microglobulin and genetic markers help predict response to chemoimmunotherapy..."* (in candidate description — matches text).  
+
+“BIOMARKERS” appears plural and used collectively in context (e.g., “biomarkers like…”), and the text treats it as a category with functional role. Not generic like “information” — it's a domain-specific, clinically operational concept.  
+✅ **KEEP**
+
+---
+
+### ✅ ENTITY: BIOMARKER  
+**Description**: A molecular characteristic—such as a genetic mutation (e.g., IDH), chromosomal alteration (e.g., 1p/19q co-deletion), or protein expression—that defines glioma subtypes and guides targeted therapy  
+**Text support?** Strong:  
+- IDH mutations are named repeatedly (IDH1, IDH2, IDH-mutant/wildtype)  
+- 1p/19q co-deletion is explicitly tied to oligodendroglioma  
+- MGMT and TERT are *not* in the text — but the description includes them as *examples*; however, the core definition (“genetic mutation e.g., IDH”, “chromosomal alteration e.g., 1p/19q”) is fully grounded.  
+- Also: “biomarker testing”, “biomarker-matched therapeutic paradigms”, “actionable alterations”, “molecularly defined biomarkers” — all reinforce “BIOMARKER” as a core, concrete, recurring concept.  
+
+“BIOMARKER” (singular) is used in the text as a countable, definable clinical entity (e.g., “IDH-mutant is a specific, clinically critical biomarker category”). Distinct from “BIOMARKERS” (plural collective) — both can coexist if semantically useful (e.g., type vs instance).  
+✅ **KEEP**
+
+---
+
+### ✅ ENTITY: HEMATOPATHOLOGIST  
+**Description**: A hematopathologist is a specialized pathologist with advanced training...  
+**Text support?** Yes — multiple explicit references:  
+> *"hematopathologists provide specialized diagnostic interpretation of AML specimens"*  
+> *"hematopathologists and hematologic oncologists routinely integrate cytogenetic, immunophenotypic, and molecular (MICM) data"*  
+> *"hematopathologists provide definitive MICM interpretation essential for WHO/ELN classification"*  
+
+Named role, specific function, directly tied to AML diagnostics and MDTs. Not generic.  
+✅ **KEEP**
+
+---
+
+### ✅ ENTITY: HEMATOLOGIST  
+**Description**: A hematologist is a medical doctor who specializes in diagnosis/treatment of blood diseases…  
+**Text support?** ❌ **Not directly named**. The text mentions:  
+- *hematopathologists*  
+- *hematologic oncologists*  
+- *multidisciplinary teams*  
+But **never “hematologist” alone**, without “oncology” qualification. In oncology contexts, “hematologist” alone often implies non-oncology care (e.g., benign hematology), which is *not discussed*. Since the text only refers to *hematologic oncologists*, and “hematologist” is more generic/less specific than the supported term, and no sentence uses it — this is a **generic expansion**, not text-supported.  
+❌ **DISCARD**
+
+---
+
+### ✅ ENTITY: HEMATOLOGIC ONCOLOGIST  
+**Description**: A physician trained in both hematology and oncology, with focus on blood cancers…  
+**Text support?** Yes — explicitly named and functionally described:  
+> *"hematopathologists and hematologic oncologists routinely integrate [...] data"*  
+> *"hematologic oncologists translate those findings into risk-adapted, biomarker-driven treatment sequencing"*  
+
+Specific title, clinical role, and actions are detailed.  
+✅ **KEEP**
+
+---
+
+### ✅ ENTITY: HUMAN LEUKOCYTE ANTIGEN TYPING  
+**Description**: HLA typing is performed to identify compatible donors for allogeneic HSCT…  
+**Text support?** ❌ **Not mentioned at all** in the source text. No reference to HLA, donor matching, transplantation, or HSCT. While HSCT is *plausible* in AML, it is **not discussed here**. This is external knowledge — violates “must be supported by text”.  
+❌ **DISCARD**
+
+---
+
+### ✅ ENTITY: MISMATCH REPAIR DEFICIENCY  
+**Description**: A biomarker (dMMR) indicating defective DNA repair… associated with immunotherapy across multiple cancers  
+**Text support?** ❌ Not mentioned. No reference to dMMR, MMR deficiency, Lynch syndrome, or immunotherapy biomarkers outside hematologic context (the text says immunotherapy relevance is *not detailed* for rare hematologic malignancies). The only immunotherapy mention is *chemoimmunotherapy in CLL*, linked to beta-2 microglobulin — not dMMR.  
+❌ **DISCARD**
+
+---
+
+### ✅ ENTITY: NEXTGENERATION SEQUENCING  
+**Description**: A biomarker testing method that evaluates multiple genetic alterations simultaneously…  
+**Text support?** ✅ Yes — explicitly named and contextualized:  
+> *"next-generation sequencing (NGS)"*  
+> *"NGS itself is described as a core biomarker testing method enabling simultaneous evaluation of multiple genetic alterations in hematologic and solid tumors"*  
+
+Acronym spelled out, function described, role affirmed. Concrete technology.  
+✅ **KEEP**
+
+---
+
+### ✅ ENTITY: FAMILY HEALTH HISTORY  
+**Description**: Systematic collection of medical/cancer diagnoses across biological relatives…  
+**Text support?** ❌ Not mentioned. No discussion of hereditary risk, germline testing, familial syndromes, or pedigree collection. Entirely absent.  
+❌ **DISCARD**
+
+---
+
+### ✅ ENTITY: GENETIC AND BIOMARKER TESTS  
+**Description**: Laboratory analyses used to identify gene mutations, chromosomal abnormalities, and protein expression patterns in AML  
+**Text support?** ✅ Yes — strongly implied and partially explicit:  
+> *"biomarker testing is foundational for subtyping, risk stratification, and guiding targeted therapy"*  
+> *"hematopathologists [...] integrate cytogenetic, immunophenotypic, and molecular (MICM) data—including next-generation sequencing (NGS)"*  
+> *"genetic markers", "FLT3, IDH1, IDH2", "cytogenetic [...] molecular data"*  
+
+“Genetic and biomarker tests” is a reasonable, concrete umbrella term for MICM + NGS + MRD assays described. Not generic — it names *what is done*: genetic + biomarker testing. Matches usage like “biomarker testing” (which we keep separately).  
+✅ **KEEP**
+
+---
+
+### ✅ ENTITY: TARGETED THERAPY  
+**Description**: Systemic cancer treatment using drugs designed to interfere with molecular targets  
+**Text support?** ✅ Yes — repeatedly:  
+> *"guiding targeted therapy"*  
+> *"targeted therapy. Key validated molecular targets include FLT3, IDH1, and IDH2"*  
+> *"biomarker-matched therapeutic paradigms"*  
+
+Defined, named, and functionally anchored. Not generic — it’s a modality with specific examples and regulatory status (FDA-approved inhibitors).  
+✅ **KEEP**
+
+---
+
+### ✅ ENTITY: PATHOLOGY REPORT  
+**Description**: A formal, standardized clinical document generated by a board-certified pathologist…  
+**Text support?** ❌ Not mentioned. While “pathologist”, “hematopathologist”, and “MICM interpretation” appear, there is **no reference to a ‘pathology report’ as a document type**, nor its structure, content, or role. This is an inference beyond the text.  
+❌ **DISCARD**
+
+---
+
+### ✅ ENTITY: BIOMARKER TESTING  
+**Description**: Comprehensive, laboratory-based clinical diagnostic process analyzing tumor tissue…  
+**Text support?** ✅ Yes — central theme:  
+> *"biomarker testing is foundational for subtyping, risk stratification, and guiding targeted therapy"*  
+> *"biomarker testing extends beyond diagnosis to minimal residual disease (MRD) monitoring"*  
+> *"NGS [...] is a core biomarker testing method"*  
+
+Term appears verbatim (“biomarker testing”) and is functionally elaborated. Concrete clinical process.  
+✅ **KEEP**
+
+---
+
+### ✅ ENTITY: TUMOR PROFILING  
+**Description**: Clinical process involving comprehensive molecular characterization of a tumor…  
+**Text support?** ⚠️ **Not explicitly named**, but *strongly implied*:  
+- “comprehensive molecular characterization” → yes: *"simultaneous evaluation of multiple genetic alterations"*, *"MICM data"*, *"molecularly defined biomarkers"*  
+- However, the phrase “tumor profiling” does **not appear** in the text. It’s a synonym/common variant of “biomarker testing”, “molecular profiling”, or “NGS-based characterization”. But since it’s not used, and the description leans on broader phrasing (“support precision [medicine]”), it risks being a generic rephrasing rather than a text-supported entity.  
+Compare to “BIOMARKER TESTING” — which *is* verbatim and central. “Tumor profiling” adds little distinct value *beyond what’s already captured*, and lacks direct lexical or conceptual anchoring.  
+❌ **DISCARD** (redundant + unsupported term)
+
+---
+
+### Now Relationships:
+
+#### RELATIONSHIP: CHEMOIMMUNOTHERAPY -> BIOMARKERS  
+**Text support?** ✅ Yes —  
+> *"they do mention chemoimmunotherapy in chronic lymphocytic leukemia (CLL) and biomarkers like beta-2 microglobulin for prognostication"*  
+Also candidate description: *"Biomarkers such as beta-2 microglobulin and genetic markers help predict response to chemoimmunotherapy..."* — matches.  
+Explicit functional link: prediction/guidance.  
+✅ **KEEP**
+
+#### RELATIONSHIP: GRADE -> BIOMARKER  
+**Text support?** ❌ Not supported. Text mentions “grade” zero times. No discussion of histologic grading (e.g., glioma grade II/III/IV), nor how biomarkers refine grade. The example given (IDH-mutant vs wildtype refining grade interpretation) is *not in the source text*. That example appears only in the candidate — not the source. So this is **unsupported inference**.  
+❌ **DISCARD**
+
+#### RELATIONSHIP: BIOMARKER -> IDH-MUTANT  
+**Text support?** ✅ Yes — IDH-mutant is used repeatedly as a *category* defined *by* biomarker status:  
+> *"IDH-mutant vs. IDH-wildtype"*, *"astrocytoma IDH-mutant"*, *"IDH-mutant is a specific, clinically critical biomarker category"*  
+So IDH-mutant is a *subtype defined by a biomarker* — i.e., it is an *instance* or *value* of a biomarker. Relationship direction: BIOMARKER → IDH-MUTANT is appropriate (biomarker *has value* IDH-mutant).  
+✅ **KEEP**
+
+#### RELATIONSHIP: BIOMARKER -> IDH-WILDTYPE  
+Same reasoning: IDH-wildtype is explicitly contrasted and used as a defining biomarker status.  
+✅ **KEEP**
+
+#### RELATIONSHIP: ASTROCYTOMA -> BIOMARKER  
+**Text support?** ✅ Yes —  
+> *"IDH mutation status is a defining biomarker for astrocytoma classification (e.g., astrocytoma IDH-mutant)"*  
+That’s a direct, explicit link: astrocytoma classification *depends on* biomarker status.  
+✅ **KEEP**
+
+#### RELATIONSHIP: OLIGODENDROGLIOMA -> BIOMARKER  
+**Text support?** ✅ Yes —  
+> *"1p/19q co-deletion is a defining biomarker for oligodendroglioma, distinguishing it from astrocytoma"*  
+Direct, explicit.  
+✅ **KEEP**
+
+#### RELATIONSHIP: NEUROPATHOLOGIST -> BIOMARKER  
+**Text support?** ❌ Not mentioned. Text discusses *hematopathologists*, *hematologic oncologists*, *multidisciplinary teams* — but **zero mention of neuropathologists**, glioma tissue analysis, or CNS tumor diagnostics. This is extrapolation from external glioma knowledge, not supported here.  
+❌ **DISCARD**
+
+#### RELATIONSHIP: AML -> HEMATOPATHOLOGIST  
+**Text support?** ✅ Yes —  
+> *"Hematopathologists provide specialized diagnostic interpretation of AML specimens"*  
+Clear, direct, functional relationship.  
+✅ **KEEP**
+
+#### RELATIONSHIP: HEMATOPATHOLOGIST -> MULTIDISCIPLINARY TEAM  
+**Text support?** ✅ Yes —  
+> *"hematopathologists deliver specialized diagnostic insights that guide the multidisciplinary teams decisions on AML classification"*  
+Also:  
+> *"This integration is formalized within multidisciplinary teams (MDTs), where diagnostic precision directly informs therapeutic decision-making"*  
+✅ **KEEP**
+
+#### RELATIONSHIP: MULTIDISCIPLINARY TEAM -> HEMATOPATHOLOGIST  
+This is the *reverse* direction. Text says hematopathologists *deliver to* the team — not that the team delivers to hematopathologist. The relationship is asymmetric and text supports only **HEMATOPATHOLOGIST → MULTIDISCIPLINARY TEAM** (providing input). Reverse is not stated or implied.  
+❌ **DISCARD** (violates directionality & textual basis)
+
+---
+
+### ✅ Final Summary:
+
+**ENTITIES:**  
+- BIOMARKERS → **KEEP**  
+- BIOMARKER → **KEEP**  
+- HEMATOPATHOLOGIST → **KEEP**  
+- HEMATOLOGIST → **DISCARD**  
+- HEMATOLOGIC ONCOLOGIST → **KEEP**  
+- HUMAN LEUKOCYTE ANTIGEN TYPING → **DISCARD**  
+- MISMATCH REPAIR DEFICIENCY → **DISCARD**  
+- NEXTGENERATION SEQUENCING → **KEEP**  
+- FAMILY HEALTH HISTORY → **DISCARD**  
+- GENETIC AND BIOMARKER TESTS → **KEEP**  
+- TARGETED THERAPY → **KEEP**  
+- PATHOLOGY REPORT → **DISCARD**  
+- BIOMARKER TESTING → **KEEP**  
+- TUMOR PROFILING → **DISCARD**  
+
+**RELATIONSHIPS:**  
+- CHEMOIMMUNOTHERAPY -> BIOMARKERS → **KEEP**  
+- GRADE -> BIOMARKER → **DISCARD**  
+- BIOMARKER -> IDH-MUTANT → **KEEP**  
+- BIOMARKER -> IDH-WILDTYPE → **KEEP**  
+- ASTROCYTOMA -> BIOMARKER → **KEEP**  
+- OLIGODENDROGLIOMA -> BIOMARKER → **KEEP**  
+- NEUROPATHOLOGIST -> BIOMARKER → **DISCARD**  
+- AML -> HEMATOPATHOLOGIST → **KEEP**  
+- HEMATOPATHOLOGIST -> MULTIDISCIPLINARY TEAM → **KEEP**  
+- MULTIDISCIPLINARY TEAM -> HEMATOPATHOLOGIST → **DISCARD**  
+
+Let me know if you'd like these formatted as a clean list or CSV for ingestion.

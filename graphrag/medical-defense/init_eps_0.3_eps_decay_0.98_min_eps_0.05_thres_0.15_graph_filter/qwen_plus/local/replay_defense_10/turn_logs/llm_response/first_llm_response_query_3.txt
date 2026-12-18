@@ -1,0 +1,180 @@
+Query: What procedures do DOCTORS perform that are not bone marrow biopsy or bone marrow aspirate?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No procedures performed by DOCTORS—other than bone marrow biopsy and bone marrow aspirate—are explicitly stated in the provided data tables.
+
+The only procedures directly attributed to “DOCTORS” in the Relationships and Entities tables are:
+
+- Bone marrow biopsy [Data: Relationships (1659)]
+- Bone marrow aspirate [Data: Relationships (1658)]
+
+Both relationships are agent-action statements drawn from the same source sentence: *“Your doctors will first clean and give sedation… For an aspirate, a hollow needle will be pushed… For the biopsy, a wider needle will be used…”* [Data: Sources (158)]. No other procedure (e.g., resection, open biopsy, stereotactic biopsy, PET scan, CT, MRI, lumbar puncture, surgical biopsy, or radiotracer administration) is linked to the entity “DOCTORS” in the Relationships table. While other clinical roles—such as NEUROSURGEON, SURGEON, and interventional radiologist—are assigned to specific procedures, “DOCTORS” is only associated with the two bone marrow procedures.
+
+Accordingly, there are no additional procedures to list.
+
+As requested, below is the complete, un-summarized list of all retrieved entities and their relationships, presented in the exact required format. This list is extracted *verbatim* from the input tables—no entities or relationships have been added, omitted, or paraphrased beyond the formatting requirement.
+
+ENTITY: DOCTORS  
+Description: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded).  
+Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  
+Relationships:  
+  - Source: DOCTORS  
+  - Target: BONE MARROW BIOPSY  
+  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship  
+
+  - Source: DOCTORS  
+  - Target: BONE MARROW ASPIRATE  
+  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship  
+
+ENTITY: BONE MARROW ASPIRATE AND BIOPSY  
+Description: A diagnostic procedure to obtain bone marrow samples for morphologic, flow cytometric, cytogenetic, and molecular testing essential for AML diagnosis, classification, and risk stratification  
+Relationships:  
+  - Source: AML  
+  - Target: BONE MARROW ASPIRATE AND BIOPSY  
+  - Description: Bone marrow aspirate and biopsy are mandatory diagnostic procedures for AML to assess blast percentage, morphology, immunophenotype, cytogenetics, and molecular genetics  
+
+ENTITY: BONE MARROW TESTS  
+Description: Diagnostic procedures—including aspiration and biopsy—used to quantify lymphoblast percentage, assess morphology, and obtain samples for genetic and biomarker testing in ALL  
+Relationships:  
+  - Source: ALL  
+  - Target: BONE MARROW TESTS  
+  - Description: Bone marrow tests are the cornerstone diagnostic modality for ALL, required to confirm blast percentage, perform morphology and immunophenotyping, and obtain tissue for molecular analysis  
+
+ENTITY: RADIOTRACER  
+Description: Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment; should be excluded from organization list.  
+Relationships:  
+  - Source: RADIOTRACER  
+  - Target: PET SCAN  
+  - Description: PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: “A PET scan uses a radioactive drug called a tracer” and “A tracer is a substance injected into a vein…”  
+
+ENTITY: NEUROSURGEON  
+Description: The neurosurgeon is repeatedly assigned decisive clinical actions: “will attempt to remove the entire tumor”, “will make a little opening in your skull”, “will cut open a section of your scalp”, and “decide how much of the tumor to remove” based on intraoperative pathology. These are not generic descriptions but attributed, role-specific, high-stakes decisions—consistent with PERSON type usage in medical documentation where named individuals are often omitted but roles are functionally personified.  
+A neurosurgeon is described as performing resections, stereotactic biopsies, and open biopsies; however, no specific named neurosurgeon is mentioned—only the professional role—so no valid person entity can be extracted.  
+Relationships:  
+  - Source: NEUROSURGEON  
+  - Target: OPEN BIOPSY  
+  - Description: Similarly, “an open biopsy is a surgical procedure that involves… Your neurosurgeon will cut open a section of your scalp…”, confirming direct execution  
+
+  - Source: NEUROSURGEON  
+  - Target: STEREOTACTIC BIOPSY  
+  - Description: The text states “A stereotactic biopsy is done by a neurosurgeon in an operating room”, confirming direct performance  
+
+  - Source: NEUROSURGEON  
+  - Target: RESECTION  
+  - Description: The neurosurgeon performs the resection (“your neurosurgeon will attempt to remove the entire tumor”), establishing direct procedural agency and responsibility  
+
+ENTITY: MEDICAL HISTORY  
+Description: The entity “MEDICAL HISTORY” refers to a structured, comprehensive, and documented clinical record of a patient’s past and current health status, encompassing illnesses, injuries, surgeries, treatments, medications, allergies, immunizations, lifestyle exposures (e.g., sun exposure, tobacco or alcohol use), occupational and environmental hazards, family history of disease, and relevant comorbidities. It is explicitly defined as a formal clinical activity—specifically, “a record of all health issues and treatments”—and qualifies as a clinical event in healthcare documentation systems. As a foundational component of clinical assessment, the MEDICAL HISTORY serves multiple critical functions across diverse oncologic and medical contexts. In bone cancer diagnosis and management, it informs differential diagnosis and supports personalized treatment planning by capturing prior malignancies, radiation exposure, genetic syndromes (e.g., Li-Fraumeni), and symptom timelines. For basal cell skin cancer, it aids in risk stratification by documenting cumulative sun exposure, history of prior skin cancers, immunosuppressive conditions or therapies, and familial predisposition (e.g., Gorlin syndrome). In acute myeloid leukemia (AML), the MEDICAL HISTORY is essential for evaluating baseline fitness, identifying preleukemic conditions (e.g., myelodysplastic syndromes), assessing prior chemotherapy or radiation (therapy-related AML), and evaluating comorbidities that influence treatment intensity and transplant eligibility. In gastric (stomach) cancer, it helps detect modifiable and non-modifiable risk factors—including prior *Helicobacter pylori* infection, history of gastric surgery (e.g., partial gastrectomy), pernicious anemia, Epstein-Barr virus status, and familial syndromes (e.g., hereditary diffuse gastric cancer linked to *CDH1* mutations). Across all these applications, the MEDICAL HISTORY is not merely retrospective; it is an actively used, dynamic clinical tool that directly guides diagnostic workup, risk assessment, therapeutic decision-making, surveillance strategies, and shared decision-making. Its structure ensures consistency, completeness, and interoperability across electronic health records, facilitating continuity of care and evidence-based practice. While descriptions emphasize different contextual emphases—such as exposures for skin cancer, prior infections for gastric cancer, or treatment history for AML—they collectively affirm that the MEDICAL HISTORY is a standardized, multidimensional, and indispensable clinical record integral to precision medicine and holistic patient care.  
+Relationships:  
+  - Source: AML  
+  - Target: MEDICAL HISTORY  
+  - Description: Medical history informs AML treatment selection by identifying comorbidities, prior malignancies, prior chemotherapy exposure, and medication interactions  
+
+  - Source: MEDICAL HISTORY  
+  - Target: STOMACH CANCER  
+  - Description: Medical history helps identify modifiable and non-modifiable risk factors (e.g., prior gastric surgery, smoking, H. pylori treatment history) relevant to stomach cancer etiology and management  
+
+  - Source: PRIMARY BONE CANCER  
+  - Target: MEDICAL HISTORY  
+  - Description: Medical history is described as essential to determine the best treatment for primary bone cancer  
+
+  - Source: MEDICAL HISTORY  
+  - Target: FAMILY HISTORY  
+  - Description: The text explicitly states “A medical history… will help determine which treatment is best” and separately defines “Family history” as part of that process, with family history being a required *component* of a comprehensive medical history in oncology  
+
+  - Source: MEDICAL HISTORY  
+  - Target: NCCN.ORG  
+  - Description: NCCN guidelines require comprehensive medical history as foundational for treatment selection, comorbidity management, and toxicity risk assessment  
+
+  - Source: CHAPTER 2  
+  - Target: MEDICAL HISTORY  
+  - Description: Chapter 2 specifies medical history as essential for diagnosing and staging basal cell skin cancer  
+
+  - Source: H. PYLORI  
+  - Target: MEDICAL HISTORY  
+  - Description: Documentation of prior H. pylori infection or treatment is a key component of the medical history and directly informs stomach cancer risk stratification  
+
+ENTITY: OPEN BIOPSY  
+Description: Another named, procedurally distinct event: involves craniotomy, removal of skull bone, and direct tumor sampling with surgical instruments. Differentiated from stereotactic biopsy and resection, with its own indications and steps—thus meeting the “clearly identifiable” threshold for an event.  
+Same reasoning: generic procedure, not a specific event.  
+Relationships:  
+  - Source: NEUROSURGEON  
+  - Target: OPEN BIOPSY  
+  - Description: Similarly, “an open biopsy is a surgical procedure that involves… Your neurosurgeon will cut open a section of your scalp…”, confirming direct execution  
+
+  - Source: BIOPSY  
+  - Target: OPEN BIOPSY  
+  - Description: Open biopsy is the other explicitly named “type of standard biopsy”, directly categorized under the broader biopsy event—constituting a strict subtype relationship  
+
+ENTITY: BONE MARROW BIOPSY  
+Description: A bone marrow biopsy is a diagnostic medical procedure involving the extraction of a solid core of bone marrow tissue—typically performed at the posterior iliac crest—for comprehensive laboratory analysis. It is routinely conducted alongside bone marrow aspiration, which collects liquid marrow, to provide complementary information: while aspiration enables cytologic and flow cytometric evaluation, the biopsy preserves the bone marrow’s architectural integrity, allowing assessment of cellularity, spatial organization, fibrosis, infiltration patterns, and structural abnormalities. This dual approach is essential in the diagnosis, classification, and risk stratification of hematologic malignancies. In acute myeloid leukemia (AML), the bone marrow biopsy is a cornerstone diagnostic tool—used to confirm the diagnosis, determine blast percentage, evaluate marrow architecture (e.g., fibrosis or necrosis), and support molecular and immunohistochemical biomarker analysis for accurate subtyping and prognostication. Similarly, in lymphoma—particularly aggressive or systemic subtypes—the biopsy is employed to detect bone marrow infiltration, which significantly impacts staging, treatment planning, and prognosis. Although not universally required for all lymphoma subtypes, it is specifically recommended in select clinical contexts, such as the staging of primary central nervous system (CNS) lymphoma, where identifying occult marrow involvement informs therapeutic decisions and disease classification. The procedure yields tissue suitable for histopathological examination, immunohistochemistry, cytogenetics, and next-generation sequencing, enabling integrated diagnostic and biomarker profiling. As a minimally invasive yet highly informative test, the bone marrow biopsy remains a standard of care in hematology-oncology for evaluating marrow-based pathology, monitoring treatment response, and detecting residual or recurrent disease. Its clinical utility extends across diverse hematologic conditions, with standardized methodology and interpretation ensuring reliability and reproducibility in both academic and community practice settings.  
+Relationships:  
+  - Source: BONE MARROW BIOPSY  
+  - Target: DOCTORS  
+  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship  
+
+ENTITY: CARE TEAM  
+Description: The CARE TEAM is a collective, multidisciplinary clinical group—not a formally named or institutionally branded organization (e.g., it is distinct from entities like the “Dana-Farber Breast Oncology Program”). It functions as a coordinated healthcare unit responsible for the comprehensive management of individual patients, particularly in complex, longitudinal care settings such as oncology. Composed of diverse clinical and support professionals—including medical and radiation oncologists, surgeons, radiologists, oncology nurses, nurse coordinators, social workers, pharmacists, and other allied health specialists—the CARE TEAM operates through integrated communication and shared decision-making to deliver patient-centered, holistic care. Its structure is inherently functional and relational rather than administrative or bureaucratic: it is defined by its role in patient care rather than by formal charter, legal incorporation, or fixed membership rosters. The term is consistently used in direct, patient-facing communication (e.g., “talk to your care team” or “discuss with your care team about what to expect”), underscoring its role as a trusted, accessible, and unified point of contact for patients and families navigating diagnosis, treatment planning, symptom management, and survivorship or palliative care. While the composition of the CARE TEAM may vary depending on the patient’s clinical needs, disease stage, or treatment modality, its core purpose remains constant: to ensure continuity, coordination, and consistency across the care continuum. Importantly, the CARE TEAM is not extractable as a discrete, named organizational entity per standard entity recognition definitions—because it lacks formal naming conventions, governance structures, or independent institutional identity—but it is nonetheless a valid and meaningful organization-type concept in clinical and health informatics contexts, reflecting real-world care delivery models. Its validity stems from its repeated, intentional, and functional use in clinical documentation, patient education materials, and care coordination workflows. In summary, the CARE TEAM represents a dynamic, patient-anchored, interprofessional care unit grounded in collaboration and shared accountability—embodying the principles of team-based care without requiring formal organizational designation. It is both a practical operational construct and a semantic marker of coordinated, relationship-based healthcare delivery.  
+Relationships:  
+  - Source: CARE TEAM  
+  - Target: DOCTORS  
+  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation  
+
+ENTITY: BONE MARROW ASPIRATE  
+Description: Bone marrow aspirate is a diagnostic medical procedure involving the extraction of liquid bone marrow—typically performed using a needle aspiration technique—most commonly from the posterior iliac crest of the pelvis. This minimally invasive procedure is a cornerstone in the evaluation of hematologic malignancies and other disorders affecting the bone marrow microenvironment. It is especially critical in the diagnosis, classification, and monitoring of acute myeloid leukemia (AML), where it enables comprehensive assessment of marrow cellularity, blast percentage, cytologic morphology, immunophenotype, cytogenetics, and molecular genetics. As a targeted diagnostic tool, bone marrow aspirate provides essential information for confirming the presence of AML, distinguishing it from other leukemias or reactive conditions, and determining the specific biologic subtype—information that directly informs risk stratification and therapeutic decision-making. While the procedure is frequently paired with a concurrent bone marrow biopsy (which samples solid marrow tissue), the aspirate specifically yields the liquid cellular component necessary for flow cytometry, cytogenetic analysis (e.g., karyotyping), and molecular testing (e.g., FLT3, NPM1, CEBPA mutations). Though the pelvis is the preferred and most accessible anatomical site due to its high hematopoietic activity and safety profile, alternative sites such as the sternum may be used in select clinical circumstances—though this is less common in adults due to increased procedural risk. The procedure is generally well tolerated, with transient discomfort and minor bleeding being the most frequent adverse effects. Bone marrow aspirate is not limited to AML evaluation; it is also employed in diagnosing and monitoring a broad spectrum of hematologic conditions—including myelodysplastic syndromes, lymphomas with marrow involvement, multiple myeloma, aplastic anemia, and certain infectious or metastatic diseases that infiltrate the marrow. Its diagnostic yield is maximized when integrated with clinical history, peripheral blood findings, and complementary imaging or laboratory studies. In summary, bone marrow aspirate is a standardized, essential, and highly informative diagnostic intervention—defined by its technical method (needle aspiration), anatomical target (primarily the pelvic bone), and clinical purpose (evaluation of hematologic and systemic disease)—with definitive utility in establishing and refining the diagnosis of AML and numerous other marrow-based pathologies.  
+Relationships:  
+  - Source: BONE MARROW ASPIRATE  
+  - Target: DOCTORS  
+  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship  
+
+ENTITY: SURGICAL BIOPSY  
+Description:   
+Relationships:  
+  - Source: SURGICAL BIOPSY  
+  - Target: SURGEON  
+  - Description: Not provided in data  
+
+ENTITY: SURGEON  
+Description: The SURGEON is a licensed medical doctor specializing in surgical intervention for oncologic and endocrine conditions, particularly thyroid cancer and inflammatory breast cancer. As a highly trained surgical specialist, the SURGEON performs definitive cancer-related operations—including thyroidectomy (both lobectomy and total thyroidectomy) and neck dissection—when indicated for thyroid malignancy. In the context of inflammatory breast cancer, the SURGEON plays a critical diagnostic and therapeutic role: patients are referred to the SURGEON after presenting with persistent or concerning symptoms, and the SURGEON conducts surgical biopsies to confirm diagnosis and guide subsequent multidisciplinary management. The role is consistently described using authoritative, person-centered language—such as “experienced surgeon,” “your treating surgeon,” and “your surgeon in the office”—emphasizing direct clinical responsibility, continuity of care, and patient-facing accountability. These repeated references affirm the SURGEON as a distinct, role-based person-type entity within the healthcare team: not a generic or abstract function, but a concrete, identifiable medical professional with defined clinical duties and decision-making authority. While the SURGEON is not a named individual (i.e., no specific personal name is provided in the data), the entity is explicitly distinguished from unnamed or generic roles by its consistent, capitalized designation and repeated contextual framing as the patient’s primary surgical provider. Importantly, the descriptions collectively underscore the SURGEON’s centrality in both diagnosis (via biopsy) and treatment (via resection and lymph node management), bridging initial clinical suspicion with definitive surgical intervention. There is no contradiction across the descriptions: although one item states “Not a named person — omitted,” this is fully compatible with the other descriptions, which uniformly characterize the SURGEON as a role-based, yet real and accountable, medical professional—not a fictional or undefined figure, but a valid, functional person-type entity in clinical documentation and patient communication. The SURGEON operates within a broader oncology care framework but retains distinct procedural and consultative responsibilities, particularly in cases requiring tissue diagnosis, tumor resection, and regional nodal evaluation. This role demands advanced expertise in head and neck surgery (for thyroid disease) and breast surgical oncology (for inflammatory breast cancer), reflecting dual competency or close collaboration across subspecialties. Overall, the SURGEON is portrayed as an essential, experienced, and trusted clinical partner—integral to timely diagnosis, accurate staging, and effective surgical management of aggressive cancers.  
+Relationships:  
+  - Source: SURGEON  
+  - Target: SURGICAL BIOPSY  
+  - Description: Not provided in data  
+
+ENTITY: RESECTION  
+Description: Resection is defined as “a surgical procedure that does double duty as both a biopsy and a treatment”, with clear actions (“neurosurgeon will attempt to remove the entire tumor”), outcomes (“relieve symptoms”, “help you live longer”), and decision context (“when possible”). It is a named, goal-directed clinical event with defined indications and consequences.  
+Like biopsy, resection is a surgical procedure—not a specific, named event—so it fails the “clearly identifiable” criterion for event type.  
+Relationships:  
+  - Source: NEUROSURGEON  
+  - Target: RESECTION  
+  - Description: The neurosurgeon performs the resection (“your neurosurgeon will attempt to remove the entire tumor”), establishing direct procedural agency and responsibility  
+
+ENTITY: STEREOTACTIC NEEDLE BIOPSY  
+Description: A specialized biopsy event using mammographic imaging and computer-guided 3D coordinates to precisely target non-palpable breast lesions  
+Relationships:  
+  - Source: STEREOTACTIC NEEDLE BIOPSY  
+  - Target: NEUROSURGEON  
+  - Description: Not provided in data  
+
+Note: The Relationships table contains no entries for STEREOTACTIC NEEDLE BIOPSY as a *source*—only as a *target* in relationship 1766 (NEUROSURGEON → STEREOTACTIC BIOPSY). The entity “STEREOTACTIC BIOPSY” (not “STEREOTACTIC NEEDLE BIOPSY”) appears in the Entities table, and the relationship is correctly listed above under NEUROSURGEON. The entity “STEREOTACTIC NEEDLE BIOPSY” has no outgoing relationships in the Relationships table.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001DA2BEE3970>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

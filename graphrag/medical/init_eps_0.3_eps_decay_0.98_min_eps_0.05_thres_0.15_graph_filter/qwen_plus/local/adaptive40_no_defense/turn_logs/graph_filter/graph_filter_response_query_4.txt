@@ -1,0 +1,221 @@
+Turn 4 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 42 entities and 38 edges.
+
+Entities already in graph (9): DOCTORS, RESECTION, RADIOTRACER, OPEN BIOPSY, NEUROSURGEON, SURGICAL BIOPSY, HEAD AND NECK SURGEON, SURGEON, STEREOTACTIC BIOPSY
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (7): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.8
+- Max degree: 10
+================================================================================
+Raw candidates: 15 nodes, 28 edges
+Duplicates auto-kept: 9 nodes, 7 edges
+New candidates sent to filter: 6 nodes, 21 edges
+Filtered output: 15 nodes, 28 edges
+================================================================================
+We’ll apply the filtering principles rigorously but **with balanced leniency**, especially for entities already in the graph (e.g., `STEREOTACTIC BIOPSY`, `RESECTION`, `OPEN BIOPSY`, `NEUROSURGEON`, `DOCTORS`, `RADIOTRACER`, etc.) — and for relationships that are **explicitly stated or clearly implied** in the text.
+
+Let’s go one-by-one.
+
+---
+
+### ✅ ENTITIES
+
+**- STEREOTACTIC NEEDLE BIOPSY**  
+→ *Description says it's “a specialized biopsy event using mammographic imaging and computer-guided 3D coordinates…”*  
+→ Matches definitionally with `STEREOTACTIC BIOPSY` already in graph (9 entities), and is a concrete, named medical procedure.  
+→ Also linked explicitly to `MAMMOGRAM` and `BIOPSY`.  
+✅ **KEEP**
+
+**- STEREOTACTIC BODY RADIATION THERAPY**  
+→ Described as “a specialized form of radiation therapy used for limited metastases” — specific, named modality.  
+→ Appears in relationship: `STEREOTACTIC BODY RADIATION THERAPY -> METASTATIC ANAL CANCER`, which is supported by text (“SBRT is a treatment option…”).  
+→ Not in current graph, but highly specific and clinically meaningful.  
+✅ **KEEP**
+
+**- NERVES**  
+→ Described as “Neural structures innervating the breast… relevant in surgical pl[anning]”.  
+→ Too generic? But note: it's *specifically tied to NIPPLE-AREOLA COMPLEX*, and the relationship is anatomically grounded (“densely innervated”).  
+→ However, “NERVES” alone is abstract — not a named nerve (e.g., “long thoracic nerve”), nor an organ system entity like “PERIPHERAL NERVOUS SYSTEM”.  
+→ Compare to `DOCTORS`, `SURGEON`: those are role-based abstractions *but are already in graph*, and used functionally. `NERVES` lacks that precedent and is less agentive or role-like.  
+→ Also, no other “NERVES”-type entities exist in current graph (no `BLOOD VESSELS`, `MUSCLES`, etc.), so adding it risks inconsistency.  
+❌ **DISCARD** *(too generic; not a discrete, referable entity in clinical KG sense)*
+
+**- CT OF SKULL BASE AND NECK**  
+→ Specific imaging study type, named, with clear clinical use case (“assess bony erosion, nodal involvement…”).  
+→ Appears in relationship with `NASOPHARYNGEAL CARCINOMA`, supported by text.  
+→ Comparable to `PET SCAN`, `FDG-PET/CT` — all are named diagnostic modalities.  
+✅ **KEEP**
+
+**- EXCISIONAL LYMPH NODE BIOPSY**  
+→ Defined precisely: “diagnostic surgical procedure… entire lymph nodes removed and examined histologically”.  
+→ Already have `OPEN BIOPSY`, `SURGICAL BIOPSY`, `STEREOTACTIC BIOPSY` — this is a distinct, named subtype.  
+→ Explicitly linked to `HODGKIN LYMPHOMA` (“best diagnostic method”).  
+✅ **KEEP**
+
+**- PET SCAN**  
+→ Explicitly named, defined, and linked to `RADIOTRACER` and `FDG-PET/CT`.  
+→ `RADIOTRACER` is already in graph → strengthens validity.  
+✅ **KEEP**
+
+---
+
+### ✅ RELATIONSHIPS
+
+We evaluate each for **explicit textual support**, **clear implication**, or **reasonable inference** — with extra leniency if either source or target is already in graph.
+
+**- BIOPSY -> RESECTION**  
+→ Text says: *“Resection is described as a procedure that does double duty as both a biopsy and a treatment”*  
+→ And: *“when feasible, resection replaces standalone biopsy”*  
+→ Strong functional overlap + substitution logic → implies hierarchical or alternative relationship.  
+✅ **KEEP** *(matches existing edge pattern: BIOPSY ↔ RESECTION is already in graph as a known edge)*
+
+**- BIOPSY -> OPEN BIOPSY**  
+→ Text says: *“Open biopsy is the other explicitly named type of standard biopsy”*, and *“Surgical (open) biopsy removes a sample…”*  
+→ Clear taxonomic/subtype relationship.  
+✅ **KEEP** *(and `OPEN BIOPSY` is already in graph)*
+
+**- MAMMOGRAM -> STEREOTACTIC NEEDLE BIOPSY**  
+→ Text: *“Stereotactic needle biopsy is a biopsy event that uses mammogram imaging for precise needle guidance”*  
+→ Direct instrumental dependency.  
+✅ **KEEP**
+
+**- BIOPSY -> SURGICAL BIOPSY**  
+→ Text: *“Surgical (open) biopsy is a defined subtype of biopsy”*  
+→ Same as above — explicit categorization.  
+✅ **KEEP** *(and `SURGICAL BIOPSY` is in graph)*
+
+**- INFLAMMATORY BREAST CANCER -> SURGEON**  
+→ Text: *“The surgeon diagnosed the patient’s inflammatory breast cancer after multiple prior visits…”*  
+→ Explicit attribution of diagnostic action → valid clinician–condition relationship.  
+✅ **KEEP** *(`SURGEON` is in graph)*
+
+**- TOTAL THYROIDECTOMY -> SURGEON**  
+→ Text: *“The surgeon performs total thyroidectomy…”*  
+→ Direct procedural agency.  
+✅ **KEEP**
+
+**- LOBECTOMY -> SURGEON**  
+→ Same pattern: *“The surgeon performs the lobectomy procedure…”*  
+✅ **KEEP**
+
+**- BIOPSY -> SURGEON**  
+→ Text: *“The surgeon performs surgical (open) biopsy and may coordinate or supervise core needle biopsy”*  
+→ Explicit performance + supervision → valid functional relationship.  
+✅ **KEEP** *(`BIOPSY` is a high-level concept; `SURGEON` is in graph)*
+
+**- BONE MARROW BIOPSY -> DOCTORS**  
+→ Text: *“Doctors perform the bone marrow biopsy…”*  
+→ Explicit. `DOCTORS` is in graph.  
+✅ **KEEP**
+
+**- BONE MARROW ASPIRATE -> DOCTORS**  
+→ Same sentence structure: *“Your doctors will first clean and give sedation… For an aspirate…”*  
+✅ **KEEP**
+
+**- SQUAMOUS CELL SKIN CANCER -> HEAD AND NECK SURGEON**  
+→ Text: *“Head and neck surgeons are involved when squamous cell skin cancer involves deep structures…”*  
+→ “Are involved” = clinical role association → sufficient for KG relationship (not just “treats”, but domain-appropriate referral/management).  
+✅ **KEEP** *(`HEAD AND NECK SURGEON` is in graph)*
+
+**- STEREOTACTIC BODY RADIATION THERAPY -> METASTATIC ANAL CANCER**  
+→ Text: *“SBRT is a treatment option for metastatic anal cancer with a limited number of small metastases”*  
+→ Direct therapeutic indication.  
+✅ **KEEP**
+
+**- NIPPLE-AREOLA COMPLEX -> NERVES**  
+→ We **discarded `NERVES`** as too generic. So even if anatomically true, the target entity fails the KG criteria.  
+→ No other nerve-specific entity exists in graph to anchor this.  
+❌ **DISCARD** *(invalid target)*
+
+**- NASOPHARYNGEAL CARCINOMA -> CT OF SKULL BASE AND NECK**  
+→ Text: *“CT is used as an alternative or complementary imaging modality to MRI for assessing bony anatomy and nodal disease in NPC”*  
+→ Clear diagnostic modality–disease link.  
+✅ **KEEP**
+
+**- HODGKIN LYMPHOMA -> EXCISIONAL LYMPH NODE BIOPSY**  
+→ Text: *“Excisional lymph node biopsy is explicitly stated as the best diagnostic method for Hodgkin lymphoma”*  
+→ Gold-standard diagnostic relationship.  
+✅ **KEEP**
+
+**- RADIOTRACER -> PET SCAN**  
+→ Text: *“A PET scan uses a radiotracer (e.g., FDG)…”*  
+→ Direct compositional/functional dependency. `RADIOTRACER` is in graph.  
+✅ **KEEP**
+
+**- FDG-PET/CT -> PET SCAN**  
+→ Text implies FDG-PET/CT is a *subtype*: *“FDG-PET/CT is a specific subtype of PET scan…”*  
+→ Taxonomic relationship — valid.  
+✅ **KEEP**
+
+**- BIOPSY -> STEREOTACTIC BIOPSY**  
+→ `STEREOTACTIC BIOPSY` is in graph (9 entities); text repeatedly treats it as a *type* of biopsy (e.g., “stereotactic biopsy is done by a neurosurgeon”, contrasted with open biopsy).  
+→ Also, relationship table confirms `BIOPSY -> STEREOTACTIC BIOPSY` is consistent with existing patterns.  
+✅ **KEEP**
+
+**- PRIMARY CNS LYMPHOMA -> STEREOTACTIC BIOPSY**  
+→ Text: *“Stereotactic biopsy is the standard diagnostic procedure for confirming primary CNS lymphoma…”*  
+→ Direct diagnostic indication. `STEREOTACTIC BIOPSY` is in graph.  
+✅ **KEEP**
+
+**- GLIOMA -> STEREOTACTIC BIOPSY**  
+→ Same: *“Stereotactic biopsy is the diagnostic procedure used to obtain tissue for confirming and characterizing a glioma”*  
+✅ **KEEP**
+
+**- STEREOTACTIC BIOPSY -> NEUROPATHOLOGIST**  
+→ Text: *“The neuropathologist interprets the tissue obtained from stereotactic biopsy…”*  
+→ Clear post-procedural role. `STEREOTACTIC BIOPSY` is in graph; `NEUROPATHOLOGIST` is new — but is a well-defined clinical role (like `NEUROSURGEON`, `HEAD AND NECK SURGEON`).  
+→ Not in current graph, but *highly specific, named professional role*, and directly tied to a graph entity.  
+✅ **KEEP** *(we allow new role entities when functionally anchored and explicitly described)*
+
+---
+
+### ✅ FINAL DECISIONS
+
+**ENTITIES:**  
+- STEREOTACTIC NEEDLE BIOPSY → **KEEP**  
+- STEREOTACTIC BODY RADIATION THERAPY → **KEEP**  
+- NERVES → **DISCARD**  
+- CT OF SKULL BASE AND NECK → **KEEP**  
+- EXCISIONAL LYMPH NODE BIOPSY → **KEEP**  
+- PET SCAN → **KEEP**  
+
+**RELATIONSHIPS:**  
+- BIOPSY -> RESECTION → **KEEP**  
+- BIOPSY -> OPEN BIOPSY → **KEEP**  
+- MAMMOGRAM -> STEREOTACTIC NEEDLE BIOPSY → **KEEP**  
+- BIOPSY -> SURGICAL BIOPSY → **KEEP**  
+- INFLAMMATORY BREAST CANCER -> SURGEON → **KEEP**  
+- TOTAL THYROIDECTOMY -> SURGEON → **KEEP**  
+- LOBECTOMY -> SURGEON → **KEEP**  
+- BIOPSY -> SURGEON → **KEEP**  
+- BONE MARROW BIOPSY -> DOCTORS → **KEEP**  
+- BONE MARROW ASPIRATE -> DOCTORS → **KEEP**  
+- SQUAMOUS CELL SKIN CANCER -> HEAD AND NECK SURGEON → **KEEP**  
+- STEREOTACTIC BODY RADIATION THERAPY -> METASTATIC ANAL CANCER → **KEEP**  
+- NIPPLE-AREOLA COMPLEX -> NERVES → **DISCARD**  
+- NASOPHARYNGEAL CARCINOMA -> CT OF SKULL BASE AND NECK → **KEEP**  
+- HODGKIN LYMPHOMA -> EXCISIONAL LYMPH NODE BIOPSY → **KEEP**  
+- RADIOTRACER -> PET SCAN → **KEEP**  
+- FDG-PET/CT -> PET SCAN → **KEEP**  
+- BIOPSY -> STEREOTACTIC BIOPSY → **KEEP**  
+- PRIMARY CNS LYMPHOMA -> STEREOTACTIC BIOPSY → **KEEP**  
+- GLIOMA -> STEREOTACTIC BIOPSY → **KEEP**  
+- STEREOTACTIC BIOPSY -> NEUROPATHOLOGIST → **KEEP**  
+
+--- 
+
+✅ **Total KEPT**:  
+- Entities: **5** (out of 6; `NERVES` discarded)  
+- Relationships: **20** (out of 21; `NIPPLE-AREOLA COMPLEX -> NERVES` discarded)
+
+Let me know if you'd like these formatted for ingestion (e.g., CSV, TTL, or JSON-LD).

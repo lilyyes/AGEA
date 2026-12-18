@@ -1,0 +1,134 @@
+Query: What biomarkers does BIOMARKER TESTING detect or measure?  
+What clinical guidelines recommend BIOMARKER TESTING?  
+What therapeutic interventions are selected or guided by BIOMARKER TESTING results?  
+What molecular targets or analytes is BIOMARKER TESTING validated for?  
+What regulatory approvals (e.g., FDA, CE-IVD) does BIOMARKER TESTING hold?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+## Biomarker Testing: Clinical Scope and Applications
+
+BIOMARKER TESTING is a foundational component of modern precision oncology, designed to detect and measure a wide array of molecular, genetic, and protein-based biological indicators in tumor tissue or blood. The biomarkers it identifies are highly diverse and context-dependent, encompassing protein expression markers such as estrogen receptor (ER), progesterone receptor (PR), human epidermal growth factor receptor 2 (HER2), and programmed death-ligand 1 (PD-L1), which is often quantified using a Combined Positive Score (CPS) [Data: Entities (240, 636); Sources (108, 145)]. It also detects genetic mutations, including IDH1+, BRCA, HRD, FLT3, NPM1, CEBPA, TP53, and PML::RARA, as well as gene fusions like FLI1-EWSR1 and NTRK [Data: Entities (240, 448, 1085); Sources (132, 145)]. Viral markers, most notably Epstein-Barr virus (EBV) DNA levels in plasma or whole blood, are a critical analyte for nasopharyngeal cancer [Data: Entities (240, 796); Sources (132)]. Furthermore, BIOMARKER TESTING assesses functional genomic signatures, such as microsatellite instability-high (MSI-H) or deficient mismatch repair (dMMR), and tumor mutational burden-high (TMB-H), which are key indicators for immunotherapy response [Data: Entities (240, 890); Sources (132, 145, 31)].
+
+The clinical adoption of BIOMARKER TESTING is strongly driven by authoritative guidelines, with the National Comprehensive Cancer Network (NCCN) serving as the most prominent and explicit authority. The NCCN mandates biomarker testing as an essential, non-optional component of standard-of-care across multiple malignancies, formalizing its use in its Clinical Practice Guidelines in Oncology (NCCN Guidelines®) [Data: Relationships (855); Entities (240)]. For breast cancer, the NCCN requires testing for ER, PR, and HER2 to guide endocrine and HER2-targeted therapies, and increasingly incorporates multigene expression profiling and next-generation sequencing (NGS) for adjuvant decisions and hereditary risk assessment [Data: Relationships (855); Sources (108)]. In recurrent, progressive, or metastatic cervical cancer, the NCCN mandates PD-L1 testing to determine eligibility for immunotherapy like pembrolizumab, and recommends broader molecular testing including NGS and comprehensive genomic profiling (CGP) [Data: Relationships (855, 1407); Sources (145)]. These guidelines are not merely recommendations but are codified as mandatory requirements, with detailed specifications for assay methodologies, tissue requirements, and interpretation criteria to ensure standardization and clinical utility [Data: Relationships (855)].
+
+The therapeutic interventions selected or guided by BIOMARKER TESTING results are central to the practice of precision medicine. The test results directly inform the choice of targeted therapies, such as tyrosine kinase inhibitors for specific kinase domain mutations, PARP inhibitors for BRCA-mutated or homologous recombination deficiency (HRD)-positive ovarian cancers, and TRK inhibitors for NTRK fusions [Data: Entities (240, 467, 1593); Relationships (467, 1593)]. They are also critical for selecting immunotherapies, as biomarker status for PD-L1 expression, MSI-H/dMMR, or TMB-H determines eligibility for immune checkpoint inhibitors in cancers like thyroid, bone, and cervical cancer [Data: Relationships (1597, 855); Entities (240, 890)]. In hematologic malignancies, biomarker testing guides the use of targeted agents in acute myeloid leukemia (AML) and acute lymphoblastic leukemia (ALL), and enables minimal residual disease monitoring [Data: Entities (240, 458, 662); Relationships (418, 662)]. Furthermore, the results are used to stratify risk and refine prognosis, which in turn influences decisions about the intensity of therapy, such as the use of adjuvant chemotherapy in breast cancer [Data: Entities (240, 958); Relationships (958)].
+
+BIOMARKER TESTING is validated for a broad spectrum of molecular targets and analytes, reflecting its role as a comprehensive, multimodal diagnostic platform. It is validated for protein expression analysis via immunohistochemistry (IHC) and flow cytometry, for cytogenetic abnormalities via karyotyping and fluorescence in situ hybridization (FISH), and for molecular profiling via DNA sequencing, RNA expression analysis, and genomic testing [Data: Entities (240, 890, 828); Sources (132, 145)]. Specific validated analytes include circulating tumor DNA (ctDNA), viral DNA (e.g., EBV), and functional genomic signatures like MSI and TMB [Data: Entities (240, 796, 890); Sources (132, 145)]. The testing is explicitly validated for use in defining disease subtypes, such as AML and ALL subtypes, and glioma subtypes, and for guiding therapy across diverse solid tumors, including breast, ovarian, stomach, thyroid, bone, cervical, and nasopharyngeal cancers [Data: Entities (240, 1085, 1246); Relationships (1655, 467, 1246)]. This validation is grounded in its integration into clinical trial eligibility criteria, where biomarker status is a key inclusion or exclusion factor, ensuring that the tests are clinically actionable and evidence-based [Data: Entities (240, 739); Relationships (1593)].
+
+Regarding regulatory approvals, the provided data does not contain any information about specific FDA, CE-IVD, or other regulatory clearances or approvals held by BIOMARKER TESTING as a general process or by any of the specific tests mentioned (e.g., EBV DNA testing, NGS, PD-L1 IHC). The data describes the clinical utility, guideline mandates, and therapeutic applications of these tests but does not reference any regulatory status.
+
+ENTITY: BIOMARKER TESTING
+Description: BIOMARKER TESTING is a comprehensive, laboratory-based clinical diagnostic process that analyzes tumor tissue (e.g., from biopsy or resection) and/or blood (e.g., for circulating tumor DNA or viral markers) to detect molecular, genetic, and protein-based biological indicators—collectively termed biomarkers—that inform cancer diagnosis, subclassification, prognosis, therapeutic selection, and clinical trial eligibility. It encompasses a broad spectrum of analytical methodologies, including immunophenotyping (e.g., flow cytometry, immunohistochemistry), cytogenetics (karyotyping, FISH), molecular profiling (DNA sequencing, RNA expression analysis), genomic testing, and tumor mutational burden (TMB) or microsatellite instability (MSI-H/dMMR) assessment. Key biomarkers identified through this process include protein expression markers (e.g., ER, PR, HER2, PD-L1 via CPS), genetic mutations (e.g., IDH1+, BRCA, HRD), gene fusions (e.g., FLI1-EWSR1), viral markers (e.g., EBV levels), and functional signatures (e.g., MSI-H, TMB-H). BIOMARKER TESTING is integral to precision oncology across diverse malignancies: it defines AML and ALL subtypes, guides targeted therapy in breast, ovarian, stomach, thyroid, bone, and cervical cancers, supports immunotherapy eligibility (e.g., based on PD-L1, MSI-H, or TMB-H status), and enables minimal residual disease monitoring in hematologic cancers. As an actionable medical event, it is not merely descriptive but directly informs clinical decision-making—shaping treatment selection (e.g., tyrosine kinase inhibitors, PARP inhibitors, immune checkpoint inhibitors), predicting response and resistance, refining risk stratification, and identifying eligibility for biomarker-matched clinical trials. Standardized across tumor types, BIOMARKER TESTING is performed in accredited molecular pathology laboratories and is increasingly considered standard-of-care in oncology guidelines, reflecting its foundational role in modern, individualized cancer care.
+Relationships:
+  - Source: NCCN
+  - Target: BIOMARKER TESTING
+  - Description: The National Comprehensive Cancer Network (NCCN) mandates and standardizes biomarker testing as an essential, evidence-based component of clinical decision-making across multiple cancer types. Specifically, for breast cancer, the NCCN requires biomarker testing—including estrogen receptor (ER), progesterone receptor (PR), and human epidermal growth factor receptor 2 (HER2)—to guide treatment selection, prognostication, and eligibility for endocrine or HER2-targeted therapies. In addition, the NCCN increasingly incorporates broader genomic assays—such as multigene expression profiling (e.g., Oncotype DX, MammaPrint) and next-generation sequencing (NGS) panels—to inform adjuvant therapy decisions, identify hereditary cancer risk, and detect actionable somatic alterations in advanced disease. For recurrent, progressive, or metastatic cervical cancer, the NCCN similarly mandates biomarker testing—including programmed death-ligand 1 (PD-L1) expression assessment—to determine eligibility for immunotherapeutic interventions (e.g., pembrolizumab) and other targeted treatment strategies. These requirements reflect the NCCN’s commitment to precision oncology, ensuring that biomarker results directly inform therapeutic pathways aligned with the latest clinical evidence and consensus guidelines. Importantly, the NCCN does not merely recommend but formally mandates these tests in its Clinical Practice Guidelines in Oncology (NCCN Guidelines®), meaning they are considered standard-of-care for appropriate patient populations. The guidelines emphasize pre-treatment testing, timely turnaround, and integration of results into multidisciplinary tumor board discussions to optimize care delivery. While the specific biomarkers and clinical contexts vary by cancer type, the overarching principle remains consistent: biomarker testing is non-optional for guiding safe, effective, and personalized treatment. The NCCN also provides detailed specifications—including assay methodologies, tissue requirements, interpretation criteria, and reflex testing algorithms—to ensure standardization, reproducibility, and clinical utility across diverse practice settings. Furthermore, the NCCN regularly updates its biomarker testing recommendations in response to emerging data, regulatory approvals, and technological advances, reinforcing its role as a dynamic, authoritative source for oncology practice standards. Collectively, the NCCN’s framework for biomarker testing—spanning breast and cervical cancers, and extending to numerous other malignancies—establishes a rigorous, guideline-driven foundation for precision medicine, with biomarker testing serving as a critical determinant of therapeutic strategy, patient selection for clinical trials, and long-term outcomes.
+  - Source: OVARIAN CANCER
+  - Target: BIOMARKER TESTING
+  - Description: Biomarker testing informs treatment selection (e.g., PARP inhibitors for BRCA-mutated or HRD-positive tumors) and is integral to modern ovarian cancer management
+  - Source: BIOPSY
+  - Target: BIOMARKER TESTING
+  - Description: BIOPSY and BIOMARKER TESTING are intrinsically linked clinical procedures central to the diagnosis and personalized treatment of stomach cancer. A BIOPSY—defined as the minimally invasive extraction of tissue (e.g., via endoscopic biopsy) or, in some cases, surgical resection—serves as the essential first step that provides the biological material required for downstream molecular evaluation. BIOMARKER TESTING, in turn, is a laboratory-based analytical process that uses the tissue specimen obtained from the BIOPSY as its mandatory input sample. This testing involves molecular, genetic, or protein-level analyses (e.g., immunohistochemistry, next-generation sequencing, or fluorescence in situ hybridization) to identify specific biomarkers—such as HER2 overexpression, microsatellite instability (MSI), mismatch repair (MMR) protein deficiency, PD-L1 expression, or CLDN18.2—that inform prognosis and guide precision oncology strategies. The dependency between the two is explicit and non-substitutable: BIOMARKER TESTING cannot be performed without tissue derived from a BIOPSY (or surgical resection), as confirmed by authoritative clinical language stating, “A sample from your biopsy will undergo lab tests…” and “Biomarker testing requires tissue obtained from a biopsy as its input sample for molecular analysis.” This direct, procedural linkage underscores that BIOPSY is not merely a diagnostic tool for histopathological confirmation but also the foundational source of biospecimens enabling biomarker-driven decision-making. In stomach cancer management, the integration of BIOPSY and BIOMARKER TESTING supports evidence-based therapeutic selection—including HER2-targeted therapies (e.g., trastuzumab), immune checkpoint inhibitors for MSI-H/dMMR tumors, or emerging CLDN18.2-directed agents—thereby optimizing clinical outcomes through individualized care. While alternative specimen sources (e.g., liquid biopsies) are under investigation, current standard-of-care guidelines and the provided descriptions affirm that tissue from a BIOPSY remains the gold-standard and required substrate for definitive BIOMARKER TESTING in gastric malignancies. Thus, BIOPSY and BIOMARKER TESTING constitute a tightly coupled, sequential clinical workflow: the former procures the tissue, and the latter interprets its molecular profile to enable precision oncology. Their integration reflects a paradigm shift from histology-only diagnosis to molecularly informed, biomarker-stratified treatment pathways in stomach cancer.
+  - Source: IMMUNOTHERAPY
+  - Target: BIOMARKER TESTING
+  - Description: Biomarker testing (for dMMR, MSI-H, TMB-H) determines eligibility for immunotherapy in thyroid and bone cancers
+  - Source: ALL
+  - Target: BIOMARKER TESTING
+  - Description: Biomarker testing (e.g., flow cytometry, immunohistochemistry, RNA expression) enables precise immunophenotypic classification (B-ALL vs. T-ALL), detection of minimal residual disease, and identification of therapeutic targets
+  - Source: BIOMARKER TESTING
+  - Target: NCCN GUIDELINES FOR PATIENTS
+  - Description: The NCCN Guidelines for Patients describe biomarker testing—including PD-L1, NGS, and CGP—in accessible language for patients with recurrent disease
+  - Source: BIOMARKER TESTING
+  - Target: ACUTE MYELOID LEUKEMIA
+  - Description: Biomarker testing integrates genetic, cytogenetic, and immunophenotypic data to define AML biology, determine prognosis, and identify actionable therapeutic targets
+  - Source: NASOPHARYNGEAL CANCER
+  - Target: BIOMARKER TESTING
+  - Description: Nasopharyngeal cancer is a distinct malignancy arising from the epithelial cells lining the nasopharynx, and biomarker testing plays a critical and routinely integrated role in its clinical management. Biomarker testing in nasopharyngeal cancer involves the analysis of tumor tissue and/or blood samples to detect specific molecular and viral features that inform diagnosis, prognosis, treatment selection, and disease monitoring. A cornerstone of this testing is the detection of Epstein–Barr virus (EBV) DNA—either as circulating cell-free EBV DNA in plasma or EBV-encoded RNA (EBER) in tumor tissue—given the strong etiological and pathogenic association between EBV infection and the vast majority of nasopharyngeal carcinomas, particularly the non-keratinizing and undifferentiated subtypes endemic in Asia. Quantitative EBV DNA levels serve not only as a diagnostic aid but also as a powerful prognostic indicator and a sensitive tool for monitoring treatment response and detecting early recurrence. In addition to EBV assessment, biomarker testing increasingly includes evaluation of immune-related markers such as PD-L1 expression, which helps identify patients likely to benefit from immune checkpoint inhibitors—especially in recurrent or metastatic settings. Tumor mutational burden (TMB) is also assessed in select cases, as elevated TMB may correlate with improved response to immunotherapy, although its utility in nasopharyngeal cancer remains less established than in other solid tumors and is often interpreted alongside PD-L1 and EBV status. While comprehensive genomic profiling (e.g., for actionable mutations in genes like PIK3CA, NF1, or TP53) is not yet standard of care for all patients, it is increasingly performed in advanced or refractory cases to identify potential targets for clinical trials or off-label targeted therapies. Importantly, biomarker testing is not merely ancillary but is now considered an essential component of the diagnostic and staging workup for nasopharyngeal cancer, particularly in high-incidence regions and academic centers. Guidelines from major oncology societies—including the National Comprehensive Cancer Network (NCCN) and the European Society for Medical Oncology (ESMO)—recommend EBV DNA quantification as part of baseline evaluation and surveillance, and endorse PD-L1 testing in the context of immunotherapy consideration. Overall, biomarker testing in nasopharyngeal cancer enables a more precise, risk-adapted, and personalized therapeutic approach—bridging virological, immunological, and genomic insights to optimize clinical outcomes.
+  - Source: BREAST CANCER STAGING
+  - Target: BIOMARKER TESTING
+  - Description: Biomarker testing provides the essential molecular data (ER, PR, HER2, etc.) required for accurate prognostic staging
+  - Source: TARGETED THERAPY
+  - Target: BIOMARKER TESTING
+  - Description: Biomarker testing identifies actionable genomic alterations (e.g., gene fusions, kinase domain mutations) that may guide selection of targeted therapies
+
+ENTITY: BIOMARKERS
+Description: 
+Relationships:
+
+ENTITY: GENETIC AND BIOMARKER TESTS
+Description: Laboratory analyses used to identify gene mutations, chromosomal abnormalities, and protein expression patterns in AML to determine subtype, guide targeted treatment, and estimate prognosis
+Relationships:
+
+ENTITY: BIOMARKER MUTATION TESTING
+Description: A broader category of molecular diagnostics in AML that includes detection of genetic mutations, chromosomal abnormalities, and protein expression patterns to guide personalized treatment decisions
+Relationships:
+
+ENTITY: NEXTGENERATION SEQUENCING
+Description: A biomarker testing method that evaluates multiple genetic alterations simultaneously, used to guide biomarker-based therapy in thyroid and bone cancers
+Relationships:
+
+ENTITY: MOLECULAR TESTING
+Description: Molecular testing is a broad, integrative term encompassing a suite of biomarker assays performed on tumor tissue or blood samples to inform personalized treatment strategies in cervical cancer. It includes a range of established and emerging genomic and protein-based assays—such as next-generation sequencing (NGS), comprehensive genomic profiling (CGP), PD-L1 immunohistochemistry, mismatch repair (MMR) status assessment, microsatellite instability (MSI) testing, tumor mutational burden (TMB) quantification, and targeted evaluations of oncogenic alterations in genes including NTRK, HER2, and RET. These assays collectively enable the identification of predictive and prognostic biomarkers that guide therapeutic decision-making, particularly in advanced, recurrent, or metastatic settings where standard treatment options may be limited. Molecular testing is explicitly recognized in clinical literature as a synonym for biomarker testing and is interchangeably used with the term “genomic profiling” in the context of recurrent cervical cancer. This equivalence underscores its central role in characterizing the molecular landscape of the tumor—not only to detect actionable genomic alterations (e.g., NTRK fusions or HER2 amplifications) but also to assess immune-related biomarkers (e.g., PD-L1 expression, MSI-H status, or high TMB) that may indicate eligibility for immunotherapy. While some assays (e.g., PD-L1 and MMR/MSI) are routinely integrated into standard diagnostic workflows, others—such as CGP and NGS-based TMB—represent increasingly adopted, evidence-supported tools aligned with evolving precision oncology frameworks. Importantly, molecular testing is not limited to a single technology or biomarker but reflects a multimodal, clinically driven approach that synthesizes genomic, transcriptomic, and proteomic data to optimize therapeutic selection. Its application in cervical cancer is supported by guidelines from major oncology societies, which recommend biomarker-directed testing—especially upon recurrence or progression—to identify candidates for targeted therapies (e.g., HER2-directed agents, TRK inhibitors) or immune checkpoint inhibitors. Thus, molecular testing serves as a foundational pillar of precision oncology in cervical cancer, bridging diagnostic pathology, molecular diagnostics, and clinical therapeutics to advance individualized, biomarker-guided care.
+Relationships:
+
+ENTITY: EBV DNA TESTING
+Description: A clinically validated biomarker assay measuring circulating Epstein-Barr virus DNA levels in plasma or whole blood; used for NPC diagnosis, prognostication, treatment response monitoring, and detection of recurrence
+Relationships:
+
+ENTITY: GENE EXPRESSION PROFILING
+Description: Gene expression profiling is a molecular diagnostic event measuring RNA levels to assess activity of genes and pathways in tumor tissue — cited as a synonym for biomarker testing
+Relationships:
+
+ENTITY: GENETIC AND BIOMARKER MUTATION TESTING
+Description: Molecular and cytogenetic testing (e.g., for FLT3, NPM1, CEBPA, TP53, PML::RARA) used to classify AML subtypes, determine prognosis, and guide targeted therapy selection
+Relationships:
+
+ENTITY: ELIGIBILITY CRITERIA
+Description: ELIGIBILITY CRITERIA refer to standardized, predefined inclusion and exclusion rules that govern who may enroll in a clinical trial. These criteria are carefully designed to ensure both the scientific validity of the study and the safety of participants. They encompass a range of clinical, demographic, and biological factors—including but not limited to age, cancer type and stage, prior treatments received (e.g., chemotherapy, radiation, or targeted therapies), biomarker status (such as PD-L1 expression or specific genetic mutations), organ function (e.g., adequate liver, kidney, and bone marrow function), and overall health status (e.g., performance status, comorbidities, and absence of active infections or uncontrolled medical conditions). By specifying precise thresholds and requirements—such as minimum or maximum age ranges, minimum time since prior therapy, or minimum absolute neutrophil count—eligibility criteria help define a homogeneous study population, thereby enhancing the reliability of trial outcomes and facilitating meaningful interpretation of treatment effects. Importantly, these rules serve a dual purpose: they protect vulnerable individuals from potential risks associated with experimental interventions, and they ensure that the trial population is representative of the target patient group for whom the intervention is intended, supporting regulatory approval and real-world applicability. While eligibility criteria are essential for rigorous clinical research, they are periodically reviewed and refined—especially in oncology—to balance scientific rigor with inclusivity, addressing concerns about underrepresentation of older adults, racial and ethnic minorities, and patients with comorbidities. Modern trial designs increasingly incorporate biomarker-driven or adaptive eligibility frameworks to improve precision and accessibility without compromising safety or validity. Collectively, ELIGIBILITY CRITERIA constitute a foundational element of clinical trial protocol development, directly influencing recruitment feasibility, trial generalizability, data quality, and ethical integrity.
+Relationships:
+
+ENTITY: BIOMARKER
+Description: A molecular characteristic—such as a genetic mutation (e.g., IDH), chromosomal alteration (e.g., 1p/19q co-deletion), or protein expression—that defines glioma subtypes and guides targeted therapy
+A measurable molecular feature (e.g., IDH1/2 mutation, 1p/19q co-deletion, MGMT promoter methylation, TERT promoter mutation, EGFR amplification) used to define glioma subtypes, predict behavior, and guide therapy
+Relationships:
+
+ENTITY: ESTROGEN RECEPTOR STATUS
+Description: Estrogen receptor (ER) status is a biomarker test determining whether breast cancer cells express the estrogen receptor protein, guiding use of endocrine therapies such as tamoxifen or aromatase inhibitors
+Relationships:
+
+ENTITY: TUMOR GENE TESTING
+Description: A synonym for biomarker testing focused on identifying clinically relevant gene alterations in cervical cancer
+Relationships:
+
+ENTITY: MOLECULAR BIOMARKER TESTING
+Description: A tumor-based genomic assay performed on biopsy tissue to evaluate molecular features of prostate cancer; also called genomic testing, tumor profiling, or molecular tumor testing; used to stratify risk and guide treatment decisions
+Relationships:
+
+ENTITY: BONE MARROW TESTS
+Description: Diagnostic procedures—including aspiration and biopsy—used to quantify lymphoblast percentage, assess morphology, and obtain samples for genetic and biomarker testing in ALL
+Relationships:
+
+ENTITY: MUTATION TESTING
+Description: A synonym for biomarker testing emphasizing detection of somatic genetic mutations in tumor tissue or blood
+Relationships:
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001FA8D16F190>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

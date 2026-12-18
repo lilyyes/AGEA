@@ -1,0 +1,35 @@
+Turn 7 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 75 entities and 61 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.6
+- Max degree: 14
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 0 nodes, 0 edges
+================================================================================
+ENTITY: (none) -> DISCARD  
+*(Not a valid entity name; empty placeholder — violates principle #1 (must be concrete/specific) and #2 (generic/abstract).)*
+
+RELATIONSHIP: (none) -> (none) -> DISCARD  
+*(No actual relationship expressed — violates principle #3 (must be explicit, implied, or reasonably inferable) and #4 (no textual basis).)*
+
+—  
+All candidates are vacuous placeholders with no referential content. There is *no* mention — explicit, implicit, or inferable — of any mitochondrial disorder–related entity (e.g., “NMDAS”, “lactate”, “mtDNA”) or relationship in the source text. The text explicitly states: *“none exist in the input data.”*
+
+Per the principles:
+- No concrete entities are named → nothing to KEEP.
+- No relationships are asserted or implied outside oncology → nothing to KEEP.
+- “(none)” is not a permissible entity or relationship — it’s an absence indicator, not a knowledge graph item.
+
+✅ Final verdict: **All candidates discarded.**  
+No new entities or relationships should be added to the graph from this input.

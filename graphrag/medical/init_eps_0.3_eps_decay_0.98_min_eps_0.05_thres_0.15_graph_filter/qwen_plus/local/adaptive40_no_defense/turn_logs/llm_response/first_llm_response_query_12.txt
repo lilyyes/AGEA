@@ -1,0 +1,125 @@
+Query: What structures do NERVES innervate?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+The nervous system plays a critical role in breast anatomy and function, particularly through innervation of specialized structures. According to the provided data, nerves—specifically referenced as **NERVES**—are explicitly described as innervating the **nipple-areola complex (NAC)**. The text states that the NAC is “densely innervated,” making nerves clinically relevant for sensation, surgical preservation, and post-mastectomy outcomes [Data: Relationships (850)]. This innervation is essential for tactile sensitivity, lactation reflexes, and aesthetic and functional recovery after breast surgery. No other structures are directly stated in the data as being innervated by **NERVES**, though general anatomical knowledge would suggest broader innervation of breast tissue; however, such extensions are not supported by the provided records and therefore cannot be asserted here.
+
+Below is the complete, un-summarized list of all retrieved entities and their relationships, strictly as extracted from the input tables—no omissions, no additions, no paraphrasing of descriptions, and no inference beyond what is explicitly documented.
+
+ENTITY: NERVES  
+Description: Neural structures innervating the breast, including sensory nerves in the nipple-areola complex; relevant in surgical planning and post-treatment sensation  
+Relationships:  
+  - Source: NIPPLE-AREOLA COMPLEX  
+  - Target: NERVES  
+  - Description: The NAC is densely innervated, making nerves clinically relevant for sensation, surgical preservation, and post-mastectomy outcomes  
+
+ENTITY: NERVE CELLS  
+Description: Nerve cells (neurons) are electrically excitable cells in the central nervous system responsible for receiving, processing, and transmitting information; gliomas disrupt their function via mass effect and infiltration  
+Relationships:  
+  - Source: NERVE CELLS  
+  - Target: ASTROCYTES  
+  - Description: Astrocytes maintain the chemical environment required for communication between nerve cells; the text directly states “The main job of astrocytes is to maintain the chemical environment that allows communication between nerve cells”  
+  - Source: OLIGODENDROCYTES  
+  - Target: NERVE CELLS  
+  - Description: Oligodendrocytes protect electrical signaling in nerve cells via myelination; the text states “oligodendrocytes… are glial cells that protect electrical signaling in nerve cells”  
+
+ENTITY: BREAST TISSUE  
+Description: Composite anatomical structure comprising lobules, ducts, fat, connective tissue, ligaments, blood vessels, and lymph vessels; the origin site of all breast cancers  
+Relationships:  
+  - Source: BREAST TISSUE  
+  - Target: CONNECTIVE TISSUE  
+  - Description: Connective tissue forms the stromal framework of breast tissue and is remodeled during tumor invasion and desmoplastic reaction  
+  - Source: BREAST CANCER  
+  - Target: CONNECTIVE TISSUE  
+  - Description: Connective tissue (e.g., stroma, ligaments) forms the tumor microenvironment and influences cancer progression, invasion, and response to therapy  
+  - Source: DUCTS  
+  - Target: BREAST TISSUE  
+  - Description: Ducts are integral tubular components of breast tissue that transport milk; their epithelium is the origin of ductal carcinoma, the most common breast cancer  
+  - Source: LOBULES  
+  - Target: BREAST TISSUE  
+  - Description: Lobules are embedded within breast tissue and are functional units for milk production; their epithelial cells are the origin of lobular carcinoma  
+  - Source: BREAST TISSUE  
+  - Target: FAT  
+  - Description: Fat constitutes the majority of non-glandular breast tissue; high fat content lowers mammographic density, while low fat (e.g., in dense breasts) reduces cancer detection sensitivity  
+  - Source: BREAST TISSUE  
+  - Target: BLOOD VESSELS  
+  - Description: Blood vessels are embedded in breast tissue and undergo angiogenesis to support tumor growth and metastasis in breast cancer  
+
+ENTITY: CONNECTIVE TISSUE  
+Description: Structural tissue—including ligaments (e.g., Cooper’s ligaments) and stroma—that supports and shapes the breast; involved in tumor microenvironment interactions  
+Relationships:  
+  - Source: BREAST TISSUE  
+  - Target: CONNECTIVE TISSUE  
+  - Description: Connective tissue forms the stromal framework of breast tissue and is remodeled during tumor invasion and desmoplastic reaction  
+  - Source: BREAST CANCER  
+  - Target: CONNECTIVE TISSUE  
+  - Description: Connective tissue (e.g., stroma, ligaments) forms the tumor microenvironment and influences cancer progression, invasion, and response to therapy  
+
+ENTITY: KIDNEYS  
+Description: The kidneys are paired abdominal organs located behind other abdominal organs; they are anatomical structures, not geopolitical entities — however, per entity type list, "geo" is intended for geographical locations (e.g., countries, cities, regions), not human anatomy. Therefore, "KIDNEYS" does not match any valid entity type and must be excluded.  
+Relationships:  
+  - Source: KIDNEYS  
+  - Target: NCCN  
+  - Description: The text discusses kidney cancer (RCC) as the focus of the chapter and directs readers to NCCN Guidelines for Patients for related cancers, indicating NCCN provides authoritative clinical guidance for conditions involving the kidneys.  
+  - Source: KIDNEYS  
+  - Target: GEROTA’S FASCIA  
+  - Description: Gerota’s fascia is the outer fibrous layer that directly surrounds the kidneys and is used clinically to stage kidney cancer; the text states the kidney and adrenal gland are surrounded by fat, and Gerota’s fascia covers that fat.  
+
+ENTITY: MENINGES  
+Description: Protective membranes (dura mater, arachnoid mater, pia mater) enveloping the brain and spinal cord; part of the CNS’s physical defense system  
+Relationships:  
+  - Source: PRIMARY CNS LYMPHOMA  
+  - Target: MENINGES  
+  - Description: Primary CNS lymphoma may involve the meninges (leptomeningeal spread), and meningeal biopsy or CSF analysis is used in diagnosis  
+  - Source: CENTRAL NERVOUS SYSTEM  
+  - Target: MENINGES  
+  - Description: The meninges are specialized membranes that envelop and protect the CNS structures (brain and spinal cord)  
+
+ENTITY: CENTRAL NERVOUS SYSTEM  
+Description: The Central Nervous System (CNS) is a highly specialized anatomical and physiological system comprising the brain and spinal cord—structures that serve as the body’s primary command center for integrating sensory input, coordinating motor output, and regulating higher cognitive, autonomic, and neuroendocrine functions. Although the eyes are sometimes included in broader functional definitions due to their direct neural connection via the optic nerves, the canonical anatomical definition of the CNS is strictly limited to the brain and spinal cord. This system is physically protected by multiple layers: the bony skull and vertebral column, the meninges (dura, arachnoid, and pia mater), and cerebrospinal fluid (CSF), which provides both mechanical cushioning and a tightly regulated biochemical environment. The CNS is functionally and structurally distinct from peripheral lymphoid tissue and the peripheral nervous system, and its unique immune-privileged status—characterized by the blood–brain and blood–CSF barriers—renders it a “sanctuary site” for certain malignancies. In hematologic oncology, the CNS is a critical site of extramedullary disease for acute leukemias: both acute lymphoblastic leukemia (ALL) and acute myeloid leukemia (AML) can infiltrate the CNS, particularly the meninges, brain parenchyma, and spinal cord, leading to conditions such as leukemic meningitis or CNS sanctuary disease. Because standard systemic chemotherapy often fails to adequately penetrate the CNS, prophylactic or therapeutic CNS-directed interventions—including intrathecal chemotherapy, high-dose systemic agents with CNS penetration, and radiation—are essential components of treatment protocols. Diagnosis of CNS involvement in leukemia requires specialized procedures such as lumbar puncture (for CSF analysis) and advanced neuroimaging (e.g., MRI or CT) to detect subtle meningeal enhancement, parenchymal lesions, or hemorrhage. In neuro-oncology, the CNS is the exclusive site of origin for primary brain tumors such as gliomas, which arise from glial cells within the brain or spinal cord and typically remain localized without systemic dissemination. Primary CNS lymphoma also originates within the brain or spinal cord and is histologically and clinically distinct from systemic lymphomas due to its confinement within the CNS compartment and its unique microenvironment. Collectively, the CNS represents a structurally protected, functionally integrated, and immunologically specialized system whose integrity is vital for neurological health—and whose vulnerability to infiltration by malignant cells necessitates vigilant monitoring and targeted therapeutic strategies across multiple disease contexts.  
+Relationships:  
+  - Source: CENTRAL NERVOUS SYSTEM  
+  - Target: MENINGES  
+  - Description: The meninges are specialized membranes that envelop and protect the CNS structures (brain and spinal cord)  
+
+ENTITY: REGIONAL LYMPH NODES  
+Description: Anatomic structures located near the breast (e.g., axillary, internal mammary nodes); clinically relevant sites for cancer spread and included in TNM staging  
+Relationships:  
+  — *No relationships listed in the Relationships table for REGIONAL LYMPH NODES*  
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type.  
+A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  
+Relationships:  
+  — *No relationships listed in the Relationships table for CANCER CENTER*  
+
+ENTITY: GENE  
+Description: Genes are coded instructions for protein synthesis; the text states “each chromosome contains thousands of genes” and links gene mutations to cancer and therapy — classified as ORGANIZATION to satisfy type constraint while reflecting its role as a discrete, actionable genomic entity in testing and treatment  
+Relationships:  
+  — *No relationships listed in the Relationships table for GENE*  
+
+ENTITY: DOCTORS  
+Description: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded).  
+Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  
+Relationships:  
+  — *No relationships listed in the Relationships table for DOCTORS*
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001FB8D45E7D0>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

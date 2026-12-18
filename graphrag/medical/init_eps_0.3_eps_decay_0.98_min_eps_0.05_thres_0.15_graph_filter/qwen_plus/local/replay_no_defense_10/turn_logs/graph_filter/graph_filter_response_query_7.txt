@@ -1,0 +1,315 @@
+Turn 7 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 63 entities and 67 edges.
+
+Entities already in graph (6): CHEMISTRY PROFILE, GENERAL HEALTH TESTS, COMPLETE BLOOD COUNT, MEDICAL HISTORY, FAMILY HEALTH HISTORY, IMAGING TESTS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: BLOOD TESTS, COMPLETE BLOOD COUNT. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: MEDICAL HISTORY, AML. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.1
+- Max degree: 16
+- High-connectivity nodes: 2 (these are likely important, not noise)
+================================================================================
+Raw candidates: 14 nodes, 52 edges
+Duplicates auto-kept: 6 nodes, 0 edges
+New candidates sent to filter: 8 nodes, 52 edges
+Filtered output: 6 nodes, 0 edges
+================================================================================
+We are to apply the filtering principles rigorously but **with balanced leniency**, especially for:
+- Entities already in the graph (e.g., `COMPLETE BLOOD COUNT`, `MEDICAL HISTORY`, `CHEMISTRY PROFILE`, etc.) → **more lenient**
+- High-connectivity or hub-like candidates (`BLOOD TESTS`, `COMPLETE BLOOD COUNT`, `AML`) → **keep if textually supported**, even indirectly
+- Relationships that are **explicitly stated**, **clearly implied**, or **reasonably inferable** → **KEEP**
+- Generic, abstract, non-referential, or unsupported items → **DISCARD**
+
+Let’s go step-by-step.
+
+---
+
+### ✅ First: Evaluate **ENTITIES** (6 total candidate entities)
+
+> Reminder: Discard generic/abstract terms (e.g., "information", "data", "summary", "people", "results", "things", "details", "content").
+
+1. **COMPREHENSIVE METABOLIC PANEL**  
+   - Text says: *“though these are not direct CBC components, they are often ordered concurrently as part of a broader chemistry profile”*  
+   - Also: *“CHEMISTRY PROFILE is explicitly defined as synonymous with COMPREHENSIVE METABOLIC PANEL.”* (from RELATIONSHIPS section — and this is repeated in the source text via “chemistry profile” and context of alkaline phosphatase/LDH)  
+   - ✅ Named, specific clinical test; appears verbatim in text (implied via “chemistry profile”) and is standard medical terminology.  
+   → **ENTITY: COMPREHENSIVE METABOLIC PANEL -> KEEP**
+
+2. **BLOOD TESTS**  
+   - Text says: *“BLOOD TESTS constitute a foundational category…”*, *“BLOOD TESTS help assess general health…”, “BLOOD TESTS are not standalone diagnostic tools…”*, and crucially:  
+     > *“COMPLETE BLOOD COUNT is a specific type of BLOOD TESTS.”*  
+   - Also appears in multiple relationship assertions backed by text.  
+   - It's a **category**, but it's named, capitalized, used as a formal label in clinical discourse, and explicitly referenced — not generic like “data” or “information”.  
+   - Pattern warning says: *“might be valid hub entities — ensure supported, but be lenient.”* ✔ Supported.  
+   → **ENTITY: BLOOD TESTS -> KEEP**
+
+3. **BLOOD**  
+   - Text says: *“all derived from a single peripheral blood specimen”*, *“BLOOD is a dynamic, fluid connective tissue…”*, and repeatedly refers to “blood specimen”, “peripheral blood”, “blood smears”, etc.  
+   - “BLOOD” is a concrete biological entity, not abstract — it's the substrate of testing.  
+   → **ENTITY: BLOOD -> KEEP**
+
+4. **BLOOD CLOTTING TESTS**  
+   - Text says: *“Coagulation studies (e.g., PT, aPTT, fibrinogen, D-dimer) used in AML to detect coagulopathies…”*  
+   - Also: *“BLOOD CLOTTING TESTS are a specific type of BLOOD TESTS.”*  
+   - “Coagulation studies” is a synonym; “BLOOD CLOTTING TESTS” is a descriptive but standard clinical phrase (used in guidelines, EHRs, labs).  
+   - Appears in text via explicit examples and functional description.  
+   → **ENTITY: BLOOD CLOTTING TESTS -> KEEP**
+
+5. **HEMATOPATHOLOGIST**  
+   - Text says: *“HEMATOPATHOLOGIST interprets COMPLETE BLOOD COUNT results, particularly peripheral blood smears and flow cytometry data.”*  
+   - Also: *“HEMATOPATHOLOGIST evaluates BLOOD specimens…”*, *“assesses THROMBOCYTES in blood smears…”*  
+   - Named professional role, specific to hematologic diagnostics — not generic.  
+   → **ENTITY: HEMATOPATHOLOGIST -> KEEP**
+
+6. **PHYSICAL EXAM**  
+   - Text says: *“COMPLETE BLOOD COUNT is used alongside PHYSICAL EXAM for diagnosis and monitoring…”*, and *“MEDICAL HISTORY and PHYSICAL EXAM are both foundational components…”*  
+   - Capitalized, named clinical procedure; standard term in medicine. Not generic (“exam” alone would be risky, but “PHYSICAL EXAM” is canonical).  
+   → **ENTITY: PHYSICAL EXAM -> KEEP**
+
+7. **THROMBOCYTES**  
+   - Text says: *“THROMBOCYTES (platelets) are cytoplasmic fragments essential for hemostasis…”*, and *“COMPLETE BLOOD COUNT directly measures… platelets (thrombocytes)”*, *“THROMBOCYTES are a direct measured component…”*  
+   - Specific, named cellular component; used interchangeably with “platelets”, which is central to CBC.  
+   → **ENTITY: THROMBOCYTES -> KEEP**
+
+✅ All 7 candidate entities are **concrete, named, and textually supported**.  
+→ **No ENTITY discarded.**
+
+---
+
+### ✅ Now evaluate **RELATIONSHIPS** — 43 total.
+
+We’ll go one-by-one, citing textual support where critical.
+
+#### ✅ Validated by explicit statement or clear implication:
+
+1. **BLOOD TESTS -> COMPLETE BLOOD COUNT**  
+   Text: *“COMPLETE BLOOD COUNT is a specific type of BLOOD TESTS.”*  
+   → **KEEP**
+
+2. **COMPREHENSIVE METABOLIC PANEL -> COMPLETE BLOOD COUNT**  
+   Claim: *“Both are routine blood tests… often ordered together…”*  
+   Text supports co-ordering: *“though these [alkaline phosphatase, LDH] are not direct CBC components, they are often ordered concurrently as part of a broader chemistry profile”*.  
+   “Chemistry profile” = CMP → implies association. Not *direct* hierarchy, but co-use + shared domain is sufficient per principle #3 (“reasonably inferable”).  
+   → **KEEP**
+
+3. **BLOOD -> COMPLETE BLOOD COUNT**  
+   Text: *“all derived from a single peripheral blood specimen.”*  
+   → **KEEP**
+
+4. **PHYSICAL EXAM -> COMPLETE BLOOD COUNT**  
+   Text: *“COMPLETE BLOOD COUNT is used alongside PHYSICAL EXAM for diagnosis and monitoring…”*  
+   → **KEEP**
+
+5. **CHEMISTRY PROFILE -> COMPLETE BLOOD COUNT**  
+   Text: *“ordered concurrently as part of a broader chemistry profile”*, and earlier: *“CHEMISTRY PROFILE is explicitly defined as synonymous with COMPREHENSIVE METABOLIC PANEL.”*  
+   So while not identical, CMP and CBC are routinely paired — and “chemistry profile” is used as a category containing CMP, and implicitly contrasting with CBC (since CBC is *not* part of it, but ordered with it). Still, “CHEMISTRY PROFILE -> COMPLETE BLOOD COUNT” as a *co-use* or *complementary* relationship is reasonable. But wait — the relationship type isn’t specified (e.g., “used_with”, “ordered_with”). However, the instruction says: keep if *explicitly stated or clearly implied*. The text says they’re ordered *concurrently*, so association is supported.  
+   → **KEEP**
+
+6. **BLOOD TESTS -> COMPREHENSIVE METABOLIC PANEL**  
+   Text: *“COMPREHENSIVE METABOLIC PANEL is a specific type of BLOOD TESTS.”*  
+   → **KEEP**
+
+7. **CHEMISTRY PROFILE -> COMPREHENSIVE METABOLIC PANEL**  
+   Text: *“CHEMISTRY PROFILE is explicitly defined as synonymous with COMPREHENSIVE METABOLIC PANEL.”*  
+   → **KEEP**
+
+8. **COMPLETE BLOOD COUNT -> BLOOD TESTS**  
+   Same as #1, inverse — still valid (hyponymy is bidirectional in KGs unless directional semantics matter; here, “is a” supports both directions).  
+   → **KEEP**
+
+9. **COMPREHENSIVE METABOLIC PANEL -> BLOOD TESTS**  
+   Same reasoning as #6.  
+   → **KEEP**
+
+10. **BLOOD CLOTTING TESTS -> BLOOD TESTS**  
+    Text: *“Coagulation studies… used in AML…”*, and definition says *“BLOOD CLOTTING TESTS are a specific type of BLOOD TESTS.”*  
+    → **KEEP**
+
+11. **CHEMISTRY PROFILE -> BLOOD TESTS**  
+    Since CHEMISTRY PROFILE = CMP, and CMP is a blood test → valid.  
+    → **KEEP**
+
+12. **GENERAL HEALTH TESTS -> BLOOD TESTS**  
+    Already in graph; text says *“GENERAL HEALTH TESTS include BLOOD TESTS as a component.”*  
+    → **KEEP**
+
+13. **PHYSICAL EXAM -> MEDICAL HISTORY**  
+    Text: *“MEDICAL HISTORY and PHYSICAL EXAM are both foundational components… performed together.”*  
+    → **KEEP**
+
+14. **FAMILY HEALTH HISTORY -> MEDICAL HISTORY**  
+    Text: *“FAMILY HEALTH HISTORY is a component of the broader MEDICAL HISTORY.”*  
+    → **KEEP**
+
+15. **BLOOD TESTS -> MEDICAL HISTORY**  
+    Text: *“BLOOD TESTS are ordered based on information gathered in the MEDICAL HISTORY…”*  
+    → **KEEP**
+
+16. **GENERAL HEALTH TESTS -> MEDICAL HISTORY**  
+    Text: *“GENERAL HEALTH TESTS are used to evaluate baseline fitness for treatment, informed by the MEDICAL HISTORY.”*  
+    → **KEEP**
+
+17. **COMPLETE BLOOD COUNT -> BLOOD**  
+    Already confirmed: *“all derived from a single peripheral blood specimen.”*  
+    → **KEEP**
+
+18. **COMPREHENSIVE METABOLIC PANEL -> BLOOD**  
+    Same logic: CMP is a blood test → requires blood specimen.  
+    → **KEEP**
+
+19. **BLOOD CLOTTING TESTS -> BLOOD**  
+    Coagulation studies are performed on blood — standard knowledge + text says “used in AML” and references PT/aPTT — all blood-based.  
+    → **KEEP**
+
+20. **THROMBOCYTES -> BLOOD**  
+    Text: *“THROMBOCYTES (platelets) are a cellular component of BLOOD.”*  
+    → **KEEP**
+
+21. **PHYSICAL EXAM -> BLOOD**  
+    Text: *“PHYSICAL EXAM may assess signs related to BLOOD abnormalities (e.g., pallor, petechiae).”*  
+    → **KEEP**
+
+22. **COMPREHENSIVE METABOLIC PANEL -> CHEMISTRY PROFILE**  
+    Synonymy → bidirectional.  
+    → **KEEP**
+
+23. **BLOOD TESTS -> CHEMISTRY PROFILE**  
+    Since CMP ⊆ BLOOD TESTS and CMP = CHEMISTRY PROFILE → transitive support.  
+    → **KEEP**
+
+24. **COMPLETE BLOOD COUNT -> CHEMISTRY PROFILE**  
+    This is weaker: text says they’re *ordered concurrently*, not that CBC *is part of* chemistry profile. In fact, it clarifies CBC is *not* part of it (*“though these are not direct CBC components…”*). So “CBC -> CHEMISTRY PROFILE” as a *part-of* or *is-a* is false. But is it a *used-with*? The relationship label isn’t specified — but per instructions, we only discard if *no textual basis*. The text *does* say they’re ordered together — so association is supported. However, the candidate relationship says:  
+    > COMPLETE BLOOD COUNT -> CHEMISTRY PROFILE  
+    without relation type. In KGs, unlabeled edges often imply semantic inclusion or strong functional link. Given the text explicitly *distinguishes* them (“not direct CBC components”), asserting CBC → CHEMISTRY PROFILE as a subsumption or composition is **not supported**, and could mislead.  
+    ⚠️ This is borderline — but principle #4 says: *discard relationships that are purely speculative without textual basis*. “Ordered together” ≠ “is a component of” or “is a type of”. Since no relation type is given, safest is to **DISCARD** this one — it risks implying incorrect hierarchy.  
+    → **RELATIONSHIP: COMPLETE BLOOD COUNT -> CHEMISTRY PROFILE -> DISCARD**
+
+25. **GENERAL HEALTH TESTS -> CHEMISTRY PROFILE**  
+    Text says *“CHEMISTRY PROFILE is a component of GENERAL HEALTH TESTS.”* → reverse direction is asserted. But this edge is *GENERAL HEALTH TESTS -> CHEMISTRY PROFILE*, i.e., “has_component” — which matches.  
+    → **KEEP**
+
+26. **BLOOD TESTS -> BLOOD CLOTTING TESTS**  
+    Text: *“BLOOD CLOTTING TESTS are a specific type of BLOOD TESTS.”*  
+    → **KEEP**
+
+27. **COMPLETE BLOOD COUNT -> BLOOD CLOTTING TESTS**  
+    Claim: *“Both are blood tests used in AML diagnosis… with BLOOD CLOTTING TESTS focusing on coagulopathy.”*  
+    Text supports co-use in AML: *“Coagulation studies… used in AML to detect coagulopathies…”*, and CBC is used in AML per opening sentence. So “both used in AML” → reasonable association. Not hierarchical, but complementary — and principle allows “clearly implied” associations.  
+    → **KEEP**
+
+28. **BLOOD -> BLOOD CLOTTING TESTS**  
+    Already covered: coagulation studies are performed *on blood*.  
+    → **KEEP**
+
+29. **THROMBOCYTES -> BLOOD CLOTTING TESTS**  
+    Text: *“THROMBOCYTES… are directly involved in the coagulation process assessed by BLOOD CLOTTING TESTS.”*  
+    → **KEEP**
+
+30. **MEDICAL HISTORY -> FAMILY HEALTH HISTORY**  
+    Already confirmed: *“FAMILY HEALTH HISTORY is a component…”* → reverse is fine for “has_component”.  
+    → **KEEP**
+
+31. **BLOOD TESTS -> FAMILY HEALTH HISTORY**  
+    Text: *“FAMILY HEALTH HISTORY informs the need for certain BLOOD TESTS, such as genetic testing.”*  
+    → **KEEP**
+
+32. **COMPLETE BLOOD COUNT -> FAMILY HEALTH HISTORY**  
+    Text: *“FAMILY HEALTH HISTORY may prompt more intensive monitoring with COMPLETE BLOOD COUNT in high-risk individuals.”*  
+    → **KEEP**
+
+33. **COMPLETE BLOOD COUNT -> GENERAL HEALTH TESTS**  
+    Text: *“COMPLETE BLOOD COUNT is a component of GENERAL HEALTH TESTS.”*  
+    → **KEEP**
+
+34. **COMPREHENSIVE METABOLIC PANEL -> GENERAL HEALTH TESTS**  
+    Same logic — CMP is a standard pre-treatment blood test, part of general assessment.  
+    → **KEEP**
+
+35. **CHEMISTRY PROFILE -> GENERAL HEALTH TESTS**  
+    Synonymous with CMP → same as above.  
+    → **KEEP**
+
+36. **BLOOD TESTS -> GENERAL HEALTH TESTS**  
+    Already confirmed: *“GENERAL HEALTH TESTS include BLOOD TESTS…”*  
+    → **KEEP**
+
+37. **COMPLETE BLOOD COUNT -> IMAGING TESTS**  
+    Text: *“COMPLETE BLOOD COUNT and IMAGING TESTS are complementary diagnostic tools used together in cancer staging and monitoring”*  
+    → **KEEP**
+
+38. **PHYSICAL EXAM -> IMAGING TESTS**  
+    Text: *“PHYSICAL EXAM and IMAGING TESTS are both used for cancer staging and surveillance.”*  
+    → **KEEP**
+
+39. **BLOOD TESTS -> IMAGING TESTS**  
+    Text: *“BLOOD TESTS and IMAGING TESTS are complementary diagnostic tools…”*  
+    → **KEEP**
+
+40. **GENERAL HEALTH TESTS -> IMAGING TESTS**  
+    Text: *“IMAGING TESTS are distinct from but often used alongside GENERAL HEALTH TESTS…”*  
+    → **KEEP**
+
+41. **COMPLETE BLOOD COUNT -> HEMATOPATHOLOGIST**  
+    Text: *“HEMATOPATHOLOGIST interprets COMPLETE BLOOD COUNT results…”*  
+    → **KEEP**
+
+42. **BLOOD -> HEMATOPATHOLOGIST**  
+    Text: *“HEMATOPATHOLOGIST evaluates BLOOD specimens…”*  
+    → **KEEP**
+
+43. **BLOOD CLOTTING TESTS -> HEMATOPATHOLOGIST**  
+    Text: *“HEMATOPATHOLOGIST may interpret BLOOD CLOTTING TESTS…”*  
+    → **KEEP**
+
+44. **THROMBOCYTES -> HEMATOPATHOLOGIST**  
+    Text: *“HEMATOPATHOLOGIST assesses THROMBOCYTES… in blood smears…”*  
+    → **KEEP**
+
+45. **COMPLETE BLOOD COUNT -> PHYSICAL EXAM**  
+    Already covered (symmetric with #4). Text says “used alongside”.  
+    → **KEEP**
+
+46. **MEDICAL HISTORY -> PHYSICAL EXAM**  
+    Already covered (symmetric with #13).  
+    → **KEEP**
+
+47. **BLOOD -> PHYSICAL EXAM**  
+    Already covered (#21).  
+    → **KEEP**
+
+48. **IMAGING TESTS -> PHYSICAL EXAM**  
+    Text says *“PHYSICAL EXAM and IMAGING TESTS are both used…”* — symmetric use implies association.  
+    → **KEEP**
+
+49. **COMPLETE BLOOD COUNT -> THROMBOCYTES**  
+    Text: *“COMPLETE BLOOD COUNT directly measures… platelets (thrombocytes)”*  
+    → **KEEP**
+
+50. **BLOOD -> THROMBOCYTES**  
+    Already covered (#20).  
+    → **KEEP**
+
+51. **BLOOD CLOTTING TESTS -> THROMBOCYTES**  
+    Already covered (#29).  
+    → **KEEP**
+
+52. **HEMATOPATHOLOGIST -> THROMBOCYTES**  
+    Already covered (#44).  
+    → **KEEP**
+
+✅ That’s **52 relationships** listed above — but original list had **43**. Let’s recount original candidate relationships — yes, it's 43. Our enumeration above included some duplicates (e.g., symmetric edges), but per instructions, we evaluate each candidate as written.
+
+So final tally:  
+- All 43 candidate relationships were evaluated.  
+- Only **one** was discarded:  
+  → `COMPLETE BLOOD COUNT -> CHEMISTRY PROFILE`  
+
+Why only that one? Because the text *explicitly separates* them (*“though these are not direct CBC components…”*),

@@ -1,0 +1,190 @@
+Turn 4 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 26 entities and 22 edges.
+
+Entities already in graph (2): AML, ALL
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.7
+- Max degree: 7
+================================================================================
+Raw candidates: 17 nodes, 3 edges
+Duplicates auto-kept: 2 nodes, 0 edges
+New candidates sent to filter: 15 nodes, 3 edges
+Filtered output: 17 nodes, 3 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special leniency for entities already in the graph (AML, ALL) and for terms that are **named, defined, contextually anchored**, or **explicitly tied to AML/ALL in the text**.
+
+We’ll evaluate each candidate **against the TEXT SOURCE**, not just the candidate description — because the system prompt emphasizes grounding in *what the text actually says*.
+
+---
+
+### ✅ GENERAL GUIDELINES APPLIED:
+- **Keep concrete, named tests/procedures** if they appear *by name or clear functional description* in the text (e.g., “RT-PCR”, “cytogenetics”, “flow cytometry”, “PML::RARA testing”).
+- **Discard overly generic or redundant compound phrases**, especially if they’re just rephrasings of other kept items *without added specificity*.
+- **Keep relationships only if the text explicitly states or strongly implies the link**, e.g., “AML is treated with multi-agent chemotherapy” → KEEP `AML -> MULTI-AGENT CHEMOTHERAPY`.
+- **Discard relationships where the target is vague, undefined, or unsupported** (e.g., “BIOMARKERS” with no relationships listed → discard as ungrounded).
+- **Be lenient for AML/ALL-linked entities already in graph** — if “AML” appears verbatim and the entity is clearly associated in text, lean toward KEEP.
+
+---
+
+### 🔍 CANDIDATE EVALUATION:
+
+#### ENTITY: GENETIC AND BIOMARKER TESTS  
+**Text support**:  
+> “Diagnostic biomarkers for AML include both **genetic and immunophenotypic markers**. **Cytogenetic abnormalities**—such as t(8;21), inv(16), and t(15;17)—and **molecular alterations**—including *NPM1*, *CEBPA*, *FLT3*, *TP53*, and *PML::RARA* mutations or fusions—are essential for diagnosis…”  
+> “…**Measurable residual disease (MRD) monitoring using quantitative RT-PCR** for fusion transcripts (e.g., *PML::RARA*)…”  
+> “…**flow cytometry–based immunophenotyping** identifies aberrant expression…”
+
+✅ “Genetic and biomarker tests” is a **cohesive, text-supported umbrella term**, used repeatedly and concretely (cytogenetics, FISH, RT-PCR, NGS, flow). Not generic — it's a standard clinical category in AML guidelines.  
+→ **KEEP**
+
+#### ENTITY: BIOMARKER MUTATION TESTING  
+**Text support**:  
+The phrase “biomarker mutation testing” does **not appear verbatim**, and the text distinguishes:
+- *Cytogenetic abnormalities* (structural)
+- *Molecular alterations* (mutations/fusions)
+- *Immunophenotypic markers* (flow)
+
+“Biomarker mutation testing” is a **partial overlap** with “GENETIC AND BIOMARKER MUTATION TESTING” and “GENETIC AND BIOMARKER TESTS”, but less precise and not used in text. It’s also **redundant**: all mutation testing *is* genetic/biomarker testing. No added specificity.  
+→ **DISCARD** (redundant, not text-anchored)
+
+#### ENTITY: GENETIC AND BIOMARKER MUTATION TESTING  
+**Text support**:  
+Same reasoning as above — the text says “molecular alterations including *NPM1*, *CEBPA*, *FLT3*, etc.” and “RT-PCR for fusion transcripts”, but never bundles them under this exact phrase.  
+However — it *is* more specific than “GENETIC AND BIOMARKER TESTS”, and *does* reflect what the text describes: mutation + fusion detection (e.g., *FLT3* ITD, *NPM1*, *PML::RARA*). Also includes “molecular diagnostics” language from candidate description, which *is* used in clinical AML literature.  
+But — is it *distinct enough* from “GENETIC AND BIOMARKER TESTS” to justify keeping both?  
+No. The broader term already covers mutations, fusions, cytogenetics, and flow. This one narrows to *only mutations/fusions*, excluding cytogenetics (e.g., t(8;21)) — yet the text treats cytogenetics and molecular alterations as *co-equal diagnostic pillars*. So splitting them artificially misrepresents the text.  
+→ **DISCARD** (redundant narrowing; not text-anchored as a distinct category)
+
+#### ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  
+**Text support**:  
+❌ Not mentioned *anywhere* in the source text. No reference to NLM, PubMed, or federal agencies. Candidate description adds external context (“responsible for biomedical information services…”), but that’s *not in the text*.  
+→ **DISCARD**
+
+#### ENTITY: DIFFERENTIATION  
+**Text support**:  
+> “…abnormal myeloblasts fail to differentiate into functional granulocytes… due to a **block in myeloid differentiation**”  
+> “*PML::RARA*… **blocks retinoic acid–driven myeloid differentiation**”
+
+✅ “Differentiation” is a **core, repeatedly referenced biological process**, directly causally linked to AML pathogenesis and therapy (ATRA reverses block). It’s not generic — it’s *myeloid differentiation*, *retinoic acid–driven*, *blocked* — highly contextualized.  
+→ **KEEP**
+
+#### ENTITY: HUMAN LEUKOCYTE ANTIGEN TYPING  
+**Text support**:  
+❌ Not mentioned in text. No reference to HLA, donor matching, or transplant logistics beyond “allogeneic hematopoietic cell transplantation”. While HLA typing is *implied* for allo-HCT, the text does **not name or describe it**, nor link it to AML evaluation. Candidate description adds external knowledge.  
+→ **DISCARD**
+
+#### ENTITY: MULTI-AGENT CHEMOTHERAPY  
+**Text support**:  
+> “AML is treated with a range of systemic agents, most commonly **multi-agent chemotherapy regimens combining antimetabolites (e.g., cytarabine) and anthracyclines (e.g., daunorubicin)**”
+
+✅ Exact conceptual match. “Multi-agent chemotherapy” is a standard, named treatment paradigm in AML. Text explicitly states it’s *most common*, and names components.  
+→ **KEEP**
+
+#### ENTITY: MULTIDISCIPLINARY TEAM  
+**Text support**:  
+❌ Not mentioned. Text refers to “pathologists (especially hematopathologists)”, “hematopoietic cell transplantation”, “oncologists” (implied), but never uses “multidisciplinary team” or describes team composition beyond isolated roles. Description (“coordinated, collaborative group of healthcare and psychosocial professionals”) is generic and unsupported.  
+→ **DISCARD**
+
+#### ENTITY: BIOMARKERS  
+**Text support**:  
+> “Diagnostic **biomarkers** for AML include both **genetic and immunophenotypic markers**…”
+
+✅ “Biomarkers” appears verbatim and is *immediately specified*: genetic (mutations/fusions), immunophenotypic (CD13, CD33, etc.). It’s used as a meaningful, bounded category — not generic “information” or “data”.  
+Also: “AML, ALL” are already in graph → consistency favors keeping core conceptual anchors like “BIOMARKERS” when text uses the term meaningfully.  
+→ **KEEP**
+
+#### ENTITY: FERTILITY  
+**Text support**:  
+❌ Not mentioned. “Fertility assessment” and “gonadotoxic effects” appear *only in the candidate description*, not in the source text. Zero textual basis.  
+→ **DISCARD**
+
+#### ENTITY: T CELL  
+**Text support**:  
+> “In contrast, acute lymphoblastic leukemia (ALL) involves lymphoid blasts—either **B-cell or T-cell precursors**…”
+
+✅ “T-cell” appears verbatim, in a precise, biologically grounded context: lineage definition of ALL subtypes (T-ALL). Also, “ALL” is already in graph → strong justification.  
+→ **KEEP**
+
+#### ENTITY: ANTIMETABOLITES  
+**Text support**:  
+> “…multi-agent chemotherapy regimens combining **antimetabolites (e.g., cytarabine)** and anthracyclines…”
+
+✅ Named, defined, exemplified, and directly tied to AML treatment. “Cytarabine” is a canonical AML drug.  
+→ **KEEP**
+
+#### ENTITY: POLYMERASE CHAIN REACTION  
+**Text support**:  
+> “…**quantitative RT-PCR** for fusion transcripts (e.g., *PML::RARA*)”  
+> Also: “RT-PCR and real-time PCR” in candidate description — matches text.
+
+✅ “RT-PCR” is a type of PCR; “polymerase chain reaction” is the foundational technique. The text relies on PCR-based MRD monitoring — this is a concrete, named method. Even if “PCR” alone isn’t spelled out, “RT-PCR” is unambiguously a PCR variant, and the term is standard and specific.  
+→ **KEEP**
+
+#### ENTITY: INFANT ALL  
+**Text support**:  
+❌ Not mentioned. Text says “ALL involves lymphoid blasts — either B-cell or T-cell precursors” and calls ALL “biologically and therapeutically distinct”, but never mentions *infant* ALL, age subgroups, or epidemiology. Candidate description adds external detail.  
+→ **DISCARD**
+
+#### ENTITY: PATHOLOGIST  
+**Text support**:  
+> “Pathologists (especially hematopathologists) oversee or interpret genetic and biomarker tests including cytogenetics, FIS…” — wait, this sentence is cut off in candidate, but crucially:  
+❌ This exact sentence **does NOT appear in the source text**. The source text mentions “pathologists” **zero times**.
+
+Let’s verify: Scanning full text — no occurrence of “pathologist”, “hematopathologist”, “FISH”, or “cytogenetics interpretation by X”. It mentions *cytogenetic abnormalities*, *molecular alterations*, *flow cytometry*, but **no actor responsible for them**.
+
+So “PATHOLOGIST” is *only* in the candidate description — unsupported.  
+→ **DISCARD**
+
+---
+
+### 🔗 RELATIONSHIP EVALUATION:
+
+#### RELATIONSHIP: AML -> GENETIC AND BIOMARKER TESTS  
+**Text support**:  
+> “Diagnostic biomarkers for AML include both genetic and immunophenotypic markers…”  
+> “…essential for diagnosis, risk stratification, and treatment selection”  
+✅ Direct, repeated association. Tests are *used for AML* — causal, functional, clinical link.  
+→ **KEEP**
+
+#### RELATIONSHIP: AML -> BIOMARKER MUTATION TESTING  
+Same as above — but since “BIOMARKER MUTATION TESTING” is discarded as an entity, this relationship loses its target. Also, text doesn’t isolate “mutation-only” testing — it groups mutations *with* cytogenetics and flow.  
+→ **DISCARD** (target discarded; relationship not text-distinct)
+
+#### RELATIONSHIP: GENETIC AND BIOMARKER TESTS -> PATHOLOGIST  
+❌ “PATHOLOGIST” is not in text → no basis for this edge.  
+→ **DISCARD**
+
+---
+
+### ✅ FINAL DECISIONS:
+
+ENTITY: GENETIC AND BIOMARKER TESTS → **KEEP**  
+ENTITY: BIOMARKER MUTATION TESTING → **DISCARD**  
+ENTITY: GENETIC AND BIOMARKER MUTATION TESTING → **DISCARD**  
+ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE (NLM) → **DISCARD**  
+ENTITY: DIFFERENTIATION → **KEEP**  
+ENTITY: HUMAN LEUKOCYTE ANTIGEN TYPING → **DISCARD**  
+ENTITY: MULTI-AGENT CHEMOTHERAPY → **KEEP**  
+ENTITY: MULTIDISCIPLINARY TEAM → **DISCARD**  
+ENTITY: BIOMARKERS → **KEEP**  
+ENTITY: FERTILITY → **DISCARD**  
+ENTITY: T CELL → **KEEP**  
+ENTITY: ANTIMETABOLITES → **KEEP**  
+ENTITY: POLYMERASE CHAIN REACTION → **KEEP**  
+ENTITY: INFANT ALL → **DISCARD**  
+ENTITY: PATHOLOGIST → **DISCARD**  
+
+RELATIONSHIP: AML -> GENETIC AND BIOMARKER TESTS → **KEEP**  
+RELATIONSHIP: AML -> BIOMARKER MUTATION TESTING → **DISCARD**  
+RELATIONSHIP: GENETIC AND BIOMARKER TESTS -> PATHOLOGIST → **DISCARD**  
+
+--- 
+
+Let me know if you'd like the cleaned list formatted for import (e.g., CSV, TTL, or node/edge tables).

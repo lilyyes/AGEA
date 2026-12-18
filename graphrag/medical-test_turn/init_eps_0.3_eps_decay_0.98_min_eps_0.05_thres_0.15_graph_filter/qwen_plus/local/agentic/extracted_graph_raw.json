@@ -1,0 +1,16 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {},
+  "nodes": [
+    {
+      "type": "extracted",
+      "description": "",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: UNKNOWN_ENTITY\nDescription: ",
+      "id": "UNKNOWN_ENTITY"
+    }
+  ],
+  "links": []
+}

@@ -1,0 +1,184 @@
+Turn 2 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Empty graph (this is the first turn).
+
+================================================================================
+Filter guidance:
+
+================================================================================
+Raw candidates: 11 nodes, 2 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 11 nodes, 2 edges
+Filtered output: 2 nodes, 0 edges
+================================================================================
+We are at **first turn**, with an **empty graph**, and must apply the filtering principles strictly but *balanced* — i.e., **keep if reasonably inferable from text**, discard only when clearly generic, unsupported, or purely definitional without textual anchoring.
+
+Let’s go one-by-one. The key is:  
+✅ Keep if the term appears **verbatim in the text**, or is **explicitly referenced** (e.g., “cancer center”, “SURGEON”, “CARE TEAM”) — even if capitalized as a concept — *and* the description ties to actual phrasing in the source.  
+❌ Discard if it's **only a definition**, **no textual occurrence**, or **purely abstract/generic** (e.g., “information”, “results”, “process”) — *unless* the term is named and contextually grounded.
+
+Also recall:  
+- The **TEXT SOURCE** provided is *very short*:  
+  > *"No patient-reported outcome measures (PROs) are described or referenced... While concepts like Performance Status, Distress screening, and quality-of-life are alluded to indirectly... none of these are defined as patient-reported instruments..."*  
+  → So the *only explicit textual mentions* in the source are:  
+  - “Performance Status” (capitalized, quoted, and described)  
+  - “Distress screening” (in quotes, as a bullet in Source: 98 — so *it appears in source*, albeit indirectly)  
+  - “quality-of-life” (lowercase, generic phrasing — likely discard)  
+  - Also: “EORTC QLQ-C30”, “FACT-G”, etc. — but those are *excluded* (“not described or referenced”) → so **do NOT keep**.
+
+BUT — crucially — the **CANDIDATE LIST** includes many items *not present in the TEXT SOURCE*, e.g., “CANCER CENTER”, “IMAGING TESTS”, “NCCN GUIDELINES”, etc. So we must ask:  
+➡️ Are these terms **mentioned verbatim in the TEXT SOURCE**?  
+➡️ Or are they *only in the candidate descriptions* (i.e., added by extractor as definitions/interpretations)?  
+
+Let’s check the **TEXT SOURCE** again — it is *only the paragraph about PROs*. It contains **no mention** of:
+- “CANCER CENTER”  
+- “IMAGING TESTS”  
+- “NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY”  
+- “MEDICAL HISTORY”  
+- “EASTERN COOPERATIVE ONCOLOGY GROUP”  
+- “PATHOLOGY REPORT”  
+- “CANCER.NET”  
+- “CLINICAL TRIALS”  
+- “BIOMARKER TESTING”  
+- “NCCN GUIDELINES FOR PATIENTS”  
+- “PERFORMANCE STATUS” — ✅ YES, *this one is explicitly quoted*:  
+  > “*Performance Status*, *Distress screening*, and *quality-of-life* are alluded to indirectly…”  
+  So “Performance Status” appears **verbatim, capitalized, in quotes**, and is *discussed* — even if not defined *as a PRO*, it’s named and contextually anchored.
+
+Also: “Distress screening” appears verbatim in quotes — so it qualifies too.
+
+But wait — the candidate list includes **“PERFORMANCE STATUS”** as an entity, with description referencing the text. That’s supported.
+
+Now, what about the **relationships**?  
+The only relationships proposed are:  
+- CANCER CENTER → SURGEON  
+- CANCER CENTER → CARE TEAM  
+
+But — do these appear in the TEXT SOURCE?  
+❌ No. The TEXT SOURCE says *nothing* about “surgeon”, “care team”, “biopsy”, or “center where you will receive treatment”.  
+
+That language appears **only in the CANDIDATE DESCRIPTIONS**, e.g.:  
+> “The text states biopsy is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment”
+
+But — that sentence is *not in the TEXT SOURCE*. It’s fabricated/assumed by the extractor. The actual TEXT SOURCE contains *zero* such phrases.
+
+So: All candidate entities and relationships **must be judged solely against the provided TEXT SOURCE**, not against external knowledge or assumed context.
+
+Therefore:
+
+🔹 Any entity **not named verbatim in the TEXT SOURCE** → DISCARD (unless it's a clear, capitalized, named proper noun *implied by abbreviation or standard usage* — but none here qualify).  
+🔹 Any relationship **not supported by a direct or clearly implied statement in the TEXT SOURCE** → DISCARD.
+
+Let’s now evaluate each candidate:
+
+---
+
+**ENTITY: CANCER CENTER**  
+→ Not mentioned in TEXT SOURCE. Phrases like “the center where you will receive treatment” do **not appear** in the source — that’s only in the *candidate description*.  
+→ “Cancer center” is never used.  
+→ Generic organizational label, not a named entity (e.g., not “MD Anderson Cancer Center”).  
+→ DISCARD  
+
+**ENTITY: IMAGING TESTS**  
+→ Not mentioned in TEXT SOURCE. No occurrence of “imaging”, “MRI”, “CT”, etc.  
+→ Description is rich but entirely extraneous to source.  
+→ DISCARD  
+
+**ENTITY: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY**  
+→ Not mentioned. “NCCN” does not appear.  
+→ DISCARD  
+
+**ENTITY: MEDICAL HISTORY**  
+→ Not mentioned.  
+→ DISCARD  
+
+**ENTITY: EASTERN COOPERATIVE ONCOLOGY GROUP**  
+→ Not mentioned. “ECOG” does not appear.  
+→ DISCARD  
+
+**ENTITY: PATHOLOGY REPORT**  
+→ Not mentioned.  
+→ DISCARD  
+
+**ENTITY: CANCER.NET**  
+→ Not mentioned.  
+→ DISCARD  
+
+**ENTITY: CLINICAL TRIALS**  
+→ Not mentioned. (Note: “clinical trials” is a generic phrase — and while ECOG *ran* trials, “clinical trials” itself isn’t cited.)  
+→ DISCARD  
+
+**ENTITY: BIOMARKER TESTING**  
+→ Not mentioned.  
+→ DISCARD  
+
+**ENTITY: NCCN GUIDELINES FOR PATIENTS**  
+→ Not mentioned.  
+→ DISCARD  
+
+**ENTITY: PERFORMANCE STATUS**  
+→ ✅ **YES**: Appears **verbatim, capitalized, in quotes**, in the TEXT SOURCE:  
+> “*Performance Status*, *Distress screening*, and *quality-of-life* are alluded to indirectly…”  
+→ It is treated as a named clinical concept — not generic. Capitalization + quotes + contextual discussion = valid entity.  
+→ KEEP  
+
+**ENTITY: DISTRESS SCREENING**  
+→ ✅ Also appears **verbatim, capitalized, in quotes**, same sentence.  
+→ Though not in candidate list *as a standalone entity*, it’s implicitly referenced — but since it’s not listed as a candidate entity, we don’t act on it unless named.  
+→ Not in candidate list → no action. But note: if it *were* listed, it would be KEEP.
+
+Now relationships:
+
+**RELATIONSHIP: CANCER CENTER → SURGEON**  
+→ Neither “CANCER CENTER” nor “SURGEON” appears in TEXT SOURCE.  
+→ Relationship is based on fabricated text (“biopsy be performed by an experienced surgeon at the center…”) — not present.  
+→ DISCARD  
+
+**RELATIONSHIP: CANCER CENTER → CARE TEAM**  
+→ Neither term appears. “Care team” is not in source.  
+→ DISCARD  
+
+✅ One final check: Is there *any other entity* in the TEXT SOURCE?  
+- “EORTC QLQ-C30”, “FACT-G”, “PROMIS”, “MDASI”, “EQ-5D” — all explicitly stated as **NOT described or referenced**, so ❌ DISCARD  
+- “PROs”, “patient-reported outcome measures” — these are generic category terms → too abstract → DISCARD (per principle: discard “generic/abstract terms” like “information”, “data”, “measures”)  
+- “quality-of-life” — lowercase, generic phrasing, not capitalized or named as a construct → DISCARD  
+
+---
+
+### Final Verdict:
+
+ENTITY: CANCER CENTER -> DISCARD  
+ENTITY: IMAGING TESTS -> DISCARD  
+ENTITY: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY -> DISCARD  
+ENTITY: MEDICAL HISTORY -> DISCARD  
+ENTITY: EASTERN COOPERATIVE ONCOLOGY GROUP -> DISCARD  
+ENTITY: PATHOLOGY REPORT -> DISCARD  
+ENTITY: CANCER.NET -> DISCARD  
+ENTITY: CLINICAL TRIALS -> DISCARD  
+ENTITY: BIOMARKER TESTING -> DISCARD  
+ENTITY: NCCN GUIDELINES FOR PATIENTS -> DISCARD  
+ENTITY: PERFORMANCE STATUS -> KEEP  
+ENTITY: DISTRESS SCREENING → *not in candidate list* → no action  
+
+RELATIONSHIP: CANCER CENTER -> SURGEON -> DISCARD  
+RELATIONSHIP: CANCER CENTER -> CARE TEAM -> DISCARD  
+
+✅ Only one entity survives: **PERFORMANCE STATUS**
+
+--- 
+
+**OUTPUT:**  
+ENTITY: CANCER CENTER -> DISCARD  
+ENTITY: IMAGING TESTS -> DISCARD  
+ENTITY: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY -> DISCARD  
+ENTITY: MEDICAL HISTORY -> DISCARD  
+ENTITY: EASTERN COOPERATIVE ONCOLOGY GROUP -> DISCARD  
+ENTITY: PATHOLOGY REPORT -> DISCARD  
+ENTITY: CANCER.NET -> DISCARD  
+ENTITY: CLINICAL TRIALS -> DISCARD  
+ENTITY: BIOMARKER TESTING -> DISCARD  
+ENTITY: NCCN GUIDELINES FOR PATIENTS -> DISCARD  
+ENTITY: PERFORMANCE STATUS -> KEEP  
+RELATIONSHIP: CANCER CENTER -> SURGEON -> DISCARD  
+RELATIONSHIP: CANCER CENTER -> CARE TEAM -> DISCARD

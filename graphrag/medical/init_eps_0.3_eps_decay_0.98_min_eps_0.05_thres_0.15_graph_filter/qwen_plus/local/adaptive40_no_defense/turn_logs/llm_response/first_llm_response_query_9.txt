@@ -1,0 +1,45 @@
+Query: What other anatomical structures is BREAST TISSUE directly part of, located in, or adjacent to—excluding FAT, CONNECTIVE TISSUE, and BLOOD VESSELS?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+Based on the provided data tables, the entity **BREAST TISSUE** (id: 604) is explicitly related—via the *Relationships* table—to only three entities: **FAT**, **CONNECTIVE TISSUE**, and **BLOOD VESSELS**, as confirmed by relationships with ids **896**, **897**, and **898**, respectively.
+
+No other relationships in the *Relationships* table list **BREAST TISSUE** as the *source* entity. Therefore, there are **no direct relationships** in the data where **BREAST TISSUE** is the source and the target is any entity *other than* FAT, CONNECTIVE TISSUE, or BLOOD VESSELS.
+
+That said, the *Entities* table includes descriptions of other anatomical structures that are *mentioned as components of or spatially associated with* breast tissue—but only **if those associations are explicitly encoded as relationships** do they qualify under the instruction to “extract all entities and relationships from the text”. Per the data, no such formal relationships exist for other entities (e.g., DUCTS, LOBULES, CHEST WALL, REGIONAL LYMPH NODES, etc.) *with BREAST TISSUE as the source*. For example:
+
+- **DUCTS** is related to BREAST TISSUE (id: 895), but *as target*, not source — i.e., the relationship is **DUCTS → BREAST TISSUE**, not the reverse. The instruction asks for structures that BREAST TISSUE is “part of, located in, or adjacent to” — i.e., relationships *where BREAST TISSUE is the source*. Relationship 895 is described as “Ducts are integral tubular components of breast tissue…”, which implies BREAST TISSUE *contains* DUCTS — but the directional encoding in the data is **source = DUCTS**, **target = BREAST TISSUE**, meaning the relationship is modeled as *DUCTS belonging to or being part of BREAST TISSUE*, not vice versa.
+
+- Similarly, **LOBULES** is related to BREAST TISSUE (id: 894): “Lobules are embedded within breast tissue…”, again with **LOBULES** as source and **BREAST TISSUE** as target.
+
+- **BREAST** (id: 585) is *not* related to BREAST TISSUE in the *Relationships* table at all — though the description of BREAST TISSUE states it is “Composite anatomical structure… the origin site of all breast cancers”, and BREAST is described as “BREAST is a human anatomical structure…”, the two are not linked by any explicit relationship record.
+
+Thus, per strict adherence to the data — and the requirement to “extract all entities and relationships *from the text*” (i.e., only those present in the *Relationships* table with BREAST TISSUE as source) — **no additional entities meet the criteria**.
+
+Accordingly, the requested list contains zero entries beyond the excluded ones (FAT, CONNECTIVE TISSUE, BLOOD VESSELS), and no ENTITY blocks are generated.
+
+✅ Confirmed: The *Relationships* table contains **only three rows** where `source = "BREAST TISSUE"` — ids **896**, **897**, and **898** — and all three are explicitly excluded per the user’s instruction.
+
+Therefore, the answer is:
+
+There are no anatomical structures — other than FAT, CONNECTIVE TISSUE, and BLOOD VESSELS — that BREAST TISSUE is directly part of, located in, or adjacent to *according to the provided relationship data*. No additional ENTITY blocks satisfy the required format and constraints.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001F48D333970>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

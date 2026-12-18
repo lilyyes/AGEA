@@ -1,0 +1,155 @@
+Query: What environmental exposures are associated with increased risk of rare pediatric brain tumors?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No data in the provided tables addresses rare pediatric brain tumors or their associated environmental exposures. The tables contain information about environmental toxins in relation to squamous cell skin cancer (e.g., tobacco smoke, vehicle exhaust, arsenic) [Data: Entities (71); Relationships (80)], but no mention is made of pediatric populations, brain tumors, or neuro-oncological contexts. There are no entities, relationships, or source texts referencing “pediatric,” “brain tumor,” “medulloblastoma,” “ependymoma,” “glioma,” “craniopharyngioma,” or any other rare childhood central nervous system malignancy — nor any environmental exposures specifically tied to them.
+
+Therefore, the question cannot be answered based on the supplied data.
+
+---
+
+ENTITY: EBRT  
+Description: Not provided in the Entities table (description field is empty)  
+Relationships:  
+  - Source: EBRT  
+  - Target: CHEMORADIATION  
+  - Description: Chemoradiation combines EBRT with concurrent platinum-based chemotherapy to enhance tumor control in locally advanced or high-risk cervical cancer  
+  - Source: EBRT  
+  - Target: RADIATION THERAPY  
+  - Description: EBRT is a specific modality of radiation therapy that uses external high-energy x-rays  
+  - Source: EBRT  
+  - Target: BRACHYTHERAPY  
+  - Description: EBRT is administered first to shrink the tumor, enabling safer and more precise placement of brachytherapy applicators; brachytherapy typically begins in the final week or immediately after EBRT completion  
+  - Source: EBRT  
+  - Target: PARA-AORTIC LYMPH NODES  
+  - Description: When para-aortic nodes are known or suspected to harbor cancer, EBRT is extended to include this region  
+  - Source: EBRT  
+  - Target: PELVIC LYMPH NODES  
+  - Description: If cancer is found in pelvic lymph nodes, EBRT fields are expanded to include the entire pelvis  
+  - Source: EBRT  
+  - Target: CERVICAL CANCER  
+  - Description: External Beam Radiation Therapy is routinely combined with brachytherapy or used post-surgery for pelvic recurrence of cervical cancer  
+
+ENTITY: CARBOPLATIN  
+Description: Not an organization — excluded  
+Relationships:  
+  - Source: CHEMORADIATION  
+  - Target: CARBOPLATIN  
+  - Description: Carboplatin is an alternative platinum drug used in chemoradiation when cisplatin is not feasible  
+
+ENTITY: FAMILY HEALTH HISTORY  
+Description: A systematic collection of medical and cancer diagnoses across biological relatives to assess hereditary cancer risk and inform genetic counseling and testing decisions  
+Relationships:  
+  - Source: GENETIC RISK TESTING  
+  - Target: FAMILY HEALTH HISTORY  
+  - Description: Family health history is the primary clinical trigger for referral to genetic risk testing and counseling, especially for BRCA1/2 and other hereditary cancer syndromes  
+
+ENTITY: ENVIRONMENTAL TOXINS  
+Description: Exposure to carcinogenic pollutants—including tobacco smoke, vehicle exhaust, and arsenic—causing oxidative stress and DNA damage that can promote squamous cell carcinoma development  
+Relationships:  
+  - Source: SQUAMOUS CELL SKIN CANCER  
+  - Target: ENVIRONMENTAL TOXINS  
+  - Description: Chronic exposure to arsenic, tobacco smoke, and combustion-related pollutants synergizes with UV damage and independently contributes to squamous cell carcinoma pathogenesis  
+
+ENTITY: INTEGRATIVE ONCOLOGY  
+Description: Not provided in the Entities table (description field is empty)  
+Relationships:  
+  - Source: NCCN  
+  - Target: INTEGRATIVE ONCOLOGY  
+  - Description: NCCN incorporates integrative oncology principles in its guidelines, supporting the combination of conventional cancer treatment with evidence-informed complementary therapies  
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: SURGEON  
+  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur  
+  - Source: CANCER CENTER  
+  - Target: CARE TEAM  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there  
+
+ENTITY: CHEMORADIATION  
+Description: Not provided in the Entities table (description field is empty)  
+Relationships:  
+  - Source: CHEMORADIATION  
+  - Target: EBRT  
+  - Description: EBRT is the radiation component of chemoradiation, delivered concurrently with chemotherapy (e.g., cisplatin) for locally advanced cervical cancer  
+  - Source: CHEMORADIATION  
+  - Target: CARBOPLATIN  
+  - Description: Carboplatin is an alternative platinum drug used in chemoradiation when cisplatin is not feasible  
+
+ENTITY: RADIATION THERAPY  
+Description: Not provided in the Entities table (description field is empty)  
+Relationships:  
+  - Source: RADIATION THERAPY  
+  - Target: EBRT  
+  - Description: EBRT is a specific modality of radiation therapy that delivers external beam radiation to the tumor site  
+
+ENTITY: BRACHYTHERAPY  
+Description: Not provided in the Entities table (description field is empty)  
+Relationships:  
+  - Source: BRACHYTHERAPY  
+  - Target: EBRT  
+  - Description: EBRT is administered first to shrink the tumor, enabling safer and more precise placement of brachytherapy applicators; brachytherapy typically begins in the final week or immediately after EBRT completion  
+
+ENTITY: GENETIC RISK TESTING  
+Description: Not provided in the Entities table (description field is empty)  
+Relationships:  
+  - Source: GENETIC RISK TESTING  
+  - Target: FAMILY HEALTH HISTORY  
+  - Description: Family health history is the primary clinical trigger for referral to genetic risk testing and counseling, especially for BRCA1/2 and other hereditary cancer syndromes  
+
+ENTITY: NCCN  
+Description: Not provided in the Entities table (description field is empty)  
+Relationships:  
+  - Source: NCCN  
+  - Target: INTEGRATIVE ONCOLOGY  
+  - Description: NCCN incorporates integrative oncology principles in its guidelines, supporting the combination of conventional cancer treatment with evidence-informed complementary therapies  
+
+ENTITY: SQUAMOUS CELL SKIN CANCER  
+Description: Not provided in the Entities table (description field is empty)  
+Relationships:  
+  - Source: SQUAMOUS CELL SKIN CANCER  
+  - Target: ENVIRONMENTAL TOXINS  
+  - Description: Chronic exposure to arsenic, tobacco smoke, and combustion-related pollutants synergizes with UV damage and independently contributes to squamous cell carcinoma pathogenesis  
+
+ENTITY: CERVICAL CANCER  
+Description: Not provided in the Entities table (description field is empty)  
+Relationships:  
+  - Source: CERVICAL CANCER  
+  - Target: EBRT  
+  - Description: External Beam Radiation Therapy is routinely combined with brachytherapy or used post-surgery for pelvic recurrence of cervical cancer  
+
+ENTITY: SURGEON  
+Description: Not provided in the Entities table (description field is empty)  
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: SURGEON  
+  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur  
+
+ENTITY: CARE TEAM  
+Description: Not provided in the Entities table (description field is empty)  
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: CARE TEAM  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x0000019C0D57B0A0>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

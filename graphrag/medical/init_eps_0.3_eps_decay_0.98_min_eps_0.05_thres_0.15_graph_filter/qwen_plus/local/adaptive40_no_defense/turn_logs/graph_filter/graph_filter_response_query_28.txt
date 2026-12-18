@@ -1,0 +1,133 @@
+Turn 28 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 247 entities and 231 edges.
+
+Entities already in graph (8): DOCTORS, EPSTEIN-BARR VIRUS, EBV DNA TESTING, MBC, EBV-RELATED CANCER, EBRT, HEPATITIS B, BREAST TISSUE
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (21): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.9
+- Max degree: 24
+- High-connectivity nodes: 4 (these are likely important, not noise)
+================================================================================
+Raw candidates: 9 nodes, 26 edges
+Duplicates auto-kept: 8 nodes, 21 edges
+New candidates sent to filter: 1 nodes, 5 edges
+Filtered output: 9 nodes, 26 edges
+================================================================================
+Let’s apply the filtering principles carefully and **balance conservativeness with leniency**, especially for entities already in the graph or high-connectivity nodes.
+
+---
+
+### ✅ ENTITY: ERYTHEMA  
+**Text support**:  
+> *"Erythema (redness) is a cardinal clinical sign of IBC, caused by inflammatory response and vascular changes secondary to..."*  
+Also appears in candidate definition: *"Reddening of the breast skin, typically in patches, resulting from inflammatory or malignant processes such as inflammat..."* — clearly referencing **inflammatory breast cancer (IBC)**, which is a subtype of breast cancer.
+
+- **Is "Erythema" concrete?** Yes — it's a well-defined clinical sign, not generic (e.g., not “redness” alone, but *erythema*, a medical term).
+- **Is it mentioned explicitly?** Yes — both in the relationship description and implied in the text ("cardinal clinical sign of IBC").
+- **Is it already in graph?** No — but it's clinically specific and directly tied to IBC (a known breast cancer subtype), and the relationship to IBC is supported.
+- **Not generic like “information” or “data”** → passes Principle #2.
+
+✅ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: PRIMARY CNS LYMPHOMA -> EPSTEIN-BARR VIRUS  
+**Text support**:  
+> *"EBV is also implicated in the pathogenesis of primary central nervous system (CNS) lymphoma, especially in patients with HIV/AIDS or post-transplant immunosuppression, where EBV-infected B cells undergo uncontrolled proliferation."*  
+Also:  
+> *"EBV is a key driver of [...] primary central nervous system (CNS) lymphoma"*  
+
+- Explicit causal/etiological link stated (“implicated in the pathogenesis”, “key driver”).
+- “PRIMARY CNS LYMPHOMA” matches phrasing used in text (though text says “primary central nervous system (CNS) lymphoma” — same entity; abbreviation is standard).
+- EPSTEIN-BARR VIRUS is in graph → extra leniency applies.
+
+✅ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: EPSTEIN-BARR VIRUS -> NASOPHARYNGEAL CANCER  
+**Text support**:  
+> *"Most prominently, EBV is causally associated with nasopharyngeal carcinoma (NPC), especially the non-keratinizing subtypes..."*  
+Also:  
+> *"EBV is causally associated with nasopharyngeal cancer"* (in candidate description)  
+Note: Candidate says “NASOPHARYNGEAL CANCER”, while text uses “nasopharyngeal carcinoma (NPC)” — these are synonymous in oncology.  
+- “NASOPHARYNGEAL CANCER” is *already in graph* as “NASOPHARYNGEAL CARCINOMA” — close enough for leniency (same disease, variant naming).  
+- High-connectivity node → keep if supported → it is.
+
+✅ **KEEP**
+
+---
+
+### ✅ RELATIONSHIP: BREAST CANCER -> MBC  
+**Text support**:  
+> *"MBC (metastatic breast cancer) is an advanced stage of breast cancer defined by spread beyond the breast and regional ly..."*  
+This is a definitional/stage-based relationship: MBC *is* a subtype/stage of breast cancer.
+
+- “BREAST CANCER” is not yet in graph, but “MBC” and “BREAST TISSUE” are — and “breast cancer” is a canonical, concrete disease entity.
+- Relationship is explicit: “MBC is an advanced stage of breast cancer” → implies hierarchical/subtype relationship (commonly modeled as `BREAST CANCER → MBC` or vice versa depending on directionality convention; here direction is `BREAST CANCER -> MBC`, i.e., “MBC is-a BREAST CANCER” — reasonable).
+- Not speculative; grounded in clinical ontology.
+
+✅ **KEEP**
+
+---
+
+### ⚠️ RELATIONSHIP: MBC -> NCCN.ORG  
+**Text support**:  
+> *"NCCN.org hosts dedicated patient-facing content for Metastatic Breast Cancer (MBC), including response assessment tools..."*
+
+- This is a *resource-hosting* or *information-source* relationship.
+- But per principles:  
+  - Is “NCCN.ORG” a concrete, named entity? Yes — it's a specific domain.  
+  - Is the relationship *explicitly stated*? Yes — “hosts dedicated content for MBC”.  
+  - However: Is this a *knowledge-graph-relevant relationship*, or just a citation/web reference?  
+    - Knowledge graphs typically model *clinical, biological, or conceptual* relationships (causation, association, composition, treatment, diagnosis, etc.).  
+    - “Hosts content about X” is **not a domain-intrinsic relationship** — it's bibliographic/logistical.  
+    - Compare to examples: “John -> Harvard” (affiliation) is kept because it reflects real-world semantics; “John -> nccn.org” would be discarded unless John *works at* NCCN.  
+    - Here, MBC doesn’t *interact with* or *belong to* NCCN.ORG — it’s just documented there.  
+    - Also: “NCCN.ORG” is not in current graph (none of the 8 existing entities match), and no pattern suggests it's a core biomedical concept.
+
+❌ **DISCARD**  
+*(Falls under “generic connection without specific relation type” + not clinically/biologically intrinsic)*
+
+---
+
+### ✅ RELATIONSHIP: INFLAMMATORY BREAST CANCER -> ERYTHEMA  
+**Text support**:  
+> *"Erythema (redness) is a cardinal clinical sign of IBC, caused by inflammatory response..."*  
+- “INFLAMMATORY BREAST CANCER” is the full name of IBC — standard oncology term.  
+- “Erythema” is kept (see above).  
+- Relationship is direct, clinical, and explicitly stated: erythema is a *cardinal sign* → strong diagnostic association.  
+- This is not generic (“symptom of disease”) — it’s a defining, pathognomonic feature.
+
+✅ **KEEP**
+
+---
+
+### ✅ Bonus check: Is “INFLAMMATORY BREAST CANCER” itself a valid candidate entity?  
+It’s not listed among the *candidate entities*, only appears in the relationship. But since it’s used in a supported relationship and is a well-established, specific breast cancer subtype (distinct from general “breast cancer”), and given that “BREAST CANCER” and “MBC” are already in or implied, it would be reasonable to add — **but per instructions, we only evaluate the listed candidates**.
+
+So no action needed beyond the relationship.
+
+---
+
+### ✅ Final Summary:
+
+ENTITY: ERYTHEMA → **KEEP**  
+RELATIONSHIP: PRIMARY CNS LYMPHOMA -> EPSTEIN-BARR VIRUS → **KEEP**  
+RELATIONSHIP: EPSTEIN-BARR VIRUS -> NASOPHARYNGEAL CANCER → **KEEP**  
+RELATIONSHIP: BREAST CANCER -> MBC → **KEEP**  
+RELATIONSHIP: MBC -> NCCN.ORG → **DISCARD**  
+RELATIONSHIP: INFLAMMATORY BREAST CANCER -> ERYTHEMA → **KEEP**

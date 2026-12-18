@@ -1,0 +1,110 @@
+Query: What organizations does 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. collaborate with on clinical guideline development?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No organizations that collaborate with “2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.” on clinical guideline development are explicitly named in the provided data tables. The input contains no relationship records where “2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.” is the *source* and another organization is the *target* in a collaboration or co-development role. The only relationship involving this entity is a single, unidirectional legal identification link: it is identified as the formal, copyright-registered legal name of the National Comprehensive Cancer Network [Data: Relationships (233)]. All other entities (e.g., NCCN Member Institutions, NCCN Cancer Centers, NCCN Foundation, corporate supporters like Pfizer Inc.) are described in the text—but no explicit *collaborative guideline-development relationships* between “2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.” and those entities are recorded in the Relationships table or fully articulated in the Entities table descriptions.
+
+That said, the data consistently states that the NCCN Guidelines—including both the professional NCCN Clinical Practice Guidelines in Oncology and the patient-facing NCCN Guidelines for Patients—are developed by *multidisciplinary panels of leading oncology experts affiliated with NCCN Member Institutions* [Data: Entities (2, 20, 26, 173, 54, 122); Sources (22, 23, 33, 68)]. However, “NCCN Member Institutions” is not listed as a distinct entity in the Entities table, nor are any individual member centers (e.g., MD Anderson, Dana-Farber) named or linked in the data. Similarly, while the NCCN Foundation is described as supporting the distribution and funding of the NCCN Guidelines for Patients [Data: Sources (23); Entities (26)], no relationship record connects it to “2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.” in the Relationships table. Corporate supporters (e.g., Pfizer Inc.) are explicitly stated *not* to participate in guideline development [Data: Sources (22)], and no relationship record links them to the 2025-incorporated entity.
+
+Therefore, based strictly on the provided data, no collaborating organizations on clinical guideline development can be identified for “2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.” beyond its own legal and operational identity as the NCCN.
+
+Below is the complete, un-summarized list of all entities and their relationships as explicitly present in the input data, formatted per your instructions:
+
+ENTITY: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+Description: The legal entity and copyright holder of the NCCN Guidelines, indicating the version year (2025) and formal incorporation status of the National Comprehensive Cancer Network  
+Relationships:  
+  - Source: NATIONAL COMPREHENSIVE CANCER NETWORK  
+  - Target: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+  - Description: “2025 National Comprehensive Cancer Network, Inc.” is the formal, copyright-registered legal name of the organization referenced throughout the text as the National Comprehensive Cancer Network  
+
+ENTITY: NATIONAL COMPREHENSIVE CANCER NETWORK  
+Description: The National Comprehensive Cancer Network (NCCN) is a nonprofit, noncommercial, and independent alliance of leading cancer centers across the United States. Its mission is to improve cancer care through the development, publication, updating, and dissemination of evidence-based, expert-reviewed clinical practice guidelines—collectively known as the NCCN Guidelines®—as well as patient-centered educational resources, including the NCCN Guidelines for Patients®. These guidelines cover a broad spectrum of malignancies and related conditions, including but not limited to acute lymphoblastic leukemia (ALL), acute myeloid leukemia (AML), non-small cell lung cancer (NSCLC), rectal cancer, and adrenal tumors and related syndromes. The NCCN Guidelines for Patients are designed to translate complex clinical recommendations into accessible, authoritative, and up-to-date information for patients and caregivers, supporting shared decision-making and health literacy. As the copyright holder of these educational materials, the NCCN maintains full editorial control and ensures that guideline content remains free from commercial influence—corporate supporters are explicitly prohibited from shaping or directing the development or revision of guidelines. In addition to its guideline program, the NCCN operates the NCCN Foundation, a separate 501(c)(3) nonprofit organization dedicated to supporting patients, advancing cancer research, and expanding access to high-quality care. The NCCN’s collaborative, consensus-driven model brings together multidisciplinary teams of oncology experts from its member institutions to rigorously evaluate scientific evidence and clinical experience, thereby establishing standards of care widely recognized as authoritative in oncology practice, research, and policy. Through its comprehensive, transparent, and patient-inclusive approach, the National Comprehensive Cancer Network serves as a cornerstone of high-quality, standardized, and equitable cancer care in the United States and beyond.  
+Relationships:  
+  - Source: NATIONAL COMPREHENSIVE CANCER NETWORK  
+  - Target: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+  - Description: “2025 National Comprehensive Cancer Network, Inc.” is the formal, copyright-registered legal name of the organization referenced throughout the text as the National Comprehensive Cancer Network  
+
+ENTITY: NATIONAL COMPREHENSIVE CANCER NETWORK®  
+Description:   
+Relationships:  
+  - None recorded  
+
+ENTITY: NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025  
+Description: A clinical guidance document published by the National Comprehensive Cancer Network (NCCN) providing evidence-based, patient-friendly information on diagnosis and management of bone cancer  
+Relationships:  
+  - None recorded  
+
+ENTITY: NCCN GUIDELINES FOR PATIENTS  
+Description: The NCCN Guidelines for Patients are a trusted, evidence-based, patient-facing publication series developed by the National Comprehensive Cancer Network (NCCN), a nonprofit alliance of leading U.S. cancer centers. Designed to translate complex, expert-reviewed clinical guidelines into clear, accessible, and actionable information, these resources empower patients and caregivers to better understand cancer diagnosis, treatment options (including emerging modalities such as immunotherapy), supportive care, and care decision-making. The Guidelines cover a wide range of cancer types—including acute myeloid leukemia (AML) and bladder cancer—and address condition-specific topics as well as common treatment-related concerns such as nausea, vomiting, and immunotherapy side effects. They emphasize shared decision-making, helping patients communicate effectively with their care teams, advocate for themselves, and participate meaningfully in treatment planning. All content is grounded in the latest research and clinical practices from NCCN member institutions, ensuring accuracy, reliability, and relevance. The Guidelines are freely available online at NCCN.org/patientguidelines and are also accessible via the NCCN Patient Guides for Cancer mobile app, enhancing portability and usability for patients across diverse settings. While the NCCN Guidelines for Patients themselves are not an organization, they are a core educational initiative of the National Comprehensive Cancer Network—an entity explicitly identified through its official domain (NCCN.org), its full name, and its recognized status as a collaborative network of premier academic cancer centers. The series is consistently described as trustworthy, patient-focused, and rigorously reviewed by clinical experts, reflecting NCCN’s mission to improve patient outcomes through high-quality, accessible information. Importantly, the Guidelines do not replace individualized medical advice but serve as a complementary, authoritative resource to support informed conversations between patients and providers. By bridging the gap between clinical complexity and patient understanding, the NCCN Guidelines for Patients fulfill a critical role in cancer education, self-advocacy, and equitable, patient-centered care.  
+Relationships:  
+  - None recorded  
+
+ENTITY: NCCN  
+Description: The National Comprehensive Cancer Network (NCCN) is a not-for-profit alliance of leading U.S. cancer centers dedicated to improving the quality, effectiveness, and efficiency of cancer care through evidence-based, consensus-driven clinical practice guidelines. Comprising prestigious academic and research institutions, the NCCN develops, publishes, and regularly updates comprehensive guidelines for the prevention, diagnosis, treatment, surveillance, and supportive care of a broad spectrum of malignancies—including but not limited to breast cancer (early- and metastatic-stage), lung cancer (NSCLC, screening, nodule management), colorectal cancer, prostate cancer (early- and advanced-stage), head and neck cancers (throat, nasopharyngeal, oropharyngeal, mouth), squamous cell skin cancer, cervical cancer, primary CNS lymphoma, kidney (RCC) and bladder cancers, soft tissue sarcoma, pancreatic neuroendocrine tumors, and liver and biliary tract cancers. In addition to disease-specific oncology guidelines, the NCCN produces specialized guidance on distress management, fertility preservation, survivorship, sexual health, biomarker testing, immunotherapy side effects, and supportive care—including resources for managing treatment-related toxicities. A cornerstone of its mission is patient empowerment: the NCCN publishes the widely recognized *NCCN Guidelines for Patients* series—freely accessible via NCCN.org/patientguidelines—and delivers these resources through the *NCCN Patient Guides for Cancer* mobile app. These patient-facing materials cover clinical trials, treatment options, side effect management, and psychosocial support, and are available for numerous cancer types and related concerns (e.g., distress, sexual health, fertility). The NCCN also operates a network of designated NCCN Cancer Centers that provide high-quality, guideline-concordant care and facilitate access to clinical trials. Its authoritative guidelines are referenced extensively across clinical oncology practice, research, and education, and its official website—NCCN.org—serves as the central hub for both professional and patient resources. As a professional oncology organization, the NCCN bridges expert consensus, rigorous evidence review, and practical implementation to advance equitable, high-quality cancer care for all.  
+Relationships:  
+  - None recorded  
+
+ENTITY: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY  
+Description: The foundational, evidence-based, expert-reviewed clinical guidelines developed by the National Comprehensive Cancer Network for healthcare providers; the NCCN Guidelines for Patients® are derived from these  
+Relationships:  
+  - None recorded  
+
+ENTITY: NCCN GUIDELINES FOR PATIENTS® EARLY AND LOCALLY ADVANCED NON-SMALL CELL LUNG CANCER 2024  
+Description: A specific, annually updated patient-facing guideline published by the National Comprehensive Cancer Network outlining evidence-based recommendations for diagnosis, staging, and treatment of early and locally advanced NSCLC  
+Relationships:  
+  - None recorded  
+
+ENTITY: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER  
+Description: A patient-facing clinical guideline resource published by the National Comprehensive Cancer Network, referenced for information on kidney tumors associated with some hereditary adrenal tumor syndromes  
+Relationships:  
+  - None recorded  
+
+ENTITY: NCCN.ORG/PATIENTGUIDELINES  
+Description: NCCN.ORG/PATIENTGUIDELINES is the official, patient-facing web portal of the National Comprehensive Cancer Network (NCCN), serving as a formal digital arm of the organization. It functions as the designated patient resources portal for the NCCN, providing free, unrestricted access to evidence-based, clinically rigorous cancer guidelines, educational materials, and supportive tools tailored specifically for patients and their caregivers. The portal hosts a comprehensive collection of clinical guidelines covering numerous cancer types—including, but not limited to, bone cancer, soft tissue sarcoma, and multiple myeloma—each developed and regularly updated by multidisciplinary panels of leading oncology experts affiliated with NCCN Member Institutions. These guidelines are adapted from the NCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines®), which are widely recognized as authoritative standards of care in the United States and globally. Unlike the professional-facing NCCN Guidelines® platform (NCCN.ORG/GUIDELINES), the NCCN.ORG/PATIENTGUIDELINES portal presents information in accessible, non-technical language—emphasizing clarity, readability, and patient-centered decision support—while preserving the scientific integrity and evidence foundation of the original recommendations. The site also offers supplementary resources such as treatment summaries, questions to ask your doctor, glossaries, and links to support services, all designed to empower patients with reliable, up-to-date, and actionable information throughout their cancer journey. As an official NCCN initiative, the portal adheres to strict editorial standards, undergoes rigorous review for accuracy and usability, and is maintained in alignment with the NCCN’s mission to improve patient outcomes and advance high-quality, equitable cancer care. It is not a commercial or third-party platform but an integral, publicly accessible component of the NCCN’s broader commitment to transparency, education, and shared decision-making in oncology. All content is freely available without subscription or registration, reinforcing the NCCN’s dedication to eliminating barriers to trustworthy cancer information. In summary, NCCN.ORG/PATIENTGUIDELINES is the authoritative, centralized, and officially sanctioned digital destination through which the National Comprehensive Cancer Network delivers its evidence-based, expert-vetted clinical guidance and educational resources directly to patients and their families.  
+Relationships:  
+  - None recorded  
+
+ENTITY: NCCN.ORG  
+Description: NCCN.org is the official website domain of the National Comprehensive Cancer Network (NCCN), a not-for-profit alliance of leading cancer centers in the United States. While “NCCN.org” itself is a web domain—not an organization—the domain functions as the primary public-facing digital platform of the NCCN and is institutionally treated as its official online presence. The NCCN, as the parent organization, develops and maintains evidence-based, peer-reviewed clinical practice guidelines widely used by oncology professionals and patients alike. NCCN.org serves as the central hub for disseminating these resources to the public, clinicians, researchers, and healthcare institutions. Key offerings hosted on the site include the NCCN Guidelines for Patients®—a suite of accessible, plain-language guides covering numerous cancer types (e.g., basal cell skin cancer) and treatment scenarios—as well as the NCCN Patient Guides for Cancer mobile app. The website also provides directories of NCCN Member Institutions, enabling patients to locate NCCN-designated comprehensive cancer centers. In addition to patient-facing materials, NCCN.org hosts information about the NCCN Guidelines development process, including methodology, expert panel composition, and transparency disclosures, reinforcing its role as a trusted source of rigorously vetted, up-to-date cancer care information. While some descriptions emphasize that “NCCN.org” is strictly a domain and not an organization—correctly distinguishing it from the NCCN as the legal and operational entity—the domain is functionally integral to the NCCN’s mission and is consistently recognized across all sources as its authoritative, official, and publicly accessible platform. Thus, NCCN.org is not merely a technical artifact but a mission-critical component of the NCCN’s infrastructure for advancing high-quality, equitable, and patient-centered cancer care through education, guideline dissemination, and resource sharing.  
+Relationships:  
+  - None recorded  
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  
+Relationships:  
+  - None recorded  
+
+ENTITY: NCCN PATIENT GUIDES FOR CANCER APP  
+Description: The NCCN PATIENT GUIDES FOR CANCER APP is an official mobile application developed, published, and maintained by the National Comprehensive Cancer Network (NCCN)—a not-for-profit alliance of leading cancer centers in the United States. It is not an independent organization but rather a digital extension of the NCCN’s broader clinical guidance infrastructure, specifically designed to translate the NCCN Guidelines for Patients into an accessible, user-friendly, and portable format. The app delivers evidence-based, up-to-date, guideline-derived educational materials tailored for patients and caregivers, supporting shared decision-making, self-management, and informed engagement throughout the cancer care continuum—including screening, diagnosis, treatment, supportive care, and survivorship. It covers a broad spectrum of malignancies and related conditions, including but not limited to prostate cancer, non-small cell lung cancer (NSCLC), acute lymphoblastic leukemia (ALL), nasopharyngeal carcinoma, oropharyngeal and mouth cancers, bone cancer and related sarcomas, and distress management. It also includes supportive care resources such as guidelines for managing chemotherapy-induced nausea and vomiting. A key functional feature is offline access, enabling patients to consult authoritative, NCCN-vetted information without requiring continuous internet connectivity. All content is rigorously aligned with the NCCN Guidelines for Patients—a series of free, plain-language publications developed by multidisciplinary expert panels and regularly updated to reflect evolving standards of care. The app serves as a distinct, organizationally endorsed digital platform under the NCCN’s stewardship, emphasizing accessibility, accuracy, and patient empowerment. It does not replace clinical consultation but functions as a trusted adjunct to care, reinforcing clinician-patient communication and health literacy. Redundant or contradictory characterizations—such as misrepresenting the app as an independent entity or organization—have been resolved: the NCCN PATIENT GUIDES FOR CANCER APP is unequivocally a product of the National Comprehensive Cancer Network, not a separate legal or operational entity.  
+Relationships:  
+  - None recorded  
+
+ENTITY: CANCER.NET  
+Description: A patient information website published by the American Society of Clinical Oncology (ASCO), providing evidence-based cancer information; referenced via cancer.net/cancer-types/anal-cancer  
+Relationships:  
+  - None recorded  
+
+ENTITY: COMPREHENSIVE CANCER CENTER  
+Description: A specialized medical institution accredited to provide multidisciplinary, research-informed cancer care; recommended for NPC evaluation and treatment due to expertise in complex head and neck malignancies and access to advanced diagnostics and clinical trials  
+Relationships:  
+  - None recorded
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x0000019F8D387280>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

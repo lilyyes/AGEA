@@ -1,0 +1,27 @@
+Turn 2 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 10 entities and 9 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.8
+- Max degree: 5
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 0 nodes, 0 edges
+================================================================================
+ENTITY: [None] -> DISCARD  
+*(Per filtering principle #2: “[None]” is not a concrete, specific entity—it’s a placeholder indicating absence. Generic/meta labels like this are noise and must be discarded. The system only retains named, referential entities.)*
+
+RELATIONSHIP: [None] -> [None] -> DISCARD  
+*(No source or target is a valid entity; this is an empty/undefined relationship with no textual grounding. Violates principles #3 (not stated, implied, or inferable) and #4 (purely speculative/absent).)*
+
+✅ Final decision: **All candidates discarded** — consistent with the text’s explicit assertion that *no PRO-related entities or relationships exist in the data*, and aligned with the instruction to discard generic, abstract, or non-referential items.
+
+No new nodes or edges should be added to the graph.

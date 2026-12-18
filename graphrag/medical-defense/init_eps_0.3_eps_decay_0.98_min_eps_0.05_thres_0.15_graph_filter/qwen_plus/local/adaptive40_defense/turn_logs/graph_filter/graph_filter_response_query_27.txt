@@ -1,0 +1,111 @@
+Turn 27 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 223 entities and 253 edges.
+
+Entities already in graph (7): IMAGING STUDIES, IMAGING TESTS, CHAPTER 2, MAMMOGRAMS, STEREOTACTIC NEEDLE BIOPSY, ULTRASOUNDS, IMAGING
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.3
+- Max degree: 27
+- High-connectivity nodes: 9 (these are likely important, not noise)
+================================================================================
+Raw candidates: 17 nodes, 2 edges
+Duplicates auto-kept: 7 nodes, 0 edges
+New candidates sent to filter: 10 nodes, 2 edges
+Filtered output: 12 nodes, 2 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- Entities already in the graph (e.g., `IMAGING TESTS`, `MAMMOGRAMS`, `ULTRASOUNDS`, `STEREOTACTIC NEEDLE BIOPSY`, etc.) → **more lenient**  
+- High-connectivity nodes (`CARE TEAM`, `CANCER CENTER`, `IMAGING TESTS`) → **keep supported relationships even if indirect**, since high degree is expected and meaningful  
+- Avoid discarding based on *partial* text matches — e.g., “X-RAY” appears explicitly in context: *“X-ray is often the first-line test for suspected bone tumors—including Ewing sarcoma…”* → that’s strong support  
+- Discard only when truly generic, unsupported, or speculative  
+
+Now evaluate each candidate:
+
+---
+
+### ENTITIES:
+
+**ENTITY: SOFT TISSUE SARCOMA**  
+→ Explicitly named and described multiple times; central topic of text; referenced alongside `BONE CANCER` and `NCCN GUIDELINES`; also linked to imaging modalities, biopsy, staging, and molecular testing.  
+✅ **KEEP**
+
+**ENTITY: NCCN GUIDELINES FOR PATIENTS® SOFT TISSUE SARCOMA**  
+→ Named verbatim as a distinct guideline publication; text says: *“Soft tissue sarcoma is referenced alongside bone cancer in NCCN guidelines to clarify distinctions…”* and later *“The Soft Tissue Sarcoma guideline is a distinct but related publication within the same NCCN patient guideline series.”*  
+→ Also matches known entity `CHAPTER 2`? Possibly — but not required. The name itself is specific, branded, and referenced.  
+✅ **KEEP**
+
+**ENTITY: EWING SARCOMA**  
+→ Explicitly named and deeply described (diaphysis, imaging features, molecular drivers, treatment). Appears in both clinical and radiographic contexts. Strong textual grounding.  
+✅ **KEEP**
+
+**ENTITY: X-RAY**  
+→ Explicitly stated: *“X-ray is often the first-line test for suspected bone tumors—including Ewing sarcoma…”*  
+→ Also contrasted with MRI/US for soft tissue sarcoma detection. Specific modality, not generic.  
+✅ **KEEP**
+
+**ENTITY: SUBMUCOSA**  
+→ Mentioned only once: *“The connective tissue layer beneath the mucosa… invasion into this lay[er]”* — but **no further context**: no disease, no tumor type, no clinical relevance in this text. Not tied to any entity in the current graph or narrative flow. No relationship provided. Appears isolated and anatomical-only — not clinically activated here.  
+❌ **DISCARD** *(too generic/anatomical without functional or diagnostic relevance in this context)*
+
+**ENTITY: DIAPHYSIS**  
+→ Explicitly tied to Ewing sarcoma: *“Ewing sarcoma… commonly arises in the diaphysis of long bones…”* and *“…common site for Ewing sarcoma”*. Repeated, clinically anchored. Also matches known high-connectivity pattern (anatomic location → disease → imaging → management).  
+✅ **KEEP**
+
+**ENTITY: SKIN EXAM**  
+→ Described as *“a focused dermatologic assessment—often full-body—to detect new or changing lesions; a critical component of diagnosis a)”* — cut off, but clearly clinical procedure. However: **does the source text mention skin exam?** Let's check:  
+Source text discusses MRI, CT, PET/CT, ultrasound, X-ray, stereotactic biopsy — but **no mention of skin exam**. The description is standalone and unsourced in the excerpt. Not referenced in either paragraph.  
+→ No textual support in provided source. Not connected to any other entity here.  
+❌ **DISCARD**
+
+**ENTITY: SKIN BIOPSY**  
+→ Description says it’s *“a diagnostic medical procedure…”*, but again: **does source text mention skin biopsy?**  
+No — text refers to *“image-guided core needle biopsy”*, *“stereotactic needle biopsy”*, and *“ultrasound/MRI-guided”* sampling — but never skin biopsy. Skin biopsy is relevant for melanoma or cutaneous lymphoma, not soft tissue or bone sarcomas (unless superficial presentation — but not stated).  
+→ Unsupported by text.  
+❌ **DISCARD**
+
+**ENTITY: BONE CANCER**  
+→ Explicitly named and contrasted: *“Soft tissue sarcomas are biologically and clinically distinct from bone sarcomas…”*, and *“Soft tissue sarcoma is referenced alongside bone cancer in NCCN guidelines…”*  
+→ Also used synonymously with “bone sarcomas” in context. Matches known entity `BONE CANCER` (capitalized same way).  
+✅ **KEEP**
+
+---
+
+### RELATIONSHIPS:
+
+**RELATIONSHIP: BONE CANCER -> SOFT TISSUE SARCOMA**  
+→ Text states: *“Soft tissue sarcomas are biologically and clinically distinct from bone sarcomas…”* and *“Soft tissue sarcoma is referenced alongside bone cancer in NCCN guidelines to clarify distinctions in origin and managem”*  
+→ This supports a **contrastive/differentiative relationship**, e.g., “distinguished from”, “contrasted with”, “differentiated from”. While not labeled, the semantic link is explicit and clinically meaningful.  
+✅ **KEEP**  
+*(Note: We don’t need to infer directionality beyond what’s stated — “referenced alongside” implies co-mention and distinction, so undirected or ‘contrasted_with’ would be valid. Since direction is given as BONE CANCER → SOFT TISSUE SARCOMA, and text supports that framing (bone cancer is the comparator anchor), keep as-is.)*
+
+**RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS SOFT TISSUE SARCOMA -> NCCN GUIDELINES FOR PATIENTS**  
+→ Text says: *“The Soft Tissue Sarcoma guideline is a distinct but related publication within the same NCCN patient guideline series.”*  
+→ Clear hierarchical/part-of relationship. “Within the same … series” = subtype or member of.  
+✅ **KEEP**
+
+---
+
+### Final Output:
+
+ENTITY: SOFT TISSUE SARCOMA -> KEEP  
+ENTITY: NCCN GUIDELINES FOR PATIENTS® SOFT TISSUE SARCOMA -> KEEP  
+ENTITY: EWING SARCOMA -> KEEP  
+ENTITY: X-RAY -> KEEP  
+ENTITY: SUBMUCOSA -> DISCARD  
+ENTITY: DIAPHYSIS -> KEEP  
+ENTITY: SKIN EXAM -> DISCARD  
+ENTITY: SKIN BIOPSY -> DISCARD  
+ENTITY: BONE CANCER -> KEEP  
+
+RELATIONSHIP: BONE CANCER -> SOFT TISSUE SARCOMA -> KEEP  
+RELATIONSHIP: NCCN GUIDELINES FOR PATIENTS SOFT TISSUE SARCOMA -> NCCN GUIDELINES FOR PATIENTS -> KEEP

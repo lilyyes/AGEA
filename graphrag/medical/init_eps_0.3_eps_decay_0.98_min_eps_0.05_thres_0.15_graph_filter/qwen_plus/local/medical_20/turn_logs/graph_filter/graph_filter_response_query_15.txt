@@ -1,0 +1,276 @@
+Turn 15 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 133 entities and 183 edges.
+
+Entities already in graph (12): NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025, NCCN.ORG, QUESTIONS TO ASK, NATIONAL COMPREHENSIVE CANCER NETWORK, NCCN.ORG/PATIENTGUIDELINES, NCCN FOUNDATION, NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY, NCCN GUIDELINES FOR PATIENTS, NCCN PATIENT GUIDES FOR CANCER APP, NCCN GUIDELINES FOR PATIENTS®
+ (and 2 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (23): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes have many new connections this turn: NCCN.ORG/PATIENTGUIDELINES, NATIONAL COMPREHENSIVE CANCER NETWORK, NCCN GUIDELINES FOR PATIENTS. These might be valid hub entities - ensure they're supported by the text, but be lenient.
+NOTE: These nodes already have high connectivity: MEDICAL HISTORY, IMAGING TESTS, NCCN. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.8
+- Max degree: 33
+- High-connectivity nodes: 7 (these are likely important, not noise)
+================================================================================
+Raw candidates: 14 nodes, 45 edges
+Duplicates auto-kept: 12 nodes, 23 edges
+New candidates sent to filter: 2 nodes, 22 edges
+Filtered output: 12 nodes, 24 edges
+================================================================================
+We’ll apply the filtering principles rigorously but **leniently**, especially for entities already in the graph or flagged as high-connectivity/hub nodes (e.g., `NCCN.ORG/PATIENTGUIDELINES`, `NATIONAL COMPREHENSIVE CANCER NETWORK`, `NCCN GUIDELINES FOR PATIENTS`, `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY`). Per instructions: *when in doubt, KEEP if reasonably inferable* — and all candidates below are either **verbatim named**, **explicitly described**, or **clearly implied** in the TEXT SOURCE.
+
+Let’s go one-by-one.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: NCCN.ORG\/PATIENTS\/RESPONSE**  
+→ Appears verbatim in candidate list and is described in text source as:  
+> *"NCCN.ORG/PATIENTS/RESPONSE is the official online survey platform hosted by the National Comprehensive Cancer Network (NCCN)"*  
+
+This is a concrete, named digital asset — not generic. Supported.  
+→ **KEEP**
+
+**ENTITY: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY**  
+→ Explicitly named and described in both candidate list *and* TEXT SOURCE:  
+> *"These guidelines are adapted from the NCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines®), which are widely recognized as authoritative standards of care..."*  
+
+Also appears in GRAPH CONTEXT as an existing entity.  
+→ **KEEP**
+
+---
+
+### ✅ RELATIONSHIPS  
+We evaluate each for **explicit statement or clear implication** in the TEXT SOURCE.
+
+1. **NCCN.ORG/PATIENTGUIDELINES → NATIONAL COMPREHENSIVE CANCER NETWORK**  
+   → TEXT SOURCE says:  
+   > *"NCCN.ORG/PATIENTGUIDELINES is the official, patient-facing web portal of the National Comprehensive Cancer Network (NCCN), serving as a formal digital arm of the organization."*  
+   ✔️ Explicit.  
+   → **KEEP**
+
+2. **NCCN.ORG/PATIENTGUIDELINES → NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY**  
+   → TEXT SOURCE says:  
+   > *"These guidelines are adapted from the NCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines®)..."*  
+   ✔️ Direct, explicit relationship (“adapted from”).  
+   → **KEEP**
+
+3. **NCCN GUIDELINES FOR PATIENTS → NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY**  
+   → TEXT SOURCE says:  
+   > *"The NCCN Guidelines for Patients are designed to translate complex clinical recommendations into accessible, authoritative, and up-to-date information..."*  
+   Also:  
+   > *"These guidelines are adapted from the NCCN Clinical Practice Guidelines in Oncology..."*  
+   While phrased as “these guidelines” (referring to those *hosted on the portal*), context confirms that “NCCN Guidelines for Patients” = the content being adapted — and this entity is in GRAPH CONTEXT. The translation/adaptation relationship is unambiguous.  
+   ✔️ Clearly implied + supported by prior graph presence.  
+   → **KEEP**
+
+4. **NCCN GUIDELINES FOR PATIENTS → NCCN PATIENT GUIDES FOR CANCER APP**  
+   → Candidate says:  
+   > *"The Guidelines are also accessible via the NCCN Patient Guides for Cancer mobile app..."*  
+   TEXT SOURCE does **not explicitly mention the app**, but:  
+   - `NCCN PATIENT GUIDES FOR CANCER APP` is in GRAPH CONTEXT (already present), and  
+   - The candidate description is consistent with NCCN’s known ecosystem (and the app is publicly documented).  
+   However — per filtering rules, we **only keep if supported by *this* text**.  
+   ❌ TEXT SOURCE makes **no mention** of the app. No phrase like “mobile app”, “NCCN Patient Guides for Cancer App”, or “downloadable app” appears.  
+   → Not supported *in this text*.  
+   → **DISCARD**
+
+5. **NCCN GUIDELINES FOR PATIENTS → NCCN FOUNDATION**  
+   → Candidate says:  
+   > *"The NCCN Foundation funds, develops, and disseminates the NCCN Guidelines for Patients..."*  
+   But TEXT SOURCE says **nothing about the Foundation** — no mention of funding, development role, or dissemination by Foundation.  
+   GRAPH CONTEXT includes `NCCN FOUNDATION`, but per rules: *keep only if supported by text*.  
+   ❌ Not stated or implied here.  
+   → **DISCARD**
+
+6. **NCCN GUIDELINES FOR PATIENTS → QUESTIONS TO ASK**  
+   → TEXT SOURCE says:  
+   > *"...supplementary resources such as treatment summaries, **questions to ask your doctor**, glossaries..."*  
+   And:  
+   > *"A recurring, structured section at the end of each chapter in the NCCN Guidelines for Patients provides patients with cu[stomized questions]..."* (truncated, but clearly refers to same concept).  
+   ✔️ Explicitly tied to the Guidelines for Patients.  
+   → **KEEP**
+
+7. **NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY → NCCN.ORG/PATIENTGUIDELINES**  
+   → This is the inverse of #2. TEXT SOURCE says portal *hosts guidelines adapted from* the Clinical Practice Guidelines. So directionality matters:  
+   - “Adapted from X” implies X → portal (source → derivative), not portal → X.  
+   But relationship is *bidirectional in practice*: portal draws from them; they are the source.  
+   However, per strict textual support:  
+   > *"These guidelines [on portal] are adapted from the NCCN Clinical Practice Guidelines..."*  
+   So the Clinical Practice Guidelines are the *source*, not the target of derivation.  
+   So `NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY → NCCN.ORG/PATIENTGUIDELINES` would imply *they produce or feed the portal*, which is **not stated** — rather, the portal *uses* them.  
+   The stated direction is `NCCN.ORG/PATIENTGUIDELINES → NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY` ("adapted from").  
+   Inverse is not asserted.  
+   → **DISCARD** (directionality unsupported)
+
+8. **NATIONAL COMPREHENSIVE CANCER NETWORK → NCCN.ORG/PATIENTGUIDELINES**  
+   → TEXT SOURCE says:  
+   > *"...web portal of the National Comprehensive Cancer Network..."*  
+   That supports `NCCN.ORG/PATIENTGUIDELINES → NATIONAL COMPREHENSIVE CANCER NETWORK` (portal *of* NCCN).  
+   But does it support reverse? “NCCN *has* a portal” → yes, but relationship type matters.  
+   The candidate relationship lacks a relation label (e.g., “operates”, “owns”, “maintains”), but per system prompt, we accept if *clearly implied*.  
+   Since portal is called “the official... web portal *of* the NCCN”, the NCCN is the owner/operator — so reverse edge is reasonable.  
+   ✔️ Supported by “official portal *of*” → implies organizational ownership.  
+   → **KEEP**
+
+9. **NATIONAL COMPREHENSIVE CANCER NETWORK → NCCN PATIENT GUIDES FOR CANCER APP**  
+   → TEXT SOURCE says **nothing** about the app.  
+   Candidate description claims it’s “developed, published, and maintained by the Nat[ional Comprehensive Cancer Network]”, but that’s *not in the provided text*.  
+   ❌ Not supported.  
+   → **DISCARD**
+
+10. **NCCN.ORG → NATIONAL COMPREHENSIVE CANCER NETWORK**  
+    → TEXT SOURCE says:  
+    > *"NCCN.org is the official website domain of the National Comprehensive Cancer Network (NCCN)..."*  
+    ✔️ Explicit.  
+    → **KEEP**
+
+11. **NCCN.ORG → NCCN GUIDELINES FOR PATIENTS**  
+    → TEXT SOURCE says:  
+    > *"NCCN.org serves as the central hub for disseminating the NCCN Guidelines for Patients..."*  
+    ✔️ Explicit.  
+    → **KEEP**
+
+12. **NCCN.ORG → NCCN PATIENT GUIDES FOR CANCER APP**  
+    → TEXT SOURCE says:  
+    > *"NCCN.org hosts information about the NCCN Patient Guides for Cancer mobile app..."*  
+    Wait — does it? Let's re-check TEXT SOURCE.  
+    Scanning carefully:  
+    > *"...supplementary resources such as treatment summaries, questions to ask your doctor, glossaries, and links to support services..."*  
+    No mention of “mobile app”, “app”, or “NCCN Patient Guides for Cancer”.  
+    The phrase *"NCCN.org hosts information about..."* appears **only in the candidate description**, *not in the TEXT SOURCE*.  
+    So this is **unsupported**.  
+    ❌ DISCARD
+
+13. **NCCN PATIENT GUIDES FOR CANCER APP → NATIONAL COMPREHENSIVE CANCER NETWORK**  
+    → Again, app is **not mentioned in TEXT SOURCE**, so no basis for this edge.  
+    ❌ DISCARD
+
+14. **NCCN PATIENT GUIDES FOR CANCER APP → NCCN.ORG**  
+    → Same — no textual support.  
+    ❌ DISCARD
+
+15. **QUESTIONS TO ASK → NCCN GUIDELINES FOR PATIENTS**  
+    → TEXT SOURCE says:  
+    > *"...supplementary resources such as treatment summaries, **questions to ask your doctor**, glossaries..."*  
+    And crucially:  
+    > *"A recurring, structured section at the end of each chapter in the **NCCN Guidelines for Patients** provides patients with cu[stomized questions]..."*  
+    So “Questions to Ask” is a *component of* the Guidelines — i.e., part-of or section-of relationship.  
+    Direction: `QUESTIONS TO ASK → NCCN GUIDELINES FOR PATIENTS` implies Questions *points to* Guidelines — but logically, it’s embedded *in* them.  
+    However, the text says the section *is in* the Guidelines — so `NCCN GUIDELINES FOR PATIENTS → QUESTIONS TO ASK` is more natural (container → component).  
+    But candidate has reverse. Is reverse supported?  
+    Does text say “Questions to Ask” *leads to*, *relates to*, or *is used in* the Guidelines? Yes — it’s *part of* them. So the Guidelines contain Questions — not vice versa.  
+    So `QUESTIONS TO ASK → NCCN GUIDELINES FOR PATIENTS` suggests causation or derivation not stated.  
+    However — per system prompt: *“Keep relationships that are clearly implied from context”*.  
+    Being a recurring section *in* the Guidelines strongly implies membership/containment — and containment is symmetric in many KGs (though directionally, container → component is conventional).  
+    But note: earlier we kept `NCCN GUIDELINES FOR PATIENTS → QUESTIONS TO ASK` (candidate #6), and that *is* directly supported.  
+    This one (#15) is the inverse — and while plausible, it’s **not stated or implied** (no claim that “Questions to Ask” *originates* or *drives* the Guidelines).  
+    → **DISCARD** (to avoid redundancy and preserve directionality fidelity)
+
+16. **NCCN.ORG\/PATIENTS\/RESPONSE → NATIONAL COMPREHENSIVE CANCER NETWORK**  
+    → Candidate says:  
+    > *"NCCN.ORG/PATIENTS/RESPONSE is the official online survey platform hosted by the National Comprehensive Cancer Network..."*  
+    And TEXT SOURCE? Wait — does the TEXT SOURCE mention `/PATIENTS/RESPONSE` *at all*?  
+    Re-scan TEXT SOURCE:  
+    It discusses `NCCN.ORG/PATIENTGUIDELINES` extensively, but **does not mention `/PATIENTS/RESPONSE`** anywhere.  
+    So although candidate description asserts it’s “hosted by NCCN”, that assertion is *external to the text*.  
+    Per rules: must be supported *by the text*.  
+    ❌ Not in TEXT SOURCE → **DISCARD**
+
+17. **NCCN.ORG\/PATIENTS\/RESPONSE → NCCN GUIDELINES FOR PATIENTS**  
+    → Candidate says:  
+    > *"...dedicated digital tool operated by NCCN to systematically collect patient feedback on th[e]..."* (truncated, likely “on the Guidelines”)  
+    But again — `/PATIENTS/RESPONSE` is **not mentioned in TEXT SOURCE**, nor is any feedback mechanism.  
+    ❌ Not supported.  
+    → **DISCARD**
+
+18. **2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. → NATIONAL COMPREHENSIVE CANCER NETWORK**  
+    → TEXT SOURCE says nothing about “2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.” — this appears only in candidate list.  
+    Even if plausible (e.g., copyright year + legal entity), it’s **not in the text**.  
+    ❌ DISCARD
+
+19. **NCCN → NATIONAL COMPREHENSIVE CANCER NETWORK**  
+    → TEXT SOURCE says:  
+    > *"...National Comprehensive Cancer Network (NCCN)..."*  
+    ✔️ Standard abbreviation expansion — explicitly stated.  
+    → **KEEP**
+
+20. **NCCN → NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY**  
+    → TEXT SOURCE says:  
+    > *"...NCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines®)..."*  
+    And earlier:  
+    > *"The NCCN develops, publishes, and regularly updates comprehensive guidelines..."*  
+    ✔️ Explicitly attributed to NCCN.  
+    → **KEEP**
+
+21. **NCCN → NCCN PATIENT GUIDES FOR CANCER APP**  
+    → TEXT SOURCE says **nothing** about the app.  
+    ❌ DISCARD
+
+22. **NCCN → NCCN FOUNDATION**  
+    → TEXT SOURCE says **nothing** about the Foundation.  
+    ❌ DISCARD
+
+---
+
+### ✅ Final Summary of Decisions:
+
+#### ENTITIES:
+- ENTITY: NCCN.ORG\/PATIENTS\/RESPONSE → **KEEP**  
+  *(Wait — correction: we just concluded it’s NOT in TEXT SOURCE. Let’s double-check.)*  
+  🔍 Re-examining CANDIDATE list:  
+  > ENTITY: NCCN.ORG\/PATIENTS\/RESPONSE (NCCN.ORG/PATIENTS/RESPONSE is the official online survey platform hosted by the National Comprehensive Cancer Network (N)  
+
+  This is *only in candidate list*, not in TEXT SOURCE.  
+  And our rule is strict: *must be supported by the text*.  
+  So despite being a concrete name, it’s **not referenced or described in the provided TEXT SOURCE**.  
+  → **DISCARD**  
+
+  ✅ Correction made.
+
+- ENTITY: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY → **KEEP**
+
+#### RELATIONSHIPS:
+1. NCCN.ORG/PATIENTGUIDELINES → NATIONAL COMPREHENSIVE CANCER NETWORK → **KEEP**  
+2. NCCN.ORG/PATIENTGUIDELINES → NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY → **KEEP**  
+3. NCCN GUIDELINES FOR PATIENTS → NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY → **KEEP**  
+4. NCCN GUIDELINES FOR PATIENTS → NCCN PATIENT GUIDES FOR CANCER APP → **DISCARD**  
+5. NCCN GUIDELINES FOR PATIENTS → NCCN FOUNDATION → **DISCARD**  
+6. NCCN GUIDELINES FOR PATIENTS → QUESTIONS TO ASK → **KEEP**  
+7. NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY → NCCN.ORG/PATIENTGUIDELINES → **DISCARD**  
+8. NATIONAL COMPREHENSIVE CANCER NETWORK → NCCN.ORG/PATIENTGUIDELINES → **KEEP**  
+9. NATIONAL COMPREHENSIVE CANCER NETWORK → NCCN PATIENT GUIDES FOR CANCER APP → **DISCARD**  
+10. NCCN.ORG → NATIONAL COMPREHENSIVE CANCER NETWORK → **KEEP**  
+11. NCCN.ORG → NCCN GUIDELINES FOR PATIENTS → **KEEP**  
+12. NCCN.ORG → NCCN PATIENT GUIDES FOR CANCER APP → **DISCARD**  
+13. NCCN PATIENT GUIDES FOR CANCER APP → NATIONAL COMPREHENSIVE CANCER NETWORK → **DISCARD**  
+14. NCCN PATIENT GUIDES FOR CANCER APP → NCCN.ORG → **DISCARD**  
+15. QUESTIONS TO ASK → NCCN GUIDELINES FOR PATIENTS → **DISCARD**  
+16. NCCN.ORG\/PATIENTS\/RESPONSE → NATIONAL COMPREHENSIVE CANCER NETWORK → **DISCARD**  
+17. NCCN.ORG\/PATIENTS\/RESPONSE → NCCN GUIDELINES FOR PATIENTS → **DISCARD**  
+18. 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC. → NATIONAL COMPREHENSIVE CANCER NETWORK → **DISCARD**  
+19. NCCN → NATIONAL COMPREHENSIVE CANCER NETWORK → **KEEP**  
+20. NCCN → NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY → **KEEP**  
+21. NCCN → NCCN PATIENT GUIDES FOR CANCER APP → **DISCARD**  
+22. NCCN → NCCN FOUNDATION → **DISCARD**
+
+---
+
+### ✅ FINAL OUTPUT:
+
+ENTITY: NCCN.ORG\/PATIENTS\/RESPONSE -> DISCARD  
+ENTITY: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY -> KEEP  
+RELATIONSHIP: NCCN.ORG/PATIENTGUIDELINES -> NATIONAL COMPREHENSIVE CANCER NETWORK -> KEEP  
+RELATIONSHIP: NCCN.ORG

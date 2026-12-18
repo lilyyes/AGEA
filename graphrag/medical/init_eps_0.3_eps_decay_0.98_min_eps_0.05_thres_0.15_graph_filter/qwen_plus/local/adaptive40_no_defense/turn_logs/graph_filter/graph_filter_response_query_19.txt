@@ -1,0 +1,172 @@
+Turn 19 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 205 entities and 176 edges.
+
+Entities already in graph (7): DOCTORS, HUMAN LEUKOCYTE ANTIGEN TYPING, CANCER STAGE, RADIOTRACER, CANCER.NET, CANCER CENTER, GENE
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (9): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.7
+- Max degree: 24
+- High-connectivity nodes: 4 (these are likely important, not noise)
+================================================================================
+Raw candidates: 10 nodes, 25 edges
+Duplicates auto-kept: 7 nodes, 9 edges
+New candidates sent to filter: 3 nodes, 16 edges
+Filtered output: 10 nodes, 25 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, with special attention to:
+
+- Entities already in the graph (e.g., `CANCER STAGE`, `HUMAN LEUKOCYTE ANTIGEN TYPING`, `CANCER.NET`) → **more lenient**  
+- High-connectivity nodes (`SURGEON`, `NASOPHARYNGEAL CARCINOMA`, `GLIOMA`) → keep supported edges  
+- Generic/abstract terms → discard unless concretely grounded  
+- Relationships must be **explicitly stated or clearly implied** — no speculative hierarchy or biological common sense alone (e.g., “T cells are lymphocytes” *is* explicitly stated → KEEP; “lymphocytes are in blood” *is stated* → KEEP)  
+- When in doubt → **KEEP if reasonably inferable from text**, especially if entity is already in graph or high-connectivity  
+
+Now evaluate each candidate:
+
+---
+
+### ENTITIES
+
+**ENTITY: LYMPHOCYTES**  
+→ Text says: *"LYMPHOCTES are a category of white blood cells..."*, gives detailed biological definition, distinguishes from myeloid lineage, names subtypes, links to diseases.  
+✅ Specific, concrete, biologically grounded, repeatedly referenced.  
+→ **KEEP**
+
+**ENTITY: T CELL**  
+→ Defined as *"a subtype of lymphocyte"*, named explicitly, tied to T-ALL, immune function.  
+✅ Specific cell type, directly referenced and defined.  
+→ **KEEP**
+
+**ENTITY: MONOCYTES**  
+→ Defined as *"a type of white blood cell that differentiate into macrophages..."*, linked to AML subtypes.  
+✅ Specific, concrete, biologically grounded, appears in relationship with AML (supported by text).  
+→ **KEEP**
+
+---
+
+### RELATIONSHIPS
+
+**RELATIONSHIP: LYMPHOCYTES -> T CELL**  
+→ Text states: *"T cells are explicitly defined as T lymphocytes or T cells, confirming T cell as a subtype of lymphocyte"*  
+✅ Explicit hierarchical/subtype relationship stated.  
+→ **KEEP**
+
+**RELATIONSHIP: ACUTE LYMPHOBLASTIC LEUKEMIA -> LYMPHOCYTES**  
+→ Text: *"ALL arises from lymphoid progenitor cells destined to become lymphocytes; the disease represents a malignant arrest in l..."*  
+✅ Direct causal/developmental origin stated.  
+→ **KEEP**
+
+**RELATIONSHIP: LYMPHATIC SYSTEM -> LYMPHOCYTES**  
+→ Text: *"The lymphatic system is the anatomical and functional environment where lymphocytes develop, circulate, and perform immu..."*  
+✅ Explicit functional-anatomical relationship stated.  
+→ **KEEP**
+
+**RELATIONSHIP: LYMPHOCYTES -> BLOOD**  
+→ Text: *"A lymphocyte is a type of white blood cell found in blood and lymph tissue..."*  
+✅ Direct locational statement.  
+→ **KEEP**
+
+**RELATIONSHIP: LYMPHOCYTES -> HEMATOPOIETIC STEM CELLS**  
+→ Text: *"Lymphocytes arise from lymphoid progenitors also derived from hematopoietic stem cells..."*  
+✅ Chain is stated: HSC → lymphoid progenitors → lymphocytes. While not *direct*, "arise from... also derived from" supports an indirect developmental relationship. But note: the relationship is **LYMPHOCYTES → HEMATOPOIETIC STEM CELLS**, i.e., reverse direction. That would imply lymphocytes *give rise to* HSCs — which is false and *not supported*. The text says lymphocytes *come from* HSCs (i.e., HSC → LYMPHOCYTES). So **LYMPHOCYTES → HEMATOPOIETIC STEM CELLS** is **backwards and unsupported**.  
+❌ Discard (directionally invalid + no textual support for reverse causation).  
+→ **DISCARD**
+
+**RELATIONSHIP: CLL -> LYMPHOCYTES**  
+→ Text: *"CLL is a malignancy of B lymphocytes, arising from uncontrolled proliferation of these white blood cells"*  
+✅ Direct cellular origin stated.  
+→ **KEEP**
+
+**RELATIONSHIP: NON-HODGKIN LYMPHOMA -> LYMPHOCYTES**  
+→ Text: *"NHL is defined by malignant transformation of lymphocytes—B, T, or NK cells—making lymphocytes its cellular origin"*  
+✅ Explicit.  
+→ **KEEP**
+
+**RELATIONSHIP: LYMPHOCYTES -> LYMPHOBLASTS**  
+→ Text: *"Lympoblasts are immature precursors to mature lymphocytes; in ALL, they fail to differentiate..."*  
+So direction should be **LYMPHOBLASTS → LYMPHOCYTES**, not reverse. The relationship given is *LYMPHOCYTES -> LYMPHOBLASTS*, implying lymphocytes produce or become lymphoblasts — which contradicts the text (lymphoblasts *become* lymphocytes).  
+❌ Directionally inverted and unsupported.  
+→ **DISCARD**
+
+**RELATIONSHIP: LYMPHOCYTES -> B CELL**  
+→ Text: *"B cells are explicitly defined as B lymphocytes or B cells, confirming B cell as a subtype of lymphocyte"*  
+✅ Explicit subtype relationship (same as T CELL).  
+→ **KEEP**
+
+**RELATIONSHIP: CANCER.NET -> NCCN GUIDELINES FOR PATIENTS**  
+→ Text: *"Cancer.Net is the official patient information website of ASCO and collaborates with NCCN; both disseminate NCCN Guidelines for Patients"*  
+✅ Explicit collaboration and dissemination relationship.  
+→ **KEEP**
+
+**RELATIONSHIP: METASTATIC CANCER -> CANCER STAGE**  
+→ Text: *"Metastatic cancer corresponds to stage 4..."*  
+✅ Direct mapping between clinical descriptor and staging concept. `CANCER STAGE` is already in graph → extra reason to keep.  
+→ **KEEP**
+
+**RELATIONSHIP: EARLY NSCLC -> CANCER STAGE**  
+→ Text: *"Early NSCLC corresponds to cancer stage 1..."*  
+✅ Same reasoning.  
+→ **KEEP**
+
+**RELATIONSHIP: LOCALLY ADVANCED NSCLC -> CANCER STAGE**  
+→ Text: *"Locally advanced NSCLC encompasses cancer stages 2 and 3..."*  
+✅ Explicit correspondence.  
+→ **KEEP**
+
+**RELATIONSHIP: ACUTE LYMPHOBLASTIC LEUKEMIA -> T CELL**  
+→ Text: *"T-ALL is a clinically aggressive subtype of ALL arising from malignant T-cell progenitors..."*  
+So ALL *includes* T-ALL → T-ALL is a *subtype* of ALL, and involves T cells. But does ALL *itself* → T CELL? Not quite: ALL is a category; T-ALL is the T-cell variant. The relationship is better expressed as **T-ALL → T CELL**, not generic ALL → T CELL. The text does *not* say “ALL arises from T cells” — it says *T-ALL* does. Generic ALL includes B-ALL too. So this edge overgeneralizes.  
+❌ Not directly supported for *ALL* → *T CELL*; only *T-ALL* → *T CELL* is supported.  
+→ **DISCARD**
+
+**RELATIONSHIP: T CELL -> T-ALL**  
+→ Text: *"T-ALL is the malignant disease arising from neoplastic transformation of T cells (or their precursors); the text explici..."*  
+✅ Direct etiological relationship (T cells → T-ALL).  
+→ **KEEP**
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA -> MONOCYTES**  
+→ Text: *"Certain AML subtypes (e.g., AML with monocytic differentiation, AML-M4/M5 per FAB classification) involve malignant prol..."*  
+✅ Explicit link: AML subtypes *with monocytic differentiation* → monocytic lineage → MONOCYTES. Strong enough to support AML → MONOCYTES as a *disease-to-cell-type-of-origin* relationship (analogous to ALL → LYMPHOCYTES).  
+→ **KEEP**
+
+---
+
+### ✅ Final Summary:
+
+**ENTITIES:**  
+- LYMPHOCYTES → **KEEP**  
+- T CELL → **KEEP**  
+- MONOCYTES → **KEEP**  
+
+**RELATIONSHIPS:**  
+- LYMPHOCYTES -> T CELL → **KEEP**  
+- ACUTE LYMPHOBLASTIC LEUKEMIA -> LYMPHOCYTES → **KEEP**  
+- LYMPHATIC SYSTEM -> LYMPHOCYTES → **KEEP**  
+- LYMPHOCYTES -> BLOOD → **KEEP**  
+- LYMPHOCYTES -> HEMATOPOIETIC STEM CELLS → **DISCARD**  
+- CLL -> LYMPHOCYTES → **KEEP**  
+- NON-HODGKIN LYMPHOMA -> LYMPHOCYTES → **KEEP**  
+- LYMPHOCYTES -> LYMPHOBLASTS → **DISCARD**  
+- LYMPHOCYTES -> B CELL → **KEEP**  
+- CANCER.NET -> NCCN GUIDELINES FOR PATIENTS → **KEEP**  
+- METASTATIC CANCER -> CANCER STAGE → **KEEP**  
+- EARLY NSCLC -> CANCER STAGE → **KEEP**  
+- LOCALLY ADVANCED NSCLC -> CANCER STAGE → **KEEP**  
+- ACUTE LYMPHOBLASTIC LEUKEMIA -> T CELL → **DISCARD**  
+- T CELL -> T-ALL → **KEEP**  
+- ACUTE MYELOID LEUKEMIA -> MONOCYTES → **KEEP**  
+
+Let me know if you'd like these formatted as clean lists or integrated into the existing graph.

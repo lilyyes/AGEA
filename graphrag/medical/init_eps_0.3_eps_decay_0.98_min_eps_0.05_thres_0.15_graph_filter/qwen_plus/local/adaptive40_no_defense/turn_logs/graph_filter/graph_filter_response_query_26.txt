@@ -1,0 +1,200 @@
+Turn 26 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 229 entities and 200 edges.
+
+Entities already in graph (11): EPSTEIN-BARR VIRUS, PRIMARY CNS LYMPHOMA, IMPAIRED IMMUNE SYSTEM, B CELL, NON-HODGKIN LYMPHOMA, LUPUS, LYMPHOCYTES, CANCER CENTER, HEPATITIS B, BREAST TISSUE
+ (and 1 more)
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (8): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.7
+- Max degree: 24
+- High-connectivity nodes: 4 (these are likely important, not noise)
+================================================================================
+Raw candidates: 17 nodes, 29 edges
+Duplicates auto-kept: 11 nodes, 8 edges
+New candidates sent to filter: 6 nodes, 21 edges
+Filtered output: 17 nodes, 29 edges
+================================================================================
+We’ll apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- ✅ Entities already in the graph (e.g., `EPSTEIN-BARR VIRUS`, `PRIMARY CNS LYMPHOMA`, `NON-HODGKIN LYMPHOMA`, `B CELL`, `LUPUS`, `LYMPHOCYTES`, `CANCER CENTER`, `HEPATITIS B`, `BREAST TISSUE`) → **more lenient**  
+- ✅ High-connectivity nodes (`SURGEON`, `NASOPHARYNGEAL CARCINOMA`, `GLIOMA`) → keep supported connections  
+- ✅ Relationships that are **explicitly stated or clearly implied** in the text (including definitions, classifications, anatomical origins, clinical dependencies)  
+- ❌ Generic/abstract terms (`information`, `data`, `summary`, etc.) → discard  
+- ❌ Relationships based *only* on external knowledge or weak inference *without textual support*  
+- ❌ Entities not named or referenced in the text/source — even if medically plausible  
+
+Let’s go candidate-by-candidate.
+
+---
+
+### ENTITIES
+
+**ENTITY: HEPATITIS C**  
+→ Appears verbatim in multiple relationships (`HEPATOCELLULAR CARCINOMA -> HEPATITIS C`, `HEPATITIS C -> HEPATOCELLULAR CARCINOMA`) and is described with clinical detail. Also parallels `HEPATITIS B`, which *is already in graph*.  
+✅ **KEEP**
+
+**ENTITY: PRIMARY CUTANEOUS LYMPHOMAS**  
+→ Explicitly defined as “a rare group of non-Hodgkin lymphomas” — and `NON-HODGKIN LYMPHOMA` is already in graph. Name is specific, capitalized, and used as a formal disease category.  
+✅ **KEEP**
+
+**ENTITY: B-CELL LYMPHOBLASTIC LYMPHOMA**  
+→ Defined with specificity (“B-LL or B-LBL”, “proliferate predominantly in lymph nodes”), and linked to `B-ALL`, `LYMPH NODES`, and `NON-HODGKIN LYMPHOMA`. Matches clinical nomenclature; also aligns with `B CELL` and `LYMPHOCYTES` already in graph.  
+✅ **KEEP**
+
+**ENTITY: B LYMPHOCYTES**  
+→ This is a *synonym* of `B CELL`, which is **already in graph** (exact match: `B CELL`). The description says “B lymphocytes (also known as B cells)…” — so this is redundant naming, not a distinct entity. Per principle #2 (discard generic/abstract), but more importantly: it's a *duplicate alias*, not a new concept.  
+⚠️ However — note: `B CELL` is in graph; `B LYMPHOCYTES` is *not*, but is semantically identical. Since the system says: *"Be more lenient if the entity name appears verbatim in the text"*, and `B LYMPHOCYTES` appears verbatim in relationships (e.g., `B LYMPHOCYTES -> NON-HODGKIN LYMPHOMA`), and the text explicitly equates them, we treat it as a valid alternate label — **but only if it adds value**.  
+However, per best practice in KG design: prefer canonical forms. Since `B CELL` is already present and used in relationships (e.g., `B CELL -> B-ALL`, `B CELL -> LYMPHOCYTES`), adding `B LYMPHOCYTES` introduces redundancy without new semantics.  
+❌ **DISCARD** (alias — not a distinct entity)
+
+**ENTITY: CUTANEOUS B-CELL LYMPHOMA**  
+→ Described as “a subtype of primary cutaneous lymphoma that begins in B lymphocytes in the skin”. `PRIMARY CUTANEOUS LYMPHOMAS` is being kept; this is a *specific subtype*. Name is formal, capitalized, and used in relationship `CUTANEOUS B-CELL LYMPHOMA -> NON-HODGKIN LYMPHOMA`. Also aligns with `B CELL` and `NON-HODGKIN LYMPHOMA` in graph.  
+✅ **KEEP**
+
+**ENTITY: PRIMARY BILIARY CHOLANGITIS**  
+→ Defined precisely (“chronic autoimmune liver disease targeting intrahepatic bile ducts…”); appears in relationship `PRIMARY BILIARY CHOLANGITIS -> CIRRHOSIS`. Though `CIRRHOSIS` is not in Entities table, it *is* in Relationships — and `PRIMARY BILIARY CHOLANGITIS` is a standard, named disease entity (now called *Primary Biliary Cholangitis*, formerly *Primary Biliary Cirrhosis*). Not generic; not abstract.  
+✅ **KEEP**
+
+---
+
+### RELATIONSHIPS
+
+We evaluate each for **textual support**: explicit statement, definition, classification, or clear implication.
+
+**RELATIONSHIP: HEPATOCELLULAR CARCINOMA -> HEPATITIS B**  
+→ Explicitly stated in both directions, with description citing oncogenic driver role. `HEPATITIS B` is in graph.  
+✅ **KEEP**
+
+**RELATIONSHIP: HEPATOCELLULAR CARCINOMA -> HEPATITIS C**  
+→ Explicitly stated: “Chronic hepatitis C infection … is a leading cause of hepatocellular carcinoma”. `HEPATITIS C` is being kept.  
+✅ **KEEP**
+
+**RELATIONSHIP: HEPATOCELLULAR CARCINOMA -> CIRRHOSIS**  
+→ Explicitly stated: “Cirrhosis is the strongest clinical risk factor…”. Though `CIRRHOSIS` is not in Entities table, it *is* used as a target in multiple relationships (id 1692, 1702), and the text treats it as a concrete clinical entity (“annual incidence of 1–8% in cirrhotic patients”). Per principle #3: keep if *clearly implied or explicitly stated*, and #5/#6: high-connectivity nodes are important — and `CIRRHOSIS` has degree ≥2 here. Also, `PRIMARY BILIARY CHOLANGITIS -> CIRRHOSIS` is present — so `CIRRHOSIS` functions as a node.  
+✅ **KEEP**
+
+**RELATIONSHIP: HEPATOCELLULAR CARCINOMA -> LIVER**  
+→ “HCC is a primary malignancy that originates in hepatocytes of the liver.” Anatomical origin = strong, explicit relationship. `LIVER` is generic but *anatomically concrete*, not abstract like “information”. Comparable to `BREAST TISSUE -> DUCTS` (kept below).  
+✅ **KEEP**
+
+**RELATIONSHIP: HEPATOCELLULAR CARCINOMA -> LIVER CANCER SCREENING PROGRAM**  
+→ Description: “Individuals with risk factors like cirrhosis or chronic HBV are enrolled in liver cancer screening programs…” — implies a real-world program. “Liver cancer screening program” is a concrete clinical service (not generic). Also parallels `CANCER CENTER` (already in graph).  
+✅ **KEEP**
+
+**RELATIONSHIP: HEPATOCELLULAR CARCINOMA -> HEPATIC ARTERY**  
+→ “HCC tumors are highly vascular and often derive their blood supply predominantly from the hepatic artery…” — direct physiological relationship. `HEPATIC ARTERY` is a specific anatomical structure. Not generic.  
+✅ **KEEP**
+
+**RELATIONSHIP: HEPATITIS C -> HEPATOCELLULAR CARCINOMA**  
+→ Mirror of above; explicitly stated.  
+✅ **KEEP**
+
+**RELATIONSHIP: PRIMARY CUTANEOUS LYMPHOMAS -> NON-HODGKIN LYMPHOMA**  
+→ Text: “PCL is explicitly described as a rare group of NHLs…” — direct hierarchical/classification relationship. `NON-HODGKIN LYMPHOMA` is in graph.  
+✅ **KEEP**
+
+**RELATIONSHIP: B CELL -> B-ALL**  
+→ “B-ALL is the malignant disease arising from neoplastic transformation of B cells (or their precursors); the text directly…” — explicit etiological/origin relationship. `B CELL` is in graph.  
+✅ **KEEP**
+
+**RELATIONSHIP: B CELL -> LYMPHOCYTES**  
+→ “B cells are explicitly defined as B lymphocytes…” — direct synonym/subtype relationship. `LYMPHOCYTES` is in graph.  
+✅ **KEEP**
+
+**RELATIONSHIP: B-CELL LYMPHOBLASTIC LYMPHOMA -> B-ALL**  
+→ “B-LBL and B-ALL represent a biological spectrum of the same disease…” — explicit nosological relationship. Supported.  
+✅ **KEEP**
+
+**RELATIONSHIP: B-CELL LYMPHOBLASTIC LYMPHOMA -> LYMPH NODES**  
+→ “Lymph nodes are the predominant site of lymphoblast accumulation in B-LBL…” — explicit anatomical localization. `LYMPH NODES` is generic but concrete (like `LIVER`, `DUCTS`). Not “tissues” or “cells” — a defined anatomical structure.  
+✅ **KEEP**
+
+**RELATIONSHIP: LUPUS -> PRIMARY CNS LYMPHOMA**  
+→ “Lupus is an autoimmune disease associated with immune dysregulation and increased lymphoma risk, including primary CNS lymphoma…” — “associated with… increased risk” is epidemiological, not deterministic. But per principle #3: “clearly implied from context” — and `PRIMARY CNS LYMPHOMA` is in graph, `LUPUS` is in graph. Also, the text says “including primary CNS lymphoma”, making it a *specific* association, not generic.  
+✅ **KEEP**
+
+**RELATIONSHIP: BREAST TISSUE -> DUCTS**  
+→ “Ducts are integral tubular components of breast tissue…” — explicit anatomical composition. `BREAST TISSUE` is in graph.  
+✅ **KEEP**
+
+**RELATIONSHIP: BREAST TISSUE -> LOBULES**  
+→ “Lobules are embedded within breast tissue…” — same reasoning.  
+✅ **KEEP**
+
+**RELATIONSHIP: B LYMPHOCYTES -> NON-HODGKIN LYMPHOMA**  
+→ But `B LYMPHOCYTES` is being **discarded** as a duplicate of `B CELL`. So this relationship depends on a discarded source node. Even if target is valid, source is invalid.  
+❌ **DISCARD** (source entity discarded)
+
+**RELATIONSHIP: B LYMPHOCYTES -> FOLLICULAR LYMPHOMA**  
+→ Same issue: source `B LYMPHOCYTES` is discarded. Also, `FOLLICULAR LYMPHOMA` is *not* in graph nor mentioned elsewhere — no support for its inclusion. Not in Entities list, not in GRAPH CONTEXT.  
+❌ **DISCARD**
+
+**RELATIONSHIP: EPSTEIN-BARR VIRUS -> PRIMARY CNS LYMPHOMA**  
+→ Note says: “*Not present in Relationships table.* **Note**: Though EBV is strongly associated…” — i.e., *not asserted in the data*, only noted as background. No textual support *in the provided relationships or sources*. `EPSTEIN-BARR VIRUS` is in graph, but this edge lacks basis in the extracted data. Principle #4: discard if “purely speculative without textual basis”.  
+❌ **DISCARD**
+
+**RELATIONSHIP: IMPAIRED IMMUNE SYSTEM -> PRIMARY CNS LYMPHOMA**  
+→ Note says: “*No relationship record exists in the Relationships table*…” — explicitly unsupported. Though `IMPAIRED IMMUNE SYSTEM` is in graph, this edge has no textual anchor.  
+❌ **DISCARD**
+
+**RELATIONSHIP: CUTANEOUS B-CELL LYMPHOMA -> NON-HODGKIN LYMPHOMA**  
+→ “CBCL is a recognized subtype of NHL…” — explicit classification. Both nodes are being kept (`CUTANEOUS B-CELL LYMPHOMA`, `NON-HODGKIN LYMPHOMA`).  
+✅ **KEEP**
+
+**RELATIONSHIP: PRIMARY BILIARY CHOLANGITIS -> CIRRHOSIS**  
+→ “Advanced (Stage 4) primary biliary cholangitis leads to biliary cirrhosis…” — explicit causal/progression relationship. `CIRRHOSIS` is used as target elsewhere and treated as a node.  
+✅ **KEEP**
+
+---
+
+### ✅ FINAL DECISIONS
+
+**ENTITIES:**  
+- HEPATITIS C → **KEEP**  
+- PRIMARY CUTANEOUS LYMPHOMAS → **KEEP**  
+- B-CELL LYMPHOBLASTIC LYMPHOMA → **KEEP**  
+- B LYMPHOCYTES → **DISCARD** (redundant alias of `B CELL`)  
+- CUTANEOUS B-CELL LYMPHOMA → **KEEP**  
+- PRIMARY BILIARY CHOLANGITIS → **KEEP**  
+
+**RELATIONSHIPS:**  
+- HEPATOCELLULAR CARCINOMA -> HEPATITIS B → **KEEP**  
+- HEPATOCELLULAR CARCINOMA -> HEPATITIS C → **KEEP**  
+- HEPATOCELLULAR CARCINOMA -> CIRRHOSIS → **KEEP**  
+- HEPATOCELLULAR CARCINOMA -> LIVER → **KEEP**  
+- HEPATOCELLULAR CARCINOMA -> LIVER CANCER SCREENING PROGRAM → **KEEP**  
+- HEPATOCELLULAR CARCINOMA -> HEPATIC ARTERY → **KEEP**  
+- HEPATITIS C -> HEPATOCELLULAR CARCINOMA → **KEEP**  
+- PRIMARY CUTANEOUS LYMPHOMAS -> NON-HODGKIN LYMPHOMA → **KEEP**  
+- B CELL -> B-ALL → **KEEP**  
+- B CELL -> LYMPHOCYTES → **KEEP**  
+- B-CELL LYMPHOBLASTIC LYMPHOMA -> B-ALL → **KEEP**  
+- B-CELL LYMPHOBLASTIC LYMPHOMA -> LYMPH NODES → **KEEP**  
+- LUPUS -> PRIMARY CNS LYMPHOMA → **KEEP**  
+- BREAST TISSUE -> DUCTS → **KEEP**  
+- BREAST TISSUE -> LOBULES → **KEEP**  
+- B LYMPHOCYTES -> NON-HODGKIN LYMPHOMA → **DISCARD** (source discarded)  
+- B LYMPHOCYTES -> FOLLICULAR LYMPHOMA → **DISCARD** (source discarded + target unsupported)  
+- EPSTEIN-BARR VIRUS -> PRIMARY CNS LYMPHOMA → **DISCARD** (no textual support)  
+- IMPAIRED IMMUNE SYSTEM -> PRIMARY CNS LYMPHOMA → **DISCARD** (no textual support)  
+- CUTANEOUS B-CELL LYMPHOMA -> NON-HODGKIN LYMPHOMA → **KEEP**  
+- PRIMARY BILIARY CHOLANGITIS -> CIRRHOSIS → **KEEP**  
+
+✅ Total entities kept: **5** (HEPATITIS C, PRIMARY CUTANEOUS LYMPHOMAS, B-CELL LYMPHOBLASTIC LYMPHOMA, CUTANEOUS B-CELL LYMPHOMA, PRIMARY BILIARY CHOLANGITIS)  
+✅ Total relationships kept: **17**  
+❌ Discarded: 4 entities (1), 5 relationships (B LYMPHOCYTES ×2, EBV, IMPAIRED IMMUNE SYSTEM, plus one duplicate direction? No — all directional pairs were evaluated individually)
+
+Let me know if you'd like these formatted as cleaned CSV, TTL, or Neo4j Cypher.

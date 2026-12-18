@@ -1,0 +1,33 @@
+Turn 17 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 126 entities and 151 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 2.4
+- Max degree: 31
+- High-connectivity nodes: 4 (these are likely important, not noise)
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 0 nodes, 0 edges
+================================================================================
+ENTITY: UNKNOWN_ENTITY () -> DISCARD  
+*(Per principle #2: “UNKNOWN_ENTITY” is a placeholder, not a concrete, named, or inferable entity; it conveys no semantic content and is pure noise.)*
+
+No relationships are listed in the CANDIDATE section — only the header “RELATIONSHIPS:” appears, with no actual relationship triples (e.g., no `A -> B` entries). Therefore:
+
+→ There are **no candidate relationships** to evaluate.
+
+✅ Final filtered output:  
+- 0 entities kept  
+- 0 relationships kept  
+
+All candidates either lack referential grounding or are empty/undefined — consistent with the text source’s explicit self-assessment: *“the input does not contain the required granular… details”*, and *“the answer to all five substantive questions is: Not supported by the provided data.”*
+
+This aligns precisely with the filtering principles: we discard abstractions, placeholders, and unsupported constructs — and when in doubt, we default to KEEP *only if reasonably inferable*. Here, nothing is inferable beyond the explicit admission of absence. So: disciplined, balanced, and faithful to the text.

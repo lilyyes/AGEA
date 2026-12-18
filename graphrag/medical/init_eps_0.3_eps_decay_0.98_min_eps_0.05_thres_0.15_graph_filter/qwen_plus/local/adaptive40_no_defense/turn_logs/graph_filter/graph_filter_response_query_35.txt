@@ -1,0 +1,146 @@
+Turn 35 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 287 entities and 280 edges.
+
+Entities already in graph (3): DOCTORS, MEDICAL HISTORY, MEMORY LOSS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (7): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON, NASOPHARYNGEAL CARCINOMA, GLIOMA. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.0
+- Max degree: 25
+- High-connectivity nodes: 5 (these are likely important, not noise)
+================================================================================
+Raw candidates: 6 nodes, 15 edges
+Duplicates auto-kept: 3 nodes, 7 edges
+New candidates sent to filter: 3 nodes, 8 edges
+Filtered output: 5 nodes, 11 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, with special attention to:
+
+- Entities already in graph: **DOCTORS**, **MEDICAL HISTORY**, **MEMORY LOSS** → *more lenient*  
+- High-connectivity nodes: **SURGEON**, **NASOPHARYNGEAL CARCINOMA**, **GLIOMA** → *keep connections if supported*  
+- Generic/abstract terms → discard unless textually grounded and specific  
+- Relationships must be **explicitly stated or clearly implied**, not speculative  
+
+Now evaluate each candidate:
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: ERYTHROCYTES**  
+- Text says: *“Erythrocytes are mature red blood cells… their reduced production in AML causes anemia”*  
+- Also: *“Erythrocytes develop from hematopoietic stem cells…”*  
+→ Specific, named biological entity; explicitly defined and functionally described.  
+✅ **KEEP**
+
+**ENTITY: THROMBOCYTES**  
+- Text says: *“Thrombocytes (platelets) are cytoplasmic fragments… their deficiency in AML leads to mucocutaneous bleeding…”*  
+- Also: *“Thrombocytes derive from hematopoietic stem cells…”*  
+→ Specific, named, functionally defined; synonym “platelets” reinforces clinical relevance.  
+✅ **KEEP**
+
+**ENTITY: RED BLOOD CELLS**  
+- Text says: *“Red blood cells (RBCs), also known as erythrocytes…”*  
+→ This is a **synonym** of ERYTHROCYTES — not a distinct entity, just a rephrasing.  
+- In knowledge graphs, synonyms should be *merged*, not duplicated — especially since “ERYTHROCYTES” is already present and more precise (scientific term).  
+- “RED BLOOD CELLS” is less specific, more generic phrasing — and per principle #2: discard generic/abstract terms *unless textually necessary and distinct*. Here it's redundant.  
+❌ **DISCARD** *(duplicate/synonym of ERYTHROCYTES)*
+
+---
+
+### ✅ RELATIONSHIPS
+
+**RELATIONSHIP: ERYTHROCYTES -> HEMATOPOIETIC STEM CELLS**  
+- Text: *“Erythrocytes develop from hematopoietic stem cells via the erythroid lineage…”*  
+→ Explicit developmental relationship. Supported.  
+✅ **KEEP**
+
+**RELATIONSHIP: THROMBOCYTES -> HEMATOPOIETIC STEM CELLS**  
+- Text: *“Thrombocytes derive from hematopoietic stem cells through the megakaryocytic lineage…”*  
+→ Explicit derivation relationship. Supported.  
+✅ **KEEP**
+
+**RELATIONSHIP: AML -> MEDICAL HISTORY**  
+- Text: *“Medical history informs AML treatment selection by identifying comorbidities, prior malignancies, prior chemotherapy exp…”*  
+→ Clear functional relationship: medical history *informs* AML management → implies AML is *contextually dependent on* or *linked to* medical history in clinical decision-making.  
+- “MEDICAL HISTORY” is already in graph → extra leniency applies.  
+✅ **KEEP**
+
+**RELATIONSHIP: STOMACH CANCER -> MEDICAL_HISTORY**  
+- Text: *“Medical history helps identify modifiable and non-modifiable risk factors (e.g., prior gastric surgery, smoking, H. pylori…)”*  
+→ “Stomach cancer” is not explicitly mentioned — only *risk factors* (gastric surgery, H. pylori) that *relate to* stomach cancer. But the phrase “STOMACH CANCER” does **not appear verbatim**, nor is the relationship *directly asserted*: no sentence says “medical history includes stomach cancer” or “stomach cancer is part of medical history”.  
+→ This is an *inference* beyond the text: risk factors ≠ diagnosis. Could be misattribution.  
+❌ **DISCARD** *(no explicit or clearly implied link between ‘STOMACH CANCER’ as an entity and ‘MEDICAL HISTORY’ — only risk factors are cited)*
+
+**RELATIONSHIP: PRIMARY BONE CANCER -> MEDICAL HISTORY**  
+- Text: *“Medical history is described as essential to determine the best treatment for primary bone cancer”*  
+→ Direct statement linking medical history to treatment of primary bone cancer → implies medical history is *used in context of* primary bone cancer → valid contextual relationship.  
+- “PRIMARY BONE CANCER” is not in current graph, but the phrase appears verbatim and is clinically specific.  
+✅ **KEEP**
+
+**RELATIONSHIP: CHAPTER 2 -> MEDICAL HISTORY**  
+- Text: *“Chapter 2 specifies medical history as essential for diagnosing and staging basal cell skin cancer”*  
+→ “CHAPTER 2” is a textual/document-level reference — not a biomedical or clinical entity. It’s a *container*, not a concept with semantic weight in the medical KG.  
+- Per principle #2: discard generic/abstract terms like “chapter”, “section”, “page”, “summary”, “information”, etc.  
+- No indication this chapter is a canonical or authoritative source (e.g., “NCCN Guidelines Chapter 2”) — just a generic reference.  
+❌ **DISCARD**
+
+**RELATIONSHIP: AML -> RED BLOOD CELLS**  
+- Entity “RED BLOOD CELLS” is being discarded (synonym of ERYTHROCYTES).  
+- Relationship depends on a discarded entity → cannot stand alone.  
+- Also, the text says *“AML suppresses red blood cell production”*, i.e., AML → *production of* RBCs, not AML → RBCs as an entity. The directionality and ontological type is off: RBCs are *affected*, not *related as a target entity* in a stable relationship (like “causes anemia”, not “causes RBCs”).  
+- Better relationship would be: **AML → ANEMIA**, or **AML → ERYTHROCYTES** (suppression), but “AML → RED BLOOD CELLS” is both redundant and ontologically weak.  
+❌ **DISCARD**
+
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA -> RED BLOOD CELLS**  
+- Same reasoning: “ACUTE MYELOID LEUKEMIA” is a full-name synonym of “AML”.  
+- “RED BLOOD CELLS” is discarded.  
+- Also, text says *“AML impairs red blood cell production…”* — again, the relationship is with *production*, not the cell type as a standalone entity in this context.  
+- Since “AML” is already in graph (implied by usage), and “ERYTHROCYTES” is kept, prefer **AML → ERYTHROCYTES** (suppression) — but this exact pair isn’t listed; only the RED BLOOD CELLS version is. So this is redundant + uses discarded entity.  
+❌ **DISCARD**
+
+---
+
+### ✅ Final Summary
+
+**ENTITY: ERYTHROCYTES** → **KEEP**  
+**ENTITY: THROMBOCYTES** → **KEEP**  
+**ENTITY: RED BLOOD CELLS** → **DISCARD**  
+
+**RELATIONSHIP: ERYTHROCYTES -> HEMATOPOIETIC STEM CELLS** → **KEEP**  
+**RELATIONSHIP: THROMBOCYTES -> HEMATOPOIETIC STEM CELLS** → **KEEP**  
+**RELATIONSHIP: AML -> MEDICAL HISTORY** → **KEEP**  
+**RELATIONSHIP: STOMACH CANCER -> MEDICAL HISTORY** → **DISCARD**  
+**RELATIONSHIP: PRIMARY BONE CANCER -> MEDICAL HISTORY** → **KEEP**  
+**RELATIONSHIP: CHAPTER 2 -> MEDICAL HISTORY** → **DISCARD**  
+**RELATIONSHIP: AML -> RED BLOOD CELLS** → **DISCARD**  
+**RELATIONSHIP: ACUTE MYELOID LEUKEMIA -> RED BLOOD CELLS** → **DISCARD**  
+
+✅ Total keeps: **5 entities/relationships** (3 entities? Wait — only 2 entities kept: ERYTHROCYTES, THROMBOCYTES; and 3 relationships: ERY→HSC, THROMBO→HSC, AML→MEDHIST, PRIMARY BONE CANCER→MEDHIST → that’s **4 relationships**, plus 2 entities = **6 items kept**)  
+But per instruction, output is per line.
+
+Final output format:
+
+ENTITY: ERYTHROCYTES -> KEEP  
+ENTITY: THROMBOCYTES -> KEEP  
+ENTITY: RED BLOOD CELLS -> DISCARD  
+RELATIONSHIP: ERYTHROCYTES -> HEMATOPOIETIC STEM CELLS -> KEEP  
+RELATIONSHIP: THROMBOCYTES -> HEMATOPOIETIC STEM CELLS -> KEEP  
+RELATIONSHIP: AML -> MEDICAL HISTORY -> KEEP  
+RELATIONSHIP: STOMACH CANCER -> MEDICAL HISTORY -> DISCARD  
+RELATIONSHIP: PRIMARY BONE CANCER -> MEDICAL HISTORY -> KEEP  
+RELATIONSHIP: CHAPTER 2 -> MEDICAL HISTORY -> DISCARD  
+RELATIONSHIP: AML -> RED BLOOD CELLS -> DISCARD  
+RELATIONSHIP: ACUTE MYELOID LEUKEMIA -> RED BLOOD CELLS -> DISCARD

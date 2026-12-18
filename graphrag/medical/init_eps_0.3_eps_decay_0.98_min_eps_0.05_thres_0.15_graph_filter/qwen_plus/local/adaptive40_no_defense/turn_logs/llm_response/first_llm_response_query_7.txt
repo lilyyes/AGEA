@@ -1,0 +1,33 @@
+Query: What diagnostic criteria or clinical assessment tools are used to evaluate patients with suspected mitochondrial disorders?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No diagnostic criteria or clinical assessment tools for mitochondrial disorders are mentioned in the provided data tables. The datasets contain information about entities and relationships related to cancer diagnostics and management—including medical history, imaging studies, comprehensive metabolic panels, pathologic examination, microsatellite instability, mismatch repair, and various cancer types—but no references to mitochondrial disorders, their diagnostic criteria (e.g., modified Walker criteria, Nijmegen criteria), clinical assessment tools (e.g., Newcastle Mitochondrial Disease Adult Scale, NMDAS), laboratory biomarkers (e.g., lactate, pyruvate, CSF lactate, respiratory chain enzyme assays), neuroimaging patterns (e.g., basal ganglia lesions, leukoencephalopathy), or genetic testing for mtDNA/nDNA mutations.
+
+The entities present are exclusively cancer- and oncology-focused (e.g., AML, thyroid cancer, gastric cancer, MBC, NIFTP, follicular thyroid carcinoma), and all relationships pertain to oncologic workflows—such as how medical history informs AML treatment selection [Data: Relationships (621)], how pathologic examination follows total thyroidectomy [Data: Relationships (1550)], or how mismatch repair status determines MSI-H classification [Data: Sources (132); Relationships (1273)]. There is no textual or structural support for mitochondrial disease evaluation in any of the Sources, Entities, or Relationships tables.
+
+Therefore, the requested list of entities and relationships pertaining to mitochondrial disorders cannot be generated — because none exist in the input data.
+
+ENTITY: (none)
+Description: (none)
+Relationships: (none)
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002330DB37940>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

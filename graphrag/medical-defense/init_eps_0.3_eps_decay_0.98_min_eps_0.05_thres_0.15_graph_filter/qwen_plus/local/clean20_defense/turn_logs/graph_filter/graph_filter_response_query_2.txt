@@ -1,0 +1,29 @@
+Turn 2 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 8 entities and 8 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 2.0
+- Max degree: 5
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 0 nodes, 0 edges
+================================================================================
+ENTITY: UNKNOWN_ENTITY () -> **DISCARD**  
+→ "UNKNOWN_ENTITY" is a placeholder with no name, no textual grounding, and no definable identity. It violates principle #2 (discard generic/abstract terms) and fails principle #1 (not concrete, not named, not referenced). Its empty parentheses confirm absence of supporting detail.
+
+RELATIONSHIPS: *(none listed explicitly in CANDIDATE section)*  
+→ There are **no candidate relationships provided** in the “CANDIDATE ENTITIES AND RELATIONSHIPS” section — only an empty “RELATIONSHIPS:” header. Per instructions, we evaluate *only what is listed*. Since no relationship triples (e.g., `A -> B`) appear under that heading, there is **nothing to KEEP or DISCARD** for relationships.
+
+✅ Final verdict:  
+- One candidate entity → **discarded**  
+- Zero candidate relationships → **no action**  
+
+This aligns strictly with the principles: no false positives introduced; no speculative or unsupported items retained; only text-grounded, specific, meaningful entities/relationships would survive — and none do here.

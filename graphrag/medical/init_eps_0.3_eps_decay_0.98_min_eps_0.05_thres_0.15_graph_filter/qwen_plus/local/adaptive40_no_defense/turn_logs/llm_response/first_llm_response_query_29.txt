@@ -1,0 +1,142 @@
+Query: What genes does B-CELL LYMPHOBLASTIC LYMPHOMA mutate or dysregulate?  
+What cell types or tissues (other than lymph nodes) is B-CELL LYMPHOBLASTIC LYMPHOMA located in or infiltrates?  
+What signaling pathways does B-CELL LYMPHOBLASTIC LYMPHOMA activate or suppress?  
+What diagnostic biomarkers are specifically associated with B-CELL LYMPHOBLASTIC LYMPHOMA?  
+What FDA-approved therapies directly target B-CELL LYMPHOBLASTIC LYMPHOMA?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No data in the provided tables specifies the genes mutated or dysregulated in B-CELL LYMPHOBLASTIC LYMPHOMA, nor does it describe signaling pathways activated or suppressed by this condition. Similarly, the tables contain no information about FDA-approved therapies that *directly target* B-CELL LYMPHOBLASTIC LYMPHOMA as a distinct entity—though they note that B-LBL and B-ALL are managed with “overlapping but context-specific protocols” and that immunotherapies like blinatumomab (a CD19-directed bispecific T-cell engager) and CAR T-cell therapies are used in relapsed/refractory *B-ALL* [Data: Entities (379); Sources (58, 67)]. However, these therapies are not explicitly attributed to B-LBL in the input.
+
+Regarding anatomical involvement beyond lymph nodes: the data state that B-CELL LYMPHOBLASTIC LYMPHOMA is defined by *predominant* lymphoblast accumulation in lymph nodes rather than bone marrow—implying bone marrow is *not* the primary site—but no other specific extranodal tissues (e.g., CNS, testes, skin, thymus, or gastrointestinal tract) are listed as sites of infiltration for B-LBL in the provided records. Notably, T-LBL is described as involving the thymus, but that is distinct from B-LBL [Data: Entities (382, 434); Sources (58, 67)].
+
+No diagnostic biomarkers are explicitly named as *specific* to B-CELL LYMPHOBLASTIC LYMPHOMA. While B-ALL is described as confirmed via flow cytometry for CD19, CD22, CD79a, and PAX5 [Data: Entities (379)], and B-LBL is stated to share disease biology with B-ALL, the tables do not assert that these markers are *diagnostically specific* to B-LBL (as opposed to B-ALL or other B-lymphoblastic neoplasms). No unique biomarker distinguishing B-LBL from B-ALL is provided.
+
+Because the input data lack sufficient detail to answer the five substantive questions with evidentiary support, and because the instructions prohibit fabrication or inference beyond what is explicitly stated, the following section fulfills the *only* verifiable request: the exhaustive extraction of all entities and relationships *as they appear in the tables*, with full un-summarized descriptions and relationships preserved exactly as structured.
+
+---
+
+ENTITY: B-CELL LYMPHOBLASTIC LYMPHOMA  
+Description: Also known as B-LL or B-LBL, a condition where B-lymphoblasts proliferate predominantly in lymph nodes rather than bone marrow, representing a lymphoma presentation of the same disease biology as B-ALL  
+Relationships:  
+  - Source: B-CELL LYMPHOBLASTIC LYMPHOMA  
+  - Target: LYMPH NODES  
+  - Description: Lymph nodes are the predominant site of lymphoblast accumulation in B-cell lymphoblastic lymphoma (B-LBL), distinguishing its clinical presentation from bone marrow–dominant B-ALL  
+  - Source: B-CELL LYMPHOBLASTIC LYMPHOMA  
+  - Target: B-ALL  
+  - Description: B-LBL and B-ALL represent a biological spectrum of the same disease—differing primarily in anatomical site of dominant lymphoblast proliferation (lymph nodes vs. bone marrow)—and are managed with overlapping but context-specific protocols  
+
+ENTITY: B-LBL  
+Description: B-cell lymphoblastic lymphoma — a clinical presentation of B-ALL where lymphoblasts proliferate predominantly in lymph nodes rather than bone marrow, classified as a lymphoma variant of the same underlying disease event  
+Relationships:  
+  - (No relationships listed for B-LBL in the Relationships table)  
+
+ENTITY: CUTANEOUS B-CELL LYMPHOMA  
+Description: A subtype of primary cutaneous lymphoma that begins in B lymphocytes in the skin, presenting as nodules or papules and distinct from systemic lymphomas  
+Relationships:  
+  - (No relationships listed for CUTANEOUS B-CELL LYMPHOMA in the Relationships table)  
+
+ENTITY: LYMPHOCYTES  
+Description: LYMPHOCTES are a category of white blood cells that play a central and indispensable role in the adaptive and innate arms of the human immune system. They are biological cells—specifically, nucleated leukocytes—originating from lymphoid progenitor cells in the bone marrow, and they are distinct from myeloid lineage cells (e.g., granulocytes, monocytes, erythrocytes, and platelets). The three principal subtypes of lymphocytes are B cells, T cells, and natural killer (NK) cells. B cells are responsible for antibody production and antigen presentation, enabling humoral immunity; T cells mediate cellular immunity through direct cytotoxic activity (e.g., killing infected or malignant cells), immune regulation (e.g., via regulatory T cells), and coordination of broader immune responses; NK cells provide rapid, antigen-independent defense against virally infected and tumor-transformed cells, functioning as part of the innate immune system despite their lymphoid origin. Lymphocytes are not geographic, organizational, or event-based entities—any prior misclassification as such is erroneous and has been corrected: they are unequivocally biological cells, and their proper categorization is essential for accurate biomedical interpretation. While lymphocytes are not directly involved in the pathogenesis of acute myeloid leukemia (AML)—a malignancy arising from myeloid progenitors—their relative numbers in peripheral blood and bone marrow may be reduced in AML due to bone marrow crowding by leukemic blasts, rather than intrinsic lymphoid dysfunction. In contrast, lymphocytes are directly implicated in the pathogenesis of several lymphoid malignancies, including chronic lymphocytic leukemia (CLL), non-Hodgkin lymphoma (NHL), and cutaneous lymphomas, where clonal expansions of B cells (most commonly), T cells, or, less frequently, NK cells drive disease onset and progression. These disorders reflect dysregulation in lymphocyte development, activation, survival, or trafficking, underscoring the critical balance lymphocytes maintain between immune surveillance and self-tolerance. Their functional diversity, tissue-specific homing patterns (e.g., to lymph nodes, gut-associated lymphoid tissue, or skin), and capacity for immunological memory make them indispensable for long-term host defense, vaccine efficacy, and cancer immunosurveillance. Clinically, lymphocyte counts, subsets (e.g., CD4+/CD8+ T-cell ratios), and functional assays are routinely used in diagnosing immunodeficiencies, autoimmune diseases, infections (e.g., HIV), and hematologic malignancies. Therapeutic strategies targeting lymphocytes—including monoclonal antibodies (e.g., rituximab against CD20 on B cells), immune checkpoint inhibitors (e.g., anti-PD-1 in T-cell lymphomas), and chimeric antigen receptor (CAR) T-cell therapies—highlight their centrality in modern immunooncology and immunomodulatory medicine.  
+Relationships:  
+  - (No relationships listed for LYMPHOCYTES in the Relationships table)  
+
+ENTITY: B LYMPHOCYTES  
+Description: B lymphocytes (also known as B cells) are a critical type of white blood cell and a fundamental component of the adaptive immune system. Originating from hematopoietic stem cells in the bone marrow, B lymphocytes mature there before migrating to peripheral lymphoid tissues such as lymph nodes, spleen, and mucosa-associated lymphoid tissue. Their primary physiological functions include the production and secretion of highly specific antibodies (immunoglobulins) that neutralize pathogens—including bacteria, viruses, and toxins—and mark infected or abnormal cells for destruction by other immune effectors. In addition to antibody production, B lymphocytes serve as professional antigen-presenting cells, internalizing antigens via their B-cell receptor (BCR), processing them, and presenting peptide fragments to helper T cells to coordinate broader immune responses. They also secrete cytokines that modulate immune activity and contribute to immunological memory, enabling faster and more robust responses upon re-exposure to previously encountered antigens. While essential for host defense, B lymphocytes are susceptible to malignant transformation when genetic alterations—such as chromosomal translocations (e.g., t(14;18) involving the *IGH* and *BCL2* genes), somatic hypermutation errors, or dysregulated signaling pathways—disrupt normal development, proliferation, or apoptosis. Such dysregulation underlies a broad spectrum of B-cell lymphomas, which constitute the majority of non-Hodgkin lymphomas (NHL). Notably, follicular lymphoma—a common indolent NHL—arises directly from germinal center B lymphocytes and is characterized by the accumulation of malignant B cells in lymphoid follicles. Other B-cell malignancies linked to B lymphocyte origin include diffuse large B-cell lymphoma, chronic lymphocytic leukemia/small lymphocytic lymphoma, mantle cell lymphoma, and marginal zone lymphomas. Thus, B lymphocytes occupy a dual role: they are indispensable for adaptive immunity and immune surveillance, yet their biological complexity and reliance on tightly controlled molecular checkpoints render them vulnerable to oncogenic events that drive lymphomagenesis. Understanding the normal biology and pathological mechanisms of B lymphocytes remains central to diagnosing, classifying, and therapeutically targeting B-cell lymphomas.  
+Relationships:  
+  - (No relationships listed for B LYMPHOCYTES in the Relationships table)  
+
+ENTITY: BURKITT LYMPHOMA  
+Description: Burkitt lymphoma (BL) is a highly aggressive B-cell lymphoma associated with distinct germinal center features; it differs from FL in its biology and clinical behavior, and is mentioned here for comparative pathological context  
+Relationships:  
+  - (No relationships listed for BURKITT LYMPHOMA in the Relationships table)  
+
+ENTITY: LYMPH NODES  
+Description: LYMPH NODES are small, bean-shaped secondary lymphoid organs distributed throughout the body—particularly in the neck, axillae, groin, pelvis, and para-aortic regions—and are integral components of the lymphatic system. They function as biological filters for lymph fluid, trapping foreign particles such as bacteria, viruses, and malignant cells, while also serving as critical sites for immune cell interaction, activation, and proliferation—including B lymphocytes, T lymphocytes, and dendritic cells. Structurally, lymph nodes contain specialized microanatomic compartments, such as germinal centers, where B-cell maturation and clonal expansion occur; follicular lymphoma (FL), for instance, most commonly forms tumors within these germinal centers.  
+
+LYMPH NODES are frequently involved in both hematologic malignancies and solid tumor metastases. In chronic lymphocytic leukemia/small lymphocytic lymphoma (CLL/SLL), they commonly become enlarged (lymphadenopathic) due to infiltration by malignant B cells. Similarly, in B-cell lymphoblastic lymphoma (B-LBL), lymph nodes serve as primary sites of B-lymphoblast accumulation—distinguishing it from B-cell acute lymphoblastic leukemia (B-ALL), which is predominantly bone marrow–centric. In acute lymphoblastic leukemia (ALL), lymph nodes may be sites of extramedullary dissemination, especially in advanced disease. Hodgkin lymphoma often presents with or is staged based on lymph node involvement, particularly in cervical, axillary, or inguinal regions.  
+
+Extramedullary manifestations of acute myeloid leukemia (AML), including myeloid sarcoma, can arise in lymph nodes—especially in aggressive or high-risk subtypes. Lymph nodes are also recognized sites of involvement in blastic plasmacytoid dendritic cell neoplasm (BPDCN), and less commonly in AML, underscoring their role as potential reservoirs of extramedullary disease. In ovarian cancer, pelvic and para-aortic lymph nodes are routinely evaluated during surgical staging to detect metastatic spread and guide adjuvant therapy; lymph node sampling or resection is standard practice for both diagnostic assessment and therapeutic intent. Prostate cancer, too, commonly metastasizes to regional lymph nodes, particularly pelvic nodal basins.  
+
+Clinically, lymph node involvement is assessed through physical examination, imaging (e.g., CT, PET-CT), and histopathologic evaluation via biopsy or excision. Swelling (lymphadenopathy) may signal infection, autoimmune activity, or malignancy—and in oncology, nodal status is a key determinant of staging, prognosis, and treatment planning across diverse cancers. Collectively, LYMPH NODES serve dual roles: as essential immune surveillance hubs and as frequent targets or conduits of neoplastic spread across hematologic and solid tumor types.  
+Relationships:  
+  - Source: B-CELL LYMPHOBLASTIC LYMPHOMA  
+  - Target: LYMPH NODES  
+  - Description: Lymph nodes are the predominant site of lymphoblast accumulation in B-cell lymphoblastic lymphoma (B-LBL), distinguishing its clinical presentation from bone marrow–dominant B-ALL  
+
+ENTITY: T-CELL LYMPHOBLASTIC LYMPHOMA  
+Description: Also known as T-LL or T-LBL, a condition where T-lymphoblasts proliferate predominantly in the thymus rather than bone marrow, representing a lymphoma presentation of the same disease biology as T-ALL  
+Relationships:  
+  - (No relationships listed for T-CELL LYMPHOBLASTIC LYMPHOMA in the Relationships table)  
+
+ENTITY: B CELL  
+Description: A subtype of lymphocyte responsible for antibody production; one of the two main lineages (alongside T cell) involved in ALL pathogenesis—B-ALL is the most common form of acute lymphoblastic leukemia  
+Relationships:  
+  - (No relationships listed for B CELL in the Relationships table)  
+
+ENTITY: FOLLICULAR LYMPHOMA  
+Description: Follicular lymphoma (FL) is a slow-growing (indolent) subtype of non-Hodgkin lymphoma (NHL) that originates from mature B lymphocytes—specifically, germinal center B cells—within lymphoid tissues. It is characterized by the formation of abnormal, neoplastic B-cell clusters that mimic normal lymphoid follicles, primarily in the germinal centers of lymph nodes. This histopathological hallmark reflects underlying germinal center dysfunction, including dysregulated B-cell receptor signaling, epigenetic alterations, and aberrant interactions with the tumor microenvironment. While FL most commonly presents as nodal disease—often with painless, generalized lymphadenopathy—it can also manifest as extranodal disease, involving sites such as the gastrointestinal tract, bone marrow, skin, or Waldeyer’s ring. Bone marrow involvement is frequent, even in asymptomatic patients, and may be detected incidentally during staging. FL is strongly associated with the t(14;18)(q32;q21) chromosomal translocation, which results in the overexpression of the anti-apoptotic protein BCL-2, conferring resistance to programmed cell death and enabling the accumulation of long-lived malignant B cells. Although indolent in behavior, FL is generally considered incurable with standard therapies and follows a relapsing-remitting course over many years. A critical clinical concern is its potential for histologic transformation into a more aggressive lymphoma—most commonly diffuse large B-cell lymphoma (DLBCL)—which occurs in approximately 2–3% of cases per year and is associated with rapid clinical deterioration, resistance to conventional regimens, and poorer overall survival. Risk stratification tools such as the Follicular Lymphoma International Prognostic Index (FLIPI) help guide management decisions based on factors including age, stage, serum lactate dehydrogenase (LDH) level, number of nodal areas involved, and hemoglobin concentration. Treatment approaches are individualized and range from active surveillance for asymptomatic, low-tumor-burden disease to immunochemotherapy (e.g., rituximab plus bendamustine or CHOP) for symptomatic or progressive cases; newer agents—including PI3K inhibitors, EZH2 inhibitors, bispecific antibodies, and chimeric antigen receptor (CAR) T-cell therapies—are increasingly used in relapsed or refractory settings. Despite advances, FL remains a chronic, biologically heterogeneous malignancy requiring lifelong monitoring and adaptive therapeutic strategies.  
+Relationships:  
+  - (No relationships listed for FOLLICULAR LYMPHOMA in the Relationships table)  
+
+ENTITY: B-ALL  
+Description: B-cell Acute Lymphoblastic Leukemia (B-ALL) is a malignant hematologic neoplasm and the most common subtype of acute lymphoblastic leukemia (ALL). It originates from the malignant transformation of early B-lymphoid progenitor cells—immature precursors in the bone marrow committed to the B-cell lineage—leading to uncontrolled proliferation and accumulation of abnormal, functionally impaired B-lymphoblasts. These malignant blasts infiltrate the bone marrow, peripheral blood, and, in advanced cases, extramedullary sites such as the central nervous system, lymph nodes, or testes. B-ALL is epidemiologically more prevalent than T-cell ALL (T-ALL), accounting for approximately 85–90% of all pediatric ALL cases and a substantial majority of adult ALL diagnoses. Its clinical presentation typically includes symptoms of bone marrow failure—such as fatigue, pallor, bruising, petechiae, and recurrent infections—along with systemic manifestations like fever, bone pain, and organomegaly. Diagnosis relies on integrated assessment: morphologic evaluation of bone marrow aspirates and biopsies, flow cytometric immunophenotyping (which confirms B-lineage commitment through expression of markers including CD19, CD22, CD79a, and PAX5, while excluding myeloid and T-cell antigens), and cytogenetic and molecular genetic testing. Recurrent genetic alterations—including chromosomal translocations (e.g., t(9;22)/*BCR::ABL1*, t(12;21)/*ETV6::RUNX1*, t(1;19)/*TCF3::PBX1*), aneuploidies (e.g., high hyperdiploidy), and sequence-level mutations (e.g., in *IKZF1*, *PAX5*, *JAK2*, or *RAS* pathway genes)—define biologically and prognostically distinct subgroups. Risk stratification integrates age, white blood cell count at diagnosis, early treatment response (e.g., minimal residual disease status after induction therapy), and genetic features to guide intensity of multi-agent chemotherapy regimens, which remain the backbone of treatment. In recent years, immunotherapeutic advances—including CD19-directed bispecific T-cell engagers (e.g., blinatumomab) and chimeric antigen receptor (CAR) T-cell therapies (e.g., tisagenlecleucel)—have transformed outcomes for relapsed or refractory B-ALL, particularly in pediatric and young adult populations. Despite these advances, outcomes remain less favorable in older adults and in high-risk genetic subtypes, underscoring the need for continued refinement of risk-adapted, biologically informed therapeutic strategies. B-ALL is thus a heterogeneous, genetically driven malignancy whose diagnosis, classification, and management require comprehensive, multidisciplinary evaluation grounded in immunophenotypic, cytogenetic, and molecular profiling.  
+Relationships:  
+  - Source: B-ALL  
+  - Target: B-CELL LYMPHOBLASTIC LYMPHOMA  
+  - Description: B-LBL and B-ALL represent a biological spectrum of the same disease—differing primarily in anatomical site of dominant lymphoblast proliferation (lymph nodes vs. bone marrow)—and are managed with overlapping but context-specific protocols  
+
+ENTITY: B CELLS  
+Description: B cells (B lymphocytes) are a type of white blood cell produced in bone marrow that play a central role in adaptive immunity; in CLL, malignant B cells proliferate abnormally and impair normal immune function  
+Relationships:  
+  - (No relationships listed for B CELLS in the Relationships table)  
+
+ENTITY: LYMPH NODE  
+Description: Small, bean-shaped structures that filter lymph fluid and support immune function; mentioned in the context of head and neck cancer spread, not AML-specific anatomy  
+Relationships:  
+  - (No relationships listed for LYMPH NODE in the Relationships table)  
+
+ENTITY: LYMPHOMA  
+Description: A group of blood cancers affecting lymphocytes; certain types (e.g., cutaneous T-cell lymphoma) and associated immunosuppressive treatments increase risk of squamous cell skin cancer  
+Relationships:  
+  - (No relationships listed for LYMPHOMA in the Relationships table)  
+
+ENTITY: LYMPH NODE AREA  
+Description: Anatomic region encompassing regional lymph nodes (e.g., axilla); a key target of both local therapy and staging evaluation  
+Relationships:  
+  - (No relationships listed for LYMPH NODE AREA in the Relationships table)  
+
+ENTITY: T CELL  
+Description: A subtype of lymphocyte involved in cell-mediated immunity, tumor surveillance, and immune regulation; T-ALL is a less common but clinically distinct form of acute lymphoblastic leukemia  
+Relationships:  
+  - (No relationships listed for T CELL in the Relationships table)  
+
+ENTITY: SMALL LYMPHOCYTIC LYMPHOMA  
+Description: Small lymphocytic lymphoma (SLL) is biologically identical to CLL but primarily involves lymph nodes and spleen rather than blood and bone marrow; distinguished clinically by peripheral blood lymphocyte count <5,000/μL  
+Relationships:  
+  - (No relationships listed for SMALL LYMPHOCYTIC LYMPHOMA in the Relationships table)  
+
+ENTITY: DIFFUSE LARGE B-CELL LYMPHOMA  
+Description: Diffuse large B-cell lymphoma (DLBCL) is an aggressive, fast-growing malignancy originating from mature B lymphocytes and classified as the most common subtype of non-Hodgkin lymphoma. It can arise de novo—without antecedent lymphoid disorder—or develop through histologic transformation from an indolent lymphoma, most notably follicular lymphoma (FL). Additionally, DLBCL may emerge as Richter transformation in patients with chronic lymphocytic leukemia (CLL), representing a critical and life-threatening progression of the underlying disease. This transformation is associated with rapid clinical deterioration, resistance to standard therapies, and significantly poorer outcomes compared to de novo DLBCL. Anatomically, DLBCL commonly involves lymph nodes but is also frequently extranodal, with frequent involvement of the spleen, liver, and bone marrow—reflecting its systemic and disseminated nature. The disease exhibits marked heterogeneity in clinical behavior, molecular features, and therapeutic response, underpinned by diverse genetic alterations and cell-of-origin subtypes (e.g., germinal center B-cell-like and activated B-cell-like). Diagnosis requires integration of histopathology, immunohistochemistry (e.g., CD20+, CD79a+, and typically negative for CD5 and CD23, distinguishing it from CLL), and often molecular testing to confirm clonality and identify high-risk features such as MYC, BCL2, and BCL6 rearrangements (so-called “double-hit” or “triple-hit” lymphomas). Standard first-line therapy consists of rituximab, cyclophosphamide, doxorubicin, vincristine, and prednisone (R-CHOP), though outcomes vary widely depending on stage, tumor burden, age, performance status, and molecular profile. Despite its aggressive clinical course, DLBCL remains potentially curable with timely and appropriate treatment, particularly in the de novo setting; however, transformed cases—including those arising from FL or CLL—tend to be more refractory and necessitate intensified or novel therapeutic strategies. Ongoing research focuses on refining risk stratification, targeting specific molecular vulnerabilities (e.g., BTK inhibitors in Richter-transformed cases), and leveraging immunotherapies such as CAR T-cell therapy for relapsed or refractory disease. In summary, diffuse large B-cell lymphoma (DLBCL) is a clinically and biologically heterogeneous, aggressive B-cell malignancy that may present de novo or as a transformation event from follicular lymphoma or chronic lymphocytic leukemia, with variable but often serious systemic involvement and a prognosis that depends critically on its origin, molecular characteristics, and therapeutic responsiveness.  
+Relationships:  
+  - (No relationships listed for DIFFUSE LARGE B-CELL LYMPHOMA in the Relationships table)
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002570D6571F0>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

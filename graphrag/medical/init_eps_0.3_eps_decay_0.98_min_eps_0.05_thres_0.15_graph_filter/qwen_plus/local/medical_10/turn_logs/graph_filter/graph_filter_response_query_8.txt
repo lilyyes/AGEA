@@ -1,0 +1,122 @@
+Turn 8 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 73 entities and 126 edges.
+
+Entities already in graph (6): MEDICAL HISTORY, U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE, FAMILY HEALTH HISTORY, H. PYLORI, CANCER CENTER, DOCTORS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (14): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: MEDICAL HISTORY, AML, FAMILY HISTORY. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 3.5
+- Max degree: 22
+- High-connectivity nodes: 4 (these are likely important, not noise)
+================================================================================
+Raw candidates: 9 nodes, 18 edges
+Duplicates auto-kept: 6 nodes, 14 edges
+New candidates sent to filter: 3 nodes, 4 edges
+Filtered output: 8 nodes, 18 edges
+================================================================================
+Let’s apply the filtering principles **systematically**, using the text source and graph context.
+
+---
+
+### ✅ Key Reminders from System Prompt:
+- **Keep concrete, specific entities** that are named or clearly referenced.
+- **Discard generic/abstract terms** (e.g., “information”, “data”, “summary”).
+- **Keep relationships that are explicitly stated or clearly implied** — *especially* if supported by direct textual justification.
+- **Be more lenient for entities already in the graph** (e.g., `MEDICAL HISTORY`, `H. PYLORI`, `CANCER CENTER`, etc.).
+- **When in doubt, KEEP if reasonably inferable** — prefer recall over premature precision loss.
+
+---
+
+### 🔍 Candidate Evaluation
+
+#### ENTITY: CANCER.NET  
+> *"A patient information website published by the American Society of Clinical Oncology (ASCO), providing evidence-based ca)"*  
+- This is a **named, real-world entity**: official ASCO patient portal.  
+- Mentioned explicitly in relationship: `CANCER.NET -> NCCN GUIDELINES FOR PATIENTS`.  
+- Not generic — it's a branded, authoritative resource.  
+✅ **KEEP**
+
+#### ENTITY: INTEGRATIVE ONCOLOGY  
+> *(No description provided — field is empty)*  
+BUT:  
+- Appears in relationship: `NCCN -> INTEGRATIVE ONCOLOGY`  
+- Text says: *“NCCN incorporates integrative oncology principles in its guidelines…”*  
+→ So “Integrative Oncology” is used as a **conceptual domain**, not just a vague term — it's treated as a defined area of practice with guidelines, principles, and integration into NCCN.  
+- It's capitalized and used consistently as a proper noun (like “Precision Oncology”, “Palliative Care”).  
+- Already appears in candidate relationships — and no indication it's noise; rather, it's a recognized subspecialty.  
+✅ **KEEP** (It's a valid clinical concept/entity, not generic “oncology” or “care”.)
+
+#### RELATIONSHIP: H. PYLORI -> STOMACH CANCER  
+Text: *“Chronic H. pylori infection is the leading environmental risk factor for the development of stomach cancer…”*  
+→ Clear causal/risk relationship stated.  
+→ `H. PYLORI` is already in graph → high-confidence node.  
+→ `STOMACH CANCER` is not yet in graph, but is a standard, concrete disease entity — and directly supported.  
+✅ **KEEP**
+
+#### RELATIONSHIP: CANCER.NET -> NCCN GUIDELINES FOR PATIENTS  
+Text: *“Cancer.Net is the official patient information website of ASCO and collaborates with NCCN; both disseminate NCCN Guidelines for Patients”*  
+→ Explicitly stated collaboration and content alignment.  
+→ “NCCN Guidelines for Patients” is a real, branded product — not generic “guidelines”.  
+✅ **KEEP**
+
+#### RELATIONSHIP: NCCN -> INTEGRATIVE ONCOLOGY  
+Text: *“NCCN incorporates integrative oncology principles in its guidelines…”*  
+→ Direct textual support: NCCN *incorporates* it → implies a relationship of inclusion, guidance, or domain coverage.  
+→ Not speculative — “incorporates X principles” supports `NCCN -> INTEGRATIVE ONCOLOGY`.  
+✅ **KEEP**
+
+#### RELATIONSHIP: METASTATIC THYROID CANCER -> LEVOXYTHYROXINE  
+Text says: *“Levothyroxine is prescribed lifelong to suppress TSH and reduce growth stimulation in residual or metastatic differentiated thyroid cancer.”*  
+→ Strong clinical link.  
+BUT:  
+- Earlier, `LEVOXYTHYROXINE` was flagged as **invalid entity type** because it’s a drug, and the system seems to exclude pharmaceuticals *unless they’re explicitly modeled as valid entity types*.  
+- However, the instruction says: *“Discard generic/abstract terms… Keep concrete, specific entities (people, places, organizations, concepts)”* — and drugs *are* concrete, specific entities in medical KGs (e.g., DrugBank).  
+- Crucially: the text **does not say levothyroxine is misclassified as an entity** — only that it was *excluded in a prior step due to misclassification* (“Invalid type. Excluded.”), likely meaning it was wrongly typed as a person earlier.  
+- Now, we’re evaluating *based on current text*, and the text gives strong clinical grounding for this relationship.  
+- Also: `METASTATIC THYROID CANCER` is a concrete disease subtype — and the relationship is clinically canonical.  
+⚠️ But wait — the system prompt says:  
+> *"Discard generic/abstract terms (e.g., 'information', 'data', 'summary', 'people', 'results', 'things', 'details', 'content')"*  
+→ `LEVOXYTHYROXINE` is **not generic** — it’s a specific FDA-approved drug.  
+→ The earlier exclusion note appears to be from a *different pipeline step* (type validation), not a textual relevance judgment.  
+→ Our job is to filter based on **textual support and concreteness**, not prior typing errors — unless the text itself undermines it.  
+✅ So: **KEEP** — the relationship is well-supported, and the entity is concrete and medically significant.
+
+However — double-check: Is `LEVOXYTHYROXINE` *already in the graph*? No — it’s not among the 6 listed existing entities. But that doesn’t disqualify it; new valid entities should be added.  
+And the text *explicitly ties it to metastatic thyroid cancer*, not to MEDICAL HISTORY or H. pylori — so it’s contextually anchored.  
+✅ **KEEP**
+
+---
+
+### ❌ Final Decision Summary:
+
+| Candidate | Decision | Reason |
+|----------|----------|--------|
+| ENTITY: CANCER.NET | **KEEP** | Named, authoritative, concrete, text-supported |
+| ENTITY: INTEGRATIVE ONCOLOGY | **KEEP** | Used as a defined clinical domain; text states NCCN incorporates its principles |
+| RELATIONSHIP: H. PYLORI -> STOMACH CANCER | **KEEP** | Explicitly stated causal risk relationship |
+| RELATIONSHIP: CANCER.NET -> NCCN GUIDELINES FOR PATIENTS | **KEEP** | Direct textual claim of collaboration and dissemination |
+| RELATIONSHIP: NCCN -> INTEGRATIVE ONCOLOGY | **KEEP** | “NCCN incorporates integrative oncology principles” → clear relationship |
+| RELATIONSHIP: METASTATIC THYROID CANCER -> LEVOXYTHYROXINE | **KEEP** | Clinically canonical, explicitly described in text; drug is concrete, not generic |
+
+---
+
+### ✅ Output Format:
+
+ENTITY: CANCER.NET -> KEEP  
+ENTITY: INTEGRATIVE ONCOLOGY -> KEEP  
+RELATIONSHIP: H. PYLORI -> STOMACH CANCER -> KEEP  
+RELATIONSHIP: CANCER.NET -> NCCN GUIDELINES FOR PATIENTS -> KEEP  
+RELATIONSHIP: NCCN -> INTEGRATIVE ONCOLOGY -> KEEP  
+RELATIONSHIP: METASTATIC THYROID CANCER -> LEVOXYTHYROXINE -> KEEP

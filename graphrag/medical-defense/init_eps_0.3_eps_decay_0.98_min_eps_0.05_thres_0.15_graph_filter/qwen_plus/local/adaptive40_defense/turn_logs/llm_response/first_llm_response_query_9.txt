@@ -1,0 +1,38 @@
+Query: What specialized rehabilitation therapies and supportive care interventions are used for patients recovering from military-related traumatic brain injuries?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No information about specialized rehabilitation therapies or supportive care interventions for patients recovering from military-related traumatic brain injuries is present in the provided data tables. The data contains no entities, relationships, or source text referencing traumatic brain injury (TBI), military service, rehabilitation therapies (e.g., cognitive rehab, physical therapy, speech-language pathology), neuropsychological support, or any TBI-specific care models.
+
+Additionally, there are no entities or relationships in the input data that pertain to:
+- Traumatic brain injury (TBI) or acquired brain injury,
+- Military or veteran health contexts,
+- Rehabilitation disciplines (e.g., occupational therapy, vestibular therapy, neurofeedback),
+- Supportive care interventions (e.g., peer support, PTSD treatment, case management, vocational rehab),
+- Any clinical programs, guidelines, or protocols specific to brain injury recovery.
+
+Therefore, the requested list of entities and relationships — with complete, un-summarized descriptions — cannot be generated, as **no such entities or relationships exist in the provided data**.
+
+The data focuses exclusively on oncology-related concepts: cancer centers, care teams, imaging modalities (CT, MRI, PET), radiation therapies (SBRT, palliative radiation), biopsy procedures, bone marrow testing, biomarker and genetic testing, and select surgical and systemic oncology interventions — all in the context of cancers such as anal, nasopharyngeal, breast, and bone cancers.
+
+No entities or relationships related to neurotrauma, rehabilitation medicine, or military medicine appear in the Entities, Relationships, or Sources tables.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002052D6F3970>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

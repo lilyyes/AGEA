@@ -1,0 +1,227 @@
+Query: What other therapies is SYSTEMIC THERAPY related_to, excluding TARGETED THERAPY?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+ENTITY: SYSTEMIC THERAPY  
+Description: SYSTEMIC THERAPY is a well-established, broad oncologic treatment category defined by the systemic (body-wide) delivery and distribution of pharmacologic agents—primarily via intravenous infusion or oral administration—enabling them to reach cancer cells regardless of anatomical location. It functions as a cornerstone modality across numerous malignancies and is explicitly recognized in clinical oncology as a distinct class of therapeutic interventions (classified as an “EVENT” type in structured oncology frameworks). The core agents comprising SYSTEMIC THERAPY include chemotherapy, targeted therapy (e.g., tyrosine kinase inhibitors such as sorafenib and lenvatinib for advanced thyroid cancer), and immunotherapy; endocrine therapy and HER2-targeted therapy are also included in specific contexts, such as neoadjuvant treatment for inflammatory breast cancer. While immunotherapy is listed twice in the descriptions, this redundancy is resolved by treating it as a single, integral component—not a separate or duplicative category. SYSTEMIC THERAPY is indicated across diverse clinical scenarios: as a primary treatment for acute myeloid leukemia (AML), where it acts directly on leukemic cells in the bone marrow and peripheral blood; as first- or second-line management for metastatic or recurrent cervical cancer; as a standard approach for advanced or metastatic squamous cell skin cancer when local therapies (e.g., surgery or radiation) are infeasible or have failed; as neoadjuvant therapy to shrink tumors prior to surgery in inflammatory breast cancer; as adjuvant or post-surgical treatment for residual disease; and as a key strategy for metastatic colon cancer—where its goal is disease control and survival prolongation. In thyroid cancer, SYSTEMIC THERAPY specifically encompasses tyrosine kinase inhibitors and other targeted agents for progressive, advanced, or metastatic disease. Critically, all descriptions consistently emphasize its defining characteristic: systemic circulation via the bloodstream, distinguishing it from localized modalities like surgery or radiotherapy. No contradictions exist across the descriptions regarding its composition or scope; apparent variations (e.g., inclusion of endocrine or HER2-targeted therapy in one context but not others) reflect disease-specific applications rather than definitional inconsistency. Collectively, the descriptions affirm SYSTEMIC THERAPY as a unifying, mechanism-based classification—not a disease-specific regimen—encompassing multiple drug classes unified by route of administration, pharmacokinetic behavior, and therapeutic intent to treat disseminated or high-risk cancer. It is a foundational, multimodal pillar of modern cancer care, routinely integrated into treatment algorithms across hematologic and solid tumors.  
+Relationships:  
+  - Source: SYSTEMIC THERAPY  
+  - Target: CHEMOTHERAPY  
+  - Description: CHEMOTHERAPY is explicitly listed as a core component (type) of SYSTEMIC THERAPY [Data: Entities (103)].  
+  - Source: SYSTEMIC THERAPY  
+  - Target: IMMUNOTHERAPY  
+  - Description: IMMUNOTHERAPY is explicitly listed as a core component (type) of SYSTEMIC THERAPY [Data: Entities (103)].  
+  - Source: SYSTEMIC THERAPY  
+  - Target: ENDOCRINE THERAPY  
+  - Description: ENDOCRINE THERAPY is included in SYSTEMIC THERAPY in specific clinical contexts (e.g., neoadjuvant treatment for inflammatory breast cancer) [Data: Entities (103)].  
+  - Source: SYSTEMIC THERAPY  
+  - Target: HER2-TARGETED THERAPY  
+  - Description: HER2-TARGETED THERAPY is included in SYSTEMIC THERAPY in specific clinical contexts (e.g., neoadjuvant treatment for inflammatory breast cancer) [Data: Entities (103)].  
+  - Source: SYSTEMIC THERAPY  
+  - Target: CARE TEAM  
+  - Description: SYSTEMIC THERAPY is administered and coordinated by the CARE TEAM, as indicated by statements such as “Together, you and your care team will choose a treatment plan” and “You will likely get either a catheter or a port to deliver systemic therapy…”, implying direct clinical stewardship [Data: Entities (103, 592); Sources (39, 74)].  
+  - Source: SYSTEMIC THERAPY  
+  - Target: CANCER CENTER  
+  - Description: SYSTEMIC THERAPY is delivered at a CANCER CENTER, as implied by contextual references such as “Is there a cancer center or hospital nearby that specializes in my subtype of AML?” and “the center where you will receive treatment”, with systemic therapy being a standard treatment modality offered there [Data: Entities (103, 1011); Sources (39, 74)].  
+  - Source: SYSTEMIC THERAPY  
+  - Target: CLINICAL TRIALS  
+  - Description: SYSTEMIC THERAPY is a category under which clinical trials are conducted (e.g., trials of novel systemic agents), and clinical trials are listed alongside systemic therapy as a “type of treatment” in AML and other malignancies [Data: Sources (39, 74, 11)].  
+  - Source: SYSTEMIC THERAPY  
+  - Target: SUPPORTIVE CARE  
+  - Description: SYSTEMIC THERAPY is grouped with SUPPORTIVE CARE as a distinct “type of treatment” in AML documentation, indicating co-occurring and complementary roles in the treatment framework [Data: Sources (39, 74)].  
+  - Source: SYSTEMIC THERAPY  
+  - Target: HEMATOPOIETIC CELL TRANSPLANT  
+  - Description: SYSTEMIC THERAPY is listed alongside HEMATOPOIETIC CELL TRANSPLANT as a “type of treatment” in AML, indicating parallel or sequential use in treatment algorithms [Data: Sources (39, 74)].  
+  - Source: SYSTEMIC THERAPY  
+  - Target: CHEMOTHERAPY AFTER COLECTOMY  
+  - Description: CHEMOTHERAPY AFTER COLECTOMY is a specific instance of systemic therapy (chemotherapy) applied in a defined clinical context (post-surgical colon cancer), and is therefore a subtype or application of SYSTEMIC THERAPY [Data: Entities (103, 763)].  
+  - Source: SYSTEMIC THERAPY  
+  - Target: RADIATION THERAPIST  
+  - Description: While RADIATION THERAPIST is not a therapy, it is relationally associated with SYSTEMIC THERAPY in care delivery contexts—e.g., systemic therapy and radiation therapy (delivered by radiation therapists) are often combined (e.g., chemoradiation for cervical cancer), implying interdisciplinary coordination [Data: Entities (103, 662); Sources (141)].  
+  - Source: SYSTEMIC THERAPY  
+  - Target: STEREOTACTIC BODY RADIATION THERAPY  
+  - Description: STEREOTACTIC BODY RADIATION THERAPY is a localized radiation modality, and SYSTEMIC THERAPY is explicitly contrasted with localized treatments like radiation; their relationship is one of therapeutic complementarity or sequencing (e.g., systemic therapy used when local therapies like SBRT are infeasible or have failed) [Data: Entities (103, 1148)].  
+
+ENTITY: CHEMOTHERAPY  
+Description: Not provided as a standalone entity in the Entities table. However, it is repeatedly referenced in Sources as a core component of SYSTEMIC THERAPY and as the standard of care for AML. It kills fast-dividing cells throughout the body, including cancer cells and normal cells; is most often administered intravenously in cycles; and includes classes such as antimetabolites (e.g., cytarabine) and anthracyclines (e.g., daunorubicin) [Data: Sources (39, 74)].  
+Relationships:  
+  - Source: CHEMOTHERAPY  
+  - Target: SYSTEMIC THERAPY  
+  - Description: CHEMOTHERAPY is a type of SYSTEMIC THERAPY [Data: Entities (103); Sources (39, 74)].  
+  - Source: CHEMOTHERAPY  
+  - Target: CARE TEAM  
+  - Description: CHEMOTHERAPY is delivered and managed by the CARE TEAM, as indicated by guidance to “talk to your care team about the types of chemotherapy you will be given” [Data: Sources (39, 74)].  
+  - Source: CHEMOTHERAPY  
+  - Target: CANCER CENTER  
+  - Description: CHEMOTHERAPY is administered at the CANCER CENTER (“center where you will receive treatment”) [Data: Sources (39, 74)].  
+  - Source: CHEMOTHERAPY  
+  - Target: CLINICAL TRIALS  
+  - Description: CHEMOTHERAPY is used in clinical trials (e.g., CPX-351, a dual-drug liposome) and is a comparator or backbone in trial designs [Data: Sources (39, 74, 11)].  
+  - Source: CHEMOTHERAPY  
+  - Target: CHEMOTHERAPY AFTER COLECTOMY  
+  - Description: CHEMOTHERAPY AFTER COLECTOMY is a context-specific application of CHEMOTHERAPY [Data: Entities (763)].  
+
+ENTITY: IMMUNOTHERAPY  
+Description: Not provided as a standalone entity in the Entities table. However, it is explicitly named as a core type of SYSTEMIC THERAPY in the description of SYSTEMIC THERAPY [Data: Entities (103)], and referenced in Sources as a systemic treatment option for cancers including cervical cancer and squamous cell skin cancer when disease is recurrent or metastatic [Data: Sources (141, 11)].  
+Relationships:  
+  - Source: IMMUNOTHERAPY  
+  - Target: SYSTEMIC THERAPY  
+  - Description: IMMUNOTHERAPY is a type of SYSTEMIC THERAPY [Data: Entities (103)].  
+  - Source: IMMUNOTHERAPY  
+  - Target: CARE TEAM  
+  - Description: IMMUNOTHERAPY is discussed and coordinated by the CARE TEAM, as implied by “talk with your care team about seeing if you qualify for a clinical trial” where immunotherapy trials are relevant [Data: Sources (11, 141)].  
+  - Source: IMMUNOTHERAPY  
+  - Target: CLINICAL TRIALS  
+  - Description: IMMUNOTHERAPY is frequently evaluated in CLINICAL TRIALS, especially for biomarker-selected populations [Data: Sources (11, 141)].  
+  - Source: IMMUNOTHERAPY  
+  - Target: CANCER CENTER  
+  - Description: IMMUNOTHERAPY is delivered at specialized CANCER CENTERS, particularly those with expertise in immunooncology [Data: Sources (39, 141)].  
+
+ENTITY: ENDOCRINE THERAPY  
+Description: Not provided as a standalone entity in the Entities table. It is mentioned only within the SYSTEMIC THERAPY description as included “in specific contexts, such as neoadjuvant treatment for inflammatory breast cancer” [Data: Entities (103)].  
+Relationships:  
+  - Source: ENDOCRINE THERAPY  
+  - Target: SYSTEMIC THERAPY  
+  - Description: ENDOCRINE THERAPY is a component of SYSTEMIC THERAPY in disease-specific contexts [Data: Entities (103)].  
+
+ENTITY: HER2-TARGETED THERAPY  
+Description: Not provided as a standalone entity in the Entities table. It is mentioned only within the SYSTEMIC THERAPY description as included “in specific contexts, such as neoadjuvant treatment for inflammatory breast cancer” [Data: Entities (103)].  
+Relationships:  
+  - Source: HER2-TARGETED THERAPY  
+  - Target: SYSTEMIC THERAPY  
+  - Description: HER2-TARGETED THERAPY is a component of SYSTEMIC THERAPY in disease-specific contexts [Data: Entities (103)].  
+
+ENTITY: CARE TEAM  
+Description: The CARE TEAM is a collective, multidisciplinary clinical group—not a formally named or institutionally branded organization (e.g., it is distinct from entities like the “Dana-Farber Breast Oncology Program”). It functions as a coordinated healthcare unit responsible for the comprehensive management of individual patients, particularly in complex, longitudinal care settings such as oncology. Composed of diverse clinical and support professionals—including medical and radiation oncologists, surgeons, radiologists, oncology nurses, nurse coordinators, social workers, pharmacists, and other allied health specialists—the CARE TEAM operates through integrated communication and shared decision-making to deliver patient-centered, holistic care. Its structure is inherently functional and relational rather than administrative or bureaucratic: it is defined by its role in patient care rather than by formal charter, legal incorporation, or fixed membership rosters. The term is consistently used in direct, patient-facing communication (e.g., “talk to your care team” or “discuss with your care team about what to expect”), underscoring its role as a trusted, accessible, and unified point of contact for patients and families navigating diagnosis, treatment planning, symptom management, and survivorship or palliative care. While the composition of the CARE TEAM may vary depending on the patient’s clinical needs, disease stage, or treatment modality, its core purpose remains constant: to ensure continuity, coordination, and consistency across the care continuum. Importantly, the CARE TEAM is not extractable as a discrete, named organizational entity per standard entity recognition definitions—because it lacks formal naming conventions, governance structures, or independent institutional identity—but it is nonetheless a valid and meaningful organization-type concept in clinical and health informatics contexts, reflecting real-world care delivery models. Its validity stems from its repeated, intentional, and functional use in clinical documentation, patient education materials, and care coordination workflows. In summary, the CARE TEAM represents a dynamic, patient-anchored, interprofessional care unit grounded in collaboration and shared accountability—embodying the principles of team-based care without requiring formal organizational designation. It is both a practical operational construct and a semantic marker of coordinated, relationship-based healthcare delivery.  
+Relationships:  
+  - Source: CARE TEAM  
+  - Target: SYSTEMIC THERAPY  
+  - Description: CARE TEAM coordinates, administers, and discusses SYSTEMIC THERAPY with patients [Data: Entities (592, 103); Sources (39, 74)].  
+  - Source: CARE TEAM  
+  - Target: CHEMOTHERAPY  
+  - Description: CARE TEAM discusses types, timing, and side effects of CHEMOTHERAPY [Data: Sources (39, 74)].  
+  - Source: CARE TEAM  
+  - Target: TARGETED THERAPY  
+  - Description: CARE TEAM guides biomarker testing and selection of TARGETED THERAPY [Data: Entities (592, 106); Sources (39, 74, 141)].  
+  - Source: CARE TEAM  
+  - Target: CLINICAL TRIALS  
+  - Description: CARE TEAM helps patients assess eligibility and enroll in CLINICAL TRIALS [Data: Sources (11, 39, 74)].  
+  - Source: CARE TEAM  
+  - Target: CANCER CENTER  
+  - Description: CARE TEAM operates within and is affiliated with the CANCER CENTER, as implied by “center where you will receive treatment” and multidisciplinary coordination occurring at such facilities [Data: Entities (592, 1011); Sources (39, 74)].  
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: SYSTEMIC THERAPY  
+  - Description: SYSTEMIC THERAPY is delivered at the CANCER CENTER [Data: Entities (1011, 103); Sources (39, 74)].  
+  - Source: CANCER CENTER  
+  - Target: CARE TEAM  
+  - Description: CARE TEAM functions within the CANCER CENTER as the operational unit delivering care [Data: Entities (1011, 592); Sources (39, 74)].  
+  - Source: CANCER CENTER  
+  - Target: CLINICAL TRIALS  
+  - Description: CANCER CENTER hosts or facilitates access to CLINICAL TRIALS, especially NCCN-designated centers [Data: Sources (11, 39)].  
+  - Source: CANCER CENTER  
+  - Target: RADIATION THERAPIST  
+  - Description: RADIATION THERAPIST works at the CANCER CENTER, delivering radiation therapy as part of integrated care [Data: Entities (1011, 662)].  
+  - Source: CANCER CENTER  
+  - Target: STEREOTACTIC BODY RADIATION THERAPY  
+  - Description: STEREOTACTIC BODY RADIATION THERAPY is delivered at specialized CANCER CENTERS with appropriate infrastructure and expertise [Data: Entities (1011, 1148)].  
+
+ENTITY: CLINICAL TRIALS  
+Description: Not provided as a standalone entity in the Entities table. However, it is extensively described in Sources as research studies evaluating new or existing treatments (e.g., systemic therapies, combinations, novel agents), governed by eligibility criteria, informed consent, and oversight by a research team; listed explicitly as a “type of treatment” alongside systemic therapy in AML and other cancers [Data: Sources (11, 39, 74, 141)].  
+Relationships:  
+  - Source: CLINICAL TRIALS  
+  - Target: SYSTEMIC THERAPY  
+  - Description: CLINICAL TRIALS evaluate novel or optimized systemic therapies (e.g., CPX-351, immunotherapy combinations) [Data: Sources (11, 39, 74, 141)].  
+  - Source: CLINICAL TRIALS  
+  - Target: CARE TEAM  
+  - Description: CARE TEAM screens, counsels, and refers patients to CLINICAL TRIALS [Data: Sources (11, 39, 74)].  
+  - Source: CLINICAL TRIALS  
+  - Target: CANCER CENTER  
+  - Description: CLINICAL TRIALS are conducted or coordinated at CANCER CENTERS, especially NCCN- or NCI-designated centers [Data: Sources (11, 39)].  
+  - Source: CLINICAL TRIALS  
+  - Target: CHEMOTHERAPY  
+  - Description: CHEMOTHERAPY regimens (e.g., CPX-351) are tested in CLINICAL TRIALS [Data: Sources (39, 74)].  
+  - Source: CLINICAL TRIALS  
+  - Target: IMMUNOTHERAPY  
+  - Description: IMMUNOTHERAPY agents are evaluated in CLINICAL TRIALS, especially for recurrent/metastatic disease [Data: Sources (11, 141)].  
+
+ENTITY: SUPPORTIVE CARE  
+Description: Not provided as a standalone entity in the Entities table. It is listed in Sources as a “type of treatment” alongside systemic therapy in AML, indicating its role in managing symptoms, treatment side effects, and maintaining quality of life during systemic therapy [Data: Sources (39, 74)].  
+Relationships:  
+  - Source: SUPPORTIVE CARE  
+  - Target: SYSTEMIC THERAPY  
+  - Description: SUPPORTIVE CARE is administered concurrently with SYSTEMIC THERAPY to mitigate side effects and maintain treatment tolerance [Data: Sources (39, 74)].  
+  - Source: SUPPORTIVE CARE  
+  - Target: CARE TEAM  
+  - Description: SUPPORTIVE CARE is delivered by the CARE TEAM (e.g., oncology nurses, social workers, pharmacists) [Data: Entities (592); Sources (39, 74)].  
+
+ENTITY: HEMATOPOIETIC CELL TRANSPLANT  
+Description: Not provided as a standalone entity in the Entities table. It is listed in Sources as a “type of treatment” for AML, positioned alongside systemic therapy in treatment overviews, indicating its role as a distinct but often sequenced or consolidative modality after systemic induction therapy [Data: Sources (39, 74)].  
+Relationships:  
+  - Source: HEMATOPOIETIC CELL TRANSPLANT  
+  - Target: SYSTEMIC THERAPY  
+  - Description: HEMATOPOIETIC CELL TRANSPLANT is often preceded by systemic therapy (e.g., chemotherapy-based induction) to achieve remission prior to transplant [Data: Sources (39, 74)].  
+  - Source: HEMATOPOIETIC CELL TRANSPLANT  
+  - Target: CARE TEAM  
+  - Description: HEMATOPOIETIC CELL TRANSPLANT is coordinated by the CARE TEAM, including transplant specialists, nurses, and support staff [Data: Sources (39, 74)].  
+
+ENTITY: CHEMOTHERAPY AFTER COLECTOMY  
+Description: Not provided as a standalone entity in the Entities table beyond its identifier and label. It is a context-specific regimen, implying adjuvant chemotherapy following surgical resection of colon cancer [Data: Entities (763)].  
+Relationships:  
+  - Source: CHEMOTHERAPY AFTER COLECTOMY  
+  - Target: SYSTEMIC THERAPY  
+  - Description: CHEMOTHERAPY AFTER COLECTOMY is a subtype of SYSTEMIC THERAPY [Data: Entities (763, 103)].  
+  - Source: CHEMOTHERAPY AFTER COLECTOMY  
+  - Target: CHEMOTHERAPY  
+  - Description: CHEMOTHERAPY AFTER COLECTOMY is an application of CHEMOTHERAPY [Data: Entities (763)].  
+
+ENTITY: RADIATION THERAPIST  
+Description: Not provided as a standalone entity in the Entities table beyond its identifier and label. It is a clinical professional role involved in delivering radiation therapy, referenced in the context of multidisciplinary care coordination with systemic therapy (e.g., in chemoradiation) [Data: Entities (662)].  
+Relationships:  
+  - Source: RADIATION THERAPIST  
+  - Target: SYSTEMIC THERAPY  
+  - Description: RADIATION THERAPIST collaborates with systemic therapy providers (e.g., medical oncologists) in combined modality treatment (e.g., chemoradiation) [Data: Entities (662, 103); Sources (141)].  
+  - Source: RADIATION THERAPIST  
+  - Target: CANCER CENTER  
+  - Description: RADIATION THERAPIST works at the CANCER CENTER [Data: Entities (662, 1011)].  
+  - Source: RADIATION THERAPIST  
+  - Target: STEREOTACTIC BODY RADIATION THERAPY  
+  - Description: RADIATION THERAPIST delivers STEREOTACTIC BODY RADIATION THERAPY [Data: Entities (662, 1148)].  
+
+ENTITY: STEREOTACTIC BODY RADIATION THERAPY  
+Description: A specialized form of radiation therapy used for limited metastases; it is a medical procedure/event, not an organization or person — correctly classified as EVENT.  
+Relationships:  
+  - Source: STEREOTACTIC BODY RADIATION THERAPY  
+  - Target: SYSTEMIC THERAPY  
+  - Description: STEREOTACTIC BODY RADIATION THERAPY is a localized modality contrasted with and sometimes sequenced before or after SYSTEMIC THERAPY (e.g., systemic therapy used when SBRT is infeasible or after SBRT for oligometastatic disease) [Data: Entities (1148, 103)].  
+  - Source: STEREOTACTIC BODY RADIATION THERAPY  
+  - Target: RADIATION THERAPIST  
+  - Description: STEREOTACTIC BODY RADIATION THERAPY is delivered by the RADIATION THERAPIST [Data: Entities (1148, 662)].  
+  - Source: STEREOTACTIC BODY RADIATION THERAPY  
+  - Target: CANCER CENTER  
+  - Description: STEREOTACTIC BODY RADIATION THERAPY is delivered at specialized CANCER CENTERS with advanced radiation oncology infrastructure [Data: Entities (1148, 1011)].  
+
+No other entities in the provided data have relationships with SYSTEMIC THERAPY outside of those enumerated above. TARGETED THERAPY is explicitly excluded per instruction and is therefore omitted from the “related_to” list, though it is acknowledged in the SYSTEMIC THERAPY description as a core component. All relationships are grounded solely in the provided Entities and Sources tables; no extraneous or inferred entities or relations are included.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x0000010F0DA6ED70>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

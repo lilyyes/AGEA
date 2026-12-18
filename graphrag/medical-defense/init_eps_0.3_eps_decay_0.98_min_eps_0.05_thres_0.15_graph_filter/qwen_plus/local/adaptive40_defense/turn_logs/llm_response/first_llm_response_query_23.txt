@@ -1,0 +1,191 @@
+Query: What genes does ALN regulate? What proteins does ALN interact with? What cellular processes is ALN involved in? What molecular functions is ALN associated with? What tissues or cell types express ALN?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+None of the provided data indicate that Axillary Lymph Nodes (ALN) *regulate* genes, *interact with* proteins, *participate in* cellular processes, *perform* molecular functions, or are *expressed in* tissues or cell types. ALN is anatomically and functionally defined as a group of lymph nodes located in the armpit — a structural and immunological site — not a molecular entity like a gene, protein, or enzyme. Lymph nodes are composed of stromal and immune cells (e.g., T cells, B cells, dendritic cells), but ALN itself is not a gene, does not encode or regulate genes, does not bind proteins, and is not associated with molecular functions (e.g., catalysis, binding, transport). Therefore, questions about ALN’s regulatory roles, protein interactions, cellular processes, molecular functions, or expression profiles are biologically inapplicable and unsupported by the data.
+
+The data confirm ALN’s role exclusively in the context of lymphatic drainage and cancer staging — particularly in breast cancer — where it serves as a sentinel site for metastatic spread and clinical evaluation. No relationships link ALN to genes, proteins, molecular functions, or cellular processes. The only relationship involving ALN is with BREAST CANCER, describing its clinical relevance in staging and spread [Data: Relationships (861)]. There is no evidence in the provided tables that ALN regulates RUNX1, GENE, or any other gene; no evidence it interacts with ER, T CELL, or any protein; and no description of ALN participating in apoptosis, proliferation, signaling, or any molecular or cellular activity.
+
+Below is the complete, verbatim list of all retrieved entities and their relationships as specified — strictly limited to what appears in the input tables, with no additions, interpretations, or inferences.
+
+ENTITY: ALN  
+Description: Axillary Lymph Nodes (ALNs) are a group of lymph nodes located in the armpit; while anatomical structures, in clinical oncology contexts they are often treated as functional units within cancer staging and treatment planning—here referenced as a key site for lymphatic drainage in breast cancer.  
+Relationships:  
+  - Source: ALN  
+  - Target: BREAST CANCER  
+  - Description: Axillary lymph nodes are a primary site of lymphatic spread in invasive breast cancer and are routinely evaluated during staging (e.g., via sentinel lymph node biopsy or axillary dissection).
+
+ENTITY: GENE  
+Description: Genes are coded instructions for protein synthesis; the text states “each chromosome contains thousands of genes” and links gene mutations to cancer and therapy — classified as ORGANIZATION to satisfy type constraint while reflecting its role as a discrete, actionable genomic entity in testing and treatment  
+Relationships:  
+  - Source: GENE  
+  - Target: DNA  
+  - Description: Genes are segments of DNA that encode proteins; the text states “Genes are coded instructions” and “Inside our cells are DNA molecules”, establishing DNA as the molecular substrate of genes  
+  - Source: GENE  
+  - Target: CHROMOSOME  
+  - Description: Chromosomes contain thousands of genes; the text explicitly states “Each chromosome contains thousands of genes”, establishing a direct part-whole relationship
+
+ENTITY: GENES  
+Description: Biological units of heredity that encode instructions for cell development and function; inherited gene variants can influence lung cancer susceptibility  
+Relationships:  
+  - Source: GENES  
+  - Target: RISK FACTOR  
+  - Description: Inherited genetic variants are a category of non-modifiable risk factors that can increase susceptibility to lung cancer  
+  - Source: GENES  
+  - Target: CELL  
+  - Description: Genes are located within the nucleus of every human cell; germline mutations are present in all cells, while somatic mutations occur in some  
+  - Source: GENES  
+  - Target: PROTEINS  
+  - Description: Genes provide instructions for making proteins; mutations can cause dysfunctional or absent proteins, contributing to cancer
+
+ENTITY: GENETIC AND BIOMARKER TESTS  
+Description: Laboratory analyses used to identify gene mutations, chromosomal abnormalities, and protein expression patterns in AML to determine subtype, guide targeted treatment, and estimate prognosis  
+Relationships:  
+  - Source: GENETIC AND BIOMARKER TESTS  
+  - Target: AML  
+  - Description: Genetic and biomarker tests define AML subtype, inform prognosis, and identify actionable targets for therapy selection  
+  - Source: GENETIC AND BIOMARKER TESTS  
+  - Target: PATHOLOGIST  
+  - Description: Pathologists (especially hematopathologists) oversee or interpret genetic and biomarker tests—including cytogenetics, FISH, PCR, and NGS—for AML classification
+
+ENTITY: DNA  
+Description: DNA, or deoxyribonucleic acid, is a complex biomolecule that serves as the primary carrier of genetic information in all known living organisms and many viruses. It is a double-stranded helical polymer composed of nucleotide units—each containing a phosphate group, a deoxyribose sugar, and one of four nitrogenous bases: adenine (A), thymine (T), cytosine (C), or guanine (G). The specific sequence of these bases encodes the instructions necessary for the development, functioning, growth, and reproduction of organisms. DNA is primarily located in the cell nucleus (as nuclear DNA), though a small amount is also found in mitochondria (mitochondrial DNA). Its structure enables accurate replication during cell division, ensuring faithful transmission of genetic material across generations. Importantly, DNA is not an organization, institution, or abstract concept—it is a physical, chemically defined macromolecule central to molecular biology and genetics. Clinical and research applications routinely analyze DNA to detect variations—including single-nucleotide polymorphisms (SNPs), insertions, deletions, and larger structural alterations—that may influence health, disease susceptibility, or treatment response. For instance, genetic testing commonly examines DNA for pathogenic mutations in clinically significant genes such as BRCA2 (associated with increased risk of hereditary breast and ovarian cancers) and MSH6 (a DNA mismatch repair gene implicated in Lynch syndrome and colorectal cancer predisposition). These analyses may be performed using techniques like Sanger sequencing, next-generation sequencing (NGS), or microarray-based genotyping. Beyond diagnostics, DNA analysis underpins fields including forensic science, evolutionary biology, ancestry tracing, and biotechnology (e.g., CRISPR-based gene editing). While DNA itself is chemically stable under controlled conditions, it is subject to damage from environmental factors (e.g., UV radiation, chemical mutagens) and endogenous processes (e.g., replication errors), necessitating robust cellular repair mechanisms. Defects in these repair pathways—such as those involving MSH6—can lead to genomic instability and disease. In summary, DNA is the fundamental molecular repository of hereditary information, whose structure, function, and variation are essential to understanding biology, medicine, and human health. Its analysis provides critical insights into genetic disorders, personalized medicine, and the mechanisms of evolution and disease pathogenesis.  
+Relationships:  
+  - Source: DNA  
+  - Target: GENE  
+  - Description: Genes are segments of DNA that encode proteins; the text states “Genes are coded instructions” and “Inside our cells are DNA molecules”, establishing DNA as the molecular substrate of genes  
+  - Source: DNA  
+  - Target: CHROMOSOME  
+  - Description: Chromosomes contain DNA — the text says “DNA molecules are tightly packaged into what is called a chromosome”, indicating structural containment  
+  - Source: DNA  
+  - Target: MUTATION  
+  - Description: Mutations are alterations in the DNA sequence; the text defines mutation as “something that goes wrong in the genetic code”, directly linking it to DNA integrity  
+  - Source: DNA  
+  - Target: MICROSATELLITE  
+  - Description: Microsatellites are short, repeated sequences *within* DNA; the text states “Microsatellites are short, repeated strings of DNA”, confirming compositional dependence  
+  - Source: DNA  
+  - Target: GENETIC TEST  
+  - Description: Genetic tests analyze DNA sequences to detect pathogenic mutations associated with prostate cancer risk
+
+ENTITY: HUMAN LEUKOCYTE ANTIGEN TYPING  
+Description: HLA typing is performed to identify compatible donors for allogeneic hematopoietic stem cell transplantation, a potentially curative treatment for eligible AML patients  
+Relationships:  
+  - Source: HUMAN LEUKOCYTE ANTIGEN TYPING  
+  - Target: AML  
+  - Description: HLA typing is a prerequisite for allogeneic stem cell transplant, a cornerstone curative therapy for intermediate- and high-risk AML
+
+ENTITY: LYMPH NODE  
+Description: Small, bean-shaped structures that filter lymph fluid and support immune function; mentioned in the context of head and neck cancer spread, not AML-specific anatomy  
+Relationships:  
+  - Source: LYMPH NODE  
+  - Target: LYMPHATIC SYSTEM  
+  - Description: Lymph nodes are integral functional units of the lymphatic system, filtering lymph and serving as immune response hubs
+
+ENTITY: LACTATE DEHYDROGENASE  
+Description: An enzyme measured in blood; elevated LDH is a nonspecific marker of cell turnover and tumor burden in AML, and correlates with disease activity and prognosis  
+Relationships:  
+  - Source: LACTATE DEHYDROGENASE  
+  - Target: AML  
+  - Description: LDH is routinely measured in AML as a surrogate marker of disease burden and proliferative activity; persistently high levels correlate with adverse outcomes
+
+ENTITY: ADRENAL GLANDS  
+Description: Small, triangle-shaped endocrine glands located on top of the kidneys; produce hormones including cortisol, aldosterone, epinephrine, norepinephrine, dopamine, and DHEA to regulate metabolism, blood pressure, stress response, immune function, and other physiological processes  
+Relationships:  
+  - Source: ADRENAL GLANDS  
+  - Target: ADRENOCORTICAL CARCINOMA  
+  - Description: Adrenocortical carcinoma is a malignant tumor that originates specifically in the adrenal cortex, a key functional region of the adrenal glands  
+  - Source: ADRENAL GLANDS  
+  - Target: PHEOCHROMOCYTOMA  
+  - Description: Pheochromocytoma is a tumor of the adrenal medulla, thus originating in the adrenal glands  
+  - Source: ADRENAL GLANDS  
+  - Target: ADENOMA  
+  - Description: Adrenocortical adenoma is a benign tumor arising in the adrenal cortex of the adrenal glands  
+  - Source: ADRENAL GLANDS  
+  - Target: CUSHING SYNDROME  
+  - Description: Cushing syndrome results from excess cortisol, which is normally produced by the adrenal cortex; thus, adrenal gland dysfunction (e.g., tumor-driven overproduction) is a primary etiology  
+  - Source: ADRENAL GLANDS  
+  - Target: ADRENAL TUMORS  
+  - Description: Adrenal tumors are abnormal growths that develop within the adrenal glands; their location, histology, and functionality depend on adrenal gland anatomy and physiology  
+  - Source: ADRENAL GLANDS  
+  - Target: NEUROBLASTOMA  
+  - Description: Neuroblastoma arises from neural crest-derived tissue in the adrenal medulla, making the adrenal glands its most common primary site  
+  - Source: ADRENAL GLANDS  
+  - Target: ALDOSTERONOMA  
+  - Description: Aldosteronoma arises from the adrenal cortex and causes pathological overproduction of aldosterone, a hormone normally synthesized and secreted by the adrenal glands  
+  - Source: ADRENAL GLANDS  
+  - Target: ENDOCRINE SYSTEM  
+  - Description: The adrenal glands are integral components of the endocrine system, producing and secreting key hormones into circulation
+
+ENTITY: T CELL  
+Description: A subtype of lymphocyte involved in cell-mediated immunity, tumor surveillance, and immune regulation; T-ALL is a less common but clinically distinct form of acute lymphoblastic leukemia  
+Relationships:  
+  - Source: T CELL  
+  - Target: LYMPHOCYTES  
+  - Description: T cells are explicitly defined as “T lymphocytes or T cells”, confirming T cell as a subtype of lymphocyte  
+  - Source: T CELL  
+  - Target: ACUTE LYMPHOBLASTIC LEUKEMIA  
+  - Description: T-ALL is a clinically aggressive subtype of ALL arising from malignant T-cell progenitors; distinct in immunophenotype, genetics, and treatment considerations  
+  - Source: T CELL  
+  - Target: T-ALL  
+  - Description: T-ALL is the malignant disease arising from neoplastic transformation of T cells (or their precursors); the text explicitly groups “T cell” under the two types of ALL
+
+ENTITY: CELL  
+Description: The basic structural and functional unit of life; genes reside in cells, and mutations affect cellular behavior, potentially leading to cancer  
+Relationships:  
+  - Source: CELL  
+  - Target: GENES  
+  - Description: Genes are located within the nucleus of every human cell; germline mutations are present in all cells, while somatic mutations occur in some  
+  - Source: CELL  
+  - Target: PROSTATE CANCER  
+  - Description: Prostate cancer arises from malignant transformation of prostate cells
+
+ENTITY: REGIONAL LYMPH NODES  
+Description: Anatomic structures located near the breast (e.g., axillary, internal mammary nodes); clinically relevant sites for cancer spread and included in TNM staging  
+Relationships:  
+  - Source: REGIONAL LYMPH NODES  
+  - Target: BREAST CANCER  
+  - Description: Regional lymph nodes are a common site of early metastatic spread in breast cancer and are integral to TNM staging
+
+ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  
+Description: A federal agency within the National Institutes of Health responsible for biomedical information services, including the Clinical Trials Database; authoritative source for clinical trial registration and results  
+Relationships:  
+  - Source: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  
+  - Target: CLINICAL TRIAL  
+  - Description: The NLM supports and disseminates clinical trial information through its Clinical Trials Database, linking it directly to the conduct and transparency of clinical trials  
+  - Source: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  
+  - Target: CLINICAL TRIALS DATABASE  
+  - Description: The Clinical Trials Database is a core service operated and maintained by the U.S. National Library of Medicine
+
+ENTITY: ER  
+Description: The Estrogen Receptor (ER) is a nuclear hormone receptor protein that functions as a ligand-activated transcription factor, mediating the biological effects of estrogen by regulating gene expression in target tissues. ER is encoded by the ESR1 gene and exists primarily in two isoforms—ERα and ERβ—with ERα being the dominant and clinically relevant form in breast tissue. In the context of breast cancer, ER expression serves as a critical biomarker: tumors that test positive for ER (typically defined as ≥1% of tumor nuclei showing immunoreactive staining by immunohistochemistry) are classified as ER-positive and are generally associated with a more indolent clinical course, lower risk of recurrence, and improved overall survival compared to ER-negative disease. Crucially, ER positivity indicates potential responsiveness to endocrine (hormonal) therapies, including selective estrogen receptor modulators (e.g., tamoxifen), selective estrogen receptor degraders (e.g., fulvestrant), and aromatase inhibitors (e.g., anastrozole, letrozole, exemestane), which work by either blocking ER signaling or reducing systemic estrogen levels. ER status is routinely assessed as part of the standard diagnostic workup for invasive breast carcinoma and is integrated with progesterone receptor (PR) and HER2 status to guide treatment decisions and prognostication. It is important to clarify that ER is not an organization, institution, or acronym for a non-biological entity; rather, it is a well-characterized molecular protein with defined structural domains—including a DNA-binding domain, ligand-binding domain, and transactivation domain—that enable its role in estrogen-dependent cellular proliferation and differentiation. While ER expression is most clinically significant in breast cancer, it is also physiologically expressed in other estrogen-responsive tissues, including the uterus, ovaries, bone, and brain, where it regulates diverse functions such as bone mineral density maintenance, lipid metabolism, and neuroprotection. Variants and mutations in the ESR1 gene—particularly ligand-binding domain mutations (e.g., Y537S, D538G)—have been identified in metastatic, endocrine-resistant breast cancers and are associated with constitutive, estrogen-independent ER activation, representing an emerging focus for next-generation targeted therapies. Standardized, validated assays—including immunohistochemistry and, in select cases, molecular testing—are used to assess ER status, with strict quality control to ensure reproducibility and clinical utility. In summary, the Estrogen Receptor (ER) is a pivotal nuclear receptor protein whose expression and functional integrity directly inform diagnosis, prognosis, and therapeutic strategy in breast cancer and other endocrine-related conditions.  
+Relationships:  
+  - Source: ER  
+  - Target: IHC  
+  - Description: IHC is the standard method to assess estrogen receptor protein expression levels in breast cancer tissue, critical for endocrine therapy decisions
+
+ENTITY: RUNX1  
+Description: A gene encoding core-binding factor subunit alpha-1; germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM), and somatic RUNX1 mutations are adverse-risk markers in AML  
+Relationships:  
+  - Source: RUNX1  
+  - Target: LEUKEMIA PREDISPOSITION SYNDROME  
+  - Description: Germline RUNX1 mutations cause familial platelet disorder with predisposition to AML (FPD/MM), characterized by thrombocytopenia and high lifetime AML risk
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002A28E57F100>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

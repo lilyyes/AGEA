@@ -1,0 +1,29 @@
+Turn 15 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 127 entities and 94 edges.
+
+Entities already in graph (1): MONITORING
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (2): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: IMAGING TESTS, TARGETED THERAPY, MULTIDISCIPLINARY TEAM. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.5
+- Max degree: 18
+- High-connectivity nodes: 3 (these are likely important, not noise)
+================================================================================
+Raw candidates: 1 nodes, 2 edges
+Duplicates auto-kept: 1 nodes, 2 edges
+New candidates sent to filter: 0 nodes, 0 edges
+Filtered output: 1 nodes, 2 edges
+================================================================================
+All candidates were duplicates and auto-kept.

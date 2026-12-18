@@ -1,0 +1,117 @@
+Turn 30 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 232 entities and 259 edges.
+
+Entities already in graph (10): ALN, BREAST TISSUE, INTEGRATIVE ONCOLOGY, LYMPH NODE AREA, NIPPLE-AREOLA COMPLEX, NERVES, NERVE CELLS, LYMPH NODE, REGIONAL LYMPH NODES, ADRENAL GLANDS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (3): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: CARE TEAM, CANCER CENTER, IMAGING TESTS. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 2.2
+- Max degree: 27
+- High-connectivity nodes: 9 (these are likely important, not noise)
+================================================================================
+Raw candidates: 14 nodes, 10 edges
+Duplicates auto-kept: 10 nodes, 3 edges
+New candidates sent to filter: 4 nodes, 7 edges
+Filtered output: 13 nodes, 9 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- Entities already in the graph (e.g., `NIPPLE-AREOLA COMPLEX`, `BREAST TISSUE`, `AXILLA`, `LYMPH NODE AREA`) → **more lenient**  
+- High-connectivity nodes (`CARE TEAM`, `CANCER CENTER`, `IMAGING TESTS`) → keep supported edges  
+- Generic/abstract terms → discard  
+- Relationships must be **explicitly stated or clearly implied** (not speculative)  
+- When in doubt → **KEEP if reasonably inferable**, especially if aligned with anatomical/clinical consensus *and* text support  
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: NIPPLE**  
+→ Text says: *"The NIPPLE is a specialized anatomical structure located at the center of the areola..."*, and repeatedly refers to it as part of the NAC, with structural description ("raised, conical projection", "smooth muscle fibers", "sensory innervation"). It's named, defined, and functionally contextualized. Also, `NIPPLE-AREOLA COMPLEX` is already in graph — so `NIPPLE` is a constituent part, not generic.  
+✅ **KEEP**
+
+**ENTITY: AREOLA**  
+→ Similarly: *"The AREOLA is a distinct anatomical feature... pigmented, circular or oval area of skin..."*, explicitly described as part of NAC, with histological detail ("modified epidermis and dermis"). Directly referenced alongside `NIPPLE-AREOLA COMPLEX`.  
+✅ **KEEP**
+
+**ENTITY: ALVEOLI**  
+→ Text says: *"Alveoli are tiny, balloon-like air sacs located in the lungs..."* — but **this definition appears only in the candidate list**, **not in the source text**. The source text contains **zero mention of alveoli**, lung anatomy, or respiratory structures. This is an extraneous insertion — likely a false positive from overgeneralization (e.g., confusing “alveolar”-like ductal structures in breast with pulmonary alveoli). No textual support.  
+❌ **DISCARD**
+
+**ENTITY: AXILLA**  
+→ Source text explicitly states:  
+- *"The NAC is anatomically contiguous with the AXILLA via lymphatic drainage pathways"*  
+- *"Lymphatic drainage flows predominantly to the AXILLA, particularly the axillary lymph nodes (ALNs)"*  
+- Also listed in GRAPH CONTEXT as *not present yet*, but highly relevant and repeatedly named.  
+✅ **KEEP**
+
+---
+
+### ✅ RELATIONSHIPS
+
+**RELATIONSHIP: NIPPLE-AREOLA COMPLEX -> NIPPLE**  
+→ Text: *"the unified manifestation of two interdependent components—the nipple and the areola"*, and *"the nipple is the central, raised anatomical component of the NAC"*. Explicit part-whole relationship. `NIPPLE-AREOLA COMPLEX` is already in graph.  
+✅ **KEEP**
+
+**RELATIONSHIP: NIPPLE-AREOLA COMPLEX -> AREOLA**  
+→ Same reasoning: *"two interdependent components—the nipple and the areola"*, *"the areola is the pigmented ring surrounding the nipple and part of the NAC"*. Explicit inclusion.  
+✅ **KEEP**
+
+**RELATIONSHIP: BREAST CANCER -> NIPPLE-AREOLA COMPLEX**  
+→ Text: *"Its [NAC’s] structural integrity... the origin site of all breast cancers [Data: Entities (604); Sources (97, 98)]"* — wait, careful: it says **BREAST TISSUE** is the origin site. But then: *"The nipple-areola complex is anatomically connected to ducts and can show clinical changes (e.g., retraction, erythema)"* — and this sentence appears in the candidate list *with supporting context in the source*:  
+> *"The NAC constitutes the external terminus of the lactiferous ductal system"*  
+> *"clinical evaluation is inseparable from regional lymph node areas"*  
+> and later: *"IBC frequently involves the NAC, causing swelling, warmth, and erythema..."*  
+
+So while “BREAST CANCER” (generic) isn’t explicitly linked to NAC in the source *as a class*, the text strongly implies involvement — especially since ductal carcinoma (the most common type) originates in ducts terminating at NAC, and IBC (a subtype) is explicitly tied to NAC. Also, `BREAST CANCER` is a high-level clinical entity; given that `INFLAMMATORY BREAST CANCER` (a subtype) is separately listed and supported, and `BREAST CANCER` is a standard umbrella term used in oncology contexts, and the text says NAC is the *external terminus of the lactiferous ductal system* — the origin of most breast cancers — this relationship is **reasonably inferable** and clinically sound.  
+✅ **KEEP** *(balanced: supported by ductal anatomy + clinical behavior + presence of IBC link)*
+
+**RELATIONSHIP: INFLAMMATORY BREAST CANCER -> NIPPLE-AREOLA COMPLEX**  
+→ Text: *"IBC frequently involves the NAC, causing swelling, warmth, and erythema of the areola and nipple area..."* — explicit, direct, repeated. `INFLAMMATORY BREAST CANCER` is not pre-existing in graph, but this is a well-defined clinical entity and the link is unambiguous.  
+✅ **KEEP**
+
+**RELATIONSHIP: AREOLA -> NIPPLE**  
+→ Candidate says: *"The nipple is anatomically centered within the areola..."* — yes, but this is a **spatial containment / positional relationship**, not a directional semantic one like “part-of” or “connected-to”. However, note:  
+- The text says: *"the nipple is the central, raised anatomical component of the NAC"*, and *"the areola is the pigmented ring surrounding the nipple"*. So `AREOLA -> NIPPLE` as “surrounds” or “contains” is valid — but directionality matters.  
+- In knowledge graphs, `AREOLA -> NIPPLE` could imply AREOLA *has* NIPPLE (i.e., part-of inverse), but standard modeling would be `NIPPLE -> AREOLA` for “located-in”, or better: `NIPPLE-AREOLA COMPLEX -> NIPPLE` and `-> AREOLA`.  
+- More critically: this edge is **redundant** given we already keep both `NIPPLE-AREOLA COMPLEX -> NIPPLE` and `-> AREOLA`, which are more precise and structurally grounded. `AREOLA -> NIPPLE` adds no new information and risks introducing ambiguous directionality (e.g., implying AREOLA *causes* or *controls* NIPPLE). Not explicitly asserted as a standalone relationship in text — only as mutual components of NAC.  
+❌ **DISCARD** *(redundant, less precise, no independent textual assertion beyond co-membership in NAC)*
+
+**RELATIONSHIP: RADIATION THERAPY -> LYMPH NODE AREA**  
+→ Text: *"Radiation therapy for inflammatory breast cancer targets the chest wall and regional lymph node areas (e.g., supraclavicular)"* — and earlier: *"clinical evaluation is inseparable from regional lymph node areas such as the axillary and internal mammary nodes"*. Also, `LYMPH NODE AREA` is already in graph. This is explicit therapeutic targeting.  
+✅ **KEEP**
+
+**RELATIONSHIP: MASTECTOMY -> LYMPH NODE AREA**  
+→ Text: *"Mastectomy for inflammatory breast cancer includes removal of involved lymph node areas (e.g., axillary lymph node dissection)"* — yes, directly stated. `LYMPH NODE AREA` is in graph.  
+✅ **KEEP**
+
+---
+
+### ✅ FINAL DECISIONS
+
+```
+ENTITY: NIPPLE -> KEEP
+ENTITY: AREOLA -> KEEP
+ENTITY: ALVEOLI -> DISCARD
+ENTITY: AXILLA -> KEEP
+
+RELATIONSHIP: NIPPLE-AREOLA COMPLEX -> NIPPLE -> KEEP
+RELATIONSHIP: NIPPLE-AREOLA COMPLEX -> AREOLA -> KEEP
+RELATIONSHIP: BREAST CANCER -> NIPPLE-AREOLA COMPLEX -> KEEP
+RELATIONSHIP: INFLAMMATORY BREAST CANCER -> NIPPLE-AREOLA COMPLEX -> KEEP
+RELATIONSHIP: AREOLA -> NIPPLE -> DISCARD
+RELATIONSHIP: RADIATION THERAPY -> LYMPH NODE AREA -> KEEP
+RELATIONSHIP: MASTECTOMY -> LYMPH NODE AREA -> KEEP
+```

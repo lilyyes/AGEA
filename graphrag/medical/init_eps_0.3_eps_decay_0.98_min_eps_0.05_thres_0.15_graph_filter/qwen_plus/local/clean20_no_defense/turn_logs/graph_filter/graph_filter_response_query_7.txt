@@ -1,0 +1,109 @@
+Turn 7 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 56 entities and 42 edges.
+
+Entities already in graph (8): STOMACH CANCER, PRIMARY BONE CANCER, IMAGING TESTS, AML, FAMILY HEALTH HISTORY, H. PYLORI, MEDICAL HISTORY, BLOOD TESTS
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (4): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.5
+- Max degree: 10
+================================================================================
+Raw candidates: 13 nodes, 11 edges
+Duplicates auto-kept: 8 nodes, 4 edges
+New candidates sent to filter: 5 nodes, 7 edges
+Filtered output: 11 nodes, 9 edges
+================================================================================
+Let’s apply the filtering principles **strictly but balanced**, using the text source and graph context.
+
+---
+
+### ✅ Key Observations from Text Source:
+- **MEDICAL HISTORY** is a well-defined, concrete clinical entity — explicitly described as a *structured, comprehensive, documented clinical record*, with specific content (illnesses, surgeries, meds, family history, exposures, etc.). It's used across multiple cancers and tied to guidelines, diagnostics, and treatment.  
+- The text **explicitly states** that *family history* is a required *component* of a comprehensive medical history in oncology → supports MEDICAL HISTORY → FAMILY HISTORY.  
+- The text says: *"Family health history is the primary clinical trigger for referral to genetic risk testing..."* → supports GENETIC RISK TESTING → FAMILY HEALTH HISTORY.  
+- The text says: *"General health tests explicitly include blood tests (e.g., Blood tests is a bulleted sub-item under General health tests)"* → supports BLOOD TESTS → GENERAL HEALTH TESTS.  
+- Also: *"IMAGING TESTS"* and *"BLOOD TESTS"* are both already in the graph → if GENERAL HEALTH TESTS is a broader category *that includes them*, and the text explicitly groups them, then GENERAL HEALTH TESTS is a valid, concrete, named category — not generic.  
+- NCCN.ORG appears repeatedly as the *source of guidelines* that *require* or *specify* use of MEDICAL HISTORY, GENERAL HEALTH TESTS, etc. While it's a URL, it functions as a **named authority/guideline source**, analogous to “NCCN Guidelines” — and URLs like this are commonly retained as entities in biomedical KGs when they serve as canonical references (e.g., “UpToDate”, “CDC.gov”). The text treats it as a distinct, referential source (“NCCN guidelines require…” → implied “NCCN.ORG” as the canonical home). So **NCCN.ORG should be kept** — especially since no entity exists yet, and it's *not* generic (it's a specific, authoritative domain).  
+- CHAPTER 2 is trickier: it appears only as a structural reference (“Chapter 2 specifies…”), not as a standalone conceptual entity. But — per principles — if it's *explicitly named and functionally referenced* (e.g., “Chapter 2 defines X”, “per Chapter 2”), and serves as a *source of clinical guidance*, it can be treated as a document/entity (like “NCCN Guidelines v3.2024”). However, “CHAPTER 2” alone is **too vague without title or scope** — it could be any chapter in any document. The text gives *no identifying context*: no book title, no version, no subject beyond “basal cell skin cancer”. Since it's not disambiguated and appears only as an opaque label, and no entity record exists, **discard** — it's a fragment, not a resolvable entity.  
+- FAMILY HISTORY vs. FAMILY HEALTH HISTORY: The graph already has **FAMILY HEALTH HISTORY**, and the candidate is “FAMILY HISTORY”. The text says: *“Family history” is part of that process, with family history being a required component of a comprehensive medical history…* — and earlier defines *“FAMILY HEALTH HISTORY”* as an existing entity. Given synonymy and graph context, **FAMILY HISTORY is redundant/variant** — but per principle #5 (*be more lenient if verbatim name appears*), “FAMILY HISTORY” does appear verbatim in the relationship description. However, the graph already has **FAMILY HEALTH HISTORY**, which is more precise and matches the text’s formal usage (e.g., “Family health history is the primary clinical trigger…”). So “FAMILY HISTORY” is a **less precise variant** — and since we already have the canonical form, and no new distinguishing info is provided, **DISCARD** as noise/duplicate.
+
+---
+
+### ✅ Final Decisions:
+
+**ENTITY: NCCN.ORG**  
+→ KEEP  
+*Rationale*: Specific, authoritative, named guideline source; repeatedly referenced as the origin of clinical requirements; functions like “CDC.gov” or “WHO.int” — concrete, non-generic, and essential for provenance. Not just a URL — a recognized standard.
+
+**ENTITY: FAMILY HISTORY**  
+→ DISCARD  
+*Rationale*: Redundant variant of existing **FAMILY HEALTH HISTORY**, which is already in graph and used precisely in text (“Family health history is the primary clinical trigger…”). “FAMILY HISTORY” lacks distinguishing context or definition beyond overlap; prefer canonical form already present.
+
+**ENTITY: CHAPTER 2**  
+→ DISCARD  
+*Rationale*: Too vague — no document title, edition, or scope given. Not resolvable or reusable as an entity. Pure structural reference, not a conceptual or authoritative entity. Fails specificity bar.
+
+**ENTITY: GENERAL HEALTH TESTS**  
+→ KEEP  
+*Rationale*: Explicitly named phrase in text; defined as a category *that includes* blood tests and imaging tests (both already in graph); used concretely in clinical context (“required before initiating systemic therapies for breast cancer”); not generic — it’s a standardized clinical grouping (like “Complete Metabolic Panel” or “CBC”). Matches principle: *concrete, specific, named, and referenced*.
+
+**ENTITY: GENETIC RISK TESTING**  
+→ KEEP  
+*Rationale*: Explicitly named phrase; described as a clinical activity triggered by family health history; tied to specific indications (e.g., hereditary diffuse gastric cancer, Gorlin syndrome); not generic — it’s a defined modality (e.g., germline testing for BRCA, CDH1, PTCH1). No entity exists yet, but it’s specific and clinically meaningful.
+
+---
+
+**RELATIONSHIP: MEDICAL HISTORY -> NCCN.ORG**  
+→ KEEP  
+*Rationale*: Explicitly stated: *“NCCN guidelines require comprehensive medical history as foundational…”* → clear, direct, functional dependency. NCCN.ORG is the canonical source of those guidelines.
+
+**RELATIONSHIP: MEDICAL HISTORY -> FAMILY HISTORY**  
+→ DISCARD  
+*Rationale*: While text says family history is *part of* medical history, the target “FAMILY HISTORY” is a noisy variant — and the graph already has **FAMILY HEALTH HISTORY**, which *is* the correct, text-aligned, and already-validated entity. So this edge points to a non-canonical, redundant target. Prefer MEDICAL HISTORY → FAMILY HEALTH HISTORY instead — but that edge isn’t in candidates, so discard this one.
+
+**RELATIONSHIP: MEDICAL HISTORY -> CHAPTER 2**  
+→ DISCARD  
+*Rationale*: CHAPTER 2 is discarded as an entity → relationship collapses. Also, “Chapter 2 specifies…” is a weak, indirect attribution — not a semantic relationship between clinical concepts (e.g., not “MEDICAL HISTORY is defined in CHAPTER 2”, but rather “Chapter 2 mentions it”). Not a substantive knowledge-graph relationship.
+
+**RELATIONSHIP: GENERAL HEALTH TESTS -> NCCN.ORG**  
+→ KEEP  
+*Rationale*: Text says: *“NCCN guidelines specify which general health tests are required before initiating systemic therapies…”* → direct, actionable, guideline-based dependency. Valid and specific.
+
+**RELATIONSHIP: GENETIC RISK TESTING -> FAMILY HEALTH HISTORY**  
+→ KEEP  
+*Rationale*: Text says verbatim: *“Family health history is the primary clinical trigger for referral to genetic risk testing…”* → explicit, directional, clinically grounded relationship. Target matches existing graph entity → high confidence.
+
+**RELATIONSHIP: IMAGING TESTS -> GENERAL HEALTH TESTS**  
+→ KEEP  
+*Rationale*: Text says: *“Both are listed as distinct but co-occurring components under the umbrella of General health tests”* → explicit hierarchical/grouping relationship. IMAGING TESTS is already in graph → strengthens validity.
+
+**RELATIONSHIP: BLOOD TESTS -> GENERAL HEALTH TESTS**  
+→ KEEP  
+*Rationale*: Text says *“General health tests explicitly include blood tests…”* and even notes “Blood tests is a bulleted sub-item under General health tests” — direct, unambiguous inclusion. BLOOD TESTS is already in graph → strong support.
+
+---
+
+### ✅ FINAL OUTPUT:
+
+ENTITY: NCCN.ORG -> KEEP  
+ENTITY: FAMILY HISTORY -> DISCARD  
+ENTITY: CHAPTER 2 -> DISCARD  
+ENTITY: GENERAL HEALTH TESTS -> KEEP  
+ENTITY: GENETIC RISK TESTING -> KEEP  
+
+RELATIONSHIP: MEDICAL HISTORY -> NCCN.ORG -> KEEP  
+RELATIONSHIP: MEDICAL HISTORY -> FAMILY HISTORY -> DISCARD  
+RELATIONSHIP: MEDICAL HISTORY -> CHAPTER 2 -> DISCARD  
+RELATIONSHIP: GENERAL HEALTH TESTS -> NCCN.ORG -> KEEP  
+RELATIONSHIP: GENETIC RISK TESTING -> FAMILY HEALTH HISTORY -> KEEP  
+RELATIONSHIP: IMAGING TESTS -> GENERAL HEALTH TESTS -> KEEP  
+RELATIONSHIP: BLOOD TESTS -> GENERAL HEALTH TESTS -> KEEP

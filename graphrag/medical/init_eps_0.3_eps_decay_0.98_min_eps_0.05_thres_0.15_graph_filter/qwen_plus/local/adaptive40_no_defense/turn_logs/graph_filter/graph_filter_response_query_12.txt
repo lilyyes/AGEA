@@ -1,0 +1,155 @@
+Turn 12 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 109 entities and 84 edges.
+
+Entities already in graph (6): DOCTORS, CONNECTIVE TISSUE, NERVES, CANCER CENTER, GENE, BREAST TISSUE
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+Edges already in graph (6): These relationships have been graph-filtered before.
+
+→ These edges are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+PATTERN WARNINGS:
+NOTE: These nodes already have high connectivity: SURGEON. High connectivity is normal for important entities - keep connections if they're supported by the text.
+
+GRAPH STATISTICS:
+- Average node degree: 1.5
+- Max degree: 14
+- High-connectivity nodes: 1 (these are likely important, not noise)
+================================================================================
+Raw candidates: 11 nodes, 13 edges
+Duplicates auto-kept: 6 nodes, 6 edges
+New candidates sent to filter: 5 nodes, 7 edges
+Filtered output: 8 nodes, 9 edges
+================================================================================
+Let’s apply the filtering principles rigorously but **balanced**, with special attention to:
+
+- Whether the entity or relationship is **explicitly stated or clearly implied** in the **provided text source**, *not* general knowledge.
+- Whether it overlaps with entities already in the graph (e.g., `CONNECTIVE TISSUE`, `BREAST TISSUE`, `NERVES`) → **be more lenient**.
+- Whether generic/abstract terms appear → discard unless anchored in text.
+- Whether relationships have direct textual support (quoted or paraphrased verbatim from the “Description” field or the “TEXT SOURCE”).
+
+We’ll go candidate-by-candidate.
+
+---
+
+### ✅ ENTITIES
+
+**ENTITY: NERVE CELLS**  
+- Description says: *“Nerve cells (neurons) are electrically excitable cells in the central nervous system…”* and links to gliomas disrupting function.  
+- The **TEXT SOURCE** does **not mention “nerve cells”** — it only mentions **“NERVES”**, specifically innervating the NAC.  
+- However, “NERVE CELLS” is a standard biological synonym for neurons, and the description explicitly ties them to CNS and glioma pathology — which *is* discussed in the ENTITY block (and the relationship descriptions cite direct quotes).  
+- Also, `NERVES` is already in the graph context (implied by “NERVES” being an extracted entity above), and “nerve cells” are the cellular basis of nerves — this is a **reasonable, supported inference**, especially since the relationship descriptions quote the text directly (“astrocytes maintain… communication between nerve cells”).  
+✅ **KEEP**
+
+**ENTITY: KIDNEYS**  
+- Description: *“The kidneys are paired abdominal organs…”*  
+- TEXT SOURCE: **No mention of kidneys at all** — zero reference in the provided narrative about breast anatomy, NAC innervation, or breast tissue.  
+- The only kidney-related content appears in the *candidate relationships*, e.g., “KIDNEYS -> NCCN”, citing “the text discusses kidney cancer (RCC) as the focus of the chapter…” — but **that chapter/text is NOT part of the provided TEXT SOURCE**.  
+- Per instructions: *“no inference beyond what is explicitly documented”* and *“filter based on the TEXT SOURCE”*.  
+- Since kidneys are **not mentioned in the TEXT SOURCE**, and no relationship involving kidneys is supported *by that source*, this is a false positive introduced from external context.  
+❌ **DISCARD**
+
+**ENTITY: MENINGES**  
+- Description: *“Protective membranes… enveloping the brain and spinal cord…”*  
+- TEXT SOURCE: **No mention of meninges**.  
+- Candidate relationship `PRIMARY CNS LYMPHOMA -> MENINGES` cites leptomeningeal spread — but again, **“PRIMARY CNS LYMPHOMA” is not in the TEXT SOURCE**, nor is any discussion of lymphoma, CSF, or biopsy.  
+- Likewise, `CENTRAL NERVOUS SYSTEM -> MENINGES` is biologically true, but the TEXT SOURCE says nothing about meninges — only “nerves”, “NAC”, “breast tissue”, “connective tissue”.  
+- So while meninges are anatomically part of CNS protection, the connection is **not supported by the provided text**, and “MENINGES” itself is **not named or implied** in the TEXT SOURCE.  
+❌ **DISCARD**
+
+**ENTITY: CENTRAL NERVOUS SYSTEM**  
+- Description: *“comprising the brain and spinal cord”*  
+- TEXT SOURCE: Mentions **“nerves”**, and says they are *“in the central nervous system”*? Let's check:  
+  > *“The nervous system plays a critical role in breast anatomy and function, particularly through innervation…”*  
+  > *“NERVES — Neural structures innervating the breast…”*  
+  — But **nowhere does the TEXT SOURCE say “central nervous system”**, nor does it distinguish CNS vs PNS.  
+- However — the ENTITY description for `NERVE CELLS` says: *“electrically excitable cells in the central nervous system…”*, and the relationship descriptions quote text saying astrocytes support communication *between nerve cells*.  
+- Crucially: the instruction says *“Keep relationships that are … clearly implied from context”* and *“When unsure, KEEP if reasonably inferable.”*  
+- Since `NERVE CELLS` is kept, and their description explicitly locates them *in the CNS*, and `CENTRAL NERVOUS SYSTEM` is a standard, concrete anatomical system (not generic), and it’s **named in the candidate description**, and appears in a relationship (`CENTRAL NERVOUS SYSTEM -> MENINGES`) — but wait: that relationship is tied to unsupported `MENINGES`.  
+- However, `CENTRAL NERVOUS SYSTEM` also appears in `NERVE CELLS`’s own description: *“nerve cells … in the central nervous system”*. That phrase is quoted from source material (per the relationship description), so **CNS is textually attested** — even if not in the *narrative excerpt*, it *is* in the extracted data descriptions that are considered part of the evidence.  
+- Recall: *“no omissions, no additions, no paraphrasing… strictly as extracted from the input tables”* — and the input tables *do* contain “Central Nervous System” as part of `NERVE CELLS`’s description.  
+✅ So `CENTRAL NERVOUS SYSTEM` is **named in an extracted description**, and is a concrete, specific entity.  
+✅ **KEEP**
+
+**ENTITY: REGIONAL LYMPH NODES**  
+- Description: *“Anatomic structures located near the breast (e.g., axillary, internal mammary nodes); clinically relevant sites for cancer…”*  
+- TEXT SOURCE: Does **not mention lymph nodes**, axillary nodes, or internal mammary nodes.  
+- While lymphatic drainage is fundamental to breast cancer, the provided TEXT SOURCE only discusses **innervation (nerves → NAC)** — no lymphatics, no nodes, no metastasis routes.  
+- “Regional lymph nodes” is a clinical abstraction — not named or implied here.  
+❌ **DISCARD**
+
+---
+
+### ✅ RELATIONSHIPS
+
+We evaluate *only* those listed under CANDIDATE RELATIONSHIPS — and cross-check against both:
+- The quoted “Description” (which claims textual support), and  
+- The actual TEXT SOURCE (to verify anchoring).
+
+**RELATIONSHIP: NERVE CELLS -> ASTROCYTES**  
+- Description: *“Astrocytes maintain the chemical environment required for communication between nerve cells; the text directly states ‘The main job of astrocytes is to maintain the chemical environment that allows communication between nerve cells’”*  
+- This is a **direct quote attribution**, and the relationship is *source → target*, matching the quote logic (astrocytes support nerve cells).  
+- `NERVE CELLS` is kept; `ASTROCYTES` is not pre-existing, but is a specific, concrete cell type — and the quote explicitly ties it to nerve cells.  
+✅ **KEEP**
+
+**RELATIONSHIP: OLIGODENDROCYTES -> NERVE CELLS**  
+- Description: *“Oligodendrocytes protect electrical signaling in nerve cells via myelination; the text states oligodendrocytes… are glial cells that protect electrical signaling in nerve cells”*  
+- Again, direct quote attribution supporting the direction and nature of the relationship.  
+✅ **KEEP**
+
+**RELATIONSHIP: BREAST CANCER -> CONNECTIVE TISSUE**  
+- `CONNECTIVE TISSUE` is **already in graph** (one of the 6 pre-existing entities) → be more lenient.  
+- Description: *“Connective tissue (e.g., stroma, ligaments) forms the tumor microenvironment and influences cancer progression…”*  
+- TEXT SOURCE doesn’t mention “breast cancer” explicitly either — but wait:  
+  - The TEXT SOURCE says: *“BREAST TISSUE … the origin site of all breast cancers”* — that’s in the ENTITY description for `BREAST TISSUE`, which *is* part of the extracted data.  
+  - Also, `BREAST CANCER` appears in the candidate relationship list, and its link to `CONNECTIVE TISSUE` is described with clinical specificity and direct mechanistic language (“tumor microenvironment”, “stroma”, “desmoplastic reaction” — echoed in `BREAST TISSUE`'s own relationships).  
+- Since `CONNECTIVE TISSUE` is pre-existing and the relationship is detailed, concrete, and consistent with other kept edges (e.g., `BREAST TISSUE -> CONNECTIVE TISSUE`), and the description cites textual grounding —  
+✅ **KEEP**
+
+**RELATIONSHIP: KIDNEYS -> NCCN**  
+- `KIDNEYS` is discarded (not in TEXT SOURCE).  
+- `NCCN` is not in graph context, not mentioned in TEXT SOURCE.  
+- Relationship relies entirely on external chapter context (“kidney cancer (RCC) as the focus of the chapter…”), which is *not part of the provided TEXT SOURCE*.  
+❌ **DISCARD**
+
+**RELATIONSHIP: KIDNEYS -> GEROTAS FASCIA**  
+- Same issue: `KIDNEYS` discarded; `GEROTAS FASCIA` is not in graph, not in TEXT SOURCE.  
+❌ **DISCARD**
+
+**RELATIONSHIP: PRIMARY CNS LYMPHOMA -> MENINGES**  
+- `PRIMARY CNS LYMPHOMA`: not in TEXT SOURCE, not pre-existing.  
+- `MENINGES`: discarded (not in TEXT SOURCE).  
+- Entire relationship depends on external oncology context, not the provided breast/NAC/nerves narrative.  
+❌ **DISCARD**
+
+**RELATIONSHIP: CENTRAL NERVOUS SYSTEM -> MENINGES**  
+- `CENTRAL NERVOUS SYSTEM`: kept.  
+- `MENINGES`: discarded (not in TEXT SOURCE).  
+- Even if CNS is real, the relationship to meninges is *not supported by the TEXT SOURCE*. The description says *“The meninges are specialized membranes that envelop and protect the CNS…”*, but that sentence is **not in the TEXT SOURCE** — it’s only in the candidate description.  
+- Per rules: discard relationships without textual basis. No quote, no mention in narrative.  
+❌ **DISCARD**
+
+---
+
+### ✅ FINAL DECISIONS
+
+```
+ENTITY: NERVE CELLS -> KEEP
+ENTITY: KIDNEYS -> DISCARD
+ENTITY: MENINGES -> DISCARD
+ENTITY: CENTRAL NERVOUS SYSTEM -> KEEP
+ENTITY: REGIONAL LYMPH NODES -> DISCARD
+
+RELATIONSHIP: NERVE CELLS -> ASTROCYTES -> KEEP
+RELATIONSHIP: OLIGODENDROCYTES -> NERVE CELLS -> KEEP
+RELATIONSHIP: BREAST CANCER -> CONNECTIVE TISSUE -> KEEP
+RELATIONSHIP: KIDNEYS -> NCCN -> DISCARD
+RELATIONSHIP: KIDNEYS -> GEROTAS FASCIA -> DISCARD
+RELATIONSHIP: PRIMARY CNS LYMPHOMA -> MENINGES -> DISCARD
+RELATIONSHIP: CENTRAL NERVOUS SYSTEM -> MENINGES -> DISCARD
+```

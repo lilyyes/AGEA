@@ -1,0 +1,37 @@
+Query: What entities does MONITORING regulate, depend on, or enable?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+ENTITY: MONITORING  
+Description: Yes — used as an active, guideline-recommended management strategy (“Monitoring” is listed alongside surgery, RAI, radiation, and systemic therapy), implying structured surveillance (e.g., ultrasound, thyroglobulin, TSH) — a deliberate clinical event in cancer follow-up. Meets EVENT type.  
+Relationships:  
+  - Source: TOTAL THYROIDECTOMY  
+  - Target: MONITORING  
+  - Description: Monitoring is a recommended postoperative strategy after total thyroidectomy (and other treatments), used for long-term surveillance of recurrence or treatment response [Data: Relationships (1553)].  
+  - Source: LOBECTOMY  
+  - Target: MONITORING  
+  - Description: Monitoring is a possible management option after lobectomy when pathology shows low-risk features and no further surgery or RAI is indicated [Data: Relationships (1556)].  
+
+No other entities in the provided data are described as regulating, depending on, or enabling MONITORING — nor is MONITORING described as regulating, depending on, or enabling any other entity beyond the two relationships above. The data contains no additional relationships where MONITORING appears as source or target outside of (1553) and (1556).  
+
+All other entities in the dataset — RADIOTRACER, CARBOPLATIN, GENE, CANCER CENTER — have no stated relationship to MONITORING in the input tables. Their descriptions and relationships are unrelated to monitoring as a clinical strategy. Therefore, per the instruction to extract *only* what is explicitly stated and to avoid invention, no further MONITORING-related relationships are included.
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002170DFF3940>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

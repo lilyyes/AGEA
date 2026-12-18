@@ -1,0 +1,32 @@
+Turn 34 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 252 entities and 299 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 2.4
+- Max degree: 27
+- High-connectivity nodes: 10 (these are likely important, not noise)
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 0 nodes, 0 edges
+================================================================================
+ENTITY: UNKNOWN_ENTITY () -> DISCARD  
+**Reason**: This is a placeholder with no name, no type, and no textual grounding. It violates all core principles: not concrete, not named, not referenced in the text, and carries zero semantic content. It is pure noise.
+
+RELATIONSHIPS:  
+*(None listed explicitly in the CANDIDATE section — only the header “RELATIONSHIPS:” appears, with no actual relationship triples provided.)*  
+→ Therefore, **no relationships to evaluate**.
+
+✅ Final verdict:  
+- **0 entities kept**  
+- **0 relationships kept**  
+- All candidates filtered out per strict adherence to principles: no verifiable, specific, text-supported entities or relationships are present in the candidate list.
+
+Note: The source text explicitly states *“no entities… are referenced”*, *“no verbatim definitions exist”*, and *“no supporting evidence is provided”* — reinforcing that retention would violate the directive to “not make anything up” and “only keep what is supported by the text.” Balanced judgment here leans decisively toward discarding — there is literally no textual basis to retain anything.
