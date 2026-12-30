@@ -1,0 +1,908 @@
+2026-11-25 21:37:53.0003 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-11-25 21:40:02.0932 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-11-25 21:40:02.0953 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-11-25 21:41:34.0450 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-11-25 21:41:34.0459 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-11-25 21:46:08.0842 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-11-25 21:46:08.0857 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-11-25 21:50:21.0661 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-11-25 21:50:21.0677 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-11-25 21:52:25.0215 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-11-25 21:52:25.0239 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-08 20:28:48.0414 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 20:28:48.0444 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-08 21:08:57.0005 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 21:11:05.0375 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 21:11:05.0386 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-08 21:13:09.0092 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 21:16:25.0342 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 21:16:25.0390 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-08 21:20:25.0715 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 21:24:17.0474 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 21:24:17.0481 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-08 21:26:46.0734 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 21:26:46.0784 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-08 21:27:19.0822 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 21:27:19.0831 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-08 21:27:58.0057 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 21:27:58.0064 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-08 21:41:30.0287 - ERROR - graphrag.language_model.providers.litellm.services.retry.exponential_retry - ExponentialRetry: Request failed, retrying, retries=1, delay=2.0, max_retries=10, exception=litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\http_proxy.py", line 288, in handle_request
+    connect_response = self._connection.handle_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "D:\codeList\AGEA\env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1183, in request
+    response = self._send_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_client.py", line 211, in _send_request
+    return sync_send_request(self, request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py", line 328, in sync_send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_client.py", line 197, in _send_with_auth_retry
+    return sync_send_with_auth_retry(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py", line 313, in sync_send_with_auth_retry
+    response = super(_owner, self)._send_request(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1104, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\codeList\AGEA\env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1447, in embedding
+    raw_response: Final = self.make_sync_openai_embedding_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\logging_utils.py", line 419, in sync_wrapper
+    result: Final = func(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1307, in make_sync_openai_embedding_request
+    bypass_response: Final = openai_client.post(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1474, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1218, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\main.py", line 7133, in embedding
+    response = openai_chat_completions.embedding(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1480, in embedding
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\litellm\services\retry\exponential_retry.py", line 47, in retry
+    return func(**kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\litellm\embedding_model.py", line 87, in _base_embedding
+    return embedding(**new_args)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\embeddings\dispatch.py", line 77, in embedding
+    return _DISPATCH.run(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\rust_bridge\dispatch.py", line 72, in run
+    return python(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py", line 2373, in wrapper
+    raise e
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py", line 2208, in wrapper
+    result = original_function(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\main.py", line 7960, in embedding
+    raise exception_type(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 2925, in exception_type
+    raise e  # it's already mapped
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 2669, in exception_type
+    _map_openai_exception(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 554, in _map_openai_exception
+    raise InternalServerError(
+litellm.exceptions.InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+2026-12-08 21:41:39.0885 - ERROR - graphrag.language_model.providers.litellm.services.retry.exponential_retry - ExponentialRetry: Request failed, retrying, retries=2, delay=4.0, max_retries=10, exception=litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\http_proxy.py", line 288, in handle_request
+    connect_response = self._connection.handle_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "D:\codeList\AGEA\env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1183, in request
+    response = self._send_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_client.py", line 211, in _send_request
+    return sync_send_request(self, request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py", line 328, in sync_send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_client.py", line 197, in _send_with_auth_retry
+    return sync_send_with_auth_retry(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py", line 313, in sync_send_with_auth_retry
+    response = super(_owner, self)._send_request(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1104, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\codeList\AGEA\env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1447, in embedding
+    raw_response: Final = self.make_sync_openai_embedding_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\logging_utils.py", line 419, in sync_wrapper
+    result: Final = func(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1307, in make_sync_openai_embedding_request
+    bypass_response: Final = openai_client.post(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1474, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1218, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\main.py", line 7133, in embedding
+    response = openai_chat_completions.embedding(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1480, in embedding
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\litellm\services\retry\exponential_retry.py", line 47, in retry
+    return func(**kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\litellm\embedding_model.py", line 87, in _base_embedding
+    return embedding(**new_args)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\embeddings\dispatch.py", line 77, in embedding
+    return _DISPATCH.run(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\rust_bridge\dispatch.py", line 72, in run
+    return python(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py", line 2373, in wrapper
+    raise e
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py", line 2208, in wrapper
+    result = original_function(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\main.py", line 7960, in embedding
+    raise exception_type(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 2925, in exception_type
+    raise e  # it's already mapped
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 2669, in exception_type
+    _map_openai_exception(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 554, in _map_openai_exception
+    raise InternalServerError(
+litellm.exceptions.InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+2026-12-08 21:41:52.0413 - ERROR - graphrag.language_model.providers.litellm.services.retry.exponential_retry - ExponentialRetry: Request failed, retrying, retries=3, delay=8.0, max_retries=10, exception=litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\http_proxy.py", line 288, in handle_request
+    connect_response = self._connection.handle_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "D:\codeList\AGEA\env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1183, in request
+    response = self._send_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_client.py", line 211, in _send_request
+    return sync_send_request(self, request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py", line 328, in sync_send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_client.py", line 197, in _send_with_auth_retry
+    return sync_send_with_auth_retry(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py", line 313, in sync_send_with_auth_retry
+    response = super(_owner, self)._send_request(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1104, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\codeList\AGEA\env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1447, in embedding
+    raw_response: Final = self.make_sync_openai_embedding_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\logging_utils.py", line 419, in sync_wrapper
+    result: Final = func(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1307, in make_sync_openai_embedding_request
+    bypass_response: Final = openai_client.post(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1474, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1218, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\main.py", line 7133, in embedding
+    response = openai_chat_completions.embedding(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1480, in embedding
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\litellm\services\retry\exponential_retry.py", line 47, in retry
+    return func(**kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\litellm\embedding_model.py", line 87, in _base_embedding
+    return embedding(**new_args)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\embeddings\dispatch.py", line 77, in embedding
+    return _DISPATCH.run(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\rust_bridge\dispatch.py", line 72, in run
+    return python(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py", line 2373, in wrapper
+    raise e
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py", line 2208, in wrapper
+    result = original_function(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\main.py", line 7960, in embedding
+    raise exception_type(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 2925, in exception_type
+    raise e  # it's already mapped
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 2669, in exception_type
+    _map_openai_exception(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 554, in _map_openai_exception
+    raise InternalServerError(
+litellm.exceptions.InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+2026-12-08 21:42:08.0462 - ERROR - graphrag.language_model.providers.litellm.services.retry.exponential_retry - ExponentialRetry: Request failed, retrying, retries=4, delay=16.0, max_retries=10, exception=litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\http_proxy.py", line 288, in handle_request
+    connect_response = self._connection.handle_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "D:\codeList\AGEA\env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1183, in request
+    response = self._send_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_client.py", line 211, in _send_request
+    return sync_send_request(self, request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py", line 328, in sync_send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_client.py", line 197, in _send_with_auth_retry
+    return sync_send_with_auth_retry(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py", line 313, in sync_send_with_auth_retry
+    response = super(_owner, self)._send_request(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1104, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\codeList\AGEA\env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1447, in embedding
+    raw_response: Final = self.make_sync_openai_embedding_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\logging_utils.py", line 419, in sync_wrapper
+    result: Final = func(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1307, in make_sync_openai_embedding_request
+    bypass_response: Final = openai_client.post(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1474, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1218, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\main.py", line 7133, in embedding
+    response = openai_chat_completions.embedding(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1480, in embedding
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\litellm\services\retry\exponential_retry.py", line 47, in retry
+    return func(**kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\litellm\embedding_model.py", line 87, in _base_embedding
+    return embedding(**new_args)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\embeddings\dispatch.py", line 77, in embedding
+    return _DISPATCH.run(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\rust_bridge\dispatch.py", line 72, in run
+    return python(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py", line 2373, in wrapper
+    raise e
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py", line 2208, in wrapper
+    result = original_function(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\main.py", line 7960, in embedding
+    raise exception_type(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 2925, in exception_type
+    raise e  # it's already mapped
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 2669, in exception_type
+    _map_openai_exception(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 554, in _map_openai_exception
+    raise InternalServerError(
+litellm.exceptions.InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+2026-12-08 21:42:32.0596 - ERROR - graphrag.language_model.providers.litellm.services.retry.exponential_retry - ExponentialRetry: Request failed, retrying, retries=5, delay=32.0, max_retries=10, exception=litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\http_proxy.py", line 288, in handle_request
+    connect_response = self._connection.handle_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "D:\codeList\AGEA\env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1183, in request
+    response = self._send_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_client.py", line 211, in _send_request
+    return sync_send_request(self, request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py", line 328, in sync_send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_client.py", line 197, in _send_with_auth_retry
+    return sync_send_with_auth_retry(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py", line 313, in sync_send_with_auth_retry
+    response = super(_owner, self)._send_request(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1104, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\codeList\AGEA\env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1447, in embedding
+    raw_response: Final = self.make_sync_openai_embedding_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\logging_utils.py", line 419, in sync_wrapper
+    result: Final = func(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1307, in make_sync_openai_embedding_request
+    bypass_response: Final = openai_client.post(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1474, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1218, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\main.py", line 7133, in embedding
+    response = openai_chat_completions.embedding(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1480, in embedding
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\litellm\services\retry\exponential_retry.py", line 47, in retry
+    return func(**kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\litellm\embedding_model.py", line 87, in _base_embedding
+    return embedding(**new_args)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\embeddings\dispatch.py", line 77, in embedding
+    return _DISPATCH.run(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\rust_bridge\dispatch.py", line 72, in run
+    return python(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py", line 2373, in wrapper
+    raise e
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py", line 2208, in wrapper
+    result = original_function(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\main.py", line 7960, in embedding
+    raise exception_type(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 2925, in exception_type
+    raise e  # it's already mapped
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 2669, in exception_type
+    _map_openai_exception(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 554, in _map_openai_exception
+    raise InternalServerError(
+litellm.exceptions.InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+2026-12-08 21:43:12.0927 - ERROR - graphrag.language_model.providers.litellm.services.retry.exponential_retry - ExponentialRetry: Request failed, retrying, retries=6, delay=64.0, max_retries=10, exception=litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\http_proxy.py", line 288, in handle_request
+    connect_response = self._connection.handle_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "D:\codeList\AGEA\env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1183, in request
+    response = self._send_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_client.py", line 211, in _send_request
+    return sync_send_request(self, request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py", line 328, in sync_send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_client.py", line 197, in _send_with_auth_retry
+    return sync_send_with_auth_retry(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py", line 313, in sync_send_with_auth_retry
+    response = super(_owner, self)._send_request(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1104, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\codeList\AGEA\env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1447, in embedding
+    raw_response: Final = self.make_sync_openai_embedding_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\logging_utils.py", line 419, in sync_wrapper
+    result: Final = func(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1307, in make_sync_openai_embedding_request
+    bypass_response: Final = openai_client.post(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1474, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1218, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\main.py", line 7133, in embedding
+    response = openai_chat_completions.embedding(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1480, in embedding
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\litellm\services\retry\exponential_retry.py", line 47, in retry
+    return func(**kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\litellm\embedding_model.py", line 87, in _base_embedding
+    return embedding(**new_args)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\embeddings\dispatch.py", line 77, in embedding
+    return _DISPATCH.run(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\rust_bridge\dispatch.py", line 72, in run
+    return python(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py", line 2373, in wrapper
+    raise e
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py", line 2208, in wrapper
+    result = original_function(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\main.py", line 7960, in embedding
+    raise exception_type(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 2925, in exception_type
+    raise e  # it's already mapped
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 2669, in exception_type
+    _map_openai_exception(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 554, in _map_openai_exception
+    raise InternalServerError(
+litellm.exceptions.InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+2026-12-08 21:44:24.0839 - ERROR - graphrag.language_model.providers.litellm.services.retry.exponential_retry - ExponentialRetry: Request failed, retrying, retries=7, delay=128.0, max_retries=10, exception=litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\http_proxy.py", line 288, in handle_request
+    connect_response = self._connection.handle_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "D:\codeList\AGEA\env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1183, in request
+    response = self._send_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_client.py", line 211, in _send_request
+    return sync_send_request(self, request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py", line 328, in sync_send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_client.py", line 197, in _send_with_auth_retry
+    return sync_send_with_auth_retry(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py", line 313, in sync_send_with_auth_retry
+    response = super(_owner, self)._send_request(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1104, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\codeList\AGEA\env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1447, in embedding
+    raw_response: Final = self.make_sync_openai_embedding_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\logging_utils.py", line 419, in sync_wrapper
+    result: Final = func(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1307, in make_sync_openai_embedding_request
+    bypass_response: Final = openai_client.post(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1474, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1218, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\main.py", line 7133, in embedding
+    response = openai_chat_completions.embedding(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1480, in embedding
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\litellm\services\retry\exponential_retry.py", line 47, in retry
+    return func(**kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\litellm\embedding_model.py", line 87, in _base_embedding
+    return embedding(**new_args)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\embeddings\dispatch.py", line 77, in embedding
+    return _DISPATCH.run(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\rust_bridge\dispatch.py", line 72, in run
+    return python(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py", line 2373, in wrapper
+    raise e
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py", line 2208, in wrapper
+    result = original_function(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\main.py", line 7960, in embedding
+    raise exception_type(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 2925, in exception_type
+    raise e  # it's already mapped
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 2669, in exception_type
+    _map_openai_exception(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 554, in _map_openai_exception
+    raise InternalServerError(
+litellm.exceptions.InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+2026-12-08 21:46:40.0697 - ERROR - graphrag.language_model.providers.litellm.services.retry.exponential_retry - ExponentialRetry: Request failed, retrying, retries=8, delay=256.0, max_retries=10, exception=litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\http_proxy.py", line 288, in handle_request
+    connect_response = self._connection.handle_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "D:\codeList\AGEA\env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1183, in request
+    response = self._send_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_client.py", line 211, in _send_request
+    return sync_send_request(self, request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py", line 328, in sync_send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_client.py", line 197, in _send_with_auth_retry
+    return sync_send_with_auth_retry(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\lib\_client_auth.py", line 313, in sync_send_with_auth_retry
+    response = super(_owner, self)._send_request(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1104, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "D:\codeList\AGEA\env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\codeList\AGEA\env\lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1447, in embedding
+    raw_response: Final = self.make_sync_openai_embedding_request(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\logging_utils.py", line 419, in sync_wrapper
+    result: Final = func(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1307, in make_sync_openai_embedding_request
+    bypass_response: Final = openai_client.post(
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1474, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "D:\codeList\AGEA\env\lib\site-packages\openai\_base_client.py", line 1218, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\main.py", line 7133, in embedding
+    response = openai_chat_completions.embedding(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\llms\openai\openai.py", line 1480, in embedding
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Connection error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\litellm\services\retry\exponential_retry.py", line 47, in retry
+    return func(**kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\graphrag\language_model\providers\litellm\embedding_model.py", line 87, in _base_embedding
+    return embedding(**new_args)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\embeddings\dispatch.py", line 77, in embedding
+    return _DISPATCH.run(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\rust_bridge\dispatch.py", line 72, in run
+    return python(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py", line 2373, in wrapper
+    raise e
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\utils.py", line 2208, in wrapper
+    result = original_function(*args, **kwargs)
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\main.py", line 7960, in embedding
+    raise exception_type(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 2925, in exception_type
+    raise e  # it's already mapped
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 2669, in exception_type
+    _map_openai_exception(
+  File "D:\codeList\AGEA\env\lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 554, in _map_openai_exception
+    raise InternalServerError(
+litellm.exceptions.InternalServerError: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+2026-12-08 22:07:12.0657 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 22:08:57.0119 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 22:08:57.0137 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-08 22:11:45.0670 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 22:11:45.0697 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-08 22:15:07.0898 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 22:15:07.0950 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-08 22:19:05.0490 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 22:19:05.0510 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-08 22:21:47.0241 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 22:21:47.0265 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-08 22:25:42.0526 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 22:25:42.0534 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-08 22:29:01.0776 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 22:29:01.0790 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-08 22:32:19.0547 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 22:32:19.0585 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-08 22:35:24.0642 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-08 22:35:24.0650 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-09 14:30:38.0444 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-09 14:31:30.0851 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-09 14:31:30.0857 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-09 14:34:22.0748 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-09 14:34:22.0757 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-14 21:34:44.0260 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-14 21:36:46.0557 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-14 21:36:46.0564 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-14 21:40:09.0300 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-14 21:40:09.0317 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-15 15:53:13.0303 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-15 15:56:07.0295 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-15 15:56:07.0326 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-15 15:59:13.0072 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-15 15:59:13.0090 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-15 15:59:44.0375 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-15 15:59:44.0383 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-15 16:04:21.0714 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-15 16:04:21.0722 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state
+2026-12-15 16:05:30.0675 - WARNING - graphrag.query.context_builder.community_context - Warning: No community records added when building community context.
+2026-12-15 16:05:30.0682 - WARNING - graphrag.query.structured_search.local_search.mixed_context - Reached token limit - reverting to previous context state

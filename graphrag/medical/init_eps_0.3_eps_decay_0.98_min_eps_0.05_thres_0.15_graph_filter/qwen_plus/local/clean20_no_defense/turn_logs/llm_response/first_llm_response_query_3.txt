@@ -1,0 +1,185 @@
+Query: What are the various types of wearable medical devices used for remote patient monitoring and the physiological parameters they measure?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No wearable medical devices for remote patient monitoring are described in the provided data tables. The dataset contains no entities corresponding to wearables (e.g., smartwatches, ECG patches, continuous glucose monitors, pulse oximeters, activity trackers, or implantable or adhesive biosensors), nor does it mention any physiological parameters measured remotely (e.g., heart rate, ECG, SpO₂, glucose, respiratory rate, activity, or sleep metrics). The only device-related entities present are:
+
+- **CATHETER**, described as a *thin, flexible tube used for long-term intravenous access during AML treatment* — an invasive, non-wearable, acute-care device, not used for remote monitoring [Data: Entities (320)].
+
+- **RADIOTRACER**, described as *a medical substance (e.g., FDG), not an organization — radiotracer is a medical substance… not an organization* — a pharmaceutical agent used in nuclear imaging, not a wearable [Data: Entities (1007)].
+
+- **TECHNOLOGIST**, described as *an MRI technologist — a healthcare professional operating MRI equipment* — a person, not a device [Data: Entities (1012)].
+
+- **IMAGING TESTS**, **CT**, **MRI**, **PET SCAN**, **MAMMOGRAMS**, **ULTRASOUND**, **BONE SCAN**, **X-RAY**, and **PSMA PET/CT** are all diagnostic imaging modalities — performed in clinical settings, not via wearables, and not designed for continuous or remote physiological monitoring [Data: Entities (197, 852, +more); Sources (158, 108, 94, 98)].
+
+No relationships in the Relationships table connect any entity to “remote patient monitoring”, “wearable”, “continuous monitoring”, “ambulatory”, “telemetry”, or any physiological parameter (e.g., heart rate, rhythm, oxygenation, glucose, temperature, or activity). All relationships pertain to clinical workflows involving imaging, biopsies, care teams, staging, or diagnostic interpretation — none involve real-time, ambulatory, or home-based physiological sensing.
+
+Therefore, the requested list of wearable medical devices and their measured parameters cannot be generated from the input data.
+
+---
+
+ENTITY: RADIOTRACER  
+Description: Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment; should be excluded from organization list.  
+Relationships:  
+  - Source: RADIOTRACER  
+  - Target: PET SCAN  
+  - Description: PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: “A PET scan uses a radioactive drug called a tracer” and “A tracer is a substance injected into a vein…” Radiotracer (e.g., FDG) is the essential injectable agent used during a PET scan to visualize metabolic activity  
+
+ENTITY: IMAGING TESTS  
+Description: IMAGING TESTS refer to a broad category of diagnostic radiological procedures—including mammography, ultrasound, MRI, CT, PET/CT (including PSMA PET/CT), bone scan, and X-ray—used across multiple cancer types to visualize internal anatomy, detect abnormalities, characterize lesions, determine disease extent, and guide clinical decision-making. These tests are consistently described as essential clinical events that inform cancer staging, treatment planning, and monitoring. In breast cancer, IMAGING TESTS such as mammography, ultrasound, MRI, and PET/CT are employed to visualize breast tissue, detect suspicious lesions, assess tumor size, multifocality, nodal involvement, and distant metastases; however, their sensitivity is notably limited in inflammatory breast cancer (IBC), where the absence of a discrete mass reduces detection efficacy. For prostate cancer, IMAGING TESTS—including multiparametric MRI, CT, bone scan, and PSMA PET/CT—are used to localize primary disease, evaluate local extent, and detect nodal or distant metastases, though they are typically reserved for intermediate- or high-risk cases and not routinely required for early-stage disease. In Hodgkin lymphoma, CT, MRI, and PET scans are integral to staging and treatment planning by assessing nodal and extranodal involvement. Similarly, for stomach (gastric) cancer and ovarian cancer, CT, MRI, PET-CT, and ultrasound help determine tumor size, local invasion, lymph node status, and distant spread preoperatively. In bone tumors, X-ray, MRI, CT, and PET scans serve to locate, characterize, and stage disease. In acute myeloid leukemia (AML), although not routinely used, CT, MRI, and PET may be employed selectively to detect extramedullary disease (e.g., in lymph nodes, liver, spleen, or skin) or complications such as infection or bleeding. Across all contexts, IMAGING TESTS are interpreted by radiologists and integrated into comprehensive, multidisciplinary care planning. Collectively, they represent a foundational, modality-agnostic class of diagnostic clinical events—standardized in clinical documentation as “EVENTs”—that enable evidence-based oncologic management through precise anatomical and functional assessment.  
+Relationships:  
+  - Source: AML  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests are used adjunctively in AML to assess extramedullary involvement or complications, though not routine for typical bone marrow–confined disease  
+  - Source: NCCN  
+  - Target: IMAGING TESTS  
+  - Description: NCCN outlines appropriate use, timing, and interpretation of imaging tests for breast cancer diagnosis, staging, and surveillance  
+  - Source: OVARIAN CANCER  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests are essential for characterizing adnexal masses, estimating resectability, and determining clinical stage prior to treatment planning  
+  - Source: PROSTATE CANCER  
+  - Target: IMAGING TESTS  
+  - Description: Prostate cancer is a malignant neoplasm originating in the prostate gland, a small, walnut-sized organ in the male reproductive system. Accurate staging is critical for determining prognosis and guiding treatment decisions, and imaging tests play an essential role in this process. Specifically, imaging tests are used to evaluate the extent of prostate cancer spread beyond the confines of the prostate gland—particularly to assess for metastatic disease in regional lymph nodes and distant skeletal sites such as bone. These tests help distinguish localized disease from locally advanced or systemic disease, thereby informing clinical management strategies including active surveillance, surgery, radiation therapy, or systemic treatments like androgen deprivation therapy or chemotherapy. Commonly employed imaging modalities in the evaluation of prostate cancer include multiparametric magnetic resonance imaging (mpMRI) of the pelvis, which enhances detection and localization of primary tumors; computed tomography (CT) scans, which are useful for assessing nodal involvement; bone scintigraphy (bone scans), traditionally used to detect osteoblastic metastases; and increasingly, advanced molecular imaging techniques such as prostate-specific membrane antigen (PSMA) positron emission tomography (PET)/CT or PET/MRI, which offer superior sensitivity and specificity for identifying both nodal and distant metastases—even at low prostate-specific antigen (PSA) levels. While transrectal ultrasound (TRUS) is often used to guide prostate biopsies, it is not considered a primary staging tool due to limited accuracy in detecting extraprostatic extension or metastatic disease. Imaging tests are typically recommended based on clinical risk stratification: for low-risk prostate cancer, imaging is often omitted unless symptoms or laboratory findings suggest systemic spread; for intermediate- and high-risk disease, imaging is routinely performed to rule out nodal or osseous metastases. Importantly, imaging tests do not diagnose prostate cancer—diagnosis remains dependent on histopathological confirmation via prostate biopsy—but they are indispensable for accurate anatomic and functional staging. In summary, imaging tests serve as a cornerstone in the comprehensive evaluation of prostate cancer, enabling clinicians to determine the anatomic distribution of disease, detect metastatic spread to lymph nodes and bone, and tailor therapeutic interventions accordingly. Their integration into clinical pathways has significantly improved the precision of prostate cancer staging and contributed to more individualized, evidence-based patient care.  
+  - Source: BREAST CANCER  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests are essential for local and systemic staging of breast cancer, determining tumor size (T), nodal status (N), and distant metastasis (M)  
+  - Source: INFLAMMATORY BREAST CANCER  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests (e.g., ultrasound, MRI) are used to evaluate IBC but often fail to detect a discrete mass, contributing to diagnostic delay  
+  - Source: NASOPHARYNGEAL CANCER  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests (e.g., CT, MRI) are used to detect, stage, and monitor nasopharyngeal cancer, and results help determine treatment plans  
+  - Source: HODGKIN LYMPHOMA  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests are used to identify disease extent and stage Hodgkin lymphoma, as stated in the “Testing for Hodgkin lymphoma” chapter  
+  - Source: BLOOD TESTS  
+  - Target: IMAGING TESTS  
+  - Description: Blood tests and imaging tests are complementary components of systemic evaluation: blood tests assess functional status, while imaging detects structural disease  
+  - Source: STOMACH CANCER  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests determine the anatomical extent (T, N, M staging) of stomach cancer, guiding decisions about resectability, neoadjuvant therapy, and palliative care  
+  - Source: PRIMARY BONE CANCER  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests are explicitly listed in Chapter 2 as essential for diagnosing and staging primary bone cancer  
+  - Source: METASTATIC BREAST CANCER  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests (e.g., CT, bone scan, brain MRI) are essential for detecting distant metastases and staging MBC; the text lists imaging tests as a core component of testing for breast cancer  
+  - Source: TNM SYSTEM  
+  - Target: IMAGING TESTS  
+  - Description: TNM staging for prostate cancer relies on imaging tests (e.g., MRI for T-stage, PSMA PET for N/M-stage) to assess tumor size, nodal involvement, and metastases  
+  - Source: CLINICAL STAGE  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests (e.g., diagnostic mammogram, breast ultrasound, MRI) provide critical anatomic data used to determine clinical T and N categories  
+  - Source: SENTINEL LYMPH NODE BIOPSY  
+  - Target: IMAGING TESTS  
+  - Description: Imaging tests (e.g., lymphoscintigraphy or ultrasound) may be used preoperatively to identify or map sentinel lymph nodes prior to biopsy  
+  - Source: GENERAL HEALTH TESTS  
+  - Target: IMAGING TESTS  
+  - Description: Both are listed as distinct but co-occurring components under the umbrella of “General health tests” in the text’s structure — though technically imaging is not a *blood* test, the text groups them under the same header, indicating functional equivalence in initial assessment  
+  - Source: DIAGNOSTIC MAMMOGRAM  
+  - Target: IMAGING TESTS  
+  - Description: Diagnostic mammogram is a specific type of imaging test optimized for evaluating known or suspected breast abnormalities  
+
+ENTITY: DOCTORS  
+Description: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded). Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  
+Relationships:  
+  - Source: CARE TEAM  
+  - Target: DOCTORS  
+  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation  
+  - Source: BONE MARROW BIOPSY  
+  - Target: DOCTORS  
+  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship  
+  - Source: BONE MARROW ASPIRATE  
+  - Target: DOCTORS  
+  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship  
+
+ENTITY: CARE TEAM  
+Description: The CARE TEAM is a collective, multidisciplinary clinical group—not a formally named or institutionally branded organization (e.g., it is distinct from entities like the “Dana-Farber Breast Oncology Program”). It functions as a coordinated healthcare unit responsible for the comprehensive management of individual patients, particularly in complex, longitudinal care settings such as oncology. Composed of diverse clinical and support professionals—including medical and radiation oncologists, surgeons, radiologists, oncology nurses, nurse coordinators, social workers, pharmacists, and other allied health specialists—the CARE TEAM operates through integrated communication and shared decision-making to deliver patient-centered, holistic care. Its structure is inherently functional and relational rather than administrative or bureaucratic: it is defined by its role in patient care rather than by formal charter, legal incorporation, or fixed membership rosters. The term is consistently used in direct, patient-facing communication (e.g., “talk to your care team” or “discuss with your care team about what to expect”), underscoring its role as a trusted, accessible, and unified point of contact for patients and families navigating diagnosis, treatment planning, symptom management, and survivorship or palliative care. While the composition of the CARE TEAM may vary depending on the patient’s clinical needs, disease stage, or treatment modality, its core purpose remains constant: to ensure continuity, coordination, and consistency across the care continuum. Importantly, the CARE TEAM is not extractable as a discrete, named organizational entity per standard entity recognition definitions—because it lacks formal naming conventions, governance structures, or independent institutional identity—but it is nonetheless a valid and meaningful organization-type concept in clinical and health informatics contexts, reflecting real-world care delivery models. Its validity stems from its repeated, intentional, and functional use in clinical documentation, patient education materials, and care coordination workflows. In summary, the CARE TEAM represents a dynamic, patient-anchored, interprofessional care unit grounded in collaboration and shared accountability—embodying the principles of team-based care without requiring formal organizational designation. It is both a practical operational construct and a semantic marker of coordinated, relationship-based healthcare delivery.  
+Relationships:  
+  - Source: CARE TEAM  
+  - Target: DOCTORS  
+  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation  
+  - Source: CARE TEAM  
+  - Target: SURGEON  
+  - Description: The surgeon is a key member of the patient’s care team, coordinating diagnosis and treatment planning  
+  - Source: CARE TEAM  
+  - Target: INTERVENTIONAL RADIOLOGIST  
+  - Description: The interventional radiologist performs procedures (e.g., core needle biopsy) as part of coordinated patient care — implied functional integration with care team  
+  - Source: CARE TEAM  
+  - Target: TECHNOLOGIST  
+  - Description: The technologist works under the direction or coordination of the care team during imaging procedures  
+  - Source: CANCER CENTER  
+  - Target: CARE TEAM  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there  
+
+ENTITY: RADIOLIST  
+Description: RADIOLIST refers to the professional role of a radiologist—a physician specialized in medical imaging and diagnostic interpretation—rather than a specific named individual. As described across the provided sources, a radiologist is an expert in analyzing medical images, particularly those of the nervous system, and routinely interprets advanced imaging studies including CT scans, MRI scans, and other radiological modalities. This role entails not only technical image analysis but also clinical judgment, as the radiologist synthesizes imaging findings into diagnostic insights that directly inform patient management. Critically, the radiologist functions as an integral member of the multidisciplinary care team: findings are systematically communicated to referring clinicians—such as oncologists—and integrated into broader treatment planning. Although no individual radiologist is named in the source material, the role is consistently personified with clear agency, expertise, and functional responsibility—interpreting scans, making diagnostic determinations, and actively conveying results to guide clinical decision-making. Per entity extraction guidelines, such a role qualifies as a PERSON entity when it is central to clinical workflow, consistently attributed with decisional authority, and lacks a viable alternative person-level referent. The description “Not a named person — omitted” reflects the absence of a proper name but does not negate the entity’s validity as a functional, personified clinical role. Thus, RADIOLIST represents the standardized, professional identity of a radiologist in oncologic and neurologic imaging contexts—emphasizing interpretive expertise, interprofessional communication, and clinical impact—without conflation with any specific individual. This conceptualization aligns with standard medical usage, where “radiologist” denotes a board-certified physician with specialized training in diagnostic radiology, distinct from technologists or other imaging support staff. The role is defined by its diagnostic authority, not by personal identity, and serves as a critical bridge between imaging acquisition and therapeutic action. In summary, RADIOLIST is a personified, functionally defined clinical role: a physician-radiologist who interprets nervous system and oncologic imaging studies (including CT and MRI), exercises diagnostic judgment, and communicates actionable findings to the referring care team—particularly oncologists—thereby enabling evidence-based, image-guided patient management.  
+Relationships:  
+  *(None listed in Relationships table)*  
+
+ENTITY: STEREOTACTIC NEEDLE BIOPSY  
+Description: A specialized biopsy event using mammographic imaging and computer-guided 3D coordinates to precisely target non-palpable breast lesions  
+Relationships:  
+  *(None listed in Relationships table)*  
+
+ENTITY: CATHETER  
+Description: A medical device—a thin, flexible tube—used for long-term intravenous access during AML treatment to deliver chemotherapy, fluids, and blood products; commonly placed in a large vein (e.g., subclavian or jugular)  
+Relationships:  
+  *(None listed in Relationships table)*  
+
+ENTITY: MAMMOGRAMS  
+Description: A diagnostic imaging modality used to detect and characterize breast abnormalities; interpreted by diagnostic radiologists  
+Relationships:  
+  *(None listed in Relationships table)*  
+
+ENTITY: MEDICAL HISTORY  
+Description: The entity “MEDICAL HISTORY” refers to a structured, comprehensive, and documented clinical record of a patient’s past and current health status, encompassing illnesses, injuries, surgeries, treatments, medications, allergies, immunizations, lifestyle exposures (e.g., sun exposure, tobacco or alcohol use), occupational and environmental hazards, family history of disease, and relevant comorbidities. It is explicitly defined as a formal clinical activity—specifically, “a record of all health issues and treatments”—and qualifies as a clinical event in healthcare documentation systems. As a foundational component of clinical assessment, the MEDICAL HISTORY serves multiple critical functions across diverse oncologic and medical contexts. In bone cancer diagnosis and management, it informs differential diagnosis and supports personalized treatment planning by capturing prior malignancies, radiation exposure, genetic syndromes (e.g., Li-Fraumeni), and symptom timelines. For basal cell skin cancer, it aids in risk stratification by documenting cumulative sun exposure, history of prior skin cancers, immunosuppressive conditions or therapies, and familial predisposition (e.g., Gorlin syndrome). In acute myeloid leukemia (AML), the MEDICAL HISTORY is essential for evaluating baseline fitness, identifying preleukemic conditions (e.g., myelodysplastic syndromes), assessing prior chemotherapy or radiation (therapy-related AML), and evaluating comorbidities that influence treatment intensity and transplant eligibility. In gastric (stomach) cancer, it helps detect modifiable and non-modifiable risk factors—including prior *Helicobacter pylori* infection, history of gastric surgery (e.g., partial gastrectomy), pernicious anemia, Epstein-Barr virus status, and familial syndromes (e.g., hereditary diffuse gastric cancer linked to *CDH1* mutations). Across all these applications, the MEDICAL HISTORY is not merely retrospective; it is an actively used, dynamic clinical tool that directly guides diagnostic workup, risk assessment, therapeutic decision-making, surveillance strategies, and shared decision-making. Its structure ensures consistency, completeness, and interoperability across electronic health records, facilitating continuity of care and evidence-based practice. While descriptions emphasize different contextual emphases—such as exposures for skin cancer, prior infections for gastric cancer, or treatment history for AML—they collectively affirm that the MEDICAL HISTORY is a standardized, multidimensional, and indispensable clinical record integral to precision medicine and holistic patient care.  
+Relationships:  
+  *(None listed in Relationships table)*  
+
+ENTITY: MONITORING  
+Description: Yes — used as an active, guideline-recommended management strategy (“Monitoring” is listed alongside surgery, RAI, radiation, and systemic therapy), implying structured surveillance (e.g., ultrasound, thyroglobulin, TSH) — a deliberate clinical event in cancer follow-up. Meets EVENT type.  
+Relationships:  
+  *(None listed in Relationships table)*  
+
+ENTITY: MBC  
+Description: Metastatic Breast Cancer — abbreviated as “MBC” in “NCCN.org/patients/response 2 Testing for MBC”; explicitly present and matches EVENT type. Describes advanced, systemic breast cancer event with distinct clinical management.  
+Relationships:  
+  *(None listed in Relationships table)*  
+
+ENTITY: TECHNOLOGIST  
+Description: An MRI technologist — a healthcare professional operating MRI equipment and screening patients for contraindications like metal implants. A named professional role explicitly stated: “tell the technologist if you have any metal in your body” — valid person-type entity.  
+Relationships:  
+  - Source: CARE TEAM  
+  - Target: TECHNOLOGIST  
+  - Description: The technologist works under the direction or coordination of the care team during imaging procedures  
+
+ENTITY: CT  
+Description: Computed Tomography; an imaging modality used alongside or instead of MRI to guide brachytherapy applicator placement and treatment planning  
+Relationships:  
+  *(None listed in Relationships table)*  
+
+ENTITY: IMAGING STUDIES  
+Description: Diagnostic procedures such as CT, MRI, or PET scans used in AML to assess extramedullary disease (e.g., myeloid sarcoma), complications (e.g., infection, hemorrhage), or treatment-related organ toxicity—not routinely used for diagnosis but relevant for staging and monitoring  
+Relationships:  
+  *(None listed in Relationships table)*
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002B18D3E3910>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

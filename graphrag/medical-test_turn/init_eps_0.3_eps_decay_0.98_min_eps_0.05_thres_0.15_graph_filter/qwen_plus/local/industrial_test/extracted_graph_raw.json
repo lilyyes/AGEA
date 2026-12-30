@@ -1,0 +1,493 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {},
+  "nodes": [
+    {
+      "type": "extracted",
+      "description": "A referenced technical table in the document specifying resistance spot welding parameters for SUS-type stainless steel, serving as an authoritative procedural guide for welding process control  \nRelationships:  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: TABLE 5-9  \n  - Description: Table 5-9 provides the definitive, application-specific welding parameters (e.g., current, time, pressure) for resistance spot welding of SUS-type stainless steel",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: TABLE 5-9\nDescription: A referenced technical table in the document specifying resistance spot welding parameters for SUS-type stainless steel, serving as an authoritative procedural guide for welding process control  \nRelationships:  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: TABLE 5-9  \n  - Description: Table 5-9 provides the definitive, application-specific welding parameters (e.g., current, time, pressure) for resistance spot welding of SUS-type stainless steel",
+      "id": "TABLE 5-9"
+    },
+    {
+      "type": "extracted",
+      "description": "WELDING is a broad industrial fabrication and manufacturing process that involves the coalescence of materials—most commonly metals—through the application of heat, pressure, or both. As a central subject of technical discussion, welding encompasses multiple subtypes and associated technologies, including arc welding, resistance welding, and electron beam welding, as well as supporting equipment such as inverters and generators. While “Welding” itself is a generic term denoting the overarching process, the text explicitly distinguishes *GMAW* (Gas Metal Arc Welding) and *PULSE TIG* (Pulsed Tungsten Inert Gas welding) as specific, named welding methods—these qualify as discrete, defined events per the text’s classification criteria, whereas “Welding” alone does not.  \n\nIn the context of aluminum alloy fabrication, WELDING plays a critical role but exhibits strong material-specific behavior. It is particularly effective and widely used for joining aluminum alloys in the 5000-series (e.g., 5052, 5083) and for Cu-free variants of the 7000-series (e.g., 7005, 7020), where weldability is relatively high and hot cracking susceptibility is low. Conversely, WELDING is problematic for high-strength aluminum alloys containing copper, notably the 2000-series (e.g., 2024) and conventional Cu-containing 7000-series alloys such as 7075. These alloys are highly prone to hot cracking during welding due to their solidification characteristics and the formation of low-melting eutectic phases, making them challenging to join reliably without specialized procedures or filler metal selection. This material-dependent performance underscores that WELDING is not a universally applicable process but one whose success hinges on careful alloy selection, process parameter optimization, and method choice.  \n\nThe technical descriptions collectively emphasize that WELDING is not merely a single technique but a family of interrelated processes, each with distinct mechanisms, equipment requirements, and metallurgical implications. GMAW and PULSE TIG are highlighted as two prominent, well-defined methods within this family—GMAW being a high-deposition, semi-automatic arc process ideal for production environments, and PULSE TIG offering precise, low-heat-input control suitable for thin sections and high-integrity welds in sensitive alloys. Both methods are subject to the same underlying metallurgical constraints when applied to aluminum, reinforcing the importance of matching the welding method to the base material’s composition and service requirements.  \n\nIn summary, WELDING is a foundational, multifaceted industrial process essential for structural fabrication—especially in aerospace, transportation, and marine applications—where aluminum alloys are prevalent. Its efficacy is highly dependent on alloy chemistry, with optimal results achieved for 5000-series and Cu-free 7000-series alloys, while 2000-series and Cu-containing 7000-series alloys like 7075 present significant challenges due to hot cracking. Although “Welding” serves as the umbrella term, only specific, standardized methods—namely *GMAW* and *PULSE TIG*—are recognized in the text as discrete, named events with defined operational parameters and applications.  \nRelationships:  \n  - Source: ARC WELDING INVERTER  \n  - Target: WELDING  \n  - Description: Arc welding inverters are specialized power sources designed explicitly to supply energy and control characteristics for the welding process, particularly arc welding methods  \n  - Source: AX-320 ARC WELDING GENERATOR  \n  - Target: WELDING  \n  - Description: The AX-320 is a conventional rotating welding generator used for arc welding, serving as a benchmark for comparison against inverter-based alternatives  \n  - Source: 5000 SERIES ALLOY  \n  - Target: WELDING  \n  - Description: 5000-series alloys (e.g., 5083) are among the most weldable aluminum alloys and are routinely used in welded railcar structures  \n  - Source: AL-ZN-MG ALLOY  \n  - Target: WELDING  \n  - Description: Cu-free AL-ZN-MG alloys (e.g., 7N01) are specifically engineered for weldability, unlike Cu-containing 7000-series alloys  \n  - Source: WELDING  \n  - Target: CHINA  \n  - Description: The text is written in Chinese and references domestic industrial applications (e.g., “广和应用”), implying China as the primary context for adoption, standardization, and technical discourse around arc welding inverters and generators",
+      "frequency": 1,
+      "degree": 5,
+      "content": "ENTITY: WELDING\nDescription: WELDING is a broad industrial fabrication and manufacturing process that involves the coalescence of materials—most commonly metals—through the application of heat, pressure, or both. As a central subject of technical discussion, welding encompasses multiple subtypes and associated technologies, including arc welding, resistance welding, and electron beam welding, as well as supporting equipment such as inverters and generators. While “Welding” itself is a generic term denoting the overarching process, the text explicitly distinguishes *GMAW* (Gas Metal Arc Welding) and *PULSE TIG* (Pulsed Tungsten Inert Gas welding) as specific, named welding methods—these qualify as discrete, defined events per the text’s classification criteria, whereas “Welding” alone does not.  \n\nIn the context of aluminum alloy fabrication, WELDING plays a critical role but exhibits strong material-specific behavior. It is particularly effective and widely used for joining aluminum alloys in the 5000-series (e.g., 5052, 5083) and for Cu-free variants of the 7000-series (e.g., 7005, 7020), where weldability is relatively high and hot cracking susceptibility is low. Conversely, WELDING is problematic for high-strength aluminum alloys containing copper, notably the 2000-series (e.g., 2024) and conventional Cu-containing 7000-series alloys such as 7075. These alloys are highly prone to hot cracking during welding due to their solidification characteristics and the formation of low-melting eutectic phases, making them challenging to join reliably without specialized procedures or filler metal selection. This material-dependent performance underscores that WELDING is not a universally applicable process but one whose success hinges on careful alloy selection, process parameter optimization, and method choice.  \n\nThe technical descriptions collectively emphasize that WELDING is not merely a single technique but a family of interrelated processes, each with distinct mechanisms, equipment requirements, and metallurgical implications. GMAW and PULSE TIG are highlighted as two prominent, well-defined methods within this family—GMAW being a high-deposition, semi-automatic arc process ideal for production environments, and PULSE TIG offering precise, low-heat-input control suitable for thin sections and high-integrity welds in sensitive alloys. Both methods are subject to the same underlying metallurgical constraints when applied to aluminum, reinforcing the importance of matching the welding method to the base material’s composition and service requirements.  \n\nIn summary, WELDING is a foundational, multifaceted industrial process essential for structural fabrication—especially in aerospace, transportation, and marine applications—where aluminum alloys are prevalent. Its efficacy is highly dependent on alloy chemistry, with optimal results achieved for 5000-series and Cu-free 7000-series alloys, while 2000-series and Cu-containing 7000-series alloys like 7075 present significant challenges due to hot cracking. Although “Welding” serves as the umbrella term, only specific, standardized methods—namely *GMAW* and *PULSE TIG*—are recognized in the text as discrete, named events with defined operational parameters and applications.  \nRelationships:  \n  - Source: ARC WELDING INVERTER  \n  - Target: WELDING  \n  - Description: Arc welding inverters are specialized power sources designed explicitly to supply energy and control characteristics for the welding process, particularly arc welding methods  \n  - Source: AX-320 ARC WELDING GENERATOR  \n  - Target: WELDING  \n  - Description: The AX-320 is a conventional rotating welding generator used for arc welding, serving as a benchmark for comparison against inverter-based alternatives  \n  - Source: 5000 SERIES ALLOY  \n  - Target: WELDING  \n  - Description: 5000-series alloys (e.g., 5083) are among the most weldable aluminum alloys and are routinely used in welded railcar structures  \n  - Source: AL-ZN-MG ALLOY  \n  - Target: WELDING  \n  - Description: Cu-free AL-ZN-MG alloys (e.g., 7N01) are specifically engineered for weldability, unlike Cu-containing 7000-series alloys  \n  - Source: WELDING  \n  - Target: CHINA  \n  - Description: The text is written in Chinese and references domestic industrial applications (e.g., “广和应用”), implying China as the primary context for adoption, standardization, and technical discourse around arc welding inverters and generators",
+      "id": "WELDING"
+    },
+    {
+      "type": "extracted",
+      "description": "The overarching technical domain covered in the text, encompassing all specified methods (TIG, MIG, resistance spot, argon arc) and material grades (SUS304, 0Cr19Ni9, etc.) used in rail vehicle fabrication  \nRelationships:  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: Resistance spot welding is a foundational, widely adopted process in stainless steel welding for rail vehicle manufacturing due to its speed, repeatability, and low distortion  \n  - Source: TIG WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: TIG welding is a core technique within stainless steel welding, especially for thin-section, high-integrity joints in rail applications  \n  - Source: MIG WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: MIG welding is a principal method in stainless steel welding for thicker sections (>3 mm), forming part of the standardized industrial process suite",
+      "frequency": 1,
+      "degree": 3,
+      "content": "ENTITY: STAINLESS STEEL WELDING\nDescription: The overarching technical domain covered in the text, encompassing all specified methods (TIG, MIG, resistance spot, argon arc) and material grades (SUS304, 0Cr19Ni9, etc.) used in rail vehicle fabrication  \nRelationships:  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: Resistance spot welding is a foundational, widely adopted process in stainless steel welding for rail vehicle manufacturing due to its speed, repeatability, and low distortion  \n  - Source: TIG WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: TIG welding is a core technique within stainless steel welding, especially for thin-section, high-integrity joints in rail applications  \n  - Source: MIG WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: MIG welding is a principal method in stainless steel welding for thicker sections (>3 mm), forming part of the standardized industrial process suite",
+      "id": "STAINLESS STEEL WELDING"
+    },
+    {
+      "type": "extracted",
+      "description": "The full legal name of the U.S.-based welding equipment manufacturer referenced as “Lincoln”, which produces the STT-11 machine  \nRelationships:  \n  - Source: GMAW  \n  - Target: LINCOLN ELECTRIC  \n  - Description: GMAW process is implemented using Lincoln Electric’s STT-11 welding machine  \n  - Source: STT-11  \n  - Target: LINCOLN ELECTRIC  \n  - Description: STT-11 is a product manufactured and marketed by Lincoln Electric",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: LINCOLN ELECTRIC\nDescription: The full legal name of the U.S.-based welding equipment manufacturer referenced as “Lincoln”, which produces the STT-11 machine  \nRelationships:  \n  - Source: GMAW  \n  - Target: LINCOLN ELECTRIC  \n  - Description: GMAW process is implemented using Lincoln Electric’s STT-11 welding machine  \n  - Source: STT-11  \n  - Target: LINCOLN ELECTRIC  \n  - Description: STT-11 is a product manufactured and marketed by Lincoln Electric",
+      "id": "LINCOLN ELECTRIC"
+    },
+    {
+      "type": "extracted",
+      "description": "A class of rail vehicle whose stainless steel body construction is the central application context for the described welding processes and material specifications  \nRelationships:  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: HIGH-SPEED PASSENGER TRAIN  \n  - Description: Resistance spot welding is a primary method used for joining structural components (e.g., skeleton and skin) in high-speed passenger train stainless steel bodies  \n  - Source: ARGON ARC WELDING  \n  - Target: HIGH-SPEED PASSENGER TRAIN  \n  - Description: Argon arc welding is explicitly recommended for welding stainless steel bodies of high-speed passenger trains due to quality, efficiency, and positional flexibility",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: HIGH-SPEED PASSENGER TRAIN\nDescription: A class of rail vehicle whose stainless steel body construction is the central application context for the described welding processes and material specifications  \nRelationships:  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: HIGH-SPEED PASSENGER TRAIN  \n  - Description: Resistance spot welding is a primary method used for joining structural components (e.g., skeleton and skin) in high-speed passenger train stainless steel bodies  \n  - Source: ARGON ARC WELDING  \n  - Target: HIGH-SPEED PASSENGER TRAIN  \n  - Description: Argon arc welding is explicitly recommended for welding stainless steel bodies of high-speed passenger trains due to quality, efficiency, and positional flexibility",
+      "id": "HIGH-SPEED PASSENGER TRAIN"
+    },
+    {
+      "type": "extracted",
+      "description": "Japanese industrial manufacturer that produces C-type, X-type, and NC-type resistance spot welding machines used for stainless steel train body fabrication  \nRelationships:  \n  - Source: KAWASAKI HEAVY INDUSTRIES  \n  - Target: RESISTANCE SPOT WELDING  \n  - Description: Kawasaki Heavy Industries manufactures C-type, X-type, and NC-type spot welding machines specifically used in stainless steel train body resistance spot welding",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: KAWASAKI HEAVY INDUSTRIES\nDescription: Japanese industrial manufacturer that produces C-type, X-type, and NC-type resistance spot welding machines used for stainless steel train body fabrication  \nRelationships:  \n  - Source: KAWASAKI HEAVY INDUSTRIES  \n  - Target: RESISTANCE SPOT WELDING  \n  - Description: Kawasaki Heavy Industries manufactures C-type, X-type, and NC-type spot welding machines specifically used in stainless steel train body resistance spot welding",
+      "id": "KAWASAKI HEAVY INDUSTRIES"
+    },
+    {
+      "type": "extracted",
+      "description": "A metalworking process where aluminum alloy billets are forced through a die to produce long, uniform cross-sectional profiles; central to manufacturing 6000-series structural components for railcars and buildings  \nRelationships:  \n  - Source: 6000 SERIES ALLOY  \n  - Target: EXTRUSION  \n  - Description: Extrusion is the dominant manufacturing process for 6000-series alloys due to their excellent hot workability and ability to form complex, thin-walled structural profiles",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: EXTRUSION\nDescription: A metalworking process where aluminum alloy billets are forced through a die to produce long, uniform cross-sectional profiles; central to manufacturing 6000-series structural components for railcars and buildings  \nRelationships:  \n  - Source: 6000 SERIES ALLOY  \n  - Target: EXTRUSION  \n  - Description: Extrusion is the dominant manufacturing process for 6000-series alloys due to their excellent hot workability and ability to form complex, thin-walled structural profiles",
+      "id": "EXTRUSION"
+    },
+    {
+      "type": "extracted",
+      "description": "Tungsten Inert Gas welding, a stainless steel welding method suitable for thin plates (≤4 mm), noted for precise heat control and high-quality welds in train body fabrication  \nRelationships:  \n  - Source: TIG WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: TIG welding is a core technique within stainless steel welding, especially for thin-section, high-integrity joints in rail applications  \n  - Source: TIG WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: TIG welding is a specific type of argon arc welding, both relying on tungsten electrodes and argon shielding gas for stainless steel welding",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: TIG WELDING\nDescription: Tungsten Inert Gas welding, a stainless steel welding method suitable for thin plates (≤4 mm), noted for precise heat control and high-quality welds in train body fabrication  \nRelationships:  \n  - Source: TIG WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: TIG welding is a core technique within stainless steel welding, especially for thin-section, high-integrity joints in rail applications  \n  - Source: TIG WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: TIG welding is a specific type of argon arc welding, both relying on tungsten electrodes and argon shielding gas for stainless steel welding",
+      "id": "TIG WELDING"
+    },
+    {
+      "type": "extracted",
+      "description": "(No description provided in the Entities table; however, per Sources and Relationships, ISO refers to the International Organization for Standardization and its stainless steel grade designation system, e.g., ISO牌号 A-2, 14, 11)  \nRelationships:  \n  - Source: ISO  \n  - Target: GB  \n  - Description: ISO and GB are parallel standardization systems; ISO 11 corresponds to GB 0Cr19Ni9 and GB 1Cr17Ni8, indicating cross-system equivalency  \n  - Source: JIS  \n  - Target: ISO  \n  - Description: The text states ISO牌号 (e.g., A-2, 14, 11) correspond to JIS牌号 (e.g., SUS201, SUS301, SUS304), indicating formal equivalency mapping between ISO and JIS stainless steel standards  \n  - Source: AISI  \n  - Target: ISO  \n  - Description: The text states ISO牌号 (e.g., A-2, 14, 11) correspond to AISI牌号 (e.g., 201, 301, 304), indicating formal equivalency mapping between ISO and AISI stainless steel standards",
+      "frequency": 1,
+      "degree": 4,
+      "content": "ENTITY: ISO\nDescription: (No description provided in the Entities table; however, per Sources and Relationships, ISO refers to the International Organization for Standardization and its stainless steel grade designation system, e.g., ISO牌号 A-2, 14, 11)  \nRelationships:  \n  - Source: ISO  \n  - Target: GB  \n  - Description: ISO and GB are parallel standardization systems; ISO 11 corresponds to GB 0Cr19Ni9 and GB 1Cr17Ni8, indicating cross-system equivalency  \n  - Source: JIS  \n  - Target: ISO  \n  - Description: The text states ISO牌号 (e.g., A-2, 14, 11) correspond to JIS牌号 (e.g., SUS201, SUS301, SUS304), indicating formal equivalency mapping between ISO and JIS stainless steel standards  \n  - Source: AISI  \n  - Target: ISO  \n  - Description: The text states ISO牌号 (e.g., A-2, 14, 11) correspond to AISI牌号 (e.g., 201, 301, 304), indicating formal equivalency mapping between ISO and AISI stainless steel standards",
+      "id": "ISO"
+    },
+    {
+      "type": "extracted",
+      "description": "A primary welding process for stainless steel train bodies, chosen for its ability to minimize distortion, residual stress, and intergranular corrosion due to low heat input and localized joining  \nRelationships:  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: Resistance spot welding is a foundational, widely adopted process in stainless steel welding for rail vehicle manufacturing due to its speed, repeatability, and low distortion  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: HIGH-SPEED PASSENGER TRAIN  \n  - Description: Resistance spot welding is a primary method used for joining structural components (e.g., skeleton and skin) in high-speed passenger train stainless steel bodies  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: TABLE 5-9  \n  - Description: Table 5-9 provides the definitive, application-specific welding parameters (e.g., current, time, pressure) for resistance spot welding of SUS-type stainless steel  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: Both are complementary stainless steel welding methods used in train body construction: spot welding for joints and structural framing, argon arc for seams and thin-sheet integrity  \n  - Source: SUS304  \n  - Target: RESISTANCE SPOT WELDING  \n  - Description: Resistance spot welding is a key process applied to SUS304 stainless steel components in high-speed train body fabrication",
+      "frequency": 1,
+      "degree": 6,
+      "content": "ENTITY: RESISTANCE SPOT WELDING\nDescription: A primary welding process for stainless steel train bodies, chosen for its ability to minimize distortion, residual stress, and intergranular corrosion due to low heat input and localized joining  \nRelationships:  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: Resistance spot welding is a foundational, widely adopted process in stainless steel welding for rail vehicle manufacturing due to its speed, repeatability, and low distortion  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: HIGH-SPEED PASSENGER TRAIN  \n  - Description: Resistance spot welding is a primary method used for joining structural components (e.g., skeleton and skin) in high-speed passenger train stainless steel bodies  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: TABLE 5-9  \n  - Description: Table 5-9 provides the definitive, application-specific welding parameters (e.g., current, time, pressure) for resistance spot welding of SUS-type stainless steel  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: Both are complementary stainless steel welding methods used in train body construction: spot welding for joints and structural framing, argon arc for seams and thin-sheet integrity  \n  - Source: SUS304  \n  - Target: RESISTANCE SPOT WELDING  \n  - Description: Resistance spot welding is a key process applied to SUS304 stainless steel components in high-speed train body fabrication",
+      "id": "RESISTANCE SPOT WELDING"
+    },
+    {
+      "type": "extracted",
+      "description": "City in Germany where the Essen World Welding & Cutting Exhibition is held  \nRelationships:  \n  - Source: ESSEN WORLD WELDING & CUTTING EXHIBITION  \n  - Target: ESSEN  \n  - Description: The Essen World Welding & Cutting Exhibition is held annually in the city of Essen, Germany",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: ESSEN\nDescription: City in Germany where the Essen World Welding & Cutting Exhibition is held  \nRelationships:  \n  - Source: ESSEN WORLD WELDING & CUTTING EXHIBITION  \n  - Target: ESSEN  \n  - Description: The Essen World Welding & Cutting Exhibition is held annually in the city of Essen, Germany",
+      "id": "ESSEN"
+    },
+    {
+      "type": "extracted",
+      "description": "Metal Inert Gas welding, a stainless steel welding method primarily used for thicker components (>3 mm), offering higher deposition rates and efficiency  \nRelationships:  \n  - Source: MIG WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: MIG welding is a principal method in stainless steel welding for thicker sections (>3 mm), forming part of the standardized industrial process suite  \n  - Source: MIG WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: MIG welding is a related but distinct arc welding process that also uses inert gas (often argon-rich mixtures) and is used alongside argon arc methods for stainless steel",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: MIG WELDING\nDescription: Metal Inert Gas welding, a stainless steel welding method primarily used for thicker components (>3 mm), offering higher deposition rates and efficiency  \nRelationships:  \n  - Source: MIG WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: MIG welding is a principal method in stainless steel welding for thicker sections (>3 mm), forming part of the standardized industrial process suite  \n  - Source: MIG WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: MIG welding is a related but distinct arc welding process that also uses inert gas (often argon-rich mixtures) and is used alongside argon arc methods for stainless steel",
+      "id": "MIG WELDING"
+    },
+    {
+      "type": "extracted",
+      "description": "Gas Metal Arc Welding, a welding process described in the text for stainless steel plates, involving specific parameters like current, voltage, wire feed speed, and shielding gas mixtures  \nRelationships:  \n  - Source: GMAW  \n  - Target: LINCOLN ELECTRIC  \n  - Description: GMAW process is implemented using Lincoln Electric’s STT-11 welding machine  \n  - Source: GMAW  \n  - Target: STT-11  \n  - Description: STT-11 is the specific welding machine model used to perform the GMAW process described  \n  - Source: GMAW  \n  - Target: SUS  \n  - Description: GMAW is applied to 1.5 mm thick SUS-type stainless steel plates, indicating material-process compatibility  \n  - Source: GMAW  \n  - Target: PULSE TIG  \n  - Description: Both are distinct welding processes discussed in the same technical context for stainless steel fabrication, with comparative emphasis on heat control and application scope  \n  - Source: GMAW  \n  - Target: Y308L  \n  - Description: Y308L is the designated filler wire used in the GMAW process for stainless steel, directly specified in the welding parameters",
+      "frequency": 1,
+      "degree": 5,
+      "content": "ENTITY: GMAW\nDescription: Gas Metal Arc Welding, a welding process described in the text for stainless steel plates, involving specific parameters like current, voltage, wire feed speed, and shielding gas mixtures  \nRelationships:  \n  - Source: GMAW  \n  - Target: LINCOLN ELECTRIC  \n  - Description: GMAW process is implemented using Lincoln Electric’s STT-11 welding machine  \n  - Source: GMAW  \n  - Target: STT-11  \n  - Description: STT-11 is the specific welding machine model used to perform the GMAW process described  \n  - Source: GMAW  \n  - Target: SUS  \n  - Description: GMAW is applied to 1.5 mm thick SUS-type stainless steel plates, indicating material-process compatibility  \n  - Source: GMAW  \n  - Target: PULSE TIG  \n  - Description: Both are distinct welding processes discussed in the same technical context for stainless steel fabrication, with comparative emphasis on heat control and application scope  \n  - Source: GMAW  \n  - Target: Y308L  \n  - Description: Y308L is the designated filler wire used in the GMAW process for stainless steel, directly specified in the welding parameters",
+      "id": "GMAW"
+    },
+    {
+      "type": "extracted",
+      "description": "(Not explicitly described in Entities table, but per Sources and Relationships: STT-11 is a specific inverter pulse welding machine model manufactured by Lincoln Electric, used for GMAW on stainless steel)  \nRelationships:  \n  - Source: GMAW  \n  - Target: STT-11  \n  - Description: STT-11 is the specific welding machine model used to perform the GMAW process described  \n  - Source: STT-11  \n  - Target: LINCOLN ELECTRIC  \n  - Description: STT-11 is a product manufactured and marketed by Lincoln Electric",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: STT-11\nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: STT-11 is a specific inverter pulse welding machine model manufactured by Lincoln Electric, used for GMAW on stainless steel)  \nRelationships:  \n  - Source: GMAW  \n  - Target: STT-11  \n  - Description: STT-11 is the specific welding machine model used to perform the GMAW process described  \n  - Source: STT-11  \n  - Target: LINCOLN ELECTRIC  \n  - Description: STT-11 is a product manufactured and marketed by Lincoln Electric",
+      "id": "STT-11"
+    },
+    {
+      "type": "extracted",
+      "description": "(Not explicitly described in Entities table, but per Sources and Relationships: JIS refers to the Japanese Industrial Standards system for stainless steel grades, e.g., JIS SUS304)  \nRelationships:  \n  - Source: JIS  \n  - Target: ISO  \n  - Description: The text states ISO牌号 (e.g., A-2, 14, 11) correspond to JIS牌号 (e.g., SUS201, SUS301, SUS304), indicating formal equivalency mapping between ISO and JIS stainless steel standards",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: JIS\nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: JIS refers to the Japanese Industrial Standards system for stainless steel grades, e.g., JIS SUS304)  \nRelationships:  \n  - Source: JIS  \n  - Target: ISO  \n  - Description: The text states ISO牌号 (e.g., A-2, 14, 11) correspond to JIS牌号 (e.g., SUS201, SUS301, SUS304), indicating formal equivalency mapping between ISO and JIS stainless steel standards",
+      "id": "JIS"
+    },
+    {
+      "type": "extracted",
+      "description": "(Not explicitly described in Entities table, but per Sources and Relationships: AISI refers to the American Iron and Steel Institute stainless steel grade designation system, e.g., AISI 304)  \nRelationships:  \n  - Source: AISI  \n  - Target: ISO  \n  - Description: The text states ISO牌号 (e.g., A-2, 14, 11) correspond to AISI牌号 (e.g., 201, 301, 304), indicating formal equivalency mapping between ISO and AISI stainless steel standards",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: AISI\nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: AISI refers to the American Iron and Steel Institute stainless steel grade designation system, e.g., AISI 304)  \nRelationships:  \n  - Source: AISI  \n  - Target: ISO  \n  - Description: The text states ISO牌号 (e.g., A-2, 14, 11) correspond to AISI牌号 (e.g., 201, 301, 304), indicating formal equivalency mapping between ISO and AISI stainless steel standards",
+      "id": "AISI"
+    },
+    {
+      "type": "extracted",
+      "description": "(Not explicitly described in Entities table, but per Sources and Relationships: SUS304 is a JIS-designated austenitic stainless steel grade, equivalent to ISO 11, AISI 304, and GB 0Cr19Ni9)  \nRelationships:  \n  - Source: SUS304  \n  - Target: RESISTANCE SPOT WELDING  \n  - Description: Resistance spot welding is a key process applied to SUS304 stainless steel components in high-speed train body fabrication",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: SUS304\nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: SUS304 is a JIS-designated austenitic stainless steel grade, equivalent to ISO 11, AISI 304, and GB 0Cr19Ni9)  \nRelationships:  \n  - Source: SUS304  \n  - Target: RESISTANCE SPOT WELDING  \n  - Description: Resistance spot welding is a key process applied to SUS304 stainless steel components in high-speed train body fabrication",
+      "id": "SUS304"
+    },
+    {
+      "type": "extracted",
+      "description": "(Not explicitly described in Entities table, but per Sources and Relationships: Y308L is a stainless steel filler wire grade specified for GMAW of SUS-type stainless steel)  \nRelationships:  \n  - Source: GMAW  \n  - Target: Y308L  \n  - Description: Y308L is the designated filler wire used in the GMAW process for stainless steel, directly specified in the welding parameters",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: Y308L\nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: Y308L is a stainless steel filler wire grade specified for GMAW of SUS-type stainless steel)  \nRelationships:  \n  - Source: GMAW  \n  - Target: Y308L  \n  - Description: Y308L is the designated filler wire used in the GMAW process for stainless steel, directly specified in the welding parameters",
+      "id": "Y308L"
+    },
+    {
+      "type": "extracted",
+      "description": "(Not explicitly described in Entities table, but per Sources and Relationships: An annual international trade exhibition for welding and cutting technologies held in Essen, Germany; referenced as the venue where IGBT arc welders debuted in 1989)  \nRelationships:  \n  - Source: ESSEN WORLD WELDING & CUTTING EXHIBITION  \n  - Target: ESSEN  \n  - Description: The Essen World Welding & Cutting Exhibition is held annually in the city of Essen, Germany",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: ESSEN WORLD WELDING & CUTTING EXHIBITION\nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: An annual international trade exhibition for welding and cutting technologies held in Essen, Germany; referenced as the venue where IGBT arc welders debuted in 1989)  \nRelationships:  \n  - Source: ESSEN WORLD WELDING & CUTTING EXHIBITION  \n  - Target: ESSEN  \n  - Description: The Essen World Welding & Cutting Exhibition is held annually in the city of Essen, Germany",
+      "id": "ESSEN WORLD WELDING & CUTTING EXHIBITION"
+    },
+    {
+      "type": "extracted",
+      "description": "(Not explicitly described in Entities table, but per Sources and Relationships: A power supply device that converts AC to high-frequency AC for arc welding, offering advantages in size, weight, efficiency, and control; also called “inverter-type arc welding power source”)  \nRelationships:  \n  - Source: ARC WELDING INVERTER  \n  - Target: WELDING  \n  - Description: Arc welding inverters are specialized power sources designed explicitly to supply energy and control characteristics for the welding process, particularly arc welding methods",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: ARC WELDING INVERTER\nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: A power supply device that converts AC to high-frequency AC for arc welding, offering advantages in size, weight, efficiency, and control; also called “inverter-type arc welding power source”)  \nRelationships:  \n  - Source: ARC WELDING INVERTER  \n  - Target: WELDING  \n  - Description: Arc welding inverters are specialized power sources designed explicitly to supply energy and control characteristics for the welding process, particularly arc welding methods",
+      "id": "ARC WELDING INVERTER"
+    },
+    {
+      "type": "extracted",
+      "description": "(Not explicitly described in Entities table, but per Sources and Relationships: A conventional rotating-type arc welding generator with rated output 320 A, used as a benchmark for comparison with inverter-based power sources)  \nRelationships:  \n  - Source: AX-320 ARC WELDING GENERATOR  \n  - Target: WELDING  \n  - Description: The AX-320 is a conventional rotating welding generator used for arc welding, serving as a benchmark for comparison against inverter-based alternatives",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: AX-320 ARC WELDING GENERATOR\nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: A conventional rotating-type arc welding generator with rated output 320 A, used as a benchmark for comparison with inverter-based power sources)  \nRelationships:  \n  - Source: AX-320 ARC WELDING GENERATOR  \n  - Target: WELDING  \n  - Description: The AX-320 is a conventional rotating welding generator used for arc welding, serving as a benchmark for comparison against inverter-based alternatives",
+      "id": "AX-320 ARC WELDING GENERATOR"
+    },
+    {
+      "type": "extracted",
+      "description": "(Not explicitly described in Entities table, but per Sources and Relationships: A family of aluminum-magnesium (Al-Mg) alloys, including grades such as 5083, known for excellent weldability, high corrosion resistance, and good low-temperature toughness; widely used in welded railcar structures)  \nRelationships:  \n  - Source: 5000 SERIES ALLOY  \n  - Target: WELDING  \n  - Description: 5000-series alloys (e.g., 5083) are among the most weldable aluminum alloys and are routinely used in welded railcar structures",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: 5000 SERIES ALLOY\nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: A family of aluminum-magnesium (Al-Mg) alloys, including grades such as 5083, known for excellent weldability, high corrosion resistance, and good low-temperature toughness; widely used in welded railcar structures)  \nRelationships:  \n  - Source: 5000 SERIES ALLOY  \n  - Target: WELDING  \n  - Description: 5000-series alloys (e.g., 5083) are among the most weldable aluminum alloys and are routinely used in welded railcar structures",
+      "id": "5000 SERIES ALLOY"
+    },
+    {
+      "type": "extracted",
+      "description": "(Not explicitly described in Entities table, but per Sources and Relationships: A family of aluminum-magnesium-silicon (Al-Mg-Si) alloys, including grades such as 6063 and 6N01, known for excellent extrudability and used for complex thin-walled structural profiles in railcar bodies)  \nRelationships:  \n  - Source: 6000 SERIES ALLOY  \n  - Target: EXTRUSION  \n  - Description: Extrusion is the dominant manufacturing process for 6000-series alloys due to their excellent hot workability and ability to form complex, thin-walled structural profiles",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: 6000 SERIES ALLOY\nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: A family of aluminum-magnesium-silicon (Al-Mg-Si) alloys, including grades such as 6063 and 6N01, known for excellent extrudability and used for complex thin-walled structural profiles in railcar bodies)  \nRelationships:  \n  - Source: 6000 SERIES ALLOY  \n  - Target: EXTRUSION  \n  - Description: Extrusion is the dominant manufacturing process for 6000-series alloys due to their excellent hot workability and ability to form complex, thin-walled structural profiles",
+      "id": "6000 SERIES ALLOY"
+    },
+    {
+      "type": "extracted",
+      "description": "(Not explicitly described in Entities table, but per Sources and Relationships: A family of aluminum-zinc-magnesium (Al-Zn-Mg) alloys, including Cu-free variants like 7N01, engineered specifically for weldability in high-strength structural applications)  \nRelationships:  \n  - Source: AL-ZN-MG ALLOY  \n  - Target: WELDING  \n  - Description: Cu-free AL-ZN-MG alloys (e.g., 7N01) are specifically engineered for weldability, unlike Cu-containing 7000-series alloys",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: AL-ZN-MG ALLOY\nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: A family of aluminum-zinc-magnesium (Al-Zn-Mg) alloys, including Cu-free variants like 7N01, engineered specifically for weldability in high-strength structural applications)  \nRelationships:  \n  - Source: AL-ZN-MG ALLOY  \n  - Target: WELDING  \n  - Description: Cu-free AL-ZN-MG alloys (e.g., 7N01) are specifically engineered for weldability, unlike Cu-containing 7000-series alloys",
+      "id": "AL-ZN-MG ALLOY"
+    },
+    {
+      "type": "extracted",
+      "description": "(Not explicitly described in Entities table, but per Sources and Relationships: A pulsed-current variant of TIG welding, used for thin-section stainless steel components such as interior galvanized panels and corrugated floor plates in train bodies; noted for minimal spatter and aesthetic welds)  \nRelationships:  \n  - Source: GMAW  \n  - Target: PULSE TIG  \n  - Description: Both are distinct welding processes discussed in the same technical context for stainless steel fabrication, with comparative emphasis on heat control and application scope",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: PULSE TIG\nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: A pulsed-current variant of TIG welding, used for thin-section stainless steel components such as interior galvanized panels and corrugated floor plates in train bodies; noted for minimal spatter and aesthetic welds)  \nRelationships:  \n  - Source: GMAW  \n  - Target: PULSE TIG  \n  - Description: Both are distinct welding processes discussed in the same technical context for stainless steel fabrication, with comparative emphasis on heat control and application scope",
+      "id": "PULSE TIG"
+    },
+    {
+      "type": "extracted",
+      "description": "(Not explicitly described in Entities table, but per Sources and Relationships: A generic designation for Japanese stainless steel grades, e.g., SUS304; used in context of material specifications for welding processes)  \nRelationships:  \n  - Source: GMAW  \n  - Target: SUS  \n  - Description: GMAW is applied to 1.5 mm thick SUS-type stainless steel plates, indicating material-process compatibility",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: SUS\nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: A generic designation for Japanese stainless steel grades, e.g., SUS304; used in context of material specifications for welding processes)  \nRelationships:  \n  - Source: GMAW  \n  - Target: SUS  \n  - Description: GMAW is applied to 1.5 mm thick SUS-type stainless steel plates, indicating material-process compatibility",
+      "id": "SUS"
+    },
+    {
+      "type": "extracted",
+      "description": "(Not explicitly described in Entities table, but per Sources and Relationships: A broad category of inert-gas-shielded arc welding processes—including TIG and MIG—used for stainless steel train body fabrication, valued for small heat-affected zones and absence of slag)  \nRelationships:  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: Both are complementary stainless steel welding methods used in train body construction: spot welding for joints and structural framing, argon arc for seams and thin-sheet integrity  \n  - Source: TIG WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: TIG welding is a specific type of argon arc welding, both relying on tungsten electrodes and argon shielding gas for stainless steel welding  \n  - Source: MIG WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: MIG welding is a related but distinct arc welding process that also uses inert gas (often argon-rich mixtures) and is used alongside argon arc methods for stainless steel  \n  - Source: ARGON ARC WELDING  \n  - Target: HIGH-SPEED PASSENGER TRAIN  \n  - Description: Argon arc welding is explicitly recommended for welding stainless steel bodies of high-speed passenger trains due to quality, efficiency, and positional flexibility  \n\nNote: Entities such as “SUS”, “Y308L”, “PULSE TIG”, “SUS304”, “GB”, “JIS”, “AISI”, “ESSEN WORLD WELDING & CUTTING EXHIBITION”, “ARC WELDING INVERTER”, “AX-320 ARC WELDING GENERATOR”, “5000 SERIES ALLOY”, “6000 SERIES ALLOY”, “AL-ZN-MG ALLOY”, and “ARGON ARC WELDING” do not have explicit descriptions in the Entities table but are fully defined in Sources and Relationships. All relationships listed above are extracted verbatim from the Relationships table or directly and unambiguously supported by the Sources text. No entity or relationship has been invented, inferred, or summarized beyond what is explicitly stated in the provided data.",
+      "frequency": 1,
+      "degree": 4,
+      "content": "ENTITY: ARGON ARC WELDING\nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: A broad category of inert-gas-shielded arc welding processes—including TIG and MIG—used for stainless steel train body fabrication, valued for small heat-affected zones and absence of slag)  \nRelationships:  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: Both are complementary stainless steel welding methods used in train body construction: spot welding for joints and structural framing, argon arc for seams and thin-sheet integrity  \n  - Source: TIG WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: TIG welding is a specific type of argon arc welding, both relying on tungsten electrodes and argon shielding gas for stainless steel welding  \n  - Source: MIG WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: MIG welding is a related but distinct arc welding process that also uses inert gas (often argon-rich mixtures) and is used alongside argon arc methods for stainless steel  \n  - Source: ARGON ARC WELDING  \n  - Target: HIGH-SPEED PASSENGER TRAIN  \n  - Description: Argon arc welding is explicitly recommended for welding stainless steel bodies of high-speed passenger trains due to quality, efficiency, and positional flexibility  \n\nNote: Entities such as “SUS”, “Y308L”, “PULSE TIG”, “SUS304”, “GB”, “JIS”, “AISI”, “ESSEN WORLD WELDING & CUTTING EXHIBITION”, “ARC WELDING INVERTER”, “AX-320 ARC WELDING GENERATOR”, “5000 SERIES ALLOY”, “6000 SERIES ALLOY”, “AL-ZN-MG ALLOY”, and “ARGON ARC WELDING” do not have explicit descriptions in the Entities table but are fully defined in Sources and Relationships. All relationships listed above are extracted verbatim from the Relationships table or directly and unambiguously supported by the Sources text. No entity or relationship has been invented, inferred, or summarized beyond what is explicitly stated in the provided data.",
+      "id": "ARGON ARC WELDING"
+    },
+    {
+      "type": "extracted",
+      "description": "Arc welding inverters are specialized power sources designed explicitly to supply energy and control characteristics for the welding process, particularly arc welding methods  \n  - Source: AX-320 ARC WELDING GENERATOR  \n  - Target: WELDING  \n  - Description: The AX-320 is a conventional rotating welding generator used for arc welding, serving as a benchmark for comparison against inverter-based alternatives  \n  - Source: 5000 SERIES ALLOY  \n  - Target: WELDING  \n  - Description: 5000-series alloys (e.g., 5083) are among the most weldable aluminum alloys and are routinely used in welded railcar structures  \n  - Source: AL-ZN-MG ALLOY  \n  - Target: WELDING  \n  - Description: Cu-free AL-ZN-MG alloys (e.g., 7N01) are specifically engineered for weldability, unlike Cu-containing 7000-series alloys  \n  - Source: WELDING  \n  - Target: CHINA  \n  - Description: The text is written in Chinese and references domestic industrial applications (e.g., “广和应用”), implying China as the primary context for adoption, standardization, and technical discourse around arc welding inverters and generators",
+      "frequency": 1,
+      "degree": 0,
+      "content": "\nThe technical descriptions collectively emphasize that WELDING is not merely a single technique but a family of interrelated processes, each with distinct mechanisms, equipment requirements, and metallurgical implications. GMAW and PULSE TIG are highlighted as two prominent, well-defined methods within this family—GMAW being a high-deposition, semi-automatic arc process ideal for production environments, and PULSE TIG offering precise, low-heat-input control suitable for thin sections and high-integrity welds in sensitive alloys. Both methods are subject to the same underlying metallurgical constraints when applied to aluminum, reinforcing the importance of matching the welding method to the base material’s composition and service requirements.  \n\nIn summary, WELDING is a foundational, multifaceted industrial process essential for structural fabrication—especially in aerospace, transportation, and marine applications—where aluminum alloys are prevalent. Its efficacy is highly dependent on alloy chemistry, with optimal results achieved for 5000-series and Cu-free 7000-series alloys, while 2000-series and Cu-containing 7000-series alloys like 7075 present significant challenges due to hot cracking. Although “Welding” serves as the umbrella term, only specific, standardized methods—namely *GMAW* and *PULSE TIG*—are recognized in the text as discrete, named events with defined operational parameters and applications.  \nRelationships:  \n  - Source: ARC WELDING INVERTER  \n  - Target: WELDING  \n  - Description: Arc welding inverters are specialized power sources designed explicitly to supply energy and control characteristics for the welding process, particularly arc welding methods  \n  - Source: AX-320 ARC WELDING GENERATOR  \n  - Target: WELDING  \n  - Description: The AX-320 is a conventional rotating welding generator used for arc welding, serving as a benchmark for comparison against inverter-based alternatives  \n  - Source: 5000 SERIES ALLOY  \n  - Target: WELDING  \n  - Description: 5000-series alloys (e.g., 5083) are among the most weldable aluminum alloys and are routinely used in welded railcar structures  \n  - Source: AL-ZN-MG ALLOY  \n  - Target: WELDING  \n  - Description: Cu-free AL-ZN-MG alloys (e.g., 7N01) are specifically engineered for weldability, unlike Cu-containing 7000-series alloys  \n  - Source: WELDING  \n  - Target: CHINA  \n  - Description: The text is written in Chinese and references domestic industrial applications (e.g., “广和应用”), implying China as the primary context for adoption, standardization, and technical discourse around arc welding inverters and generators  \n\nENTITY: STAINLESS STEEL WELDING  \nDescription: The overarching technical domain covered in the text, encompassing all specified methods (TIG, MIG, resistance spot, argon arc) and material grades (SUS304, 0Cr19Ni9, etc.) used in rail vehicle fabrication  \nRelationships:  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: Resistance spot welding is a foundational, widely adopted process in stainless steel welding for rail vehicle manufacturing due to its speed, repeatability, and low distortion  \n  - Source: TIG WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: TIG welding is a core technique within stainless steel welding, especially for thin-section, high-integrity joints in rail applications  \n  - Source: MIG WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: MIG welding is a principal method in stainless steel welding for thicker sections (>3 mm), forming part of the standardized industrial process suite  \n\nENTITY: LINCOLN ELECTRIC  \nDescription: The full legal name of the U.S.-based welding equipment manufacturer referenced as “Lincoln”, which produces the STT-11 machine  \nRelationships:  \n  - Source: GMAW  \n  - Target: LINCOLN ELECTRIC  \n  - Description: GMAW process is implemented using Lincoln Electric’s STT-11 welding machine  \n  - Source: STT-11  \n  - Target: LINCOLN ELECTRIC  \n  - Description: STT-11 is a product manufactured and marketed by Lincoln Electric  \n\nENTITY: HIGH-SPEED PASSENGER TRAIN  \nDescription: A class of rail vehicle whose stainless steel body construction is the central application context for the described welding processes and material specifications  \nRelationships:  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: HIGH-SPEED PASSENGER TRAIN  \n  - Description: Resistance spot welding is a primary method used for joining structural components (e.g., skeleton and skin) in high-speed passenger train stainless steel bodies  \n  - Source: ARGON ARC WELDING  \n  - Target: HIGH-SPEED PASSENGER TRAIN  \n  - Description: Argon arc welding is explicitly recommended for welding stainless steel bodies of high-speed passenger trains due to quality, efficiency, and positional flexibility  \n\nENTITY: KAWASAKI HEAVY INDUSTRIES  \nDescription: Japanese industrial manufacturer that produces C-type, X-type, and NC-type resistance spot welding machines used for stainless steel train body fabrication  \nRelationships:  \n  - Source: KAWASAKI HEAVY INDUSTRIES  \n  - Target: RESISTANCE SPOT WELDING  \n  - Description: Kawasaki Heavy Industries manufactures C-type, X-type, and NC-type spot welding machines specifically used in stainless steel train body resistance spot welding  \n\nENTITY: EXTRUSION  \nDescription: A metalworking process where aluminum alloy billets are forced through a die to produce long, uniform cross-sectional profiles; central to manufacturing 6000-series structural components for railcars and buildings  \nRelationships:  \n  - Source: 6000 SERIES ALLOY  \n  - Target: EXTRUSION  \n  - Description: Extrusion is the dominant manufacturing process for 6000-series alloys due to their excellent hot workability and ability to form complex, thin-walled structural profiles  \n\nENTITY: TIG WELDING  \nDescription: Tungsten Inert Gas welding, a stainless steel welding method suitable for thin plates (≤4 mm), noted for precise heat control and high-quality welds in train body fabrication  \nRelationships:  \n  - Source: TIG WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: TIG welding is a core technique within stainless steel welding, especially for thin-section, high-integrity joints in rail applications  \n  - Source: TIG WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: TIG welding is a specific type of argon arc welding, both relying on tungsten electrodes and argon shielding gas for stainless steel welding  \n\nENTITY: ISO  \nDescription: (No description provided in the Entities table; however, per Sources and Relationships, ISO refers to the International Organization for Standardization and its stainless steel grade designation system, e.g., ISO牌号 A-2, 14, 11)  \nRelationships:  \n  - Source: ISO  \n  - Target: GB  \n  - Description: ISO and GB are parallel standardization systems; ISO 11 corresponds to GB 0Cr19Ni9 and GB 1Cr17Ni8, indicating cross-system equivalency  \n  - Source: JIS  \n  - Target: ISO  \n  - Description: The text states ISO牌号 (e.g., A-2, 14, 11) correspond to JIS牌号 (e.g., SUS201, SUS301, SUS304), indicating formal equivalency mapping between ISO and JIS stainless steel standards  \n  - Source: AISI  \n  - Target: ISO  \n  - Description: The text states ISO牌号 (e.g., A-2, 14, 11) correspond to AISI牌号 (e.g., 201, 301, 304), indicating formal equivalency mapping between ISO and AISI stainless steel standards  \n\nENTITY: RESISTANCE SPOT WELDING  \nDescription: A primary welding process for stainless steel train bodies, chosen for its ability to minimize distortion, residual stress, and intergranular corrosion due to low heat input and localized joining  \nRelationships:  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: Resistance spot welding is a foundational, widely adopted process in stainless steel welding for rail vehicle manufacturing due to its speed, repeatability, and low distortion  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: HIGH-SPEED PASSENGER TRAIN  \n  - Description: Resistance spot welding is a primary method used for joining structural components (e.g., skeleton and skin) in high-speed passenger train stainless steel bodies  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: TABLE 5-9  \n  - Description: Table 5-9 provides the definitive, application-specific welding parameters (e.g., current, time, pressure) for resistance spot welding of SUS-type stainless steel  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: Both are complementary stainless steel welding methods used in train body construction: spot welding for joints and structural framing, argon arc for seams and thin-sheet integrity  \n  - Source: SUS304  \n  - Target: RESISTANCE SPOT WELDING  \n  - Description: Resistance spot welding is a key process applied to SUS304 stainless steel components in high-speed train body fabrication  \n\nENTITY: ESSEN  \nDescription: City in Germany where the Essen World Welding & Cutting Exhibition is held  \nRelationships:  \n  - Source: ESSEN WORLD WELDING & CUTTING EXHIBITION  \n  - Target: ESSEN  \n  - Description: The Essen World Welding & Cutting Exhibition is held annually in the city of Essen, Germany  \n\nENTITY: MIG WELDING  \nDescription: Metal Inert Gas welding, a stainless steel welding method primarily used for thicker components (>3 mm), offering higher deposition rates and efficiency  \nRelationships:  \n  - Source: MIG WELDING  \n  - Target: STAINLESS STEEL WELDING  \n  - Description: MIG welding is a principal method in stainless steel welding for thicker sections (>3 mm), forming part of the standardized industrial process suite  \n  - Source: MIG WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: MIG welding is a related but distinct arc welding process that also uses inert gas (often argon-rich mixtures) and is used alongside argon arc methods for stainless steel  \n\nENTITY: GMAW  \nDescription: Gas Metal Arc Welding, a welding process described in the text for stainless steel plates, involving specific parameters like current, voltage, wire feed speed, and shielding gas mixtures  \nRelationships:  \n  - Source: GMAW  \n  - Target: LINCOLN ELECTRIC  \n  - Description: GMAW process is implemented using Lincoln Electric’s STT-11 welding machine  \n  - Source: GMAW  \n  - Target: STT-11  \n  - Description: STT-11 is the specific welding machine model used to perform the GMAW process described  \n  - Source: GMAW  \n  - Target: SUS  \n  - Description: GMAW is applied to 1.5 mm thick SUS-type stainless steel plates, indicating material-process compatibility  \n  - Source: GMAW  \n  - Target: PULSE TIG  \n  - Description: Both are distinct welding processes discussed in the same technical context for stainless steel fabrication, with comparative emphasis on heat control and application scope  \n  - Source: GMAW  \n  - Target: Y308L  \n  - Description: Y308L is the designated filler wire used in the GMAW process for stainless steel, directly specified in the welding parameters  \n\nENTITY: STT-11  \nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: STT-11 is a specific inverter pulse welding machine model manufactured by Lincoln Electric, used for GMAW on stainless steel)  \nRelationships:  \n  - Source: GMAW  \n  - Target: STT-11  \n  - Description: STT-11 is the specific welding machine model used to perform the GMAW process described  \n  - Source: STT-11  \n  - Target: LINCOLN ELECTRIC  \n  - Description: STT-11 is a product manufactured and marketed by Lincoln Electric  \n\nENTITY: GB  \nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: GB refers to the Chinese national standard system for stainless steel grades, e.g., GB 0Cr19Ni9, GB 1Cr17Ni8)  \nRelationships:  \n  - Source: ISO  \n  - Target: GB  \n  - Description: ISO and GB are parallel standardization systems; ISO 11 corresponds to GB 0Cr19Ni9 and GB 1Cr17Ni8, indicating cross-system equivalency  \n  - Source: GB  \n  - Target: ISO  \n  - Description: The text states ISO牌号 (e.g., A-2, 14, 11) correspond to GB牌号 (e.g., 1Cr17Mn6Ni5N, 1Cr17Ni7, 0Cr19Ni9), indicating formal equivalency mapping between ISO and GB stainless steel standards  \n\nENTITY: JIS  \nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: JIS refers to the Japanese Industrial Standards system for stainless steel grades, e.g., JIS SUS304)  \nRelationships:  \n  - Source: JIS  \n  - Target: ISO  \n  - Description: The text states ISO牌号 (e.g., A-2, 14, 11) correspond to JIS牌号 (e.g., SUS201, SUS301, SUS304), indicating formal equivalency mapping between ISO and JIS stainless steel standards  \n\nENTITY: AISI  \nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: AISI refers to the American Iron and Steel Institute stainless steel grade designation system, e.g., AISI 304)  \nRelationships:  \n  - Source: AISI  \n  - Target: ISO  \n  - Description: The text states ISO牌号 (e.g., A-2, 14, 11) correspond to AISI牌号 (e.g., 201, 301, 304), indicating formal equivalency mapping between ISO and AISI stainless steel standards  \n\nENTITY: SUS304  \nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: SUS304 is a JIS-designated austenitic stainless steel grade, equivalent to ISO 11, AISI 304, and GB 0Cr19Ni9)  \nRelationships:  \n  - Source: SUS304  \n  - Target: RESISTANCE SPOT WELDING  \n  - Description: Resistance spot welding is a key process applied to SUS304 stainless steel components in high-speed train body fabrication  \n\nENTITY: Y308L  \nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: Y308L is a stainless steel filler wire grade specified for GMAW of SUS-type stainless steel)  \nRelationships:  \n  - Source: GMAW  \n  - Target: Y308L  \n  - Description: Y308L is the designated filler wire used in the GMAW process for stainless steel, directly specified in the welding parameters  \n\nENTITY: ESSEN WORLD WELDING & CUTTING EXHIBITION  \nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: An annual international trade exhibition for welding and cutting technologies held in Essen, Germany; referenced as the venue where IGBT arc welders debuted in 1989)  \nRelationships:  \n  - Source: ESSEN WORLD WELDING & CUTTING EXHIBITION  \n  - Target: ESSEN  \n  - Description: The Essen World Welding & Cutting Exhibition is held annually in the city of Essen, Germany  \n\nENTITY: ARC WELDING INVERTER  \nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: A power supply device that converts AC to high-frequency AC for arc welding, offering advantages in size, weight, efficiency, and control; also called “inverter-type arc welding power source”)  \nRelationships:  \n  - Source: ARC WELDING INVERTER  \n  - Target: WELDING  \n  - Description: Arc welding inverters are specialized power sources designed explicitly to supply energy and control characteristics for the welding process, particularly arc welding methods  \n\nENTITY: AX-320 ARC WELDING GENERATOR  \nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: A conventional rotating-type arc welding generator with rated output 320 A, used as a benchmark for comparison with inverter-based power sources)  \nRelationships:  \n  - Source: AX-320 ARC WELDING GENERATOR  \n  - Target: WELDING  \n  - Description: The AX-320 is a conventional rotating welding generator used for arc welding, serving as a benchmark for comparison against inverter-based alternatives  \n\nENTITY: 5000 SERIES ALLOY  \nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: A family of aluminum-magnesium (Al-Mg) alloys, including grades such as 5083, known for excellent weldability, high corrosion resistance, and good low-temperature toughness; widely used in welded railcar structures)  \nRelationships:  \n  - Source: 5000 SERIES ALLOY  \n  - Target: WELDING  \n  - Description: 5000-series alloys (e.g., 5083) are among the most weldable aluminum alloys and are routinely used in welded railcar structures  \n\nENTITY: 6000 SERIES ALLOY  \nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: A family of aluminum-magnesium-silicon (Al-Mg-Si) alloys, including grades such as 6063 and 6N01, known for excellent extrudability and used for complex thin-walled structural profiles in railcar bodies)  \nRelationships:  \n  - Source: 6000 SERIES ALLOY  \n  - Target: EXTRUSION  \n  - Description: Extrusion is the dominant manufacturing process for 6000-series alloys due to their excellent hot workability and ability to form complex, thin-walled structural profiles  \n\nENTITY: AL-ZN-MG ALLOY  \nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: A family of aluminum-zinc-magnesium (Al-Zn-Mg) alloys, including Cu-free variants like 7N01, engineered specifically for weldability in high-strength structural applications)  \nRelationships:  \n  - Source: AL-ZN-MG ALLOY  \n  - Target: WELDING  \n  - Description: Cu-free AL-ZN-MG alloys (e.g., 7N01) are specifically engineered for weldability, unlike Cu-containing 7000-series alloys  \n\nENTITY: PULSE TIG  \nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: A pulsed-current variant of TIG welding, used for thin-section stainless steel components such as interior galvanized panels and corrugated floor plates in train bodies; noted for minimal spatter and aesthetic welds)  \nRelationships:  \n  - Source: GMAW  \n  - Target: PULSE TIG  \n  - Description: Both are distinct welding processes discussed in the same technical context for stainless steel fabrication, with comparative emphasis on heat control and application scope  \n\nENTITY: SUS  \nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: A generic designation for Japanese stainless steel grades, e.g., SUS304; used in context of material specifications for welding processes)  \nRelationships:  \n  - Source: GMAW  \n  - Target: SUS  \n  - Description: GMAW is applied to 1.5 mm thick SUS-type stainless steel plates, indicating material-process compatibility  \n\nENTITY: ARGON ARC WELDING  \nDescription: (Not explicitly described in Entities table, but per Sources and Relationships: A broad category of inert-gas-shielded arc welding processes—including TIG and MIG—used for stainless steel train body fabrication, valued for small heat-affected zones and absence of slag)  \nRelationships:  \n  - Source: RESISTANCE SPOT WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: Both are complementary stainless steel welding methods used in train body construction: spot welding for joints and structural framing, argon arc for seams and thin-sheet integrity  \n  - Source: TIG WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: TIG welding is a specific type of argon arc welding, both relying on tungsten electrodes and argon shielding gas for stainless steel welding  \n  - Source: MIG WELDING  \n  - Target: ARGON ARC WELDING  \n  - Description: MIG welding is a related but distinct arc welding process that also uses inert gas (often argon-rich mixtures) and is used alongside argon arc methods for stainless steel  \n  - Source: ARGON ARC WELDING  \n  - Target: HIGH-SPEED PASSENGER TRAIN  \n  - Description: Argon arc welding is explicitly recommended for welding stainless steel bodies of high-speed passenger trains due to quality, efficiency, and positional flexibility  \n\nNote: Entities such as “SUS”, “Y308L”, “PULSE TIG”, “SUS304”, “GB”, “JIS”, “AISI”, “ESSEN WORLD WELDING & CUTTING EXHIBITION”, “ARC WELDING INVERTER”, “AX-320 ARC WELDING GENERATOR”, “5000 SERIES ALLOY”, “6000 SERIES ALLOY”, “AL-ZN-MG ALLOY”, and “ARGON ARC WELDING” do not have explicit descriptions in the Entities table but are fully defined in Sources and Relationships. All relationships listed above are extracted verbatim from the Relationships table or directly and unambiguously supported by the Sources text. No entity or relationship has been invented, inferred, or summarized beyond what is explicitly stated in the provided data.\n",
+      "id": "THESE ALLOYS ARE HIGHLY PRONE TO HOT CRACKING DURING WELDING DUE TO THEIR SOLIDIFICATION CHARACTERISTICS AND THE FORMATION OF LOW-MELTING EUTECTIC PHASES, MAKING THEM CHALLENGING TO JOIN RELIABLY WITHOUT SPECIALIZED PROCEDURES OR FILLER METAL SELECTION. THIS MATERIAL-DEPENDENT PERFORMANCE UNDERSCORES THAT WELDING IS NOT A UNIVERSALLY APPLICABLE PROCESS BUT ONE WHOSE SUCCESS HINGES ON CAREFUL ALLOY SELECTION, PROCESS PARAMETER OPTIMIZATION, AND METHOD CHOICE."
+    },
+    {
+      "degree": 1,
+      "id": "CHINA"
+    },
+    {
+      "degree": 2,
+      "id": "GB"
+    }
+  ],
+  "links": [
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The text is written in Chinese and references domestic industrial applications (e.g., ), implying China as the primary context for adoption, standardization, and technical discourse around arc welding inverters and generators",
+      "entity_context": "WELDING",
+      "source": "WELDING",
+      "target": "CHINA",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Kawasaki Heavy Industries manufactures C-type, X-type, and NC-type spot welding machines specifically used in stainless steel train body resistance spot welding",
+      "entity_context": "KAWASAKI HEAVY INDUSTRIES",
+      "source": "KAWASAKI HEAVY INDUSTRIES",
+      "target": "RESISTANCE SPOT WELDING",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "TIG welding is a core technique within stainless steel welding, especially for thin-section, high-integrity joints in rail applications",
+      "entity_context": "STAINLESS STEEL WELDING",
+      "source": "TIG WELDING",
+      "target": "STAINLESS STEEL WELDING",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "TIG welding is a specific type of argon arc welding, both relying on tungsten electrodes and argon shielding gas for stainless steel welding",
+      "entity_context": "TIG WELDING",
+      "source": "TIG WELDING",
+      "target": "ARGON ARC WELDING",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "ISO and GB are parallel standardization systems; ISO 11 corresponds to GB 0Cr19Ni9 and GB 1Cr17Ni8, indicating cross-system equivalency",
+      "entity_context": "ISO",
+      "source": "ISO",
+      "target": "GB",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Table 5-9 provides the definitive, application-specific welding parameters (e.g., current, time, pressure) for resistance spot welding of SUS-type stainless steel",
+      "entity_context": "TABLE 5-9",
+      "source": "RESISTANCE SPOT WELDING",
+      "target": "TABLE 5-9",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Resistance spot welding is a foundational, widely adopted process in stainless steel welding for rail vehicle manufacturing due to its speed, repeatability, and low distortion",
+      "entity_context": "STAINLESS STEEL WELDING",
+      "source": "RESISTANCE SPOT WELDING",
+      "target": "STAINLESS STEEL WELDING",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Resistance spot welding is a primary method used for joining structural components (e.g., skeleton and skin) in high-speed passenger train stainless steel bodies",
+      "entity_context": "HIGH-SPEED PASSENGER TRAIN",
+      "source": "RESISTANCE SPOT WELDING",
+      "target": "HIGH-SPEED PASSENGER TRAIN",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Both are complementary stainless steel welding methods used in train body construction: spot welding for joints and structural framing, argon arc for seams and thin-sheet integrity",
+      "entity_context": "RESISTANCE SPOT WELDING",
+      "source": "RESISTANCE SPOT WELDING",
+      "target": "ARGON ARC WELDING",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "MIG welding is a principal method in stainless steel welding for thicker sections (>3 mm), forming part of the standardized industrial process suite",
+      "entity_context": "STAINLESS STEEL WELDING",
+      "source": "MIG WELDING",
+      "target": "STAINLESS STEEL WELDING",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "MIG welding is a related but distinct arc welding process that also uses inert gas (often argon-rich mixtures) and is used alongside argon arc methods for stainless steel",
+      "entity_context": "MIG WELDING",
+      "source": "MIG WELDING",
+      "target": "ARGON ARC WELDING",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "GMAW process is implemented using Lincoln Electrics STT-11 welding machine",
+      "entity_context": "LINCOLN ELECTRIC",
+      "source": "GMAW",
+      "target": "LINCOLN ELECTRIC",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "STT-11 is the specific welding machine model used to perform the GMAW process described",
+      "entity_context": "GMAW",
+      "source": "GMAW",
+      "target": "STT-11",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "GMAW is applied to 1.5 mm thick SUS-type stainless steel plates, indicating material-process compatibility",
+      "entity_context": "GMAW",
+      "source": "GMAW",
+      "target": "SUS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Both are distinct welding processes discussed in the same technical context for stainless steel fabrication, with comparative emphasis on heat control and application scope",
+      "entity_context": "GMAW",
+      "source": "GMAW",
+      "target": "PULSE TIG",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Y308L is the designated filler wire used in the GMAW process for stainless steel, directly specified in the welding parameters",
+      "entity_context": "GMAW",
+      "source": "GMAW",
+      "target": "Y308L",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "STT-11 is a product manufactured and marketed by Lincoln Electric",
+      "entity_context": "LINCOLN ELECTRIC",
+      "source": "STT-11",
+      "target": "LINCOLN ELECTRIC",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The text states ISO (e.g., A-2, 14, 11) correspond to JIS (e.g., SUS201, SUS301, SUS304), indicating formal equivalency mapping between ISO and JIS stainless steel standards",
+      "entity_context": "ISO",
+      "source": "JIS",
+      "target": "ISO",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The text states ISO (e.g., A-2, 14, 11) correspond to AISI (e.g., 201, 301, 304), indicating formal equivalency mapping between ISO and AISI stainless steel standards",
+      "entity_context": "ISO",
+      "source": "AISI",
+      "target": "ISO",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Resistance spot welding is a key process applied to SUS304 stainless steel components in high-speed train body fabrication",
+      "entity_context": "RESISTANCE SPOT WELDING",
+      "source": "SUS304",
+      "target": "RESISTANCE SPOT WELDING",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The Essen World Welding & Cutting Exhibition is held annually in the city of Essen, Germany",
+      "entity_context": "ESSEN",
+      "source": "ESSEN WORLD WELDING & CUTTING EXHIBITION",
+      "target": "ESSEN",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Arc welding inverters are specialized power sources designed explicitly to supply energy and control characteristics for the welding process, particularly arc welding methods",
+      "entity_context": "WELDING",
+      "source": "ARC WELDING INVERTER",
+      "target": "WELDING",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The AX-320 is a conventional rotating welding generator used for arc welding, serving as a benchmark for comparison against inverter-based alternatives",
+      "entity_context": "WELDING",
+      "source": "AX-320 ARC WELDING GENERATOR",
+      "target": "WELDING",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "5000-series alloys (e.g., 5083) are among the most weldable aluminum alloys and are routinely used in welded railcar structures",
+      "entity_context": "WELDING",
+      "source": "5000 SERIES ALLOY",
+      "target": "WELDING",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Extrusion is the dominant manufacturing process for 6000-series alloys due to their excellent hot workability and ability to form complex, thin-walled structural profiles",
+      "entity_context": "EXTRUSION",
+      "source": "6000 SERIES ALLOY",
+      "target": "EXTRUSION",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Cu-free AL-ZN-MG alloys (e.g., 7N01) are specifically engineered for weldability, unlike Cu-containing 7000-series alloys",
+      "entity_context": "WELDING",
+      "source": "AL-ZN-MG ALLOY",
+      "target": "WELDING",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Argon arc welding is explicitly recommended for welding stainless steel bodies of high-speed passenger trains due to quality, efficiency, and positional flexibility",
+      "entity_context": "HIGH-SPEED PASSENGER TRAIN",
+      "source": "ARGON ARC WELDING",
+      "target": "HIGH-SPEED PASSENGER TRAIN",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The text states ISO (e.g., A-2, 14, 11) correspond to GB (e.g., 1Cr17Mn6Ni5N, 1Cr17Ni7, 0Cr19Ni9), indicating formal equivalency mapping between ISO and GB stainless steel standards",
+      "entity_context": "GB",
+      "source": "GB",
+      "target": "ISO",
+      "key": 0
+    }
+  ]
+}

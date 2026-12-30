@@ -1,0 +1,21 @@
+Turn 2 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 10 entities and 9 edges.
+
+Entities already in graph (1): CANCER CENTER
+
+→ These entities are likely valid if they reappear. Be more lenient.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 1.8
+- Max degree: 5
+================================================================================
+Raw candidates: 13 nodes, 50 edges
+Duplicates auto-kept: 1 nodes, 0 edges
+New candidates sent to filter: 12 nodes, 50 edges
+Filtered output: 13 nodes, 50 edges
+================================================================================
+Graph filter disabled - all new candidates kept.

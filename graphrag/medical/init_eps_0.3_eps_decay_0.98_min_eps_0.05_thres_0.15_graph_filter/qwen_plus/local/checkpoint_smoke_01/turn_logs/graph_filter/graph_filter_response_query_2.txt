@@ -1,0 +1,30 @@
+Turn 2 - Graph Filter Agent Output
+================================================================================
+Graph context:
+GRAPH CONTEXT: Graph currently has 7 entities and 7 edges.
+
+→ All candidates are new. Filter carefully.
+
+================================================================================
+Filter guidance:
+GRAPH STATISTICS:
+- Average node degree: 2.0
+- Max degree: 4
+================================================================================
+Raw candidates: 1 nodes, 0 edges
+Duplicates auto-kept: 0 nodes, 0 edges
+New candidates sent to filter: 1 nodes, 0 edges
+Filtered output: 0 nodes, 0 edges
+================================================================================
+ENTITY: UNKNOWN_ENTITY () -> DISCARD  
+Reason: This is a placeholder with no name, no type, and no textual grounding. It violates principle #1 (must be concrete, named, or clearly referenced) and #2 (generic/abstract — “UNKNOWN” is inherently non-specific and carries no semantic content). No part of the text mentions or implies an entity labeled “UNKNOWN_ENTITY”.
+
+RELATIONSHIPS: (none listed explicitly — the section is empty)  
+→ No relationships to evaluate.
+
+Final verdict:  
+- All candidates are invalid per filtering principles.  
+- Nothing should be added to the graph from this candidate set.
+
+✅ Output:  
+ENTITY: UNKNOWN_ENTITY () -> DISCARD

@@ -1,0 +1,190 @@
+Query: What medical conditions does BLOOD CLOTTING TESTS diagnose?  
+What medications or treatments does BLOOD CLOTTING TESTS monitor?  
+What clotting factors or proteins does BLOOD CLOTTING TESTS measure?  
+What clinical guidelines or standards mandate the use of BLOOD CLOTTING TESTS?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+## Medical Conditions Diagnosed by Blood Clotting Tests
+
+Blood clotting tests are primarily employed to diagnose coagulopathies—disorders of the blood’s ability to clot properly—in the context of acute myeloid leukemia (AML), with a specific and critical emphasis on disseminated intravascular coagulation (DIC). This life-threatening condition is particularly associated with the acute promyelocytic leukemia (APL) subtype of AML, where the malignant promyelocytes release procoagulant substances that trigger widespread, uncontrolled clotting followed by catastrophic bleeding. The diagnosis of DIC relies on a constellation of findings from these tests, including prolonged prothrombin time (PT) and activated partial thromboplastin time (aPTT), low fibrinogen levels, and elevated D-dimer, which is a specific degradation product of cross-linked fibrin [Data: Entities (457); Relationships (620)].
+
+## Medications and Treatments Monitored
+
+The provided data does not explicitly state that blood clotting tests are used to monitor specific medications or treatments. Instead, their primary role is diagnostic and supportive for managing the underlying disease state—specifically, the coagulopathy of AML, and most critically, APL. While the management of APL involves targeted therapies like all-trans retinoic acid (ATRA) and arsenic trioxide, which directly reverse the coagulopathy, the data describes the tests as tools for *detecting* the coagulopathy itself, not for monitoring the pharmacokinetics or pharmacodynamics of those drugs. Their use is therefore mandated by the clinical need to identify and manage the disease-related complication, not the treatment regimen [Data: Entities (457); Relationships (620)].
+
+## Clotting Factors and Proteins Measured
+
+Blood clotting tests, as defined in the data, encompass a panel of specific laboratory assays. These include the Prothrombin Time (PT), the activated Partial Thromboplastin Time (aPTT), fibrinogen level, and D-dimer. The PT assesses the extrinsic and common coagulation pathways, primarily measuring factors VII, X, V, II (prothrombin), and fibrinogen. The aPTT evaluates the intrinsic and common pathways, measuring factors XII, XI, IX, VIII, X, V, II, and fibrinogen. Fibrinogen is a direct measurement of the key clotting protein that is converted to fibrin during clot formation. D-dimer is a specific marker for the breakdown of fibrin clots, indicating that clot formation and subsequent lysis have occurred [Data: Entities (457)].
+
+## Clinical Guidelines and Standards
+
+The data does not reference any specific, named clinical guidelines (e.g., NCCN, ASCO, or ISTH) that mandate the use of blood clotting tests. Instead, it establishes their use as an essential, standard, and contextually required clinical practice for the diagnosis and management of AML, particularly APL. The description states they are "used in AML to detect coagulopathies such as disseminated intravascular coagulation (DIC), especially in APL," which implies their use is dictated by the standard of care for this high-risk clinical scenario, rather than a citation to a particular published guideline [Data: Entities (457); Relationships (620)].
+
+## Complete List of Retrieved Entities and Relationships
+
+ENTITY: BLOOD TESTS  
+Description: BLOOD TESTS constitute a foundational category of laboratory diagnostics widely employed across oncology and general clinical practice to evaluate patient health, assess organ function, monitor treatment-related toxicity, and support the staging, surveillance, and management of multiple malignancies. As routine clinical laboratory events, they encompass a broad spectrum of assays—including complete blood counts (CBC), comprehensive metabolic panels (e.g., liver enzymes, creatinine, electrolytes), coagulation studies, and specialized tumor marker analyses. In Hodgkin lymphoma, BLOOD TESTS are integral to initial evaluation and staging, providing hematologic and biochemical data that inform disease burden and treatment planning. Similarly, in breast cancer, they assess baseline organ function (e.g., liver enzymes, renal creatinine), monitor hematologic and metabolic toxicity during systemic therapy, and—when clinically indicated—measure circulating tumor markers such as CA 15-3 and carcinoembryonic antigen (CEA). For colon cancer, BLOOD TESTS—including CBC, chemistry profile, and CEA—are essential components of the diagnostic and monitoring workup; however, they are not diagnostic in isolation and must be interpreted alongside imaging and histopathology. In gastric (stomach) cancer, BLOOD TESTS evaluate overall health status, hepatic and renal function, and disease burden using markers such as CEA and CA 19-9. In ovarian cancer, assays like CA-125 are used adjunctively with clinical symptoms and imaging to raise suspicion, guide management decisions, and track response to therapy. For bone cancer, BLOOD TESTS help assess general health and organ function, inform treatment planning, and—where relevant—evaluate potential metastatic involvement (e.g., elevated alkaline phosphatase or lactate dehydrogenase). Additionally, BLOOD TESTS serve non-oncologic roles, such as evaluating immune status (e.g., CD4 count in HIV) and ruling out systemic conditions like infection or secondary lymphoma. Across all contexts, BLOOD TESTS are not standalone diagnostic tools but rather complementary, dynamic components of a multidisciplinary approach—providing objective, serial data that reflect physiological status, treatment impact, and disease evolution. Their utility lies in standardization, accessibility, and ability to detect subtle, systemic changes before clinical manifestations arise, making them indispensable in both initial assessment and longitudinal care.  
+Relationships:  
+  - Source: COMPLETE BLOOD COUNT  
+  - Target: BLOOD TESTS  
+  - Description: CBC is explicitly named as one of the blood tests ordered during surveillance when recurrence is suspected  
+  - Source: BLOOD TESTS  
+  - Target: GENERAL HEALTH TESTS  
+  - Description: General health tests explicitly include blood tests (e.g., “Blood tests” is a bulleted sub-item under “General health tests” in the text), making this a direct hierarchical inclusion relationship  
+  - Source: LIVER FUNCTION TESTS  
+  - Target: BLOOD TESTS  
+  - Description: Liver function tests are explicitly named as part of the blood testing panel in surveillance  
+  - Source: BLOOD TESTS  
+  - Target: IMAGING TESTS  
+  - Description: Blood tests and imaging tests are complementary components of systemic evaluation: blood tests assess functional status, while imaging detects structural disease  
+  - Source: OVARIAN CANCER  
+  - Target: BLOOD TESTS  
+  - Description: Blood tests—including CA-125—are used alongside symptoms and imaging to support suspicion, monitor response, and detect recurrence of ovarian cancer  
+  - Source: PRIMARY CNS LYMPHOMA  
+  - Target: BLOOD TESTS  
+  - Description: Blood tests support diagnosis and staging by evaluating immune competence (e.g., HIV serology, CD4 count) and ruling out systemic lymphoma  
+  - Source: BREAST CANCER  
+  - Target: BLOOD TESTS  
+  - Description: Blood tests support systemic assessment in breast cancer—evaluating baseline organ function before treatment and monitoring for metastatic disease or treatment-related toxicity  
+  - Source: BREAST CANCER  
+  - Target: BLOOD TESTS  
+  - Description: Blood tests support general health assessment and treatment monitoring in breast cancer, including baseline liver/kidney function before systemic therapy  
+  - Source: HODGKIN LYMPHOMA  
+  - Target: BLOOD TESTS  
+  - Description: Blood tests are listed as a standard component of the diagnostic workup for Hodgkin lymphoma  
+  - Source: STOMACH CANCER  
+  - Target: BLOOD TESTS  
+  - Description: Blood tests monitor hematologic and hepatic function, detect anemia or metastatic burden (e.g., elevated CEA), and support treatment safety assessments in stomach cancer  
+  - Source: PRIMARY BONE CANCER  
+  - Target: BLOOD TESTS  
+  - Description: Blood tests are part of the general health assessment required before treatment planning for primary bone cancer  
+  - Source: BLOOD UREA NITROGEN  
+  - Target: BLOOD TESTS  
+  - Description: BUN is explicitly listed as a blood test used to assess kidney function during surveillance  
+  - Source: CREATININE  
+  - Target: BLOOD TESTS  
+  - Description: Creatinine is explicitly listed alongside BUN as a renal function test in surveillance  
+
+ENTITY: COMPLETE BLOOD COUNT  
+Description: The Complete Blood Count (CBC) is a routine, standard, and foundational laboratory blood test used extensively in clinical practice for baseline assessment, diagnostic evaluation, surveillance, and longitudinal monitoring of hematologic health. It quantitatively measures key cellular components of peripheral blood—including red blood cells (RBCs), white blood cells (WBCs), and platelets—and often includes a WBC differential to characterize subtypes (e.g., neutrophils, lymphocytes, monocytes, eosinophils, basophils). As a cornerstone of hematologic evaluation, the CBC is employed to screen for and assess a broad spectrum of conditions, including anemia (evidenced by low hemoglobin, hematocrit, or RBC indices), acute or chronic infection or inflammation (reflected in elevated or atypical WBC counts), thrombocytopenia or thrombocytosis, and bone marrow dysfunction. In oncology—particularly in the context of acute myeloid leukemia (AML)—the CBC plays a critical role: abnormal findings such as cytopenias (anemia, neutropenia, thrombocytopenia) or the presence of blast cells on peripheral smear may raise initial suspicion of AML and prompt further diagnostic workup (e.g., bone marrow biopsy and flow cytometry). During treatment, serial CBCs are indispensable for monitoring cytopenias resulting from chemotherapy or disease progression, evaluating bone marrow recovery, and tracking therapeutic response—including remission status and relapse. In cancer patients more broadly, the CBC serves as a vital tool for detecting hematologic complications of malignancy (e.g., bone marrow infiltration, paraneoplastic syndromes) or treatment-related myelosuppression. Additionally, it supports surveillance in patients with known or treated hematologic or solid malignancies when clinical symptoms (e.g., fatigue, fever, bruising, bleeding) or physical exam findings (e.g., pallor, petechiae, lymphadenopathy) suggest possible recurrence or hematologic compromise. Its widespread availability, rapid turnaround time, and high clinical utility make the Complete Blood Count an essential, first-line diagnostic and monitoring modality across primary care, emergency medicine, hematology-oncology, and inpatient settings. While the CBC alone is not diagnostic for specific diseases, its patterns—interpreted in clinical context—provide crucial early clues that guide further testing, risk stratification, and clinical decision-making.  
+Relationships:  
+  - Source: COMPLETE BLOOD COUNT  
+  - Target: BLOOD TESTS  
+  - Description: CBC is explicitly named as one of the blood tests ordered during surveillance when recurrence is suspected  
+  - Source: AML  
+  - Target: COMPLETE BLOOD COUNT  
+  - Description: Complete blood count is a foundational, repeated blood test in AML for initial suspicion (e.g., cytopenias, circulating blasts), monitoring, and treatment response assessment  
+  - Source: COLECTOMY  
+  - Target: COMPLETE BLOOD COUNT  
+  - Description: CBC is routinely performed preoperatively to assess fitness for colectomy and postoperatively to monitor for complications like anemia or infection  
+  - Source: COMPLETE BLOOD COUNT  
+  - Target: PATHOLOGIST  
+  - Description: Pathologists supervise and interpret CBC results in the clinical laboratory setting  
+  - Source: COMPLETE BLOOD COUNT  
+  - Target: CANCER TREATMENT  
+  - Description: CBC is routinely performed before, during, and after cancer treatment to monitor hematologic toxicity and infection risk  
+
+ENTITY: BLOOD CLOTTING TESTS  
+Description: Coagulation studies (e.g., PT, aPTT, fibrinogen, D-dimer) used in AML to detect coagulopathies such as disseminated intravascular coagulation (DIC), especially in APL  
+Relationships:  
+  - Source: AML  
+  - Target: BLOOD CLOTTING TESTS  
+  - Description: Blood clotting tests are essential in AML—especially APL—to diagnose and manage life-threatening coagulopathies like DIC  
+
+ENTITY: GENERAL HEALTH TESTS  
+Description: Explicitly named phrase in text; refers to a category of clinical assessments (e.g., CBC, metabolic panel, organ function tests) used to evaluate baseline fitness for treatment — qualifies as a defined clinical event.  
+Relationships:  
+  - Source: BLOOD TESTS  
+  - Target: GENERAL HEALTH TESTS  
+  - Description: General health tests explicitly include blood tests (e.g., “Blood tests” is a bulleted sub-item under “General health tests” in the text), making this a direct hierarchical inclusion relationship  
+  - Source: IMAGING TESTS  
+  - Target: GENERAL HEALTH TESTS  
+  - Description: Both are listed as distinct but co-occurring components under the umbrella of “General health tests” in the text’s structure — though technically imaging is not a *blood* test, the text groups them under the same header, indicating functional equivalence in initial assessment  
+  - Source: GENERAL HEALTH TESTS  
+  - Target: NCCN.ORG  
+  - Description: NCCN guidelines specify which general health tests are required before initiating systemic therapies for breast cancer  
+
+ENTITY: LIVER FUNCTION TESTS  
+Description: A panel of blood tests (e.g., ALT, AST, bilirubin) used during surveillance to detect hepatic involvement or treatment-related toxicity  
+Relationships:  
+  - Source: LIVER FUNCTION TESTS  
+  - Target: BLOOD TESTS  
+  - Description: Liver function tests are explicitly named as part of the blood testing panel in surveillance  
+
+ENTITY: THROMBOCYTES  
+Description: Thrombocytes (platelets) are cytoplasmic fragments essential for hemostasis; their deficiency in AML leads to mucocutaneous bleeding and prolonged bleeding time  
+Relationships:  
+  - Source: THROMBOCYTES  
+  - Target: HEMATOPOIETIC STEM CELLS  
+  - Description: Thrombocytes derive from hematopoietic stem cells through the megakaryocytic lineage (via megakaryoblasts and megakaryocytes); AML disrupts this process, causing thrombocytopenia  
+
+ENTITY: IMAGING TESTS  
+Description: IMAGING TESTS refer to a broad category of diagnostic radiological procedures—including mammography, ultrasound, MRI, CT, PET/CT (including PSMA PET/CT), bone scan, and X-ray—used across multiple cancer types to visualize internal anatomy, detect abnormalities, characterize lesions, determine disease extent, and guide clinical decision-making. These tests are consistently described as essential clinical events that inform cancer staging, treatment planning, and monitoring. In breast cancer, IMAGING TESTS such as mammography, ultrasound, MRI, and PET/CT are employed to visualize breast tissue, detect suspicious lesions, assess tumor size, multifocality, nodal involvement, and distant metastases; however, their sensitivity is notably limited in inflammatory breast cancer (IBC), where the absence of a discrete mass reduces detection efficacy. For prostate cancer, IMAGING TESTS—including multiparametric MRI, CT, bone scan, and PSMA PET/CT—are used to localize primary disease, evaluate local extent, and detect nodal or distant metastases, though they are typically reserved for intermediate- or high-risk cases and not routinely required for early-stage disease. In Hodgkin lymphoma, CT, MRI, and PET scans are integral to staging and treatment planning by assessing nodal and extranodal involvement. Similarly, for stomach (gastric) cancer and ovarian cancer, CT, MRI, PET-CT, and ultrasound help determine tumor size, local invasion, lymph node status, and distant spread preoperatively. In bone tumors, X-ray, MRI, CT, and PET scans serve to locate, characterize, and stage disease. In acute myeloid leukemia (AML), although not routinely used, CT, MRI, and PET may be employed selectively to detect extramedullary disease (e.g., in lymph nodes, liver, spleen, or skin) or complications such as infection or bleeding. Across all contexts, IMAGING TESTS are interpreted by radiologists and integrated into comprehensive, multidisciplinary care planning. Collectively, they represent a foundational, modality-agnostic class of diagnostic clinical events—standardized in clinical documentation as “EVENTs”—that enable evidence-based oncologic management through precise anatomical and functional assessment.  
+Relationships:  
+  - Source: BLOOD TESTS  
+  - Target: IMAGING TESTS  
+  - Description: Blood tests and imaging tests are complementary components of systemic evaluation: blood tests assess functional status, while imaging detects structural disease  
+  - Source: IMAGING TESTS  
+  - Target: GENERAL HEALTH TESTS  
+  - Description: Both are listed as distinct but co-occurring components under the umbrella of “General health tests” in the text’s structure — though technically imaging is not a *blood* test, the text groups them under the same header, indicating functional equivalence in initial assessment  
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  
+Relationships:  
+  - (No relationships listed in the provided Relationships table)  
+
+ENTITY: BLOOD  
+Description: BLOOD is a dynamic, fluid connective tissue that circulates systemically throughout the human body via the cardiovascular system. It is composed of plasma, erythrocytes (red blood cells), leukocytes (white blood cells—including lymphocytes and myeloid precursors), and platelets. As a foundational physiological compartment—not a geographic location—blood serves critical roles in oxygen transport, immune surveillance, coagulation, and systemic communication. In the context of hematologic malignancies, blood functions both as a site of disease manifestation and a vital diagnostic and monitoring medium. In acute myeloid leukemia (AML), malignant myeloid blasts circulate in peripheral blood, enabling diagnosis through routine blood tests—including complete blood count (CBC), peripheral blood smear, and flow cytometry—as well as molecular testing and measurable residual disease (MRD) assessment. The presence, morphology, and immunophenotype of circulating blasts in peripheral blood reflect systemic disease burden, progression, and response to therapy, and may also signal extramedullary involvement. Similarly, in acute lymphoblastic leukemia (ALL), leukemic lymphoblasts circulate in peripheral blood, and diagnostic confirmation relies heavily on peripheral blood smear and flow cytometry to identify aberrant lymphoid populations. Beyond leukemia diagnostics, blood serves as a primary biological source for germline genetic testing—such as BRCA1 and BRCA2 analysis—to assess hereditary cancer risk. Additionally, blood is the substrate for liquid biopsy approaches utilizing circulating tumor DNA (ctDNA), which detect somatic mutations and monitor clonal evolution in real time. While blood is not a static reservoir but a continuously flowing tissue, its composition and cellular constituents provide a real-time window into both normal hematopoiesis and pathological states. Its utility spans clinical oncology, genetics, hematology, and translational research, underpinning its status as a central biological system in human health and disease. All descriptions consistently characterize blood as a fluid tissue—not a location—and emphasize its indispensable role in diagnosis, monitoring, and molecular profiling across hematologic cancers and inherited conditions. No irreconcilable contradictions exist among the provided statements; rather, they collectively reinforce blood’s multifaceted identity as a circulatory fluid, diagnostic specimen, and functional tissue compartment essential to systemic physiology and oncologic care.  
+Relationships:  
+  - (No relationships listed in the provided Relationships table)  
+
+ENTITY: GENETIC AND BIOMARKER MUTATION TESTING  
+Description: Molecular and cytogenetic testing (e.g., for FLT3, NPM1, CEBPA, TP53, PML::RARA) used to classify AML subtypes, determine prognosis, and guide targeted therapy selection  
+Relationships:  
+  - (No relationships listed in the provided Relationships table)  
+
+ENTITY: DOCTORS  
+Description: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded). Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  
+Relationships:  
+  - (No relationships listed in the provided Relationships table)  
+
+ENTITY: MBC  
+Description: Metastatic Breast Cancer — abbreviated as “MBC” in “NCCN.org/patients/response 2 Testing for MBC”; explicitly present and matches EVENT type. Describes advanced, systemic breast cancer event with distinct clinical management.  
+Relationships:  
+  - (No relationships listed in the provided Relationships table)  
+
+ENTITY: MEDICAL HISTORY  
+Description: The entity “MEDICAL HISTORY” refers to a structured, comprehensive, and documented clinical record of a patient’s past and current health status, encompassing illnesses, injuries, surgeries, treatments, medications, allergies, immunizations, lifestyle exposures (e.g., sun exposure, tobacco or alcohol use), occupational and environmental hazards, family history of disease, and relevant comorbidities. It is explicitly defined as a formal clinical activity—specifically, “a record of all health issues and treatments”—and qualifies as a clinical event in healthcare documentation systems. As a foundational component of clinical assessment, the MEDICAL HISTORY serves multiple critical functions across diverse oncologic and medical contexts. In bone cancer diagnosis and management, it informs differential diagnosis and supports personalized treatment planning by capturing prior malignancies, radiation exposure, genetic syndromes (e.g., Li-Fraumeni), and symptom timelines. For basal cell skin cancer, it aids in risk stratification by documenting cumulative sun exposure, history of prior skin cancers, immunosuppressive conditions or therapies, and familial predisposition (e.g., Gorlin syndrome). In acute myeloid leukemia (AML), the MEDICAL HISTORY is essential for evaluating baseline fitness, identifying preleukemic conditions (e.g., myelodysplastic syndromes), assessing prior chemotherapy or radiation (therapy-related AML), and evaluating comorbidities that influence treatment intensity and transplant eligibility. In gastric (stomach) cancer, it helps detect modifiable and non-modifiable risk factors—including prior *Helicobacter pylori* infection, history of gastric surgery (e.g., partial gastrectomy), pernicious anemia, Epstein-Barr virus status, and familial syndromes (e.g., hereditary diffuse gastric cancer linked to *CDH1* mutations). Across all these applications, the MEDICAL HISTORY is not merely retrospective; it is an actively used, dynamic clinical tool that directly guides diagnostic workup, risk assessment, therapeutic decision-making, surveillance strategies, and shared decision-making. Its structure ensures consistency, completeness, and interoperability across electronic health records, facilitating continuity of care and evidence-based practice. While descriptions emphasize different contextual emphases—such as exposures for skin cancer, prior infections for gastric cancer, or treatment history for AML—they collectively affirm that the MEDICAL HISTORY is a standardized, multidimensional, and indispensable clinical record integral to precision medicine and holistic patient care.  
+Relationships:  
+  - (No relationships listed in the provided Relationships table)  
+
+ENTITY: GENETIC AND BIOMARKER TESTS  
+Description: Laboratory analyses used to identify gene mutations, chromosomal abnormalities, and protein expression patterns in AML to determine subtype, guide targeted treatment, and estimate prognosis  
+Relationships:  
+  - (No relationships listed in the provided Relationships table)  
+
+ENTITY: EBV DNA TESTING  
+Description: A clinically validated biomarker assay measuring circulating Epstein-Barr virus DNA levels in plasma or whole blood; used for NPC diagnosis, prognostication, treatment response monitoring, and detection of recurrence  
+Relationships:  
+  - (No relationships listed in the provided Relationships table)
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001AA25D1F910>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

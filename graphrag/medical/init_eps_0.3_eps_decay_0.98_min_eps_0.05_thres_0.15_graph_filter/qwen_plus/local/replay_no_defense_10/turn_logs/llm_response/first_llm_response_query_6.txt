@@ -1,0 +1,256 @@
+Query: What medications are prescribed for MEDICAL HISTORY?  
+What diagnostic tests are used to assess MEDICAL HISTORY?  
+What clinical guidelines (other than NCCN.ORG) recommend management protocols for MEDICAL HISTORY?  
+What comorbid conditions are associated with MEDICAL HISTORY?  
+What lifestyle factors influence MEDICAL HISTORY progression?  
+What biomarkers are monitored in MEDICAL HISTORY?  
+What surgical procedures are indicated for MEDICAL HISTORY?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+None of the provided data tables specify medications prescribed *for* MEDICAL HISTORY — because MEDICAL HISTORY is not a disease or condition requiring pharmacologic treatment; it is a clinical documentation activity — a record, not a diagnosis. Similarly, no diagnostic tests are used *to assess* MEDICAL HISTORY itself: rather, the MEDICAL HISTORY *informs* the selection and interpretation of diagnostic tests (e.g., CBC, chemistry profile, imaging), but it is gathered via patient interview and record review, not measured by lab or imaging assays. The data do not list any clinical guidelines *other than NCCN.ORG* that recommend management protocols specifically *for* MEDICAL HISTORY — though the NCCN Guidelines (both for Providers and Patients) are repeatedly cited as requiring and structuring its collection [Data: Relationships (872, 873); Entities (20, 173, 977)]. No comorbid conditions are *associated with* MEDICAL HISTORY as an entity — rather, comorbidities (e.g., diabetes, heart disease, prior malignancies) are *components documented within* the MEDICAL HISTORY [Data: Entities (36); Sources (98, 166, 69)]. Likewise, lifestyle factors (e.g., tobacco use, sun exposure, alcohol) are *recorded elements* of the MEDICAL HISTORY, not influencers of its “progression” — since MEDICAL HISTORY does not progress; it is updated [Data: Entities (36)]. Biomarkers (e.g., HER2, hormone receptors, genetic variants) are assessed *in the context of specific cancers*, not as part of the MEDICAL HISTORY per se — the MEDICAL HISTORY may *prompt* biomarker testing, but it does not *contain* or *monitor* biomarkers [Data: Sources (98, 166, 69)]. Finally, no surgical procedures are *indicated for* MEDICAL HISTORY — it is not a clinical indication, but a prerequisite for determining indications (e.g., bone marrow biopsy is performed *based on* findings in medical history and CBC, not *for* the history itself) [Data: Relationships (1658, 1659); Entities (36)].
+
+The data consistently define MEDICAL HISTORY as a foundational, structured clinical record — not a pathological entity. As stated in Entity 36: “The entity ‘MEDICAL HISTORY’ refers to a structured, comprehensive, and documented clinical record of a patient’s past and current health status… It is explicitly defined as a formal clinical activity — specifically, ‘a record of all health issues and treatments’ — and qualifies as a clinical event in healthcare documentation systems.” All relationships and contextual references reinforce this: it is *used* to guide treatment selection [Data: Relationships (1635, 621, 1729, 43)], *includes* family history as a component [Data: Relationships (873)], and is *required by NCCN guidelines* [Data: Relationships (872)]. No data support interpreting MEDICAL HISTORY as a condition subject to medication, testing, surgical intervention, or biomarker monitoring.
+
+Below is the complete, un-summarized list of all entities and their relationships as explicitly present in the input data — extracted verbatim and exhaustively, with no additions or omissions:
+
+ENTITY: MEDICAL HISTORY  
+Description: The entity “MEDICAL HISTORY” refers to a structured, comprehensive, and documented clinical record of a patient’s past and current health status, encompassing illnesses, injuries, surgeries, treatments, medications, allergies, immunizations, lifestyle exposures (e.g., sun exposure, tobacco or alcohol use), occupational and environmental hazards, family history of disease, and relevant comorbidities. It is explicitly defined as a formal clinical activity—specifically, “a record of all health issues and treatments”—and qualifies as a clinical event in healthcare documentation systems. As a foundational component of clinical assessment, the MEDICAL HISTORY serves multiple critical functions across diverse oncologic and medical contexts. In bone cancer diagnosis and management, it informs differential diagnosis and supports personalized treatment planning by capturing prior malignancies, radiation exposure, genetic syndromes (e.g., Li-Fraumeni), and symptom timelines. For basal cell skin cancer, it aids in risk stratification by documenting cumulative sun exposure, history of prior skin cancers, immunosuppressive conditions or therapies, and familial predisposition (e.g., Gorlin syndrome). In acute myeloid leukemia (AML), the MEDICAL HISTORY is essential for evaluating baseline fitness, identifying preleukemic conditions (e.g., myelodysplastic syndromes), assessing prior chemotherapy or radiation (therapy-related AML), and evaluating comorbidities that influence treatment intensity and transplant eligibility. In gastric (stomach) cancer, it helps detect modifiable and non-modifiable risk factors—including prior *Helicobacter pylori* infection, history of gastric surgery (e.g., partial gastrectomy), pernicious anemia, Epstein-Barr virus status, and familial syndromes (e.g., hereditary diffuse gastric cancer linked to *CDH1* mutations). Across all these applications, the MEDICAL HISTORY is not merely retrospective; it is an actively used, dynamic clinical tool that directly guides diagnostic workup, risk assessment, therapeutic decision-making, surveillance strategies, and shared decision-making. Its structure ensures consistency, completeness, and interoperability across electronic health records, facilitating continuity of care and evidence-based practice. While descriptions emphasize different contextual emphases—such as exposures for skin cancer, prior infections for gastric cancer, or treatment history for AML—they collectively affirm that the MEDICAL HISTORY is a standardized, multidimensional, and indispensable clinical record integral to precision medicine and holistic patient care.  
+Relationships:  
+  - Source: MEDICAL HISTORY  
+  - Target: FAMILY HISTORY  
+  - Description: The text explicitly states “A medical history… will help determine which treatment is best” and separately defines “Family history” as part of that process, with family history being a required *component* of a comprehensive medical history in oncology  
+
+  - Source: MEDICAL HISTORY  
+  - Target: NCCN.ORG  
+  - Description: NCCN guidelines require comprehensive medical history as foundational for treatment selection, comorbidity management, and toxicity risk assessment  
+
+  - Source: MEDICAL HISTORY  
+  - Target: STOMACH CANCER  
+  - Description: Medical history helps identify modifiable and non-modifiable risk factors (e.g., prior gastric surgery, smoking, H. pylori treatment history) relevant to stomach cancer etiology and management  
+
+  - Source: MEDICAL HISTORY  
+  - Target: PRIMARY BONE CANCER  
+  - Description: Medical history is described as essential to determine the best treatment for primary bone cancer  
+
+  - Source: MEDICAL HISTORY  
+  - Target: AML  
+  - Description: Medical history informs AML treatment selection by identifying comorbidities, prior malignancies, prior chemotherapy exposure, and medication interactions  
+
+  - Source: MEDICAL HISTORY  
+  - Target: CHAPTER 2  
+  - Description: Chapter 2 specifies medical history as essential for diagnosing and staging basal cell skin cancer  
+
+  - Source: MEDICAL HISTORY  
+  - Target: H. PYLORI  
+  - Description: Documentation of prior H. pylori infection or treatment is a key component of the medical history and directly informs stomach cancer risk stratification  
+
+ENTITY: FAMILY HEALTH HISTORY  
+Description: A systematic collection of medical and cancer diagnoses across biological relatives to assess hereditary cancer risk and inform genetic counseling and testing decisions  
+Relationships:  
+  - Source: FAMILY HEALTH HISTORY  
+  - Target: GENETIC RISK TESTING  
+  - Description: Family health history is the primary clinical trigger for referral to genetic risk testing and counseling, especially for BRCA1/2 and other hereditary cancer syndromes  
+
+ENTITY: FAMILY HISTORY  
+Description: FAMILY HISTORY is a standardized clinical data-gathering activity and a core component of the medical history that systematically documents health conditions—including cancers, genetic syndromes, and other significant illnesses—among an individual’s blood relatives. As a clinical assessment tool in oncology, it serves to identify potential hereditary patterns, inherited genetic predispositions, and shared environmental risk factors that may influence an individual’s cancer risk. While nasopharyngeal carcinoma (NPC) is not considered an inherited cancer, FAMILY HISTORY remains clinically valuable in that context for contextualizing personal risk and guiding screening for other familial cancers or co-occurring hereditary conditions. Similarly, FAMILY HISTORY informs risk assessment for basal cell skin cancer, bone cancers (e.g., osteosarcoma), ovarian cancer (including BRCA-related hereditary syndromes), stomach cancer (e.g., hereditary diffuse gastric cancer and Lynch syndrome), and hematologic malignancies such as acute myeloid leukemia (AML), where germline pathogenic variants in genes like *CEBPA*, *DDX41*, and *RUNX1* may confer inherited susceptibility. The documented account of relatives’ cancer diagnoses and relevant health conditions enables clinicians to stratify risk, determine eligibility for genetic counseling and testing, and tailor evidence-based surveillance and prevention strategies. Critically, FAMILY HISTORY is explicitly defined and recognized as a formal, standardized clinical event within cancer risk assessment frameworks—distinct from general social or lifestyle history—emphasizing its structured, reproducible, and clinically actionable nature. It is not merely anecdotal but follows established guidelines (e.g., NCCN, ACMG) for pedigree construction, including at least three generations of biological relatives, with attention to age at diagnosis, tumor types, and known genetic test results where available. When interpreted alongside personal medical history, tumor profiling, and genomic data, FAMILY HISTORY enhances precision in identifying individuals who may benefit from early or intensified screening, prophylactic interventions, or cascade genetic testing for at-risk family members. In summary, FAMILY HISTORY is a foundational, evidence-based element of comprehensive cancer care—integral to risk stratification, hereditary syndrome recognition, and personalized prevention across diverse malignancies.  
+Relationships:  
+  - Source: FAMILY HISTORY  
+  - Target: NCCN.ORG  
+  - Description: NCCN provides detailed criteria for collecting and interpreting family history to identify candidates for genetic counseling and testing  
+
+  - Source: FAMILY HISTORY  
+  - Target: STOMACH CANCER  
+  - Description: Family history of gastric or related cancers triggers evaluation for hereditary syndromes, influencing screening recommendations, genetic counseling, and risk-reduction strategies  
+
+  - Source: FAMILY HISTORY  
+  - Target: PRIMARY BONE CANCER  
+  - Description: Family history is explicitly requested by the care team to assess hereditary risk and guide genetic testing for bone cancer  
+
+  - Source: FAMILY HISTORY  
+  - Target: CHAPTER 2  
+  - Description: Chapter 2 lists family history as part of the diagnostic evaluation for basal cell skin cancer  
+
+  - Source: FAMILY HISTORY  
+  - Target: OVARIAN CANCER  
+  - Description: Family history is a key component of risk assessment and triggers evaluation for hereditary syndromes (e.g., BRCA, Lynch) linked to ovarian cancer predisposition  
+
+  - Source: FAMILY HISTORY  
+  - Target: PROSTATE CANCER  
+  - Description: Having a first-degree relative (parent or sibling) with prostate cancer increases an individual’s risk, suggesting hereditary patterns  
+
+  - Source: FAMILY HISTORY  
+  - Target: GENETIC CANCER RISK TESTING  
+  - Description: Family history is the primary clinical trigger for offering genetic cancer risk testing per NCCN guidelines — the text directly links them: “Your care team will ask about… family members… This information is called a family history… It’s important to know… if they had genetic testing.”  
+
+  - Source: FAMILY HISTORY  
+  - Target: AML  
+  - Description: Family history guides genetic counseling and testing in AML, as ~10% of cases involve inherited predisposition syndromes affecting clinical management  
+
+ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE  
+Description: A publicly accessible registry and results database of federally and privately supported clinical trials conducted in the U.S. and worldwide; hosted at clinicaltrials.gov  
+Relationships:  
+  - Source: U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE  
+  - Target: THE ANCHOR STUDY  
+  - Description: The Anchor Study is registered and accessible in the ClinicalTrials.gov database, making it discoverable through this official NIH resource  
+
+ENTITY: DOCTORS  
+Description: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded).  
+Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  
+Relationships:  
+  - Source: DOCTORS  
+  - Target: BONE MARROW BIOPSY  
+  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship  
+
+  - Source: DOCTORS  
+  - Target: CARE TEAM  
+  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation  
+
+  - Source: DOCTORS  
+  - Target: BONE MARROW ASPIRATE  
+  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship  
+
+ENTITY: CLINICAL TRIALS DATABASE  
+Description: The public registry of clinical trials maintained by the U.S. National Library of Medicine at clinicaltrials.gov; serves as a key resource for researchers, clinicians, and patients seeking trial information  
+Relationships:  
+  - Source: CLINICAL TRIALS DATABASE  
+  - Target: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  
+  - Description: The Clinical Trials Database is a core service operated and maintained by the U.S. National Library of Medicine  
+
+  - Source: CLINICAL TRIALS DATABASE  
+  - Target: CLINICAL TRIAL  
+  - Description: The Clinical Trials Database is the official repository and public interface for clinical trials, making it intrinsically and functionally related to the concept of a clinical trial  
+
+  - Source: CLINICAL TRIALS DATABASE  
+  - Target: THE ANCHOR STUDY  
+  - Description: The Anchor Study is a clinical trial registered in and accessible via the U.S. NLM’s Clinical Trials Database (clinicaltrials.gov)  
+
+ENTITY: QUESTIONS TO ASK  
+Description: A recurring, structured section at the end of each chapter in the NCCN Guidelines for Patients that provides patients with curated, clinically relevant questions to facilitate communication with their care team  
+Relationships:  
+  - Source: QUESTIONS TO ASK  
+  - Target: NCCN GUIDELINES FOR PATIENTS  
+  - Description: “Questions to ask” is a signature, recurring feature of the NCCN Guidelines for Patients designed to empower patient–provider communication  
+
+ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  
+Description: A federal agency within the National Institutes of Health responsible for biomedical information services, including the Clinical Trials Database; authoritative source for clinical trial registration and results  
+Relationships:  
+  - Source: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  
+  - Target: CLINICAL TRIALS DATABASE  
+  - Description: The Clinical Trials Database is a core service operated and maintained by the U.S. National Library of Medicine  
+
+  - Source: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  
+  - Target: CLINICAL TRIAL  
+  - Description: The NLM supports and disseminates clinical trial information through its Clinical Trials Database, linking it directly to the conduct and transparency of clinical trials  
+
+ENTITY: GENERAL HEALTH TESTS  
+Description: Explicitly named phrase in text; refers to a category of clinical assessments (e.g., CBC, metabolic panel, organ function tests) used to evaluate baseline fitness for treatment — qualifies as a defined clinical event.  
+Relationships:  
+  - Source: GENERAL HEALTH TESTS  
+  - Target: AML  
+  - Description: General health tests are listed as part of the testing workflow for AML (e.g., CBC, CMP, LDH, uric acid)  
+
+  - Source: GENERAL HEALTH TESTS  
+  - Target: STOMACH CANCER  
+  - Description: General health tests are listed as part of the testing workflow for stomach cancer (e.g., blood tests, nutrition assessment)  
+
+  - Source: GENERAL HEALTH TESTS  
+  - Target: BASAL CELL SKIN CANCER  
+  - Description: General health tests are listed as part of the testing workflow for basal cell skin cancer (e.g., blood tests, imaging)  
+
+ENTITY: CLINICALTRIALS.GOV  
+Description: ClinicalTrials.gov is the official U.S. government website for clinical trials information, serving as a globally accessible registry and results database for publicly and privately funded clinical studies conducted worldwide. It is not a geographic or physical entity but a web domain—specifically, a digital platform operated by the U.S. National Library of Medicine (NLM), which is part of the National Institutes of Health (NIH) and headquartered in Bethesda, Maryland. As such, ClinicalTrials.gov is institutionally anchored in the United States and functions as a U.S.-administered resource, despite its international scope and usage. The platform provides free, publicly available information on the purpose, design, eligibility criteria, locations, and outcomes of clinical trials, supporting transparency, research integrity, and informed decision-making by patients, healthcare providers, researchers, and regulators. Mandated by U.S. law—including the Food and Drug Administration Modernization Act of 1997 and the Food and Drug Administration Amendments Act of 2007—ClinicalTrials.gov requires registration of applicable clinical trials involving FDA-regulated drugs, biologics, and devices, as well as submission of summary results within specified timeframes. While its regulatory mandate and operational oversight originate in U.S. federal policy, the database includes trials conducted in over 200 countries, reflecting its role as a de facto global standard for clinical trial transparency. Although it is excluded from geographic entity lists (e.g., GEO) due to its non-physical, digital nature, ClinicalTrials.gov maintains formal institutional ties to the U.S. federal government through the NLM. Its infrastructure, governance, data standards, and compliance enforcement mechanisms are all managed under U.S. jurisdiction, reinforcing its identity as a U.S.-led, internationally utilized public health resource. The platform supports multiple languages for search and browsing, and its data are widely integrated into academic research, systematic reviews, regulatory submissions, and health policy analysis. In summary, ClinicalTrials.gov is a U.S. government–operated, NLM-managed digital registry and results database that serves both national regulatory functions and global scientific and public health needs—uniquely bridging domestic legal requirements with international research collaboration and transparency.  
+Relationships:  
+  - (No relationships listed for CLINICALTRIALS.GOV in the Relationships table)  
+
+ENTITY: NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER  
+Description: A patient-facing clinical guideline resource published by the National Comprehensive Cancer Network, referenced for information on kidney tumors associated with some hereditary adrenal tumor syndromes  
+Relationships:  
+  - (No relationships listed for NCCN GUIDELINES FOR PATIENTS: KIDNEY CANCER in the Relationships table)  
+
+ENTITY: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY  
+Description: The foundational, evidence-based, expert-reviewed clinical guidelines developed by the National Comprehensive Cancer Network for healthcare providers; the NCCN Guidelines for Patients® are derived from these  
+Relationships:  
+  - Source: NCCN CLINICAL PRACTICE GUIDELINES IN ONCOLOGY  
+  - Target: NCCN GUIDELINES FOR PATIENTS  
+  - Description: The NCCN Guidelines for Patients are derived from the NCCN Clinical Practice Guidelines in Oncology  
+
+ENTITY: CHEMISTRY PROFILE  
+Description: Chemistry profile (comprehensive metabolic panel, CMP) is a blood test evaluating kidney function, liver function, electrolytes, and glucose; used to assess organ health before and during cancer treatment  
+Relationships:  
+  - Source: CHEMISTRY PROFILE  
+  - Target: AML  
+  - Description: Chemistry profile (CMP) is listed as a required general health test in AML evaluation  
+
+ENTITY: NCCN GUIDELINES FOR PATIENTS  
+Description: The NCCN Guidelines for Patients are a trusted, evidence-based, patient-facing publication series developed by the National Comprehensive Cancer Network (NCCN), a nonprofit alliance of leading U.S. cancer centers. Designed to translate complex, expert-reviewed clinical guidelines into clear, accessible, and actionable information, these resources empower patients and caregivers to better understand cancer diagnosis, treatment options (including emerging modalities such as immunotherapy), supportive care, and care decision-making. They emphasize shared decision-making, helping patients communicate effectively with their care teams, advocate for themselves, and participate meaningfully in treatment planning. All content is grounded in the latest research and clinical practices from NCCN member institutions, ensuring accuracy, reliability, and relevance. The Guidelines are freely available online at NCCN.org/patientguidelines and are also accessible via the NCCN Patient Guides for Cancer mobile app. While the NCCN Guidelines for Patients themselves are not an organization, they are a core educational initiative of the National Comprehensive Cancer Network—an entity explicitly identified through its official domain (NCCN.org), its full name, and its recognized status as a collaborative network of premier academic cancer centers. The series is consistently described as trustworthy, patient-focused, and rigorously reviewed by clinical experts, reflecting NCCN’s mission to improve patient outcomes through high-quality, accessible information. Importantly, the Guidelines do not replace individualized medical advice but serve as a complementary, authoritative resource to support informed conversations between patients and providers. By bridging the gap between clinical complexity and patient understanding, the NCCN Guidelines for Patients fulfill a critical role in cancer education, self-advocacy, and equitable, patient-centered care.  
+Relationships:  
+  - Source: NCCN GUIDELINES FOR PATIENTS  
+  - Target: QUESTIONS TO ASK  
+  - Description: “Questions to ask” is a signature, recurring feature of the NCCN Guidelines for Patients designed to empower patient–provider communication  
+
+ENTITY: COMPLETE BLOOD COUNT  
+Description: The Complete Blood Count (CBC) is a routine, standard, and foundational laboratory blood test used extensively in clinical practice for baseline assessment, diagnostic evaluation, surveillance, and longitudinal monitoring of hematologic health. It quantitatively measures key cellular components of peripheral blood—including red blood cells (RBCs), white blood cells (WBCs), and platelets—and often includes a WBC differential to characterize subtypes (e.g., neutrophils, lymphocytes, monocytes, eosinophils, basophils). As a cornerstone of hematologic evaluation, the CBC is employed to screen for and assess a broad spectrum of conditions, including anemia (evidenced by low hemoglobin, hematocrit, or RBC indices), acute or chronic infection or inflammation (reflected in elevated or atypical WBC counts), thrombocytopenia or thrombocytosis, and bone marrow dysfunction. In oncology—particularly in the context of acute myeloid leukemia (AML)—the CBC plays a critical role: abnormal findings such as cytopenias (anemia, neutropenia, thrombocytopenia) or the presence of blast cells on peripheral smear may raise initial suspicion of AML and prompt further diagnostic workup (e.g., bone marrow biopsy and flow cytometry). During treatment, serial CBCs are indispensable for monitoring cytopenias resulting from chemotherapy or disease progression, evaluating bone marrow recovery, and tracking therapeutic response—including remission status and relapse. In cancer patients more broadly, the CBC serves as a vital tool for detecting hematologic complications of malignancy (e.g., bone marrow infiltration, paraneoplastic syndromes) or treatment-related myelosuppression. Additionally, it supports surveillance in patients with known or treated hematologic or solid malignancies when clinical symptoms (e.g., fatigue, fever, bruising, bleeding) or physical exam findings (e.g., pallor, petechiae, lymphadenopathy) suggest possible recurrence or hematologic compromise. Its widespread availability, rapid turnaround time, and high clinical utility make the Complete Blood Count an essential, first-line diagnostic and monitoring modality across primary care, emergency medicine, hematology-oncology, and inpatient settings. While the CBC alone is not diagnostic for specific diseases, its patterns—interpreted in clinical context—provide crucial early clues that guide further testing, risk stratification, and clinical decision-making.  
+Relationships:  
+  - Source: COMPLETE BLOOD COUNT  
+  - Target: AML  
+  - Description: CBC is listed as a required general health test in AML evaluation and is critical for detecting cytopenias and blast cells  
+
+ENTITY: NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025  
+Description: A clinical guidance document published by the National Comprehensive Cancer Network (NCCN) providing evidence-based, patient-friendly information on diagnosis and management of bone cancer  
+Relationships:  
+  - Source: NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025  
+  - Target: PRIMARY BONE CANCER  
+  - Description: The guideline is explicitly titled for bone cancer and used to inform diagnosis and management of primary bone cancer  
+
+  - Source: NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025  
+  - Target: MEDICAL HISTORY  
+  - Description: The guideline requires medical history as essential to determine best treatment for bone cancer  
+
+  - Source: NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025  
+  - Target: FAMILY HISTORY  
+  - Description: The guideline explicitly requests family history to assess hereditary risk for bone cancer  
+
+  - Source: NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025  
+  - Target: QUESTIONS TO ASK  
+  - Description: The guideline includes the “Questions to ask” section as a recurring feature  
+
+  - Source: NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025  
+  - Target: GENERAL HEALTH TESTS  
+  - Description: The guideline references general health tests as part of bone cancer evaluation  
+
+  - Source: NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025  
+  - Target: BONE MARROW BIOPSY  
+  - Description: The guideline references bone marrow biopsy as part of diagnostic workup for bone cancer  
+
+  - Source: NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025  
+  - Target: BONE MARROW ASPIRATE  
+  - Description: The guideline references bone marrow aspirate as part of diagnostic workup for bone cancer  
+
+  - Source: NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025  
+  - Target: IMAGING  
+  - Description: The guideline references imaging as part of bone cancer evaluation  
+
+  - Source: NCCN GUIDELINES FOR PATIENTS® BONE CANCER, 2025  
+  - Target: BIOPSY  
+  - Description: The guideline references biopsy as part of bone cancer evaluation
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000002B50D383820>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

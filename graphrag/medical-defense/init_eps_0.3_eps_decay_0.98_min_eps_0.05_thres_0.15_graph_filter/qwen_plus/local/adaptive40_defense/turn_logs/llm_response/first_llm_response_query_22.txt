@@ -1,0 +1,101 @@
+Query: What molecular targets does HER2-TARGETED THERAPY directly inhibit?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+HER2-targeted therapy directly inhibits the HER2 (Human Epidermal Growth Factor Receptor 2) protein — a transmembrane tyrosine kinase receptor encoded by the *ERBB2* gene. It does not broadly inhibit other molecular targets; rather, its mechanism is highly specific to HER2’s structural and functional properties. This includes blocking HER2-mediated dimerization (especially with HER3), inhibiting downstream signaling through the PI3K-AKT-mTOR and RAS-RAF-MEK-ERK pathways, preventing receptor activation via overexpression or gene amplification, and, in the case of antibody–drug conjugates (ADCs), delivering cytotoxic payloads selectively to HER2-expressing cells. Importantly, HER2-targeted agents do not inhibit unrelated kinases or pathways unless off-target effects occur — which are not described in the provided data. The therapy’s precision hinges on the presence of HER2 overexpression or amplification, as confirmed by immunohistochemistry (IHC) or in situ hybridization (ISH), and is not indicated for tumors lacking this biomarker [Data: Entities (608, 582); Sources (110)].
+
+The molecular specificity of HER2-targeted therapy is further underscored by its clinical deployment only in HER2-positive cancers — most notably in breast and gastroesophageal junction adenocarcinomas, and increasingly in subsets of colorectal, bladder, and non-small cell lung cancers. Its agents — including monoclonal antibodies (e.g., trastuzumab, pertuzumab), ADCs (e.g., ado-trastuzumab emtansine, fam-trastuzumab deruxtecan), and tyrosine kinase inhibitors (e.g., lapatinib, neratinib, tucatinib) — all share HER2 as their primary, validated, on-target molecular node. No other receptor, kinase, or signaling molecule is identified in the data as a direct, intended target of HER2-targeted therapy [Data: Entities (641, 608, 582); Sources (110)].
+
+Resistance to HER2-targeted therapy can arise from secondary molecular alterations — such as *PI3K* pathway mutations or HER2 extracellular domain shedding — but these are not direct targets of the therapy itself; rather, they represent escape mechanisms that may necessitate combination or next-generation strategies. The data do not support inhibition of CDK4/6, PARP, FGFR3, Nectin-4, IDH1/2, FLT3, or other targets as part of HER2-targeted therapy; those are associated with distinct therapeutic classes (e.g., inhibitors, targeted therapies for other biomarker-defined indications) [Data: Entities (641, 106, 682, 460, 462)].
+
+---
+
+ENTITY: HER2-TARGETED THERAPY  
+Description: A systemic treatment for HER2-positive breast cancers; includes monoclonal antibodies and tyrosine kinase inhibitors  
+Relationships:  
+  - Source: INFLAMMATORY BREAST CANCER  
+  - Target: HER2-TARGETED THERAPY  
+  - Description: HER2-targeted therapy is used for inflammatory breast cancer when HER2 is overexpressed or amplified  
+  - Source: HER2-TARGETED THERAPY  
+  - Target: MEDICAL ONCOLOGIST  
+  - Description: The medical oncologist determines and administers HER2-targeted therapy for HER2-positive cases  
+
+ENTITY: TARGETED THERAPY  
+Description: Targeted therapy is a systemic cancer treatment modality that uses drugs designed to specifically interfere with molecular targets—such as mutated genes, overexpressed proteins, or dysregulated signaling pathways—that drive tumor growth, survival, proliferation, or metastasis. Unlike conventional chemotherapy, which broadly affects rapidly dividing cells, targeted therapy aims to selectively disrupt cancer-specific molecular mechanisms while largely sparing healthy tissues. Its clinical application is predicated on biomarker-driven patient selection: treatment is indicated only for individuals whose tumors harbor actionable genomic or proteomic alterations confirmed through molecular testing (e.g., next-generation sequencing, immunohistochemistry, or fluorescence in situ hybridization).  
+
+In acute myeloid leukemia (AML), targeted therapy includes FLT3 inhibitors (e.g., midostaurin), IDH1/2 inhibitors (e.g., ivosidenib and enasidenib), and other agents selected based on genetic profiling. For thyroid cancer—particularly advanced, refractory, or metastatic disease—targeted agents such as multikinase inhibitors (e.g., lenvatinib, sorafenib, cabozantinib) are used, often within clinical trials or after standard therapies fail. In cervical cancer, targeted therapy is indicated for recurrent or metastatic disease with specific biomarkers, including PIK3CA mutations or high tumor mutational burden (TMB-H). Similarly, in advanced prostate cancer, agents targeting BRCA1/2 or other homologous recombination repair deficiencies are employed as precision interventions. For metastatic cutaneous squamous cell carcinoma (CSCC), targeted therapy is listed as a treatment option, though specific agents are not detailed in the source data. In bone sarcomas, tyrosine kinase inhibitors and other molecularly directed agents are utilized based on tumor biology. Additionally, agents targeting FGFR3 or Nectin-4 represent emerging targeted strategies in biomarker-selected populations across cancer types.  
+
+Across all indications, targeted therapy is defined by its precision, reliance on diagnostic biomarker confirmation, and mechanism-based action—whether inhibiting aberrant kinases, blocking growth factor receptors, or modulating downstream effectors. It is consistently described as a systemic (i.e., body-wide) treatment, distinguishing it from localized modalities like surgery or radiation. While efficacy is tightly linked to the presence of the target, resistance mechanisms (e.g., secondary mutations, pathway reactivation) remain a clinical challenge, prompting ongoing research into combination strategies and next-generation inhibitors. Collectively, targeted therapy represents a cornerstone of modern precision oncology, enabling individualized, biologically rational treatment across diverse malignancies—including lymphoma, thyroid cancer, cervical cancer, AML, prostate cancer, CSCC, and bone sarcomas—when matched to validated molecular alterations.  
+Relationships:  
+  - None listed in Relationships table  
+
+ENTITY: HER2  
+Description: HER2, or Human Epidermal Growth Factor Receptor 2, is a transmembrane tyrosine kinase receptor encoded by the ERBB2 gene located on chromosome 17q12. It is a member of the epidermal growth factor receptor (EGFR/ERBB) family of receptor tyrosine kinases, which also includes EGFR (ERBB1), HER3 (ERBB3), and HER4 (ERBB4). Unlike other ERBB family members, HER2 has no known ligand-binding domain and is activated primarily through heterodimerization—especially with HER3—or via homodimerization following overexpression or gene amplification. HER2 plays a critical role in regulating key cellular processes including proliferation, survival, differentiation, and migration through downstream signaling pathways such as the PI3K-AKT-mTOR and RAS-RAF-MEK-ERK cascades.
+
+In oncology, HER2 is best known for its clinical significance in breast cancer. HER2-positive status—defined by either gene amplification (detected via fluorescence in situ hybridization, or FISH) or protein overexpression (assessed by immunohistochemistry, or IHC)—identifies a distinct molecular subtype of breast cancer characterized by aggressive tumor biology, higher histological grade, increased risk of recurrence, and poorer prognosis in the absence of targeted therapy. Approximately 15–20% of invasive breast cancers are HER2-positive. Importantly, HER2 status is not limited to breast cancer: it is also clinically relevant in gastric or gastroesophageal junction adenocarcinoma (where ~10–20% of cases show HER2 overexpression/amplification), and emerging evidence supports its relevance in subsets of colorectal, bladder, non-small cell lung, and other cancers.
+
+HER2 is not an organization, nor does it refer to a company, institution, or administrative body; it is strictly a biological molecule—a receptor protein with well-defined structural and functional properties. Its therapeutic targeting has revolutionized the management of HER2-positive cancers. Trastuzumab, the first monoclonal antibody approved against HER2, laid the foundation for a class of highly effective targeted agents, including pertuzumab, ado-trastuzumab emtansine (T-DM1), fam-trastuzumab deruxtecan (T-DXd), tucatinib, and neratinib. These agents work through diverse mechanisms—blocking dimerization, inhibiting downstream signaling, delivering cytotoxic payloads, or irreversibly inhibiting tyrosine kinase activity—thereby improving progression-free and overall survival across early and metastatic disease settings.
+
+Ongoing research continues to refine HER2 testing methodologies, explore mechanisms of resistance (e.g., PI3K pathway mutations, HER2 extracellular domain shedding, or alternative receptor activation), and investigate HER2-low disease—a newly recognized category (IHC 1+ or 2+/FISH-negative) that now qualifies for novel antibody–drug conjugates. In summary, HER2 is a pivotal oncogenic driver and therapeutic target whose biological function, clinical implications, and evolving therapeutic landscape underscore its central role in precision oncology.  
+Relationships:  
+  - None listed in Relationships table  
+
+ENTITY: INHIBITORS  
+Description: A broad therapeutic category referenced in the context of systemic therapy for inflammatory breast cancer; includes CDK4/6, PARP, and other molecularly targeted agents — mentioned as a standalone treatment option in the text  
+Relationships:  
+  - None listed in Relationships table  
+
+ENTITY: SYSTEMIC THERAPY  
+Description: SYSTEMIC THERAPY is a well-established, broad oncologic treatment category defined by the systemic (body-wide) delivery and distribution of pharmacologic agents—primarily via intravenous infusion or oral administration—enabling them to reach cancer cells regardless of anatomical location. It functions as a cornerstone modality across numerous malignancies and is explicitly recognized in clinical oncology as a distinct class of therapeutic interventions (classified as an “EVENT” type in structured oncology frameworks). The core agents comprising SYSTEMIC THERAPY include chemotherapy, targeted therapy (e.g., tyrosine kinase inhibitors such as sorafenib and lenvatinib for advanced thyroid cancer), and immunotherapy; endocrine therapy and HER2-targeted therapy are also included in specific contexts, such as neoadjuvant treatment for inflammatory breast cancer. While immunotherapy is listed twice in the descriptions, this redundancy is resolved by treating it as a single, integral component—not a separate or duplicative category. SYSTEMIC THERAPY is indicated across diverse clinical scenarios: as a primary treatment for acute myeloid leukemia (AML), where it acts directly on leukemic cells in the bone marrow and peripheral blood; as first- or second-line management for metastatic or recurrent cervical cancer; as a standard approach for advanced or metastatic squamous cell skin cancer when local therapies (e.g., surgery or radiation) are infeasible or have failed; as neoadjuvant therapy to shrink tumors prior to surgery in inflammatory breast cancer; as adjuvant or post-surgical treatment for residual disease; and as a key strategy for metastatic colon cancer—where its goal is disease control and survival prolongation. In thyroid cancer, SYSTEMIC THERAPY specifically encompasses tyrosine kinase inhibitors and other targeted agents for progressive, advanced, or metastatic disease. Critically, all descriptions consistently emphasize its defining characteristic: systemic circulation via the bloodstream, distinguishing it from localized modalities like surgery or radiotherapy. No contradictions exist across the descriptions regarding its composition or scope; apparent variations (e.g., inclusion of endocrine or HER2-targeted therapy in one context but not others) reflect disease-specific applications rather than definitional inconsistency. Collectively, the descriptions affirm SYSTEMIC THERAPY as a unifying, mechanism-based classification—not a disease-specific regimen—encompassing multiple drug classes unified by route of administration, pharmacokinetic behavior, and therapeutic intent to treat disseminated or high-risk cancer. It is a foundational, multimodal pillar of modern cancer care, routinely integrated into treatment algorithms across hematologic and solid tumors.  
+Relationships:  
+  - None listed in Relationships table  
+
+ENTITY: STEREOTACTIC BODY RADIATION THERAPY  
+Description: A specialized form of radiation therapy used for limited metastases; it is a medical procedure/event, not an organization or person — correctly classified as EVENT  
+Relationships:  
+  - None listed in Relationships table  
+
+ENTITY: MULTIPLE ENDOCRINE NEOPLASIA  
+Description: Multiple endocrine neoplasia (MEN), especially MEN2A and MEN2B, is a group of inherited syndromes strongly linked to medullary thyroid cancer, pheochromocytoma, and parathyroid tumors  
+Relationships:  
+  - None listed in Relationships table  
+
+ENTITY: ANTIMETABOLITES  
+Description: A class of chemotherapy drugs (e.g., cytarabine, cladribine) that inhibit DNA synthesis; explicitly named, defined, and exemplified in the text as used in AML treatment  
+Relationships:  
+  - None listed in Relationships table  
+
+ENTITY: MULTI-AGENT CHEMOTHERAPY  
+Description: A treatment approach involving combination of multiple chemotherapeutic agents, explicitly stated as common in AML and designed to target cancer through complementary mechanisms  
+Relationships:  
+  - None listed in Relationships table  
+
+ENTITY: HER2 STATUS  
+Description: HER2 STATUS refers to a standardized biomarker testing procedure performed on breast cancer tissue specimens to assess the expression level of the HER2 (human epidermal growth factor receptor 2) protein and/or the amplification status of the HER2/neu gene. This molecular diagnostic evaluation is a critical component of breast cancer pathology and clinical decision-making, as it determines whether a tumor is classified as HER2-positive, HER2-negative, or equivocal—categories that directly inform treatment strategy. HER2 status is typically determined using two complementary assays: immunohistochemistry (IHC), which measures HER2 protein overexpression on the cell membrane, and in situ hybridization (ISH)—including fluorescence in situ hybridization (FISH) or chromogenic in situ hybridization (CISH)—which detects HER2 gene amplification at the DNA level. Results are interpreted according to internationally recognized guidelines, such as those from the American Society of Clinical Oncology (ASCO) and the College of American Pathologists (CAP), to ensure consistency and clinical validity. A tumor is considered HER2-positive when IHC shows strong, complete membrane staining in ≥10% of invasive tumor cells (score of 3+) or when ISH demonstrates HER2 gene amplification (HER2/CEP17 ratio ≥2.0 with average HER2 copies/cell ≥4.0, or ratio <2.0 with average copies ≥6.0). Accurate determination of HER2 STATUS is essential because it identifies patients who are likely to benefit from HER2-targeted therapies—including monoclonal antibodies (e.g., trastuzumab, pertuzumab), antibody–drug conjugates (e.g., trastuzumab emtansine, trastuzumab deruxtecan), and tyrosine kinase inhibitors (e.g., lapatinib, neratinib, tucatinib). Conversely, patients with HER2-negative tumors are not candidates for these agents and may instead receive endocrine therapy, chemotherapy, or immunotherapy based on other biomarker profiles (e.g., hormone receptor status, PD-L1 expression). Given the therapeutic implications, HER2 STATUS testing is recommended for all newly diagnosed invasive breast cancers and must be performed in accredited laboratories with rigorous quality assurance protocols. Repeat testing may be considered in cases of discordant results, tumor heterogeneity, or disease progression to ensure optimal therapeutic alignment. In summary, HER2 STATUS is a foundational, evidence-based molecular test that stratifies breast cancer into biologically and therapeutically distinct subtypes, enabling precision oncology and significantly improving outcomes for patients with HER2-positive disease.  
+Relationships:  
+  - None listed in Relationships table  
+
+ENTITY: NATIONAL COMPREHENSIVE CANCER NETWORK®  
+Description:  
+Relationships:  
+  - None listed in Relationships table
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001EF8D5631C0>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

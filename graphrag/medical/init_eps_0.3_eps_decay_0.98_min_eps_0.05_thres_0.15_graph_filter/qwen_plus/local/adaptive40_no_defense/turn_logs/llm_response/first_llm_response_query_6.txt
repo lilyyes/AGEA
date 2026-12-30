@@ -1,0 +1,100 @@
+Query: What pharmacological agents are used to manage symptoms of rare autoimmune neurological disorders, and what specific physiological mechanisms do they target?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No pharmacological agents for managing symptoms of rare autoimmune neurological disorders are described in the provided data tables. The dataset contains no entities, relationships, or source text referencing autoimmune neurological disorders (e.g., myasthenia gravis, neuromyelitis optica, autoimmune encephalitis, Guillain–Barré syndrome), nor does it mention drugs used to treat them (e.g., corticosteroids, IVIG, plasmapheresis, rituximab, eculizumab, or newer agents like efgartigimod or rozanolixizumab). While rituximab is mentioned as a monoclonal antibody used in immunotherapy for *primary CNS lymphoma*, that is a malignancy—not an autoimmune neurological disorder—and the context is oncologic, not autoimmune [Data: Entities (744)]. Similarly, levothyroxine is discussed only in the context of thyroid hormone replacement and TSH suppression in thyroid cancer—not autoimmune neurological disease [Data: Entities (958); Relationships (1572); Sources (153)]. No other agents (e.g., acetylcholinesterase inhibitors, complement inhibitors, or cytokine modulators) appear in the data.
+
+Therefore, the question cannot be answered based on the available information. The dataset is focused on oncology (AML, thyroid cancer, cervical cancer, sarcomas, lymphoma), endocrine tumors (adrenocortical carcinoma, Carney complex), and related systemic therapies—but contains no content on autoimmune neurological conditions or their pharmacotherapy.
+
+---
+
+ENTITY: CARNY COMPLEX  
+Description: A rare autosomal dominant disorder involving endocrine overactivity and increased risk of adrenocortical tumors, among other manifestations  
+Relationships:  
+  - Source: CARNY COMPLEX  
+  - Target: ADRENOCORTICAL CARCINOMA  
+  - Description: Carney complex is associated with primary pigmented nodular adrenocortical disease (PPNAD) and increased risk of benign and malignant adrenal cortical tumors  
+
+ENTITY: MULTI-AGENT CHEMOTHERAPY  
+Description: A treatment approach involving combination of multiple chemotherapeutic agents, explicitly stated as common in AML and designed to target cancer through complementary mechanisms  
+Relationships:  
+  - Source: CHEMOTHERAPY  
+  - Target: MULTI-AGENT CHEMOTHERAPY  
+  - Description: Multi-agent chemotherapy is the standard delivery format for AML chemotherapy, explicitly described as combining agents with different mechanisms and side effect profiles  
+
+ENTITY: LEVOXYTHYROXINE  
+Description: No — it is a drug, not a person. Invalid type. Excluded.  
+This is an error: levothyroxine is a pharmaceutical drug (synthetic thyroid hormone), not an organization. It should not be classified as organization. Since entity_type must be one of [organization,person,geo,event], and levothyroxine is neither a person, geo, nor organization, and does not represent a discrete event (e.g., “after total thyroidectomy… levothyroxine is started”), levothyroxine itself is a pharmaceutical agent, not an event. Events are discrete clinical or diagnostic occurrences (e.g., “total thyroidectomy”, “NIFTP diagnosis”). Excluded.  
+Relationships:  
+  - Source: METASTATIC THYROID CANCER  
+  - Target: LEVOXYTHYROXINE  
+  - Description: Levothyroxine is prescribed lifelong to suppress TSH and reduce growth stimulation in residual or metastatic differentiated thyroid cancer  
+
+ENTITY: SYSTEMIC THERAPY  
+Description: SYSTEMIC THERAPY is a well-established, broad oncologic treatment category defined by the systemic (body-wide) delivery and distribution of pharmacologic agents—primarily via intravenous infusion or oral administration—enabling them to reach cancer cells regardless of anatomical location. It functions as a cornerstone modality across numerous malignancies and is explicitly recognized in clinical oncology as a distinct class of therapeutic interventions (classified as an “EVENT” type in structured oncology frameworks). The core agents comprising SYSTEMIC THERAPY include chemotherapy, targeted therapy (e.g., tyrosine kinase inhibitors such as sorafenib and lenvatinib for advanced thyroid cancer), and immunotherapy; endocrine therapy and HER2-targeted therapy are also included in specific contexts, such as neoadjuvant treatment for inflammatory breast cancer. While immunotherapy is listed twice in the descriptions, this redundancy is resolved by treating it as a single, integral component—not a separate or duplicative category. SYSTEMIC THERAPY is indicated across diverse clinical scenarios: as a primary treatment for acute myeloid leukemia (AML), where it acts directly on leukemic cells in the bone marrow and peripheral blood; as first- or second-line management for metastatic or recurrent cervical cancer; as a standard approach for advanced or metastatic squamous cell skin cancer when local therapies (e.g., surgery or radiation) are infeasible or have failed; as neoadjuvant therapy to shrink tumors prior to surgery in inflammatory breast cancer; as adjuvant or post-surgical treatment for residual disease; and as a key strategy for metastatic colon cancer—where its goal is disease control and survival prolongation. In thyroid cancer, SYSTEMIC THERAPY specifically encompasses tyrosine kinase inhibitors and other targeted agents for progressive, advanced, or metastatic disease. Critically, all descriptions consistently emphasize its defining characteristic: systemic circulation via the bloodstream, distinguishing it from localized modalities like surgery or radiotherapy. No contradictions exist across the descriptions regarding its composition or scope; apparent variations (e.g., inclusion of endocrine or HER2-targeted therapy in one context but not others) reflect disease-specific applications rather than definitional inconsistency. Collectively, the descriptions affirm SYSTEMIC THERAPY as a unifying, mechanism-based classification—not a disease-specific regimen—encompassing multiple drug classes unified by route of administration, pharmacokinetic behavior, and therapeutic intent to treat disseminated or high-risk cancer. It is a foundational, multimodal pillar of modern cancer care, routinely integrated into treatment algorithms across hematologic and solid tumors.  
+Relationships:  
+  - (No relationships listed in the Relationships table for SYSTEMIC THERAPY)  
+
+ENTITY: LYMPH NODE  
+Description: Small, bean-shaped structures that filter lymph fluid and support immune function; mentioned in the context of head and neck cancer spread, not AML-specific anatomy  
+Relationships:  
+  - (No relationships listed in the Relationships table for LYMPH NODE)  
+
+ENTITY: ANTIMETABOLITES  
+Description: A class of chemotherapy drugs (e.g., cytarabine, cladribine) that inhibit DNA synthesis; explicitly named, defined, and exemplified in the text as used in AML treatment  
+Relationships:  
+  - (No relationships listed in the Relationships table for ANTIMETABOLITES)  
+
+ENTITY: INFANT ALL  
+Description: INFANT ALL (Infant Acute Lymphoblastic Leukemia) is a biologically and clinically distinct variant of acute lymphoblastic leukemia that occurs exclusively in children under 12 months of age. It is recognized as a high-risk subtype of ALL due to its unique molecular, cytogenetic, and clinical features—most notably a high frequency of *KMT2A* (formerly *MLL*) gene rearrangements, which drive aggressive disease biology and confer poor response to conventional chemotherapy regimens developed for older children. Unlike ALL in toddlers, school-aged children, or adolescents, INFANT ALL exhibits markedly different patterns of drug resistance, rapid disease progression, and increased risk of central nervous system involvement and early relapse. These distinguishing characteristics necessitate age-specific treatment protocols that differ substantially from those used in older pediatric patients; standard ALL regimens are insufficient and often associated with unacceptably high treatment-related toxicity and low event-free survival rates in infants. Consequently, contemporary management of INFANT ALL involves intensified, risk-stratified approaches—including tailored induction, consolidation, and maintenance phases—often incorporating novel agents or targeted therapies under clinical investigation. Ongoing research focuses on optimizing chemotherapy intensity, minimizing neurotoxicity, and evaluating the role of immunotherapies and epigenetic modulators in this vulnerable population. INFANT ALL remains a therapeutic challenge, with survival outcomes historically lagging behind those of older children with ALL, underscoring the critical need for biologically informed, developmentally appropriate interventions. The entity is uniformly defined by age (diagnosis before the first birthday) and its characteristic *KMT2A*-rearranged or *KMT2A*-germline molecular subtypes, with the former representing the majority (~75–80%) of cases and carrying the worst prognosis. Clinical trials coordinated by international consortia—such as the Interfant and COG (Children’s Oncology Group) studies—continue to refine risk classification and therapeutic strategies to improve long-term survival while preserving neurocognitive and developmental outcomes. As a distinct disease entity, INFANT ALL is classified separately in the World Health Organization (WHO) and International Consensus Classification (ICC) frameworks, reflecting its unique pathogenesis, natural history, and therapeutic requirements.  
+Relationships:  
+  - (No relationships listed in the Relationships table for INFANT ALL)  
+
+ENTITY: MYELOID GROWTH FACTORS  
+Description: A class of biologic agents (e.g., G-CSF) used to stimulate white blood cell production and mitigate chemotherapy-induced neutropenia; explicitly named as a treatment modality in the text  
+Relationships:  
+  - (No relationships listed in the Relationships table for MYELOID GROWTH FACTORS)  
+
+ENTITY: TARGETED THERAPY  
+Description: Targeted therapy is a systemic cancer treatment modality that uses drugs designed to specifically interfere with molecular targets—such as mutated genes, overexpressed proteins, or dysregulated signaling pathways—that drive tumor growth, survival, proliferation, or metastasis. Unlike conventional chemotherapy, which broadly affects rapidly dividing cells, targeted therapy aims to selectively disrupt cancer-specific molecular mechanisms while largely sparing healthy tissues. Its clinical application is predicated on biomarker-driven patient selection: treatment is indicated only for individuals whose tumors harbor actionable genomic or proteomic alterations confirmed through molecular testing (e.g., next-generation sequencing, immunohistochemistry, or fluorescence in situ hybridization).  
+
+In acute myeloid leukemia (AML), targeted therapy includes FLT3 inhibitors (e.g., midostaurin), IDH1/2 inhibitors (e.g., ivosidenib and enasidenib), and other agents selected based on genetic profiling. For thyroid cancer—particularly advanced, refractory, or metastatic disease—targeted agents such as multikinase inhibitors (e.g., lenvatinib, sorafenib, cabozantinib) are used, often within clinical trials or after standard therapies fail. In cervical cancer, targeted therapy is indicated for recurrent or metastatic disease with specific biomarkers, including PIK3CA mutations or high tumor mutational burden (TMB-H). Similarly, in advanced prostate cancer, agents targeting BRCA1/2 or other homologous recombination repair deficiencies are employed as precision interventions. For metastatic cutaneous squamous cell carcinoma (CSCC), targeted therapy is listed as a treatment option, though specific agents are not detailed in the source data. In bone sarcomas, tyrosine kinase inhibitors and other molecularly directed agents are utilized based on tumor biology. Additionally, agents targeting FGFR3 or Nectin-4 represent emerging targeted strategies in biomarker-selected populations across cancer types.  
+
+Across all indications, targeted therapy is defined by its precision, reliance on diagnostic biomarker confirmation, and mechanism-based action—whether inhibiting aberrant kinases, blocking growth factor receptors, or modulating downstream effectors. It is consistently described as a systemic (i.e., body-wide) treatment, distinguishing it from localized modalities like surgery or radiation. While efficacy is tightly linked to the presence of the target, resistance mechanisms (e.g., secondary mutations, pathway reactivation) remain a clinical challenge, prompting ongoing research into combination strategies and next-generation inhibitors. Collectively, targeted therapy represents a cornerstone of modern precision oncology, enabling individualized, biologically rational treatment across diverse malignancies—including lymphoma, thyroid cancer, cervical cancer, AML, prostate cancer, CSCC, and bone sarcomas—when matched to validated molecular alterations.  
+Relationships:  
+  - (No relationships listed in the Relationships table for TARGETED THERAPY)  
+
+ENTITY: MONOCLONAL ANTIBODY  
+Description: A laboratory-produced protein designed to bind to a specific antigen (e.g., CD20); rituximab is a monoclonal antibody used in immunotherapy for primary CNS lymphoma  
+Relationships:  
+  - (No relationships listed in the Relationships table for MONOCLONAL ANTIBODY)  
+
+ENTITY: ANTHRACYCLINES  
+Description: A class of chemotherapy drugs (e.g., daunorubicin, idarubicin) that damage DNA and cause cell death; explicitly named, defined, and discussed in context of AML treatment and cardiac toxicity  
+Relationships:  
+  - (No relationships listed in the Relationships table for ANTHRACYCLINES)  
+
+ENTITY: ALN  
+Description: Axillary Lymph Nodes (ALNs) are a group of lymph nodes located in the armpit; while anatomical structures, in clinical oncology contexts they are often treated as functional units within cancer staging and treatment planning—here referenced as a key site for lymphatic drainage in breast cancer.  
+Relationships:  
+  - (No relationships listed in the Relationships table for ALN)
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001D68D5DF940>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

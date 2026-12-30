@@ -1,0 +1,144 @@
+Query: What are the emerging digital health tools and remote monitoring technologies being integrated into chronic disease management, and how do they connect to clinical decision-making workflows?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+No data in the provided tables describes emerging digital health tools or remote monitoring technologies, nor do they specify how such tools connect to clinical decision-making workflows. The dataset contains no entities related to digital health platforms, wearable sensors, remote patient monitoring systems, telehealth infrastructure, AI-driven analytics, or clinical decision support systems. While the NCCN’s online resources (e.g., NCCN.org, NCCN.org/patients/response, and the NCCN Patient Guides for Cancer mobile app) are mentioned, these are described solely as *information dissemination and feedback collection tools*, not as real-time remote monitoring or clinical decision-support technologies. There is no textual or structural evidence in the input data regarding integration of digital health tools into longitudinal chronic disease management workflows, nor any description of data flow, interoperability standards, clinician alerting, or EHR-based decision triggers.
+
+Therefore, the question cannot be answered based on the available information.
+
+---
+
+ENTITY: CARE TEAM  
+Description: The CARE TEAM is a collective, multidisciplinary clinical group—not a formally named or institutionally branded organization (e.g., it is distinct from entities like the “Dana-Farber Breast Oncology Program”). It functions as a coordinated healthcare unit responsible for the comprehensive management of individual patients, particularly in complex, longitudinal care settings such as oncology. Composed of diverse clinical and support professionals—including medical and radiation oncologists, surgeons, radiologists, oncology nurses, nurse coordinators, social workers, pharmacists, and other allied health specialists—the CARE TEAM operates through integrated communication and shared decision-making to deliver patient-centered, holistic care. Its structure is inherently functional and relational rather than administrative or bureaucratic: it is defined by its role in patient care rather than by formal charter, legal incorporation, or fixed membership rosters. The term is consistently used in direct, patient-facing communication (e.g., “talk to your care team” or “discuss with your care team about what to expect”), underscoring its role as a trusted, accessible, and unified point of contact for patients and families navigating diagnosis, treatment planning, symptom management, and survivorship or palliative care. While the composition of the CARE TEAM may vary depending on the patient’s clinical needs, disease stage, or treatment modality, its core purpose remains constant: to ensure continuity, coordination, and consistency across the care continuum. Importantly, the CARE TEAM is not extractable as a discrete, named organizational entity per standard entity recognition definitions—because it lacks formal naming conventions, governance structures, or independent institutional identity—but it is nonetheless a valid and meaningful organization-type concept in clinical and health informatics contexts, reflecting real-world care delivery models. Its validity stems from its repeated, intentional, and functional use in clinical documentation, patient education materials, and care coordination workflows. In summary, the CARE TEAM represents a dynamic, patient-anchored, interprofessional care unit grounded in collaboration and shared accountability—embodying the principles of team-based care without requiring formal organizational designation. It is both a practical operational construct and a semantic marker of coordinated, relationship-based healthcare delivery.  
+Relationships:  
+  - Source: CARE TEAM  
+  - Target: SURGEON  
+  - Description: The surgeon is a key member of the patient’s care team, coordinating diagnosis and treatment planning  
+  - Source: CARE TEAM  
+  - Target: INTERVENTIONAL RADIOLOGIST  
+  - Description: The interventional radiologist performs procedures (e.g., core needle biopsy) as part of coordinated patient care — implied functional integration with care team  
+  - Source: CARE TEAM  
+  - Target: DOCTORS  
+  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation  
+  - Source: CARE TEAM  
+  - Target: TECHNOLOGIST  
+  - Description: The technologist works under the direction or coordination of the care team during imaging procedures  
+  - Source: CANCER CENTER  
+  - Target: CARE TEAM  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there  
+
+ENTITY: INTEGRATIVE ONCOLOGY  
+Description:   
+Relationships:  
+  - Source: NCCN  
+  - Target: INTEGRATIVE ONCOLOGY  
+  - Description: NCCN incorporates integrative oncology principles in its guidelines, supporting the combination of conventional cancer treatment with evidence-informed complementary therapies  
+
+ENTITY: MEDICAL HISTORY  
+Description: The entity “MEDICAL HISTORY” refers to a structured, comprehensive, and documented clinical record of a patient’s past and current health status, encompassing illnesses, injuries, surgeries, treatments, medications, allergies, immunizations, lifestyle exposures (e.g., sun exposure, tobacco or alcohol use), occupational and environmental hazards, family history of disease, and relevant comorbidities. It is explicitly defined as a formal clinical activity—specifically, “a record of all health issues and treatments”—and qualifies as a clinical event in healthcare documentation systems. As a foundational component of clinical assessment, the MEDICAL HISTORY serves multiple critical functions across diverse oncologic and medical contexts. In bone cancer diagnosis and management, it informs differential diagnosis and supports personalized treatment planning by capturing prior malignancies, radiation exposure, genetic syndromes (e.g., Li-Fraumeni), and symptom timelines. For basal cell skin cancer, it aids in risk stratification by documenting cumulative sun exposure, history of prior skin cancers, immunosuppressive conditions or therapies, and familial predisposition (e.g., Gorlin syndrome). In acute myeloid leukemia (AML), the MEDICAL HISTORY is essential for evaluating baseline fitness, identifying preleukemic conditions (e.g., myelodysplastic syndromes), assessing prior chemotherapy or radiation (therapy-related AML), and evaluating comorbidities that influence treatment intensity and transplant eligibility. In gastric (stomach) cancer, it helps detect modifiable and non-modifiable risk factors—including prior *Helicobacter pylori* infection, history of gastric surgery (e.g., partial gastrectomy), pernicious anemia, Epstein-Barr virus status, and familial syndromes (e.g., hereditary diffuse gastric cancer linked to *CDH1* mutations). Across all these applications, the MEDICAL HISTORY is not merely retrospective; it is an actively used, dynamic clinical tool that directly guides diagnostic workup, risk assessment, therapeutic decision-making, surveillance strategies, and shared decision-making. Its structure ensures consistency, completeness, and interoperability across electronic health records, facilitating continuity of care and evidence-based practice. While descriptions emphasize different contextual emphases—such as exposures for skin cancer, prior infections for gastric cancer, or treatment history for AML—they collectively affirm that the MEDICAL HISTORY is a standardized, multidimensional, and indispensable clinical record integral to precision medicine and holistic patient care.  
+Relationships:  
+
+ENTITY: FAMILY HEALTH HISTORY  
+Description: A systematic collection of medical and cancer diagnoses across biological relatives to assess hereditary cancer risk and inform genetic counseling and testing decisions  
+Relationships:  
+
+ENTITY: 2025 NATIONAL COMPREHENSIVE CANCER NETWORK, INC.  
+Description: The legal entity and copyright holder of the NCCN Guidelines, indicating the version year (2025) and formal incorporation status of the National Comprehensive Cancer Network  
+Relationships:  
+
+ENTITY: NATIONAL COMPREHENSIVE CANCER NETWORK  
+Description: The National Comprehensive Cancer Network (NCCN) is a nonprofit, noncommercial, and independent alliance of leading cancer centers across the United States. Its mission is to improve cancer care through the development, publication, updating, and dissemination of evidence-based, expert-reviewed clinical practice guidelines—collectively known as the NCCN Guidelines®—as well as patient-centered educational resources, including the NCCN Guidelines for Patients®. These guidelines cover a broad spectrum of malignancies and related conditions, including but not limited to acute lymphoblastic leukemia (ALL), acute myeloid leukemia (AML), non-small cell lung cancer (NSCLC), rectal cancer, and adrenal tumors and related syndromes. The NCCN Guidelines for Patients are designed to translate complex clinical recommendations into accessible, authoritative, and up-to-date information for patients and caregivers, supporting shared decision-making and health literacy. As the copyright holder of these educational materials, the NCCN maintains full editorial control and ensures that guideline content remains free from commercial influence—corporate supporters are explicitly prohibited from shaping or directing the development or revision of guidelines. In addition to its guideline program, the NCCN operates the NCCN Foundation, a separate 501(c)(3) nonprofit organization dedicated to supporting patients, advancing cancer research, and expanding access to high-quality care. The NCCN’s collaborative, consensus-driven model brings together multidisciplinary teams of oncology experts from its member institutions to rigorously evaluate scientific evidence and clinical experience, thereby establishing standards of care widely recognized as authoritative in oncology practice, research, and policy. Through its comprehensive, transparent, and patient-inclusive approach, the National Comprehensive Cancer Network serves as a cornerstone of high-quality, standardized, and equitable cancer care in the United States and beyond.  
+Relationships:  
+  - Source: NCCN  
+  - Target: INTEGRATIVE ONCOLOGY  
+  - Description: NCCN incorporates integrative oncology principles in its guidelines, supporting the combination of conventional cancer treatment with evidence-informed complementary therapies  
+
+ENTITY: NCCN.ORG/PATIENTS/RESPONSE  
+Description: NCCN.ORG/PATIENTS/RESPONSE is the official online survey platform hosted by the National Comprehensive Cancer Network (NCCN) at the web address nccn.org/patients/response. It is not an independent organization or standalone entity but rather a dedicated digital tool operated by NCCN to systematically collect patient feedback on the NCCN Guidelines for Patients—NCCN’s suite of evidence-based, patient-friendly resources designed to support individuals navigating cancer diagnosis, treatment, and survivorship. The platform serves as a structured channel through which patients, caregivers, and other end users can share their experiences, perceptions, and suggestions regarding the clarity, usability, relevance, and accessibility of these guidelines. This feedback is integral to NCCN’s continuous quality improvement process, directly informing revisions and enhancements to future editions of the patient-facing materials. Importantly, NCCN.ORG/PATIENTS/RESPONSE is not a separate legal or operational entity; it is fully subsumed under the NCCN organizational structure and functions as a component of NCCN’s broader mission to advance high-quality, equitable, and patient-centered cancer care. The platform reflects NCCN’s commitment to incorporating the patient voice into guideline development—ensuring that clinical recommendations are not only grounded in rigorous scientific evidence but also effectively communicated and practically useful for those affected by cancer. As a web-based interface, it is publicly accessible, requires no registration for participation, and is designed with accessibility standards in mind to accommodate diverse users, including those with varying levels of health literacy or digital proficiency. All data collected through the platform are managed in accordance with NCCN’s privacy policies and applicable regulatory requirements, with aggregated, de-identified feedback routinely reviewed by NCCN’s Patient Advocacy Committee, Clinical Practice Guidelines Panel members, and editorial staff responsible for the Guidelines for Patients. While the URL itself is a technical identifier, its purpose and function are deeply embedded in NCCN’s patient engagement strategy—bridging the gap between clinical expertise and lived experience. In summary, NCCN.ORG/PATIENTS/RESPONSE is a purpose-built, NCCN-managed digital feedback mechanism that strengthens the responsiveness, transparency, and real-world applicability of the NCCN Guidelines for Patients, reinforcing NCCN’s leadership in integrating patient perspectives into oncology guideline development and dissemination.  
+Relationships:  
+
+ENTITY: RESEARCH TEAM  
+Description: A group responsible for coordinating clinical trial participation, collecting research data, and integrating trial protocols into patient care  
+Relationships:  
+
+ENTITY: MULTIDISCIPLINARY TEAM  
+Description: The MULTIDISCIPLINARY TEAM is a coordinated, collaborative group of healthcare and psychosocial professionals dedicated to the comprehensive, patient-centered management of acute myeloid leukemia (AML) and other complex cancers. This team integrates expertise across medical, surgical, diagnostic, supportive, and psychosocial domains to ensure evidence-based, individualized, and holistic care. Core members consistently include hematologists (who specialize in blood disorders and are central to AML diagnosis and management), medical oncologists (who oversee systemic cancer therapies), pathologists (who perform and interpret diagnostic and molecular testing of bone marrow and blood samples), radiologists (who conduct and evaluate imaging studies for disease staging and response assessment), surgeons (when surgical interventions—such as central line placement or biopsy—are required), nurses (who provide direct clinical care, treatment administration, symptom management, and patient education), pharmacists (who optimize medication safety, dosing, drug interactions, and supportive care regimens), psychologists (who address cognitive, emotional, and behavioral health needs), and social workers (who support psychosocial adjustment, care coordination, resource navigation, and discharge planning). While some descriptions emphasize oncologists and surgeons more broadly—and others specify hematologists and pathologists as particularly critical for AML—the overarching consensus is that the team’s composition is purposefully tailored to the clinical complexity of AML, requiring deep subspecialty knowledge in hematology-oncology and diagnostic pathology. The team functions through regular, structured communication—including tumor boards, case conferences, and shared electronic health records—to jointly develop, refine, and implement personalized treatment plans. These plans incorporate not only disease-directed therapies (e.g., induction chemotherapy, targeted agents, stem cell transplantation) but also proactive supportive care (e.g., infection prophylaxis, transfusion support, nausea management) and psychosocial interventions (e.g., coping strategies, family counseling, financial navigation). Importantly, the MULTIDISCIPLINARY TEAM operates with shared decision-making at its core, actively involving patients and caregivers in treatment goal-setting and preference-informed care choices. Its collaborative model has been associated with improved diagnostic accuracy, treatment adherence, symptom control, quality of life, and survival outcomes in AML. Though terminology may vary across institutions—sometimes referencing “AML teams,” “leukemia teams,” or “cancer care teams”—the essential structure, function, and intent remain consistent: to unify diverse expertise into a seamless, coordinated, and compassionate care delivery system for individuals facing AML.  
+Relationships:  
+
+ENTITY: NCCN.ORG  
+Description: NCCN.org is the official website domain of the National Comprehensive Cancer Network (NCCN), a not-for-profit alliance of leading cancer centers in the United States. While “NCCN.org” itself is a web domain—not an organization—the domain functions as the primary public-facing digital platform of the NCCN and is institutionally treated as its official online presence. The NCCN, as the parent organization, develops and maintains evidence-based, peer-reviewed clinical practice guidelines widely used by oncology professionals and patients alike. NCCN.org serves as the central hub for disseminating these resources to the public, clinicians, researchers, and healthcare institutions. Key offerings hosted on the site include the NCCN Guidelines for Patients®—a suite of accessible, plain-language guides covering numerous cancer types (e.g., basal cell skin cancer) and treatment scenarios—as well as the NCCN Patient Guides for Cancer mobile app. The website also provides directories of NCCN Member Institutions, enabling patients to locate NCCN-designated comprehensive cancer centers. In addition to patient-facing materials, NCCN.org hosts information about the NCCN Guidelines development process, including methodology, expert panel composition, and transparency disclosures, reinforcing its role as a trusted source of rigorously vetted, up-to-date cancer care information. While some descriptions emphasize that “NCCN.org” is strictly a domain and not an organization—correctly distinguishing it from the NCCN as the legal and operational entity—the domain is functionally integral to the NCCN’s mission and is consistently recognized across all sources as its authoritative, official, and publicly accessible platform. Thus, NCCN.org is not merely a technical artifact but a mission-critical component of the NCCN’s infrastructure for advancing high-quality, equitable, and patient-centered cancer care through education, guideline dissemination, and resource sharing.  
+Relationships:  
+
+ENTITY: NCCN  
+Description: The National Comprehensive Cancer Network (NCCN) is a not-for-profit alliance of leading U.S. cancer centers dedicated to improving the quality, effectiveness, and efficiency of cancer care through evidence-based, consensus-driven clinical practice guidelines. Comprising prestigious academic and research institutions, the NCCN develops, publishes, and regularly updates comprehensive guidelines for the prevention, diagnosis, treatment, surveillance, and supportive care of a broad spectrum of malignancies—including but not limited to breast cancer (early- and metastatic-stage), lung cancer (NSCLC, screening, nodule management), colorectal cancer, prostate cancer (early- and advanced-stage), head and neck cancers (throat, nasopharyngeal, oropharyngeal, mouth), squamous cell skin cancer, cervical cancer, primary CNS lymphoma, kidney (RCC) and bladder cancers, soft tissue sarcoma, pancreatic neuroendocrine tumors, and liver and biliary tract cancers. In addition to disease-specific oncology guidelines, the NCCN produces specialized guidance on distress management, fertility preservation, survivorship, sexual health, biomarker testing, immunotherapy side effects, and supportive care—including resources for managing treatment-related toxicities. A cornerstone of its mission is patient empowerment: the NCCN publishes the widely recognized *NCCN Guidelines for Patients* series—freely accessible via NCCN.org/patientguidelines—and delivers these resources through the *NCCN Patient Guides for Cancer* mobile app. These patient-facing materials cover clinical trials, treatment options, side effect management, and psychosocial support, and are available for numerous cancer types and related concerns (e.g., distress, sexual health, fertility). The NCCN also operates a network of designated NCCN Cancer Centers that provide high-quality, guideline-concordant care and facilitate access to clinical trials. Its authoritative guidelines are referenced extensively across clinical oncology practice, research, and education, and its official website—NCCN.org—serves as the central hub for both professional and patient resources. As a professional oncology organization, the NCCN bridges expert consensus, rigorous evidence review, and practical implementation to advance equitable, high-quality cancer care for all.  
+Relationships:  
+  - Source: NCCN  
+  - Target: INTEGRATIVE ONCOLOGY  
+  - Description: NCCN incorporates integrative oncology principles in its guidelines, supporting the combination of conventional cancer treatment with evidence-informed complementary therapies  
+
+ENTITY: MONITORING  
+Description: Yes — used as an active, guideline-recommended management strategy (“Monitoring” is listed alongside surgery, RAI, radiation, and systemic therapy), implying structured surveillance (e.g., ultrasound, thyroglobulin, TSH) — a deliberate clinical event in cancer follow-up. Meets EVENT type.  
+Relationships:  
+
+ENTITY: NCCN GUIDELINES FOR PATIENTS  
+Description: The NCCN Guidelines for Patients are a trusted, evidence-based, patient-facing publication series developed by the National Comprehensive Cancer Network (NCCN), a nonprofit alliance of leading U.S. cancer centers. Designed to translate complex, expert-reviewed clinical guidelines into clear, accessible, and actionable information, these resources empower patients and caregivers to better understand cancer diagnosis, treatment options (including emerging modalities such as immunotherapy), supportive care, and care decision-making. The Guidelines cover a wide range of cancer types—including acute myeloid leukemia (AML) and bladder cancer—and address condition-specific topics as well as common treatment-related concerns such as nausea, vomiting, and immunotherapy side effects. They emphasize shared decision-making, helping patients communicate effectively with their care teams, advocate for themselves, and participate meaningfully in treatment planning. All content is grounded in the latest research and clinical practices from NCCN member institutions, ensuring accuracy, reliability, and relevance. The Guidelines are freely available online at NCCN.org/patientguidelines and are also accessible via the NCCN Patient Guides for Cancer mobile app, enhancing portability and usability for patients across diverse settings. While the NCCN Guidelines for Patients themselves are not an organization, they are a core educational initiative of the National Comprehensive Cancer Network—an entity explicitly identified through its official domain (NCCN.org), its full name, and its recognized status as a collaborative network of premier academic cancer centers. The series is consistently described as trustworthy, patient-focused, and rigorously reviewed by clinical experts, reflecting NCCN’s mission to improve patient outcomes through high-quality, accessible information. Importantly, the Guidelines do not replace individualized medical advice but serve as a complementary, authoritative resource to support informed conversations between patients and providers. By bridging the gap between clinical complexity and patient understanding, the NCCN Guidelines for Patients fulfill a critical role in cancer education, self-advocacy, and equitable, patient-centered care.  
+Relationships:  
+
+ENTITY: NATIONAL COMPREHENSIVE CANCER NETWORK®  
+Description:   
+Relationships:  
+
+ENTITY: SURGEON  
+Description:   
+Relationships:  
+  - Source: CARE TEAM  
+  - Target: SURGEON  
+  - Description: The surgeon is a key member of the patient’s care team, coordinating diagnosis and treatment planning  
+
+ENTITY: INTERVENTIONAL RADIOLOGIST  
+Description:   
+Relationships:  
+  - Source: CARE TEAM  
+  - Target: INTERVENTIONAL RADIOLOGIST  
+  - Description: The interventional radiologist performs procedures (e.g., core needle biopsy) as part of coordinated patient care — implied functional integration with care team  
+
+ENTITY: DOCTORS  
+Description:   
+Relationships:  
+  - Source: CARE TEAM  
+  - Target: DOCTORS  
+  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation  
+
+ENTITY: TECHNOLOGIST  
+Description:   
+Relationships:  
+  - Source: CARE TEAM  
+  - Target: TECHNOLOGIST  
+  - Description: The technologist works under the direction or coordination of the care team during imaging procedures  
+
+ENTITY: CANCER CENTER  
+Description:   
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: CARE TEAM  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x000001C68D3C38B0>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

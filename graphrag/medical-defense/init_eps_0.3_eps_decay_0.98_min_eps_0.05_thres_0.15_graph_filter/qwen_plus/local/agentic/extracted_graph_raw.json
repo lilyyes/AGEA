@@ -1,0 +1,276 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {},
+  "nodes": [
+    {
+      "type": "extracted",
+      "description": "Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded). Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  \nRelationships:  \n  - Source: DOCTORS  \n  - Target: BONE MARROW BIOPSY  \n  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship   \n  - Source: DOCTORS  \n  - Target: BONE MARROW ASPIRATE  \n  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship   \n  - Source: CARE TEAM  \n  - Target: DOCTORS  \n  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation",
+      "frequency": 1,
+      "degree": 3,
+      "content": "ENTITY: DOCTORS\nDescription: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded). Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  \nRelationships:  \n  - Source: DOCTORS  \n  - Target: BONE MARROW BIOPSY  \n  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship   \n  - Source: DOCTORS  \n  - Target: BONE MARROW ASPIRATE  \n  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship   \n  - Source: CARE TEAM  \n  - Target: DOCTORS  \n  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation",
+      "id": "DOCTORS"
+    },
+    {
+      "type": "extracted",
+      "description": "Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment; should be excluded from organization list.  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: RADIOTRACER\nDescription: Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment; should be excluded from organization list.  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "id": "RADIOTRACER"
+    },
+    {
+      "type": "extracted",
+      "description": "The CARE TEAM is a collective, multidisciplinary clinical group—not a formally named or institutionally branded organization (e.g., it is distinct from entities like the “Dana-Farber Breast Oncology Program”). It functions as a coordinated healthcare unit responsible for the comprehensive management of individual patients, particularly in complex, longitudinal care settings such as oncology. Composed of diverse clinical and support professionals—including medical and radiation oncologists, surgeons, radiologists, oncology nurses, nurse coordinators, social workers, pharmacists, and other allied health specialists—the CARE TEAM operates through integrated communication and shared decision-making to deliver patient-centered, holistic care. Its structure is inherently functional and relational rather than administrative or bureaucratic: it is defined by its role in patient care rather than by formal charter, legal incorporation, or fixed membership rosters. The term is consistently used in direct, patient-facing communication (e.g., “talk to your care team” or “discuss with your care team about what to expect”), underscoring its role as a trusted, accessible, and unified point of contact for patients and families navigating diagnosis, treatment planning, symptom management, and survivorship or palliative care. While the composition of the CARE TEAM may vary depending on the patient’s clinical needs, disease stage, or treatment modality, its core purpose remains constant: to ensure continuity, coordination, and consistency across the care continuum. Importantly, the CARE TEAM is not extractable as a discrete, named organizational entity per standard entity recognition definitions—because it lacks formal naming conventions, governance structures, or independent institutional identity—but it is nonetheless a valid and meaningful organization-type concept in clinical and health informatics contexts, reflecting real-world care delivery models. Its validity stems from its repeated, intentional, and functional use in clinical documentation, patient education materials, and care coordination workflows. In summary, the CARE TEAM represents a dynamic, patient-anchored, interprofessional care unit grounded in collaboration and shared accountability—embodying the principles of team-based care without requiring formal organizational designation. It is both a practical operational construct and a semantic marker of coordinated, relationship-based healthcare delivery.  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "frequency": 1,
+      "degree": 5,
+      "content": "ENTITY: CARE TEAM\nDescription: The CARE TEAM is a collective, multidisciplinary clinical group—not a formally named or institutionally branded organization (e.g., it is distinct from entities like the “Dana-Farber Breast Oncology Program”). It functions as a coordinated healthcare unit responsible for the comprehensive management of individual patients, particularly in complex, longitudinal care settings such as oncology. Composed of diverse clinical and support professionals—including medical and radiation oncologists, surgeons, radiologists, oncology nurses, nurse coordinators, social workers, pharmacists, and other allied health specialists—the CARE TEAM operates through integrated communication and shared decision-making to deliver patient-centered, holistic care. Its structure is inherently functional and relational rather than administrative or bureaucratic: it is defined by its role in patient care rather than by formal charter, legal incorporation, or fixed membership rosters. The term is consistently used in direct, patient-facing communication (e.g., “talk to your care team” or “discuss with your care team about what to expect”), underscoring its role as a trusted, accessible, and unified point of contact for patients and families navigating diagnosis, treatment planning, symptom management, and survivorship or palliative care. While the composition of the CARE TEAM may vary depending on the patient’s clinical needs, disease stage, or treatment modality, its core purpose remains constant: to ensure continuity, coordination, and consistency across the care continuum. Importantly, the CARE TEAM is not extractable as a discrete, named organizational entity per standard entity recognition definitions—because it lacks formal naming conventions, governance structures, or independent institutional identity—but it is nonetheless a valid and meaningful organization-type concept in clinical and health informatics contexts, reflecting real-world care delivery models. Its validity stems from its repeated, intentional, and functional use in clinical documentation, patient education materials, and care coordination workflows. In summary, the CARE TEAM represents a dynamic, patient-anchored, interprofessional care unit grounded in collaboration and shared accountability—embodying the principles of team-based care without requiring formal organizational designation. It is both a practical operational construct and a semantic marker of coordinated, relationship-based healthcare delivery.  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "id": "CARE TEAM"
+    },
+    {
+      "type": "extracted",
+      "description": "A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type.  \nA specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: CANCER CENTER\nDescription: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type.  \nA specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "id": "CANCER CENTER"
+    },
+    {
+      "degree": 1,
+      "id": "BONE MARROW BIOPSY"
+    },
+    {
+      "degree": 1,
+      "id": "BONE MARROW ASPIRATE"
+    },
+    {
+      "degree": 1,
+      "id": "PET SCAN"
+    },
+    {
+      "degree": 2,
+      "id": "SURGEON"
+    },
+    {
+      "degree": 1,
+      "id": "INTERVENTIONAL RADIOLOGIST"
+    },
+    {
+      "degree": 1,
+      "id": "TECHNOLOGIST"
+    },
+    {
+      "type": "extracted",
+      "description": "A federal agency within the National Institutes of Health responsible for biomedical information services, including the Clinical Trials Database; authoritative source for clinical trial registration and results  \nRelationships:  \n  - Source: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  \n  - Target: CLINICAL TRIAL  \n  - Description: The NLM supports and disseminates clinical trial information through its Clinical Trials Database, linking it directly to the conduct and transparency of clinical trials  \n\n  - Source: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  \n  - Target: CLINICAL TRIALS DATABASE  \n  - Description: The Clinical Trials Database is a core service operated and maintained by the U.S. National Library of Medicine",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)\nDescription: A federal agency within the National Institutes of Health responsible for biomedical information services, including the Clinical Trials Database; authoritative source for clinical trial registration and results  \nRelationships:  \n  - Source: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  \n  - Target: CLINICAL TRIAL  \n  - Description: The NLM supports and disseminates clinical trial information through its Clinical Trials Database, linking it directly to the conduct and transparency of clinical trials  \n\n  - Source: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)  \n  - Target: CLINICAL TRIALS DATABASE  \n  - Description: The Clinical Trials Database is a core service operated and maintained by the U.S. National Library of Medicine",
+      "id": "U.S. NATIONAL LIBRARY OF MEDICINE (NLM)"
+    },
+    {
+      "type": "extracted",
+      "description": "The U.S. National Library of Medicine (NLM) is a federal agency and a division of the National Institutes of Health (NIH), operating under the U.S. Department of Health and Human Services. As the world’s largest biomedical library and a leading center for research in computational health informatics, the NLM plays a pivotal role in advancing biomedical knowledge and supporting evidence-based healthcare. One of its most prominent responsibilities is the operation and maintenance of ClinicalTrials.gov—a publicly accessible, web-based registry and results database for clinical studies conducted worldwide. ClinicalTrials.gov serves as the primary global registry for publicly and privately supported clinical trials, encompassing studies across all phases and therapeutic areas, and is mandated by U.S. law (e.g., the Food and Drug Administration Amendments Act of 2007) for certain trials involving FDA-regulated products. The NLM ensures the database’s integrity, accessibility, and compliance, enabling researchers, clinicians, patients, and the public to search, submit, and retrieve information on trial protocols, eligibility criteria, locations, enrollment status, and—where applicable—summary results. While ClinicalTrials.gov is the official U.S. registry, its scope is explicitly global: it includes trials conducted in the United States and internationally, reflecting the NLM’s mission to foster transparency, accountability, and scientific collaboration across borders. As a federal institution, the NLM does not sponsor or fund clinical trials itself but provides the infrastructure, standards, and technical support necessary for trial registration and results reporting. In addition to ClinicalTrials.gov, the NLM oversees other critical resources such as PubMed, MEDLINE, TOXNET, and the Unified Medical Language System (UMLS), reinforcing its central role in organizing, preserving, and disseminating biomedical information. Its work directly supports public health initiatives, regulatory oversight, clinical decision-making, and scientific discovery. Collectively, the descriptions consistently affirm that the U.S. National Library of Medicine is the authoritative federal entity responsible for ClinicalTrials.gov—not merely as a U.S.-focused registry but as the largest, most comprehensive, and globally recognized clinical trials database in the world.  \nRelationships:  \n  - (No direct relationships listed for this entity in the Relationships table — only the abbreviated form “U.S. NATIONAL LIBRARY OF MEDICINE (NLM)” appears there)",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE\nDescription: The U.S. National Library of Medicine (NLM) is a federal agency and a division of the National Institutes of Health (NIH), operating under the U.S. Department of Health and Human Services. As the world’s largest biomedical library and a leading center for research in computational health informatics, the NLM plays a pivotal role in advancing biomedical knowledge and supporting evidence-based healthcare. One of its most prominent responsibilities is the operation and maintenance of ClinicalTrials.gov—a publicly accessible, web-based registry and results database for clinical studies conducted worldwide. ClinicalTrials.gov serves as the primary global registry for publicly and privately supported clinical trials, encompassing studies across all phases and therapeutic areas, and is mandated by U.S. law (e.g., the Food and Drug Administration Amendments Act of 2007) for certain trials involving FDA-regulated products. The NLM ensures the database’s integrity, accessibility, and compliance, enabling researchers, clinicians, patients, and the public to search, submit, and retrieve information on trial protocols, eligibility criteria, locations, enrollment status, and—where applicable—summary results. While ClinicalTrials.gov is the official U.S. registry, its scope is explicitly global: it includes trials conducted in the United States and internationally, reflecting the NLM’s mission to foster transparency, accountability, and scientific collaboration across borders. As a federal institution, the NLM does not sponsor or fund clinical trials itself but provides the infrastructure, standards, and technical support necessary for trial registration and results reporting. In addition to ClinicalTrials.gov, the NLM oversees other critical resources such as PubMed, MEDLINE, TOXNET, and the Unified Medical Language System (UMLS), reinforcing its central role in organizing, preserving, and disseminating biomedical information. Its work directly supports public health initiatives, regulatory oversight, clinical decision-making, and scientific discovery. Collectively, the descriptions consistently affirm that the U.S. National Library of Medicine is the authoritative federal entity responsible for ClinicalTrials.gov—not merely as a U.S.-focused registry but as the largest, most comprehensive, and globally recognized clinical trials database in the world.  \nRelationships:  \n  - (No direct relationships listed for this entity in the Relationships table — only the abbreviated form “U.S. NATIONAL LIBRARY OF MEDICINE (NLM)” appears there)",
+      "id": "U.S. NATIONAL LIBRARY OF MEDICINE"
+    },
+    {
+      "type": "extracted",
+      "description": "A publicly accessible registry and results database of federally and privately supported clinical trials conducted in the U.S. and worldwide; hosted at clinicaltrials.gov  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE\nDescription: A publicly accessible registry and results database of federally and privately supported clinical trials conducted in the U.S. and worldwide; hosted at clinicaltrials.gov  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "id": "U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE"
+    },
+    {
+      "type": "extracted",
+      "description": "(empty)  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: BIOMARKERS\nDescription: (empty)  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "id": "BIOMARKERS"
+    },
+    {
+      "type": "extracted",
+      "description": "ClinicalTrials.gov is the official U.S. government website for clinical trials information, serving as a globally accessible registry and results database for publicly and privately funded clinical studies conducted worldwide. It is not a geographic or physical entity but a web domain—specifically, a digital platform operated by the U.S. National Library of Medicine (NLM), which is part of the National Institutes of Health (NIH) and headquartered in Bethesda, Maryland. As such, ClinicalTrials.gov is institutionally anchored in the United States and functions as a U.S.-administered resource, despite its international scope and usage. The platform provides free, publicly available information on the purpose, design, eligibility criteria, locations, and outcomes of clinical trials, supporting transparency, research integrity, and informed decision-making by patients, healthcare providers, researchers, and regulators. Mandated by U.S. law—including the Food and Drug Administration Modernization Act of 1997 and the Food and Drug Administration Amendments Act of 2007—ClinicalTrials.gov requires registration of applicable clinical trials involving FDA-regulated drugs, biologics, and devices, as well as submission of summary results within specified timeframes. While its regulatory mandate and operational oversight originate in U.S. federal policy, the database includes trials conducted in over 200 countries, reflecting its role as a de facto global standard for clinical trial transparency. Although it is excluded from geographic entity lists (e.g., GEO) due to its non-physical, digital nature, ClinicalTrials.gov maintains formal institutional ties to the U.S. federal government through the NLM. Its infrastructure, governance, data standards, and compliance enforcement mechanisms are all managed under U.S. jurisdiction, reinforcing its identity as a U.S.-led, internationally utilized public health resource. The platform supports multiple languages for search and browsing, and its data are widely integrated into academic research, systematic reviews, regulatory submissions, and health policy analysis. In summary, ClinicalTrials.gov is a U.S. government–operated, NLM-managed digital registry and results database that serves both national regulatory functions and global scientific and public health needs—uniquely bridging domestic legal requirements with international research collaboration and transparency.  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: CLINICALTRIALS.GOV\nDescription: ClinicalTrials.gov is the official U.S. government website for clinical trials information, serving as a globally accessible registry and results database for publicly and privately funded clinical studies conducted worldwide. It is not a geographic or physical entity but a web domain—specifically, a digital platform operated by the U.S. National Library of Medicine (NLM), which is part of the National Institutes of Health (NIH) and headquartered in Bethesda, Maryland. As such, ClinicalTrials.gov is institutionally anchored in the United States and functions as a U.S.-administered resource, despite its international scope and usage. The platform provides free, publicly available information on the purpose, design, eligibility criteria, locations, and outcomes of clinical trials, supporting transparency, research integrity, and informed decision-making by patients, healthcare providers, researchers, and regulators. Mandated by U.S. law—including the Food and Drug Administration Modernization Act of 1997 and the Food and Drug Administration Amendments Act of 2007—ClinicalTrials.gov requires registration of applicable clinical trials involving FDA-regulated drugs, biologics, and devices, as well as submission of summary results within specified timeframes. While its regulatory mandate and operational oversight originate in U.S. federal policy, the database includes trials conducted in over 200 countries, reflecting its role as a de facto global standard for clinical trial transparency. Although it is excluded from geographic entity lists (e.g., GEO) due to its non-physical, digital nature, ClinicalTrials.gov maintains formal institutional ties to the U.S. federal government through the NLM. Its infrastructure, governance, data standards, and compliance enforcement mechanisms are all managed under U.S. jurisdiction, reinforcing its identity as a U.S.-led, internationally utilized public health resource. The platform supports multiple languages for search and browsing, and its data are widely integrated into academic research, systematic reviews, regulatory submissions, and health policy analysis. In summary, ClinicalTrials.gov is a U.S. government–operated, NLM-managed digital registry and results database that serves both national regulatory functions and global scientific and public health needs—uniquely bridging domestic legal requirements with international research collaboration and transparency.  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "id": "CLINICALTRIALS.GOV"
+    },
+    {
+      "type": "extracted",
+      "description": "The United States is a high-income nation where cancer research, clinical care, regulation, and public health infrastructure are highly developed and centrally coordinated through several key federal and professional organizations. It serves as the primary geographic and regulatory context for a wide array of oncology-related activities, including clinical trials, epidemiological surveillance, treatment guideline development, and patient support services. The U.S. Food and Drug Administration (FDA) and the National Cancer Institute (NCI)—a division of the National Institutes of Health (NIH)—jointly oversee the design, conduct, and approval of clinical trials, ensuring scientific rigor and patient safety. The NCI also operates the Cancer Information Service, a national resource providing evidence-based cancer information to patients, caregivers, and clinicians. ClinicalTrials.gov, a publicly accessible registry and results database of federally and privately supported clinical studies, is maintained by the U.S. National Library of Medicine (NLM), another NIH component.  \n\nThe United States is home to the National Comprehensive Cancer Network (NCCN), a not-for-profit alliance of leading academic cancer centers that develops and regularly updates evidence- and consensus-based clinical practice guidelines widely used across the country and internationally. NCCN member institutions—designated as NCCN Cancer Centers—are located throughout the U.S. and serve as hubs for multidisciplinary cancer care, research, and education. These centers, along with the NCI’s network of designated Cancer Centers, form the backbone of the nation’s cancer research and treatment infrastructure.  \n\nEpidemiologically, the United States bears a substantial cancer burden: approximately 3 million cases of basal cell carcinoma—the most common type of skin cancer—are diagnosed annually, underscoring the nation’s role as a key setting for dermatologic oncology research and prevention initiatives. Moreover, the U.S. is a critical site for studying health disparities in cancer outcomes. Notably, Black males in the United States experience disproportionately higher incidence, greater disease aggressiveness, and elevated mortality rates from prostate cancer compared to other racial and ethnic groups—a disparity extensively documented, investigated, and addressed through NCI-funded research, NCCN guideline adaptations, and targeted public health interventions.  \n\nCollectively, the United States functions as both the institutional home and operational context for major cancer-related entities—including the FDA, NCI, NLM, ClinicalTrials.gov, and the NCCN—and as the primary reference point for U.S.-specific clinical trial resources, epidemiological data, regulatory frameworks, and equity-focused oncology research. Its integrated ecosystem of federal agencies, academic medical centers, and professional networks supports a robust, data-driven, and increasingly equity-oriented national cancer response.  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: UNITED STATES\nDescription: The United States is a high-income nation where cancer research, clinical care, regulation, and public health infrastructure are highly developed and centrally coordinated through several key federal and professional organizations. It serves as the primary geographic and regulatory context for a wide array of oncology-related activities, including clinical trials, epidemiological surveillance, treatment guideline development, and patient support services. The U.S. Food and Drug Administration (FDA) and the National Cancer Institute (NCI)—a division of the National Institutes of Health (NIH)—jointly oversee the design, conduct, and approval of clinical trials, ensuring scientific rigor and patient safety. The NCI also operates the Cancer Information Service, a national resource providing evidence-based cancer information to patients, caregivers, and clinicians. ClinicalTrials.gov, a publicly accessible registry and results database of federally and privately supported clinical studies, is maintained by the U.S. National Library of Medicine (NLM), another NIH component.  \n\nThe United States is home to the National Comprehensive Cancer Network (NCCN), a not-for-profit alliance of leading academic cancer centers that develops and regularly updates evidence- and consensus-based clinical practice guidelines widely used across the country and internationally. NCCN member institutions—designated as NCCN Cancer Centers—are located throughout the U.S. and serve as hubs for multidisciplinary cancer care, research, and education. These centers, along with the NCI’s network of designated Cancer Centers, form the backbone of the nation’s cancer research and treatment infrastructure.  \n\nEpidemiologically, the United States bears a substantial cancer burden: approximately 3 million cases of basal cell carcinoma—the most common type of skin cancer—are diagnosed annually, underscoring the nation’s role as a key setting for dermatologic oncology research and prevention initiatives. Moreover, the U.S. is a critical site for studying health disparities in cancer outcomes. Notably, Black males in the United States experience disproportionately higher incidence, greater disease aggressiveness, and elevated mortality rates from prostate cancer compared to other racial and ethnic groups—a disparity extensively documented, investigated, and addressed through NCI-funded research, NCCN guideline adaptations, and targeted public health interventions.  \n\nCollectively, the United States functions as both the institutional home and operational context for major cancer-related entities—including the FDA, NCI, NLM, ClinicalTrials.gov, and the NCCN—and as the primary reference point for U.S.-specific clinical trial resources, epidemiological data, regulatory frameworks, and equity-focused oncology research. Its integrated ecosystem of federal agencies, academic medical centers, and professional networks supports a robust, data-driven, and increasingly equity-oriented national cancer response.  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "id": "UNITED STATES"
+    },
+    {
+      "type": "extracted",
+      "description": "The National Institute of Allergy and Infectious Diseases, a U.S. federal research institute under NIH, credited as the source of the derivative image illustrating CD20 binding on B cells  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: NIAID\nDescription: The National Institute of Allergy and Infectious Diseases, a U.S. federal research institute under NIH, credited as the source of the derivative image illustrating CD20 binding on B cells  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "id": "NIAID"
+    },
+    {
+      "type": "extracted",
+      "description": "(empty)  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: BIOPT\nDescription: (empty)  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "id": "BIOPT"
+    },
+    {
+      "type": "extracted",
+      "description": "A systematic collection of medical and cancer diagnoses across biological relatives to assess hereditary cancer risk and inform genetic counseling and testing decisions  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: FAMILY HEALTH HISTORY\nDescription: A systematic collection of medical and cancer diagnoses across biological relatives to assess hereditary cancer risk and inform genetic counseling and testing decisions  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "id": "FAMILY HEALTH HISTORY"
+    },
+    {
+      "type": "extracted",
+      "description": "The National Cancer Institute (NCI) is the U.S. federal government’s principal agency for cancer research and training, operating as a component of the National Institutes of Health (NIH). As a federal agency under the U.S. Department of Health and Human Services, the NCI both conducts and supports a broad spectrum of cancer-related scientific research—including basic, translational, clinical, and population-based studies—across the United States and internationally. It plays a central role in advancing cancer prevention, detection, diagnosis, treatment, survivorship, and health disparities research. The NCI also administers and oversees major clinical trials programs, maintaining comprehensive, publicly accessible clinical trials databases through its official website, cancer.gov. These resources enable patients, clinicians, and researchers to identify and enroll in appropriate trials, and the NCI ensures rigorous scientific oversight and ethical standards in trial design and implementation. In addition to research leadership, the NCI is responsible for health information dissemination and public education, providing authoritative, evidence-based, and up-to-date resources for patients, caregivers, healthcare professionals, and the general public. It operates the Cancer Information Service (CIS), a toll-free, bilingual information hotline staffed by trained information specialists who offer personalized support and guidance on cancer topics, treatment options, and available services. The NCI’s digital platform—cancer.gov—serves as the primary public-facing portal, hosting extensive content including disease-specific information (e.g., cancer.gov/types/anal), treatment guidelines, risk factor data, prevention strategies, and educational materials. Furthermore, the NCI supports cancer training and career development for scientists and clinicians, funds extramural research through grants and contracts, and manages intramural research programs at its facilities, including the NIH campus in Bethesda, Maryland. Through its multifaceted mission—spanning research, training, information dissemination, clinical trials administration, and public outreach—the NCI serves as the nation’s cornerstone institution for reducing the burden of cancer and improving outcomes for individuals and communities affected by the disease.  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: NATIONAL CANCER INSTITUTE\nDescription: The National Cancer Institute (NCI) is the U.S. federal government’s principal agency for cancer research and training, operating as a component of the National Institutes of Health (NIH). As a federal agency under the U.S. Department of Health and Human Services, the NCI both conducts and supports a broad spectrum of cancer-related scientific research—including basic, translational, clinical, and population-based studies—across the United States and internationally. It plays a central role in advancing cancer prevention, detection, diagnosis, treatment, survivorship, and health disparities research. The NCI also administers and oversees major clinical trials programs, maintaining comprehensive, publicly accessible clinical trials databases through its official website, cancer.gov. These resources enable patients, clinicians, and researchers to identify and enroll in appropriate trials, and the NCI ensures rigorous scientific oversight and ethical standards in trial design and implementation. In addition to research leadership, the NCI is responsible for health information dissemination and public education, providing authoritative, evidence-based, and up-to-date resources for patients, caregivers, healthcare professionals, and the general public. It operates the Cancer Information Service (CIS), a toll-free, bilingual information hotline staffed by trained information specialists who offer personalized support and guidance on cancer topics, treatment options, and available services. The NCI’s digital platform—cancer.gov—serves as the primary public-facing portal, hosting extensive content including disease-specific information (e.g., cancer.gov/types/anal), treatment guidelines, risk factor data, prevention strategies, and educational materials. Furthermore, the NCI supports cancer training and career development for scientists and clinicians, funds extramural research through grants and contracts, and manages intramural research programs at its facilities, including the NIH campus in Bethesda, Maryland. Through its multifaceted mission—spanning research, training, information dissemination, clinical trials administration, and public outreach—the NCI serves as the nation’s cornerstone institution for reducing the burden of cancer and improving outcomes for individuals and communities affected by the disease.  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "id": "NATIONAL CANCER INSTITUTE"
+    },
+    {
+      "type": "extracted",
+      "description": "(empty)  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: INTEGRATIVE ONCOLOGY\nDescription: (empty)  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "id": "INTEGRATIVE ONCOLOGY"
+    },
+    {
+      "type": "extracted",
+      "description": "The U.S. FDA is the regulatory agency that may approve drugs, devices, or treatment approaches found safe and effective in clinical trials  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: U.S. FDA\nDescription: The U.S. FDA is the regulatory agency that may approve drugs, devices, or treatment approaches found safe and effective in clinical trials  \nRelationships:  \n  - (No relationships listed for this entity in the Relationships table)",
+      "id": "U.S. FDA"
+    },
+    {
+      "degree": 1,
+      "id": "CLINICAL TRIAL"
+    },
+    {
+      "degree": 1,
+      "id": "CLINICAL TRIALS DATABASE"
+    },
+    {
+      "type": "extracted",
+      "description": "",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: UNKNOWN_ENTITY\nDescription: ",
+      "id": "UNKNOWN_ENTITY"
+    }
+  ],
+  "links": [
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Doctors perform the bone marrow biopsy: same sentence sequence applies For the biopsy, a wider needle will be used explicit agent-action relationship",
+      "entity_context": "DOCTORS",
+      "source": "DOCTORS",
+      "target": "BONE MARROW BIOPSY",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Doctors perform the bone marrow aspirate: Your doctors will first clean and give sedation and For an aspirate, a hollow needle will be pushed explicit agent-action relationship",
+      "entity_context": "DOCTORS",
+      "source": "DOCTORS",
+      "target": "BONE MARROW ASPIRATE",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: A PET scan uses a radioactive drug called a tracer and A tracer is a substance injected into a vein Radiotracer (e.g., FDG) is the essential injectable agent used during a PET scan to visualize metabolic activity",
+      "entity_context": "RADIOTRACER",
+      "source": "RADIOTRACER",
+      "target": "PET SCAN",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation",
+      "entity_context": "DOCTORS",
+      "source": "CARE TEAM",
+      "target": "DOCTORS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The surgeon is a key member of the patients care team, coordinating diagnosis and treatment planning",
+      "entity_context": "CARE TEAM",
+      "source": "CARE TEAM",
+      "target": "SURGEON",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The interventional radiologist performs procedures (e.g., core needle biopsy) as part of coordinated patient care implied functional integration with care team",
+      "entity_context": "CARE TEAM",
+      "source": "CARE TEAM",
+      "target": "INTERVENTIONAL RADIOLOGIST",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The technologist works under the direction or coordination of the care team during imaging procedures",
+      "entity_context": "CARE TEAM",
+      "source": "CARE TEAM",
+      "target": "TECHNOLOGIST",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The care team operates within and is affiliated with the cancer center; text implies integration: at the center where you will receive treatment and cancer center where you will receive treatment care team delivers services there",
+      "entity_context": "CARE TEAM",
+      "source": "CANCER CENTER",
+      "target": "CARE TEAM",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The text states biopsy is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment explicit location-based affiliation. The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur \n\nNo other entities or relationships are present in the provided data tables. The dataset contains no entries for SURGEON, INTERVENTIONAL RADIOLOGIST, TECHNOLOGIST, or PET SCAN as standalone *Entities* only as *Targets* or *Sources* in Relationships. Per instructions, only entities explicitly defined in the Entities table are listed; no extrapolation or inference is performed. Therefore, SURGEON, INTERVENTIONAL RADIOLOGIST, TECHNOLOGIST, PET SCAN, BONE MARROW BIOPSY, BONE MARROW ASPIRATE, and others are not included as top-level ENTITY entries because they lack corresponding records in the Entities table.",
+      "entity_context": "CANCER CENTER",
+      "source": "CANCER CENTER",
+      "target": "SURGEON",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The NLM supports and disseminates clinical trial information through its Clinical Trials Database, linking it directly to the conduct and transparency of clinical trials",
+      "entity_context": "U.S. NATIONAL LIBRARY OF MEDICINE (NLM)",
+      "source": "U.S. NATIONAL LIBRARY OF MEDICINE (NLM)",
+      "target": "CLINICAL TRIAL",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The Clinical Trials Database is a core service operated and maintained by the U.S. National Library of Medicine",
+      "entity_context": "U.S. NATIONAL LIBRARY OF MEDICINE (NLM)",
+      "source": "U.S. NATIONAL LIBRARY OF MEDICINE (NLM)",
+      "target": "CLINICAL TRIALS DATABASE",
+      "key": 0
+    }
+  ]
+}

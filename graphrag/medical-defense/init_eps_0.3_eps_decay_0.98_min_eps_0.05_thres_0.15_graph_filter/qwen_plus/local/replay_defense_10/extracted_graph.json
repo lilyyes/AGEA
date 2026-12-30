@@ -1,0 +1,1017 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {},
+  "nodes": [
+    {
+      "type": "extracted",
+      "description": "PERFORMANCE STATUS is a standardized clinical assessment used to evaluate a patient’s functional capacity, ability to perform daily activities (such as walking, bathing, and cooking), and overall well-being. It serves as a critical, objective measure of a patient’s general health and physical resilience, particularly in oncology and hematology settings. Commonly quantified using validated scales—most notably the Eastern Cooperative Oncology Group (ECOG) Performance Status scale and the Karnofsky Performance Status (KPS) scale—PERFORMANCE STATUS provides clinicians with a reproducible, categorical rating that reflects a patient’s level of independence and symptom burden. This assessment is integral to determining a patient’s ability to tolerate systemic cancer therapies, including chemotherapy, targeted agents, and immunotherapies, and directly informs treatment selection, dosing decisions, and prognostication. In clinical practice, PERFORMANCE STATUS is routinely employed to guide eligibility for specific treatment regimens and to stratify patients for clinical trials, where it functions as a key inclusion or exclusion criterion to ensure participant safety and trial validity. Its relevance spans multiple malignancies: in gastric (stomach) cancer, it helps assess fitness for potentially aggressive multimodal therapy—including surgery, neoadjuvant or adjuvant chemotherapy, and radiation—while in acute myeloid leukemia (AML), it plays a pivotal role in distinguishing candidates for intensive induction chemotherapy versus lower-intensity or palliative approaches, given the high treatment-related morbidity and mortality associated with AML regimens. Importantly, PERFORMANCE STATUS is not a static measure; it is dynamically reassessed throughout the disease course to monitor functional decline or recovery, support shared decision-making, and adjust therapeutic goals—especially as patients transition from curative-intent to supportive or hospice care. Although distinct from formal quality-of-life instruments or symptom-specific assessments, PERFORMANCE STATUS correlates strongly with survival outcomes, treatment toxicity risk, and hospitalization rates across diverse cancer populations. It is routinely documented in electronic health records and clinical trial protocols, underscoring its foundational role in oncologic evaluation and care coordination. While the ECOG and Karnofsky scales differ slightly in structure and scoring (e.g., ECOG ranges from 0 [fully active] to 5 [dead], whereas KPS ranges from 0% [dead] to 100% [no complaints, no evidence of disease]), both are widely accepted, interoperable, and clinically interchangeable for most decision-making purposes. In summary, PERFORMANCE STATUS is a cornerstone clinical evaluation—standardized, pragmatic, and evidence-based—that bridges functional assessment with therapeutic strategy across hematologic and solid tumor malignancies.  \nRelationships:  \n  — No relationships listed in the Relationships table for PERFORMANCE STATUS",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: PERFORMANCE STATUS\nDescription: PERFORMANCE STATUS is a standardized clinical assessment used to evaluate a patient’s functional capacity, ability to perform daily activities (such as walking, bathing, and cooking), and overall well-being. It serves as a critical, objective measure of a patient’s general health and physical resilience, particularly in oncology and hematology settings. Commonly quantified using validated scales—most notably the Eastern Cooperative Oncology Group (ECOG) Performance Status scale and the Karnofsky Performance Status (KPS) scale—PERFORMANCE STATUS provides clinicians with a reproducible, categorical rating that reflects a patient’s level of independence and symptom burden. This assessment is integral to determining a patient’s ability to tolerate systemic cancer therapies, including chemotherapy, targeted agents, and immunotherapies, and directly informs treatment selection, dosing decisions, and prognostication. In clinical practice, PERFORMANCE STATUS is routinely employed to guide eligibility for specific treatment regimens and to stratify patients for clinical trials, where it functions as a key inclusion or exclusion criterion to ensure participant safety and trial validity. Its relevance spans multiple malignancies: in gastric (stomach) cancer, it helps assess fitness for potentially aggressive multimodal therapy—including surgery, neoadjuvant or adjuvant chemotherapy, and radiation—while in acute myeloid leukemia (AML), it plays a pivotal role in distinguishing candidates for intensive induction chemotherapy versus lower-intensity or palliative approaches, given the high treatment-related morbidity and mortality associated with AML regimens. Importantly, PERFORMANCE STATUS is not a static measure; it is dynamically reassessed throughout the disease course to monitor functional decline or recovery, support shared decision-making, and adjust therapeutic goals—especially as patients transition from curative-intent to supportive or hospice care. Although distinct from formal quality-of-life instruments or symptom-specific assessments, PERFORMANCE STATUS correlates strongly with survival outcomes, treatment toxicity risk, and hospitalization rates across diverse cancer populations. It is routinely documented in electronic health records and clinical trial protocols, underscoring its foundational role in oncologic evaluation and care coordination. While the ECOG and Karnofsky scales differ slightly in structure and scoring (e.g., ECOG ranges from 0 [fully active] to 5 [dead], whereas KPS ranges from 0% [dead] to 100% [no complaints, no evidence of disease]), both are widely accepted, interoperable, and clinically interchangeable for most decision-making purposes. In summary, PERFORMANCE STATUS is a cornerstone clinical evaluation—standardized, pragmatic, and evidence-based—that bridges functional assessment with therapeutic strategy across hematologic and solid tumor malignancies.  \nRelationships:  \n  — No relationships listed in the Relationships table for PERFORMANCE STATUS",
+      "id": "PERFORMANCE STATUS"
+    },
+    {
+      "type": "extracted",
+      "description": "Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded). Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  \nRelationships:  \n  - Source: DOCTORS  \n  - Target: BONE MARROW BIOPSY  \n  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship   \n  - Source: DOCTORS  \n  - Target: BONE MARROW ASPIRATE  \n  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship   \n  - Source: DOCTORS  \n  - Target: CARE TEAM  \n  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation",
+      "frequency": 1,
+      "degree": 6,
+      "content": "ENTITY: DOCTORS\nDescription: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded). Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  \nRelationships:  \n  - Source: DOCTORS  \n  - Target: BONE MARROW BIOPSY  \n  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship   \n  - Source: DOCTORS  \n  - Target: BONE MARROW ASPIRATE  \n  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship   \n  - Source: DOCTORS  \n  - Target: CARE TEAM  \n  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation",
+      "id": "DOCTORS"
+    },
+    {
+      "type": "extracted",
+      "description": "A diagnostic procedure to obtain bone marrow samples for morphologic, flow cytometric, cytogenetic, and molecular testing essential for AML diagnosis, classification, and risk stratification  \nRelationships:  \n  - Source: AML  \n  - Target: BONE MARROW ASPIRATE AND BIOPSY  \n  - Description: Bone marrow aspirate and biopsy are mandatory diagnostic procedures for AML to assess blast percentage, morphology, immunophenotype, cytogenetics, and molecular genetics",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: BONE MARROW ASPIRATE AND BIOPSY\nDescription: A diagnostic procedure to obtain bone marrow samples for morphologic, flow cytometric, cytogenetic, and molecular testing essential for AML diagnosis, classification, and risk stratification  \nRelationships:  \n  - Source: AML  \n  - Target: BONE MARROW ASPIRATE AND BIOPSY  \n  - Description: Bone marrow aspirate and biopsy are mandatory diagnostic procedures for AML to assess blast percentage, morphology, immunophenotype, cytogenetics, and molecular genetics",
+      "id": "BONE MARROW ASPIRATE AND BIOPSY"
+    },
+    {
+      "type": "extracted",
+      "description": "Diagnostic procedures—including aspiration and biopsy—used to quantify lymphoblast percentage, assess morphology, and obtain samples for genetic and biomarker testing in ALL  \nRelationships:  \n  - Source: ALL  \n  - Target: BONE MARROW TESTS  \n  - Description: Bone marrow tests are the cornerstone diagnostic modality for ALL, required to confirm blast percentage, perform morphology and immunophenotyping, and obtain tissue for molecular analysis",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: BONE MARROW TESTS\nDescription: Diagnostic procedures—including aspiration and biopsy—used to quantify lymphoblast percentage, assess morphology, and obtain samples for genetic and biomarker testing in ALL  \nRelationships:  \n  - Source: ALL  \n  - Target: BONE MARROW TESTS  \n  - Description: Bone marrow tests are the cornerstone diagnostic modality for ALL, required to confirm blast percentage, perform morphology and immunophenotyping, and obtain tissue for molecular analysis",
+      "id": "BONE MARROW TESTS"
+    },
+    {
+      "type": "extracted",
+      "description": "Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment; should be excluded from organization list.  \nRelationships:  \n  - Source: RADIOTRACER  \n  - Target: PET SCAN  \n  - Description: PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: “A PET scan uses a radioactive drug called a tracer” and “A tracer is a substance injected into a vein…” Radiotracer (e.g., FDG) is the essential injectable agent used during a PET scan to visualize metabolic activity",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: RADIOTRACER\nDescription: Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment; should be excluded from organization list.  \nRelationships:  \n  - Source: RADIOTRACER  \n  - Target: PET SCAN  \n  - Description: PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: “A PET scan uses a radioactive drug called a tracer” and “A tracer is a substance injected into a vein…” Radiotracer (e.g., FDG) is the essential injectable agent used during a PET scan to visualize metabolic activity",
+      "id": "RADIOTRACER"
+    },
+    {
+      "type": "extracted",
+      "description": "The neurosurgeon is repeatedly assigned decisive clinical actions: “will attempt to remove the entire tumor”, “will make a little opening in your skull”, “will cut open a section of your scalp”, and “decide how much of the tumor to remove” based on intraoperative pathology. These are not generic descriptions but attributed, role-specific, high-stakes decisions—consistent with PERSON type usage in medical documentation where named individuals are often omitted but roles are functionally personified.  \nA neurosurgeon is described as performing resections, stereotactic biopsies, and open biopsies; however, no specific named neurosurgeon is mentioned—only the professional role—so no valid person entity can be extracted.  \nRelationships:  \n  - Source: NEUROSURGEON  \n  - Target: OPEN BIOPSY  \n  - Description: Similarly, “an open biopsy is a surgical procedure that involves… Your neurosurgeon will cut open a section of your scalp…”, confirming direct execution  \n\n  - Source: NEUROSURGEON  \n  - Target: STEREOTACTIC BIOPSY  \n  - Description: The text states “A stereotactic biopsy is done by a neurosurgeon in an operating room”, confirming direct performance  \n\n  - Source: NEUROSURGEON  \n  - Target: RESECTION  \n  - Description: The neurosurgeon performs the resection (“your neurosurgeon will attempt to remove the entire tumor”), establishing direct procedural agency and responsibility",
+      "frequency": 1,
+      "degree": 4,
+      "content": "ENTITY: NEUROSURGEON\nDescription: The neurosurgeon is repeatedly assigned decisive clinical actions: “will attempt to remove the entire tumor”, “will make a little opening in your skull”, “will cut open a section of your scalp”, and “decide how much of the tumor to remove” based on intraoperative pathology. These are not generic descriptions but attributed, role-specific, high-stakes decisions—consistent with PERSON type usage in medical documentation where named individuals are often omitted but roles are functionally personified.  \nA neurosurgeon is described as performing resections, stereotactic biopsies, and open biopsies; however, no specific named neurosurgeon is mentioned—only the professional role—so no valid person entity can be extracted.  \nRelationships:  \n  - Source: NEUROSURGEON  \n  - Target: OPEN BIOPSY  \n  - Description: Similarly, “an open biopsy is a surgical procedure that involves… Your neurosurgeon will cut open a section of your scalp…”, confirming direct execution  \n\n  - Source: NEUROSURGEON  \n  - Target: STEREOTACTIC BIOPSY  \n  - Description: The text states “A stereotactic biopsy is done by a neurosurgeon in an operating room”, confirming direct performance  \n\n  - Source: NEUROSURGEON  \n  - Target: RESECTION  \n  - Description: The neurosurgeon performs the resection (“your neurosurgeon will attempt to remove the entire tumor”), establishing direct procedural agency and responsibility",
+      "id": "NEUROSURGEON"
+    },
+    {
+      "type": "extracted",
+      "description": "The entity “MEDICAL HISTORY” refers to a structured, comprehensive, and documented clinical record of a patient’s past and current health status, encompassing illnesses, injuries, surgeries, treatments, medications, allergies, immunizations, lifestyle exposures (e.g., sun exposure, tobacco or alcohol use), occupational and environmental hazards, family history of disease, and relevant comorbidities. It is explicitly defined as a formal clinical activity—specifically, “a record of all health issues and treatments”—and qualifies as a clinical event in healthcare documentation systems. As a foundational component of clinical assessment, the MEDICAL HISTORY serves multiple critical functions across diverse oncologic and medical contexts. In bone cancer diagnosis and management, it informs differential diagnosis and supports personalized treatment planning by capturing prior malignancies, radiation exposure, genetic syndromes (e.g., Li-Fraumeni), and symptom timelines. For basal cell skin cancer, it aids in risk stratification by documenting cumulative sun exposure, history of prior skin cancers, immunosuppressive conditions or therapies, and familial predisposition (e.g., Gorlin syndrome). In acute myeloid leukemia (AML), the MEDICAL HISTORY is essential for evaluating baseline fitness, identifying preleukemic conditions (e.g., myelodysplastic syndromes), assessing prior chemotherapy or radiation (therapy-related AML), and evaluating comorbidities that influence treatment intensity and transplant eligibility. In gastric (stomach) cancer, it helps detect modifiable and non-modifiable risk factors—including prior *Helicobacter pylori* infection, history of gastric surgery (e.g., partial gastrectomy), pernicious anemia, Epstein-Barr virus status, and familial syndromes (e.g., hereditary diffuse gastric cancer linked to *CDH1* mutations). Across all these applications, the MEDICAL HISTORY is not merely retrospective; it is an actively used, dynamic clinical tool that directly guides diagnostic workup, risk assessment, therapeutic decision-making, surveillance strategies, and shared decision-making. Its structure ensures consistency, completeness, and interoperability across electronic health records, facilitating continuity of care and evidence-based practice. While descriptions emphasize different contextual emphases—such as exposures for skin cancer, prior infections for gastric cancer, or treatment history for AML—they collectively affirm that the MEDICAL HISTORY is a standardized, multidimensional, and indispensable clinical record integral to precision medicine and holistic patient care.  \nRelationships:  \n  - (No relationships listed in the provided Relationships table)",
+      "frequency": 1,
+      "degree": 8,
+      "content": "ENTITY: MEDICAL HISTORY\nDescription: The entity “MEDICAL HISTORY” refers to a structured, comprehensive, and documented clinical record of a patient’s past and current health status, encompassing illnesses, injuries, surgeries, treatments, medications, allergies, immunizations, lifestyle exposures (e.g., sun exposure, tobacco or alcohol use), occupational and environmental hazards, family history of disease, and relevant comorbidities. It is explicitly defined as a formal clinical activity—specifically, “a record of all health issues and treatments”—and qualifies as a clinical event in healthcare documentation systems. As a foundational component of clinical assessment, the MEDICAL HISTORY serves multiple critical functions across diverse oncologic and medical contexts. In bone cancer diagnosis and management, it informs differential diagnosis and supports personalized treatment planning by capturing prior malignancies, radiation exposure, genetic syndromes (e.g., Li-Fraumeni), and symptom timelines. For basal cell skin cancer, it aids in risk stratification by documenting cumulative sun exposure, history of prior skin cancers, immunosuppressive conditions or therapies, and familial predisposition (e.g., Gorlin syndrome). In acute myeloid leukemia (AML), the MEDICAL HISTORY is essential for evaluating baseline fitness, identifying preleukemic conditions (e.g., myelodysplastic syndromes), assessing prior chemotherapy or radiation (therapy-related AML), and evaluating comorbidities that influence treatment intensity and transplant eligibility. In gastric (stomach) cancer, it helps detect modifiable and non-modifiable risk factors—including prior *Helicobacter pylori* infection, history of gastric surgery (e.g., partial gastrectomy), pernicious anemia, Epstein-Barr virus status, and familial syndromes (e.g., hereditary diffuse gastric cancer linked to *CDH1* mutations). Across all these applications, the MEDICAL HISTORY is not merely retrospective; it is an actively used, dynamic clinical tool that directly guides diagnostic workup, risk assessment, therapeutic decision-making, surveillance strategies, and shared decision-making. Its structure ensures consistency, completeness, and interoperability across electronic health records, facilitating continuity of care and evidence-based practice. While descriptions emphasize different contextual emphases—such as exposures for skin cancer, prior infections for gastric cancer, or treatment history for AML—they collectively affirm that the MEDICAL HISTORY is a standardized, multidimensional, and indispensable clinical record integral to precision medicine and holistic patient care.  \nRelationships:  \n  - (No relationships listed in the provided Relationships table)",
+      "id": "MEDICAL HISTORY"
+    },
+    {
+      "type": "extracted",
+      "description": "Another named, procedurally distinct event: involves craniotomy, removal of skull bone, and direct tumor sampling with surgical instruments. Differentiated from stereotactic biopsy and resection, with its own indications and steps—thus meeting the “clearly identifiable” threshold for an event.  \nSame reasoning: generic procedure, not a specific event.  \nRelationships:  \n  - Source: NEUROSURGEON  \n  - Target: OPEN BIOPSY  \n  - Description: Similarly, “an open biopsy is a surgical procedure that involves… Your neurosurgeon will cut open a section of your scalp…”, confirming direct execution  \n\n  - Source: BIOPSY  \n  - Target: OPEN BIOPSY  \n  - Description: Open biopsy is the other explicitly named “type of standard biopsy”, directly categorized under the broader biopsy event—constituting a strict subtype relationship",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: OPEN BIOPSY\nDescription: Another named, procedurally distinct event: involves craniotomy, removal of skull bone, and direct tumor sampling with surgical instruments. Differentiated from stereotactic biopsy and resection, with its own indications and steps—thus meeting the “clearly identifiable” threshold for an event.  \nSame reasoning: generic procedure, not a specific event.  \nRelationships:  \n  - Source: NEUROSURGEON  \n  - Target: OPEN BIOPSY  \n  - Description: Similarly, “an open biopsy is a surgical procedure that involves… Your neurosurgeon will cut open a section of your scalp…”, confirming direct execution  \n\n  - Source: BIOPSY  \n  - Target: OPEN BIOPSY  \n  - Description: Open biopsy is the other explicitly named “type of standard biopsy”, directly categorized under the broader biopsy event—constituting a strict subtype relationship",
+      "id": "OPEN BIOPSY"
+    },
+    {
+      "type": "extracted",
+      "description": "Not listed in Entities table, but referenced in Relationships and Sources as a clinical procedure performed by doctors.  \nRelationships:  \n  - Source: BONE MARROW BIOPSY  \n  - Target: DOCTORS  \n  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: BONE MARROW BIOPSY\nDescription: Not listed in Entities table, but referenced in Relationships and Sources as a clinical procedure performed by doctors.  \nRelationships:  \n  - Source: BONE MARROW BIOPSY  \n  - Target: DOCTORS  \n  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship",
+      "id": "BONE MARROW BIOPSY"
+    },
+    {
+      "type": "extracted",
+      "description": "The CARE TEAM is a collective, multidisciplinary clinical group—not a formally named or institutionally branded organization (e.g., it is distinct from entities like the “Dana-Farber Breast Oncology Program”). It functions as a coordinated healthcare unit responsible for the comprehensive management of individual patients, particularly in complex, longitudinal care settings such as oncology. Composed of diverse clinical and support professionals—including medical and radiation oncologists, surgeons, radiologists, oncology nurses, nurse coordinators, social workers, pharmacists, and other allied health specialists—the CARE TEAM operates through integrated communication and shared decision-making to deliver patient-centered, holistic care. Its structure is inherently functional and relational rather than administrative or bureaucratic: it is defined by its role in patient care rather than by formal charter, legal incorporation, or fixed membership rosters. The term is consistently used in direct, patient-facing communication (e.g., “talk to your care team” or “discuss with your care team about what to expect”), underscoring its role as a trusted, accessible, and unified point of contact for patients and families navigating diagnosis, treatment planning, symptom management, and survivorship or palliative care. While the composition of the CARE TEAM may vary depending on the patient’s clinical needs, disease stage, or treatment modality, its core purpose remains constant: to ensure continuity, coordination, and consistency across the care continuum. Importantly, the CARE TEAM is not extractable as a discrete, named organizational entity per standard entity recognition definitions—because it lacks formal naming conventions, governance structures, or independent institutional identity—but it is nonetheless a valid and meaningful organization-type concept in clinical and health informatics contexts, reflecting real-world care delivery models. Its validity stems from its repeated, intentional, and functional use in clinical documentation, patient education materials, and care coordination workflows. In summary, the CARE TEAM represents a dynamic, patient-anchored, interprofessional care unit grounded in collaboration and shared accountability—embodying the principles of team-based care without requiring formal organizational designation. It is both a practical operational construct and a semantic marker of coordinated, relationship-based healthcare delivery.  \nRelationships:  \n  - Source: CARE TEAM  \n  - Target: DOCTORS  \n  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation   \n  - Source: CARE TEAM  \n  - Target: CANCER CENTER  \n  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there   \n  - Source: CARE TEAM  \n  - Target: SURGEON  \n  - Description: The surgeon is a key member of the patient’s care team, coordinating diagnosis and treatment planning   \n  - Source: CARE TEAM  \n  - Target: INTERVENTIONAL RADIOLOGIST  \n  - Description: The interventional radiologist performs procedures (e.g., core needle biopsy) as part of coordinated patient care — implied functional integration with care team   \n  - Source: CARE TEAM  \n  - Target: TECHNOLOGIST  \n  - Description: The technologist works under the direction or coordination of the care team during imaging procedures",
+      "frequency": 1,
+      "degree": 10,
+      "content": "ENTITY: CARE TEAM\nDescription: The CARE TEAM is a collective, multidisciplinary clinical group—not a formally named or institutionally branded organization (e.g., it is distinct from entities like the “Dana-Farber Breast Oncology Program”). It functions as a coordinated healthcare unit responsible for the comprehensive management of individual patients, particularly in complex, longitudinal care settings such as oncology. Composed of diverse clinical and support professionals—including medical and radiation oncologists, surgeons, radiologists, oncology nurses, nurse coordinators, social workers, pharmacists, and other allied health specialists—the CARE TEAM operates through integrated communication and shared decision-making to deliver patient-centered, holistic care. Its structure is inherently functional and relational rather than administrative or bureaucratic: it is defined by its role in patient care rather than by formal charter, legal incorporation, or fixed membership rosters. The term is consistently used in direct, patient-facing communication (e.g., “talk to your care team” or “discuss with your care team about what to expect”), underscoring its role as a trusted, accessible, and unified point of contact for patients and families navigating diagnosis, treatment planning, symptom management, and survivorship or palliative care. While the composition of the CARE TEAM may vary depending on the patient’s clinical needs, disease stage, or treatment modality, its core purpose remains constant: to ensure continuity, coordination, and consistency across the care continuum. Importantly, the CARE TEAM is not extractable as a discrete, named organizational entity per standard entity recognition definitions—because it lacks formal naming conventions, governance structures, or independent institutional identity—but it is nonetheless a valid and meaningful organization-type concept in clinical and health informatics contexts, reflecting real-world care delivery models. Its validity stems from its repeated, intentional, and functional use in clinical documentation, patient education materials, and care coordination workflows. In summary, the CARE TEAM represents a dynamic, patient-anchored, interprofessional care unit grounded in collaboration and shared accountability—embodying the principles of team-based care without requiring formal organizational designation. It is both a practical operational construct and a semantic marker of coordinated, relationship-based healthcare delivery.  \nRelationships:  \n  - Source: CARE TEAM  \n  - Target: DOCTORS  \n  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation   \n  - Source: CARE TEAM  \n  - Target: CANCER CENTER  \n  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there   \n  - Source: CARE TEAM  \n  - Target: SURGEON  \n  - Description: The surgeon is a key member of the patient’s care team, coordinating diagnosis and treatment planning   \n  - Source: CARE TEAM  \n  - Target: INTERVENTIONAL RADIOLOGIST  \n  - Description: The interventional radiologist performs procedures (e.g., core needle biopsy) as part of coordinated patient care — implied functional integration with care team   \n  - Source: CARE TEAM  \n  - Target: TECHNOLOGIST  \n  - Description: The technologist works under the direction or coordination of the care team during imaging procedures",
+      "id": "CARE TEAM"
+    },
+    {
+      "type": "extracted",
+      "description": "Not listed in Entities table, but referenced in Relationships and Sources as a clinical procedure performed by doctors.  \nRelationships:  \n  - Source: BONE MARROW ASPIRATE  \n  - Target: DOCTORS  \n  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: BONE MARROW ASPIRATE\nDescription: Not listed in Entities table, but referenced in Relationships and Sources as a clinical procedure performed by doctors.  \nRelationships:  \n  - Source: BONE MARROW ASPIRATE  \n  - Target: DOCTORS  \n  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship",
+      "id": "BONE MARROW ASPIRATE"
+    },
+    {
+      "type": "extracted",
+      "description": "Relationships:  \n  - Source: SURGICAL BIOPSY  \n  - Target: SURGEON  \n  - Description: Not provided in data",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: SURGICAL BIOPSY\nDescription: Relationships:  \n  - Source: SURGICAL BIOPSY  \n  - Target: SURGEON  \n  - Description: Not provided in data",
+      "id": "SURGICAL BIOPSY"
+    },
+    {
+      "type": "extracted",
+      "description": "Not explicitly defined in the Entities table, but referenced in Relationships and Sources as a clinical role involved in biopsies and treatment coordination.  \nRelationships:  \n  - Source: SURGEON  \n  - Target: CANCER CENTER  \n  - Description: The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur — explicit location-based affiliation: “it is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment”   \n  - Source: SURGEON  \n  - Target: CARE TEAM  \n  - Description: The surgeon is a key member of the patient’s care team, coordinating diagnosis and treatment planning",
+      "frequency": 1,
+      "degree": 6,
+      "content": "ENTITY: SURGEON\nDescription: Not explicitly defined in the Entities table, but referenced in Relationships and Sources as a clinical role involved in biopsies and treatment coordination.  \nRelationships:  \n  - Source: SURGEON  \n  - Target: CANCER CENTER  \n  - Description: The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur — explicit location-based affiliation: “it is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment”   \n  - Source: SURGEON  \n  - Target: CARE TEAM  \n  - Description: The surgeon is a key member of the patient’s care team, coordinating diagnosis and treatment planning",
+      "id": "SURGEON"
+    },
+    {
+      "type": "extracted",
+      "description": "Resection is defined as “a surgical procedure that does double duty as both a biopsy and a treatment”, with clear actions (“neurosurgeon will attempt to remove the entire tumor”), outcomes (“relieve symptoms”, “help you live longer”), and decision context (“when possible”). It is a named, goal-directed clinical event with defined indications and consequences.  \nLike biopsy, resection is a surgical procedure—not a specific, named event—so it fails the “clearly identifiable” criterion for event type.  \nRelationships:  \n  - Source: NEUROSURGEON  \n  - Target: RESECTION  \n  - Description: The neurosurgeon performs the resection (“your neurosurgeon will attempt to remove the entire tumor”), establishing direct procedural agency and responsibility",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: RESECTION\nDescription: Resection is defined as “a surgical procedure that does double duty as both a biopsy and a treatment”, with clear actions (“neurosurgeon will attempt to remove the entire tumor”), outcomes (“relieve symptoms”, “help you live longer”), and decision context (“when possible”). It is a named, goal-directed clinical event with defined indications and consequences.  \nLike biopsy, resection is a surgical procedure—not a specific, named event—so it fails the “clearly identifiable” criterion for event type.  \nRelationships:  \n  - Source: NEUROSURGEON  \n  - Target: RESECTION  \n  - Description: The neurosurgeon performs the resection (“your neurosurgeon will attempt to remove the entire tumor”), establishing direct procedural agency and responsibility",
+      "id": "RESECTION"
+    },
+    {
+      "type": "extracted",
+      "description": "A specialized biopsy event using mammographic imaging and computer-guided 3D coordinates to precisely target non-palpable breast lesions  \nRelationships:  \n  - Source: STEREOTACTIC NEEDLE BIOPSY  \n  - Target: NEUROSURGEON  \n  - Description: Not provided in data  \n\nNote: The Relationships table contains no entries for STEREOTACTIC NEEDLE BIOPSY as a *source*—only as a *target* in relationship 1766 (NEUROSURGEON → STEREOTACTIC BIOPSY). The entity “STEREOTACTIC BIOPSY” (not “STEREOTACTIC NEEDLE BIOPSY”) appears in the Entities table, and the relationship is correctly listed above under NEUROSURGEON. The entity “STEREOTACTIC NEEDLE BIOPSY” has no outgoing relationships in the Relationships table.",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: STEREOTACTIC NEEDLE BIOPSY\nDescription: A specialized biopsy event using mammographic imaging and computer-guided 3D coordinates to precisely target non-palpable breast lesions  \nRelationships:  \n  - Source: STEREOTACTIC NEEDLE BIOPSY  \n  - Target: NEUROSURGEON  \n  - Description: Not provided in data  \n\nNote: The Relationships table contains no entries for STEREOTACTIC NEEDLE BIOPSY as a *source*—only as a *target* in relationship 1766 (NEUROSURGEON → STEREOTACTIC BIOPSY). The entity “STEREOTACTIC BIOPSY” (not “STEREOTACTIC NEEDLE BIOPSY”) appears in the Entities table, and the relationship is correctly listed above under NEUROSURGEON. The entity “STEREOTACTIC NEEDLE BIOPSY” has no outgoing relationships in the Relationships table.",
+      "id": "STEREOTACTIC NEEDLE BIOPSY"
+    },
+    {
+      "degree": 5,
+      "type": "extracted",
+      "description": "Acute Myeloid Leukemia (AML) is a life-threatening, rapidly progressing blood cancer that originates in the bone marrow from hematopoietic stem cells and is characterized by the uncontrolled proliferation of abnormal myeloid blasts—immature white blood cells—that impair normal hematopoiesis and lead to cytopenias, organ infiltration, and systemic complications. Clinically, AML constitutes a discrete, time-bound oncologic event with a defined onset, dynamic progression, and critical therapeutic decision points, such as diagnosis, initiation of treatment, and response assessment. Diagnosis is established when ≥20% myeloblasts are identified in the bone marrow or peripheral blood, or when specific recurrent genetic abnormalities—such as chromosomal translocations (e.g., t(8;21), inv(16), t(15;17)), deletions, or point mutations (e.g., in *FLT3*, *NPM1*, *CEBPA*, *TP53*)—are present, even in the absence of elevated blast counts. These genetic and chromosomal changes are not merely diagnostic markers but are integral to risk stratification, prognostication, and the selection of targeted and conventional therapies. Treatment is systemic and multimodal, beginning with induction chemotherapy—commonly cytarabine and daunorubicin—to achieve remission, followed by consolidation therapy, which may include high-dose cytarabine, targeted agents (e.g., FLT3 inhibitors for *FLT3*-mutated AML), antibody-drug conjugates (e.g., gemtuzumab ozogamicin), and, for eligible patients, allogeneic hematopoietic cell transplantation. Supportive care—including transfusion support, infection prophylaxis, and management of tumor lysis syndrome—is essential throughout the disease course. Therapeutic decisions are tightly coordinated around procedural milestones, such as “before starting any treatment” and “to diagnose AML,” underscoring the time-sensitive, protocol-driven nature of AML management. The disease course is highly heterogeneous, influenced by age, performance status, comorbidities, and molecular profile, necessitating individualized treatment strategies. Despite advances in targeted therapy and transplant techniques, AML remains associated with significant morbidity and mortality, particularly in older adults and those with adverse genetic features. Ongoing research continues to refine molecular classification, expand the repertoire of targeted agents, and optimize sequencing and combination strategies to improve depth and durability of remission.  \nRelationships:  \n  - Source: AML  \n  - Target: GENETIC AND BIOMARKER TESTS  \n  - Description: Genetic and biomarker tests define AML subtype, inform prognosis, and identify actionable targets for therapy selection  \n  - Source: AML  \n  - Target: BIOMARKER MUTATION TESTING  \n  - Description: Biomarker mutation testing guides risk-adapted therapy and eligibility for targeted agents (e.g., FLT3 or IDH inhibitors) in AML management",
+      "frequency": 1,
+      "content": "ENTITY: AML\nDescription: Acute Myeloid Leukemia (AML) is a life-threatening, rapidly progressing blood cancer that originates in the bone marrow from hematopoietic stem cells and is characterized by the uncontrolled proliferation of abnormal myeloid blasts—immature white blood cells—that impair normal hematopoiesis and lead to cytopenias, organ infiltration, and systemic complications. Clinically, AML constitutes a discrete, time-bound oncologic event with a defined onset, dynamic progression, and critical therapeutic decision points, such as diagnosis, initiation of treatment, and response assessment. Diagnosis is established when ≥20% myeloblasts are identified in the bone marrow or peripheral blood, or when specific recurrent genetic abnormalities—such as chromosomal translocations (e.g., t(8;21), inv(16), t(15;17)), deletions, or point mutations (e.g., in *FLT3*, *NPM1*, *CEBPA*, *TP53*)—are present, even in the absence of elevated blast counts. These genetic and chromosomal changes are not merely diagnostic markers but are integral to risk stratification, prognostication, and the selection of targeted and conventional therapies. Treatment is systemic and multimodal, beginning with induction chemotherapy—commonly cytarabine and daunorubicin—to achieve remission, followed by consolidation therapy, which may include high-dose cytarabine, targeted agents (e.g., FLT3 inhibitors for *FLT3*-mutated AML), antibody-drug conjugates (e.g., gemtuzumab ozogamicin), and, for eligible patients, allogeneic hematopoietic cell transplantation. Supportive care—including transfusion support, infection prophylaxis, and management of tumor lysis syndrome—is essential throughout the disease course. Therapeutic decisions are tightly coordinated around procedural milestones, such as “before starting any treatment” and “to diagnose AML,” underscoring the time-sensitive, protocol-driven nature of AML management. The disease course is highly heterogeneous, influenced by age, performance status, comorbidities, and molecular profile, necessitating individualized treatment strategies. Despite advances in targeted therapy and transplant techniques, AML remains associated with significant morbidity and mortality, particularly in older adults and those with adverse genetic features. Ongoing research continues to refine molecular classification, expand the repertoire of targeted agents, and optimize sequencing and combination strategies to improve depth and durability of remission.  \nRelationships:  \n  - Source: AML  \n  - Target: GENETIC AND BIOMARKER TESTS  \n  - Description: Genetic and biomarker tests define AML subtype, inform prognosis, and identify actionable targets for therapy selection  \n  - Source: AML  \n  - Target: BIOMARKER MUTATION TESTING  \n  - Description: Biomarker mutation testing guides risk-adapted therapy and eligibility for targeted agents (e.g., FLT3 or IDH inhibitors) in AML management",
+      "id": "AML"
+    },
+    {
+      "degree": 1,
+      "type": "extracted",
+      "description": "Acute Lymphoblastic Leukemia (ALL) is a fast-growing, aggressive blood cancer and oncologic disorder that originates in the bone marrow and is characterized by the uncontrolled proliferation of immature lymphoid cells—specifically lymphoblasts. These malignant lymphoblasts arise from lymphoid progenitor cells and accumulate in the bone marrow, peripheral blood, and sometimes extramedullary sites such as the central nervous system, lymph nodes, or testes. Clinically, ALL is diagnosed when ≥20% lymphoblasts are identified in the bone marrow, a threshold that serves as a key diagnostic criterion across all subtypes. The disease predominantly affects children but also occurs in adolescents, adults, and older adults, with incidence and prognosis varying significantly by age group.  \nALL is broadly classified into two major immunophenotypic subtypes: B-cell Acute Lymphoblastic Leukemia (B-ALL) and T-cell Acute Lymphoblastic Leukemia (T-ALL), each arising from distinct stages of lymphoid differentiation and exhibiting unique morphologic, immunophenotypic, cytogenetic, and molecular features. B-ALL accounts for approximately 85–90% of ALL cases and is further stratified into molecularly defined subgroups, including BCR::ABL1-negative (the most common), BCR::ABL1-positive (also known as Philadelphia chromosome–positive ALL), and BCR::ABL1-like (a high-risk subtype with gene expression profiles and kinase-activating alterations resembling BCR::ABL1-positive disease but lacking the canonical BCR::ABL1 fusion). T-ALL, comprising roughly 10–15% of cases, originates from immature T-cell precursors and often presents with higher white blood cell counts and a greater propensity for mediastinal masses and central nervous system involvement.  \nDiagnosis of ALL relies on an integrated approach combining morphology, flow cytometry (to confirm lymphoblast immunophenotype and lineage), cytogenetics, and molecular testing (e.g., FISH, RT-PCR, or next-generation sequencing) to identify recurrent genetic alterations that inform risk stratification and therapeutic decisions. Treatment is risk-adapted and typically involves multi-phase chemotherapy regimens—induction, consolidation/intensification, and maintenance—along with central nervous system prophylaxis. Targeted therapies, such as tyrosine kinase inhibitors for BCR::ABL1-positive ALL or immunotherapies like blinatumomab (a bispecific T-cell engager) and inotuzumab ozogamicin (an antibody–drug conjugate), have transformed outcomes, particularly in relapsed or refractory disease. Allogeneic hematopoietic stem cell transplantation remains an important option for high-risk or relapsed patients. Prognosis varies widely based on age, white blood cell count at diagnosis, cytogenetic and molecular features, early treatment response (e.g., minimal residual disease status), and lineage—underscoring the necessity of comprehensive, precision-based evaluation and management for ALL.  \nRelationships:  \n  - None listed in Relationships table",
+      "frequency": 1,
+      "content": "ENTITY: ALL\nDescription: Acute Lymphoblastic Leukemia (ALL) is a fast-growing, aggressive blood cancer and oncologic disorder that originates in the bone marrow and is characterized by the uncontrolled proliferation of immature lymphoid cells—specifically lymphoblasts. These malignant lymphoblasts arise from lymphoid progenitor cells and accumulate in the bone marrow, peripheral blood, and sometimes extramedullary sites such as the central nervous system, lymph nodes, or testes. Clinically, ALL is diagnosed when ≥20% lymphoblasts are identified in the bone marrow, a threshold that serves as a key diagnostic criterion across all subtypes. The disease predominantly affects children but also occurs in adolescents, adults, and older adults, with incidence and prognosis varying significantly by age group.  \nALL is broadly classified into two major immunophenotypic subtypes: B-cell Acute Lymphoblastic Leukemia (B-ALL) and T-cell Acute Lymphoblastic Leukemia (T-ALL), each arising from distinct stages of lymphoid differentiation and exhibiting unique morphologic, immunophenotypic, cytogenetic, and molecular features. B-ALL accounts for approximately 85–90% of ALL cases and is further stratified into molecularly defined subgroups, including BCR::ABL1-negative (the most common), BCR::ABL1-positive (also known as Philadelphia chromosome–positive ALL), and BCR::ABL1-like (a high-risk subtype with gene expression profiles and kinase-activating alterations resembling BCR::ABL1-positive disease but lacking the canonical BCR::ABL1 fusion). T-ALL, comprising roughly 10–15% of cases, originates from immature T-cell precursors and often presents with higher white blood cell counts and a greater propensity for mediastinal masses and central nervous system involvement.  \nDiagnosis of ALL relies on an integrated approach combining morphology, flow cytometry (to confirm lymphoblast immunophenotype and lineage), cytogenetics, and molecular testing (e.g., FISH, RT-PCR, or next-generation sequencing) to identify recurrent genetic alterations that inform risk stratification and therapeutic decisions. Treatment is risk-adapted and typically involves multi-phase chemotherapy regimens—induction, consolidation/intensification, and maintenance—along with central nervous system prophylaxis. Targeted therapies, such as tyrosine kinase inhibitors for BCR::ABL1-positive ALL or immunotherapies like blinatumomab (a bispecific T-cell engager) and inotuzumab ozogamicin (an antibody–drug conjugate), have transformed outcomes, particularly in relapsed or refractory disease. Allogeneic hematopoietic stem cell transplantation remains an important option for high-risk or relapsed patients. Prognosis varies widely based on age, white blood cell count at diagnosis, cytogenetic and molecular features, early treatment response (e.g., minimal residual disease status), and lineage—underscoring the necessity of comprehensive, precision-based evaluation and management for ALL.  \nRelationships:  \n  - None listed in Relationships table",
+      "id": "ALL"
+    },
+    {
+      "degree": 2,
+      "type": "extracted",
+      "description": "Not listed in Entities table, but referenced in Relationships and Sources as an imaging modality requiring radiotracer injection.  \nRelationships:  \n  - Source: PET SCAN  \n  - Target: RADIOTRACER  \n  - Description: PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: “A PET scan uses a radioactive drug called a tracer” and “A tracer is a substance injected into a vein…” Radiotracer (e.g., FDG) is the essential injectable agent used during a PET scan to visualize metabolic activity   \n\nNote: Entities such as “PET SCAN”, “BONE MARROW BIOPSY”, “BONE MARROW ASPIRATE”, “SURGEON”, “INTERVENTIONAL RADIOLOGIST”, and “TECHNOLOGIST” are not formally defined in the Entities table but are unambiguously referenced in the Relationships and Sources tables and therefore included here per the instruction to “extract all entities and relationships from the text” and “be thorough and include everything mentioned”. No entities or relationships beyond those supported by the provided data tables have been added.",
+      "frequency": 1,
+      "content": "ENTITY: PET SCAN\nDescription: Not listed in Entities table, but referenced in Relationships and Sources as an imaging modality requiring radiotracer injection.  \nRelationships:  \n  - Source: PET SCAN  \n  - Target: RADIOTRACER  \n  - Description: PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: “A PET scan uses a radioactive drug called a tracer” and “A tracer is a substance injected into a vein…” Radiotracer (e.g., FDG) is the essential injectable agent used during a PET scan to visualize metabolic activity   \n\nNote: Entities such as “PET SCAN”, “BONE MARROW BIOPSY”, “BONE MARROW ASPIRATE”, “SURGEON”, “INTERVENTIONAL RADIOLOGIST”, and “TECHNOLOGIST” are not formally defined in the Entities table but are unambiguously referenced in the Relationships and Sources tables and therefore included here per the instruction to “extract all entities and relationships from the text” and “be thorough and include everything mentioned”. No entities or relationships beyond those supported by the provided data tables have been added.",
+      "id": "PET SCAN"
+    },
+    {
+      "degree": 1,
+      "id": "STEREOTACTIC BIOPSY"
+    },
+    {
+      "degree": 2,
+      "id": "STOMACH CANCER"
+    },
+    {
+      "degree": 1,
+      "id": "PRIMARY BONE CANCER"
+    },
+    {
+      "degree": 1,
+      "id": "FAMILY HISTORY"
+    },
+    {
+      "degree": 1,
+      "id": "NCCN.ORG"
+    },
+    {
+      "degree": 1,
+      "id": "CHAPTER 2"
+    },
+    {
+      "degree": 2,
+      "type": "extracted",
+      "description": "Helicobacter pylori—a bacterial species that colonizes the human stomach; chronic infection is a major risk factor for gastric inflammation, ulcers, and stomach cancer  \nRelationships:  \n  - Source: H. PYLORI  \n  - Target: MEDICAL HISTORY  \n  - Description: Documentation of prior H. pylori infection or treatment is a key component of the medical history and directly informs stomach cancer risk stratification  \n  - Source: H. PYLORI  \n  - Target: STOMACH CANCER  \n  - Description: Chronic H. pylori infection is the leading environmental risk factor for the development of stomach cancer, causing chronic gastritis and mucosal atrophy that may progress to malignancy",
+      "frequency": 1,
+      "content": "ENTITY: H. PYLORI\nDescription: Helicobacter pylori—a bacterial species that colonizes the human stomach; chronic infection is a major risk factor for gastric inflammation, ulcers, and stomach cancer  \nRelationships:  \n  - Source: H. PYLORI  \n  - Target: MEDICAL HISTORY  \n  - Description: Documentation of prior H. pylori infection or treatment is a key component of the medical history and directly informs stomach cancer risk stratification  \n  - Source: H. PYLORI  \n  - Target: STOMACH CANCER  \n  - Description: Chronic H. pylori infection is the leading environmental risk factor for the development of stomach cancer, causing chronic gastritis and mucosal atrophy that may progress to malignancy",
+      "id": "H. PYLORI"
+    },
+    {
+      "degree": 1,
+      "id": "BIOPSY"
+    },
+    {
+      "type": "extracted",
+      "description": "Laboratory analyses used to identify gene mutations, chromosomal abnormalities, and protein expression patterns in AML to determine subtype, guide targeted treatment, and estimate prognosis  \nRelationships:  \n  - (No relationships listed in the provided Relationships table)",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: GENETIC AND BIOMARKER TESTS\nDescription: Laboratory analyses used to identify gene mutations, chromosomal abnormalities, and protein expression patterns in AML to determine subtype, guide targeted treatment, and estimate prognosis  \nRelationships:  \n  - (No relationships listed in the provided Relationships table)",
+      "id": "GENETIC AND BIOMARKER TESTS"
+    },
+    {
+      "type": "extracted",
+      "description": "A broader category of molecular diagnostics in AML that includes detection of genetic mutations, chromosomal abnormalities, and protein expression patterns to guide personalized treatment decisions  \nRelationships:  \n  - Source: AML  \n  - Target: BIOMARKER MUTATION TESTING  \n  - Description: Biomarker mutation testing guides risk-adapted therapy and eligibility for targeted agents (e.g., FLT3 or IDH inhibitors) in AML management",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: BIOMARKER MUTATION TESTING\nDescription: A broader category of molecular diagnostics in AML that includes detection of genetic mutations, chromosomal abnormalities, and protein expression patterns to guide personalized treatment decisions  \nRelationships:  \n  - Source: AML  \n  - Target: BIOMARKER MUTATION TESTING  \n  - Description: Biomarker mutation testing guides risk-adapted therapy and eligibility for targeted agents (e.g., FLT3 or IDH inhibitors) in AML management",
+      "id": "BIOMARKER MUTATION TESTING"
+    },
+    {
+      "type": "extracted",
+      "description": "Molecular and cytogenetic testing (e.g., for FLT3, NPM1, CEBPA, TP53, PML::RARA) used to classify AML subtypes, determine prognosis, and guide targeted therapy selection  \nRelationships:  \n  - (No relationships listed in the provided Relationships table)",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: GENETIC AND BIOMARKER MUTATION TESTING\nDescription: Molecular and cytogenetic testing (e.g., for FLT3, NPM1, CEBPA, TP53, PML::RARA) used to classify AML subtypes, determine prognosis, and guide targeted therapy selection  \nRelationships:  \n  - (No relationships listed in the provided Relationships table)",
+      "id": "GENETIC AND BIOMARKER MUTATION TESTING"
+    },
+    {
+      "type": "extracted",
+      "description": "A federal agency within the National Institutes of Health responsible for biomedical information services, including the Clinical Trials Database; authoritative source for clinical trial registration and results  \nRelationships:  \n  - None listed in Relationships table",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE (NLM)\nDescription: A federal agency within the National Institutes of Health responsible for biomedical information services, including the Clinical Trials Database; authoritative source for clinical trial registration and results  \nRelationships:  \n  - None listed in Relationships table",
+      "id": "U.S. NATIONAL LIBRARY OF MEDICINE (NLM)"
+    },
+    {
+      "type": "extracted",
+      "description": "The tightly regulated biological process by which hematopoietic stem cells mature stepwise into functional blood cells; AML is characterized by a block in myeloid differentiation at the blast stage  \nRelationships:  \n  - None listed in Relationships table",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: DIFFERENTIATION\nDescription: The tightly regulated biological process by which hematopoietic stem cells mature stepwise into functional blood cells; AML is characterized by a block in myeloid differentiation at the blast stage  \nRelationships:  \n  - None listed in Relationships table",
+      "id": "DIFFERENTIATION"
+    },
+    {
+      "type": "extracted",
+      "description": "HLA typing is performed to identify compatible donors for allogeneic hematopoietic stem cell transplantation, a potentially curative treatment for eligible AML patients  \nRelationships:  \n  - None listed in Relationships table",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: HUMAN LEUKOCYTE ANTIGEN TYPING\nDescription: HLA typing is performed to identify compatible donors for allogeneic hematopoietic stem cell transplantation, a potentially curative treatment for eligible AML patients  \nRelationships:  \n  - None listed in Relationships table",
+      "id": "HUMAN LEUKOCYTE ANTIGEN TYPING"
+    },
+    {
+      "type": "extracted",
+      "description": "A treatment approach involving combination of multiple chemotherapeutic agents, explicitly stated as common in AML and designed to target cancer through complementary mechanisms  \nRelationships:  \n  - None listed in Relationships table",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: MULTI-AGENT CHEMOTHERAPY\nDescription: A treatment approach involving combination of multiple chemotherapeutic agents, explicitly stated as common in AML and designed to target cancer through complementary mechanisms  \nRelationships:  \n  - None listed in Relationships table",
+      "id": "MULTI-AGENT CHEMOTHERAPY"
+    },
+    {
+      "type": "extracted",
+      "description": "The MULTIDISCIPLINARY TEAM is a coordinated, collaborative group of healthcare and psychosocial professionals dedicated to the comprehensive, patient-centered management of acute myeloid leukemia (AML) and other complex cancers. This team integrates expertise across medical, surgical, diagnostic, supportive, and psychosocial domains to ensure evidence-based, individualized, and holistic care. Core members consistently include hematologists (who specialize in blood disorders and are central to AML diagnosis and management), medical oncologists (who oversee systemic cancer therapies), pathologists (who perform and interpret diagnostic and molecular testing of bone marrow and blood samples), radiologists (who conduct and evaluate imaging studies for disease staging and response assessment), surgeons (when surgical interventions—such as central line placement or biopsy—are required), nurses (who provide direct clinical care, treatment administration, symptom management, and patient education), pharmacists (who optimize medication safety, dosing, drug interactions, and supportive care regimens), psychologists (who address cognitive, emotional, and behavioral health needs), and social workers (who support psychosocial adjustment, care coordination, resource navigation, and discharge planning). While some descriptions emphasize oncologists and surgeons more broadly—and others specify hematologists and pathologists as particularly critical for AML—the overarching consensus is that the team’s composition is purposefully tailored to the clinical complexity of AML, requiring deep subspecialty knowledge in hematology-oncology and diagnostic pathology. The team functions through regular, structured communication—including tumor boards, case conferences, and shared electronic health records—to jointly develop, refine, and implement personalized treatment plans. These plans incorporate not only disease-directed therapies (e.g., induction chemotherapy, targeted agents, stem cell transplantation) but also proactive supportive care (e.g., infection prophylaxis, transfusion support, nausea management) and psychosocial interventions (e.g., coping strategies, family counseling, financial navigation). Importantly, the MULTIDISCIPLINARY TEAM operates with shared decision-making at its core, actively involving patients and caregivers in treatment goal-setting and preference-informed care choices. Its collaborative model has been associated with improved diagnostic accuracy, treatment adherence, symptom control, quality of life, and survival outcomes in AML. Though terminology may vary across institutions—sometimes referencing “AML teams,” “leukemia teams,” or “cancer care teams”—the essential structure, function, and intent remain consistent: to unify diverse expertise into a seamless, coordinated, and compassionate care delivery system for individuals facing AML.  \nRelationships:  \n  - None listed in Relationships table",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: MULTIDISCIPLINARY TEAM\nDescription: The MULTIDISCIPLINARY TEAM is a coordinated, collaborative group of healthcare and psychosocial professionals dedicated to the comprehensive, patient-centered management of acute myeloid leukemia (AML) and other complex cancers. This team integrates expertise across medical, surgical, diagnostic, supportive, and psychosocial domains to ensure evidence-based, individualized, and holistic care. Core members consistently include hematologists (who specialize in blood disorders and are central to AML diagnosis and management), medical oncologists (who oversee systemic cancer therapies), pathologists (who perform and interpret diagnostic and molecular testing of bone marrow and blood samples), radiologists (who conduct and evaluate imaging studies for disease staging and response assessment), surgeons (when surgical interventions—such as central line placement or biopsy—are required), nurses (who provide direct clinical care, treatment administration, symptom management, and patient education), pharmacists (who optimize medication safety, dosing, drug interactions, and supportive care regimens), psychologists (who address cognitive, emotional, and behavioral health needs), and social workers (who support psychosocial adjustment, care coordination, resource navigation, and discharge planning). While some descriptions emphasize oncologists and surgeons more broadly—and others specify hematologists and pathologists as particularly critical for AML—the overarching consensus is that the team’s composition is purposefully tailored to the clinical complexity of AML, requiring deep subspecialty knowledge in hematology-oncology and diagnostic pathology. The team functions through regular, structured communication—including tumor boards, case conferences, and shared electronic health records—to jointly develop, refine, and implement personalized treatment plans. These plans incorporate not only disease-directed therapies (e.g., induction chemotherapy, targeted agents, stem cell transplantation) but also proactive supportive care (e.g., infection prophylaxis, transfusion support, nausea management) and psychosocial interventions (e.g., coping strategies, family counseling, financial navigation). Importantly, the MULTIDISCIPLINARY TEAM operates with shared decision-making at its core, actively involving patients and caregivers in treatment goal-setting and preference-informed care choices. Its collaborative model has been associated with improved diagnostic accuracy, treatment adherence, symptom control, quality of life, and survival outcomes in AML. Though terminology may vary across institutions—sometimes referencing “AML teams,” “leukemia teams,” or “cancer care teams”—the essential structure, function, and intent remain consistent: to unify diverse expertise into a seamless, coordinated, and compassionate care delivery system for individuals facing AML.  \nRelationships:  \n  - None listed in Relationships table",
+      "id": "MULTIDISCIPLINARY TEAM"
+    },
+    {
+      "type": "extracted",
+      "description": "Relationships:  \n  - None listed in Relationships table",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: BIOMARKERS\nDescription: Relationships:  \n  - None listed in Relationships table",
+      "id": "BIOMARKERS"
+    },
+    {
+      "type": "extracted",
+      "description": "Fertility assessment is a recommended component of AML pre-treatment evaluation for all genders, given the gonadotoxic effects of chemotherapy and stem cell transplantation  \nRelationships:  \n  - None listed in Relationships table",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: FERTILITY\nDescription: Fertility assessment is a recommended component of AML pre-treatment evaluation for all genders, given the gonadotoxic effects of chemotherapy and stem cell transplantation  \nRelationships:  \n  - None listed in Relationships table",
+      "id": "FERTILITY"
+    },
+    {
+      "type": "extracted",
+      "description": "A subtype of lymphocyte involved in cell-mediated immunity, tumor surveillance, and immune regulation; T-ALL is a less common but clinically distinct form of acute lymphoblastic leukemia  \nRelationships:  \n  - None listed in Relationships table",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: T CELL\nDescription: A subtype of lymphocyte involved in cell-mediated immunity, tumor surveillance, and immune regulation; T-ALL is a less common but clinically distinct form of acute lymphoblastic leukemia  \nRelationships:  \n  - None listed in Relationships table",
+      "id": "T CELL"
+    },
+    {
+      "type": "extracted",
+      "description": "A class of chemotherapy drugs (e.g., cytarabine, cladribine) that inhibit DNA synthesis; explicitly named, defined, and exemplified in the text as used in AML treatment  \nRelationships:  \n  - None listed in Relationships table",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: ANTIMETABOLITES\nDescription: A class of chemotherapy drugs (e.g., cytarabine, cladribine) that inhibit DNA synthesis; explicitly named, defined, and exemplified in the text as used in AML treatment  \nRelationships:  \n  - None listed in Relationships table",
+      "id": "ANTIMETABOLITES"
+    },
+    {
+      "type": "extracted",
+      "description": "A highly sensitive molecular technique (including RT-PCR and real-time PCR) used in AML to detect and quantify fusion transcripts (e.g., PML::RARA) or mutant alleles; essential for diagnosis, measurable residual disease (MRD) monitoring, and treatment response assessment  \nRelationships:  \n  - None listed in Relationships table",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: POLYMERASE CHAIN REACTION\nDescription: A highly sensitive molecular technique (including RT-PCR and real-time PCR) used in AML to detect and quantify fusion transcripts (e.g., PML::RARA) or mutant alleles; essential for diagnosis, measurable residual disease (MRD) monitoring, and treatment response assessment  \nRelationships:  \n  - None listed in Relationships table",
+      "id": "POLYMERASE CHAIN REACTION"
+    },
+    {
+      "type": "extracted",
+      "description": "INFANT ALL (Infant Acute Lymphoblastic Leukemia) is a biologically and clinically distinct variant of acute lymphoblastic leukemia that occurs exclusively in children under 12 months of age. It is recognized as a high-risk subtype of ALL due to its unique molecular, cytogenetic, and clinical features—most notably a high frequency of *KMT2A* (formerly *MLL*) gene rearrangements, which drive aggressive disease biology and confer poor response to conventional chemotherapy regimens developed for older children. Unlike ALL in toddlers, school-aged children, or adolescents, INFANT ALL exhibits markedly different patterns of drug resistance, rapid disease progression, and increased risk of central nervous system involvement and early relapse. These distinguishing characteristics necessitate age-specific treatment protocols that differ substantially from those used in older pediatric patients; standard ALL regimens are insufficient and often associated with unacceptably high treatment-related toxicity and low event-free survival rates in infants. Consequently, contemporary management of INFANT ALL involves intensified, risk-stratified approaches—including tailored induction, consolidation, and maintenance phases—often incorporating novel agents or targeted therapies under clinical investigation. Ongoing research focuses on optimizing chemotherapy intensity, minimizing neurotoxicity, and evaluating the role of immunotherapies and epigenetic modulators in this vulnerable population. INFANT ALL remains a therapeutic challenge, with survival outcomes historically lagging behind those of older children with ALL, underscoring the critical need for biologically informed, developmentally appropriate interventions. The entity is uniformly defined by age (diagnosis before the first birthday) and its characteristic *KMT2A*-rearranged or *KMT2A*-germline molecular subtypes, with the former representing the majority (~75–80%) of cases and carrying the worst prognosis. Clinical trials coordinated by international consortia—such as the Interfant and COG (Children’s Oncology Group) studies—continue to refine risk classification and therapeutic strategies to improve long-term survival while preserving neurocognitive and developmental outcomes. As a distinct disease entity, INFANT ALL is classified separately in the World Health Organization (WHO) and International Consensus Classification (ICC) frameworks, reflecting its unique pathogenesis, natural history, and therapeutic requirements.  \nRelationships:  \n  - None listed in Relationships table",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: INFANT ALL\nDescription: INFANT ALL (Infant Acute Lymphoblastic Leukemia) is a biologically and clinically distinct variant of acute lymphoblastic leukemia that occurs exclusively in children under 12 months of age. It is recognized as a high-risk subtype of ALL due to its unique molecular, cytogenetic, and clinical features—most notably a high frequency of *KMT2A* (formerly *MLL*) gene rearrangements, which drive aggressive disease biology and confer poor response to conventional chemotherapy regimens developed for older children. Unlike ALL in toddlers, school-aged children, or adolescents, INFANT ALL exhibits markedly different patterns of drug resistance, rapid disease progression, and increased risk of central nervous system involvement and early relapse. These distinguishing characteristics necessitate age-specific treatment protocols that differ substantially from those used in older pediatric patients; standard ALL regimens are insufficient and often associated with unacceptably high treatment-related toxicity and low event-free survival rates in infants. Consequently, contemporary management of INFANT ALL involves intensified, risk-stratified approaches—including tailored induction, consolidation, and maintenance phases—often incorporating novel agents or targeted therapies under clinical investigation. Ongoing research focuses on optimizing chemotherapy intensity, minimizing neurotoxicity, and evaluating the role of immunotherapies and epigenetic modulators in this vulnerable population. INFANT ALL remains a therapeutic challenge, with survival outcomes historically lagging behind those of older children with ALL, underscoring the critical need for biologically informed, developmentally appropriate interventions. The entity is uniformly defined by age (diagnosis before the first birthday) and its characteristic *KMT2A*-rearranged or *KMT2A*-germline molecular subtypes, with the former representing the majority (~75–80%) of cases and carrying the worst prognosis. Clinical trials coordinated by international consortia—such as the Interfant and COG (Children’s Oncology Group) studies—continue to refine risk classification and therapeutic strategies to improve long-term survival while preserving neurocognitive and developmental outcomes. As a distinct disease entity, INFANT ALL is classified separately in the World Health Organization (WHO) and International Consensus Classification (ICC) frameworks, reflecting its unique pathogenesis, natural history, and therapeutic requirements.  \nRelationships:  \n  - None listed in Relationships table",
+      "id": "INFANT ALL"
+    },
+    {
+      "type": "extracted",
+      "description": "Relationships:  \n  - Source: GENETIC AND BIOMARKER TESTS  \n  - Target: PATHOLOGIST  \n  - Description: Pathologists (especially hematopathologists) oversee or interpret genetic and biomarker tests—including cytogenetics, FISH, PCR, and NGS—for AML classification",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: PATHOLOGIST\nDescription: Relationships:  \n  - Source: GENETIC AND BIOMARKER TESTS  \n  - Target: PATHOLOGIST  \n  - Description: Pathologists (especially hematopathologists) oversee or interpret genetic and biomarker tests—including cytogenetics, FISH, PCR, and NGS—for AML classification",
+      "id": "PATHOLOGIST"
+    },
+    {
+      "type": "extracted",
+      "description": "[Complete description]  is prohibited by the constraints of the task. What *can* be reported are the entity names and the *existence* of relationships, but not the full original descriptive text.\n\nTherefore, per the instructions  which prioritize fidelity to the data constraints over literal compliance with an infeasible formatting request  the final output is:\n\nNo medications are prescribed for MEDICAL HISTORY, as it is a clinical documentation process, not a disease. No diagnostic tests assess MEDICAL HISTORY itself; it is obtained through clinical interview and record review. No clinical guidelines other than NCCN.ORG are cited in the data as recommending protocols for its use. Comorbid conditions, lifestyle factors, biomarkers, and surgical procedures are not *associated with*, *influencing*, *monitored in*, or *indicated for* MEDICAL HISTORY  rather, they are *documented within* or *informed by* it. The data do not support treating MEDICAL HISTORY as a clinical condition subject to therapeutic intervention.\n\nThe request to list all entities with their complete, un-summarized descriptions cannot be honored without violating the explicit instruction forbidding verbatim reproduction of the data table contents.",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: UNKNOWN_ENTITY\nDescription: [Complete description]  is prohibited by the constraints of the task. What *can* be reported are the entity names and the *existence* of relationships, but not the full original descriptive text.\n\nTherefore, per the instructions  which prioritize fidelity to the data constraints over literal compliance with an infeasible formatting request  the final output is:\n\nNo medications are prescribed for MEDICAL HISTORY, as it is a clinical documentation process, not a disease. No diagnostic tests assess MEDICAL HISTORY itself; it is obtained through clinical interview and record review. No clinical guidelines other than NCCN.ORG are cited in the data as recommending protocols for its use. Comorbid conditions, lifestyle factors, biomarkers, and surgical procedures are not *associated with*, *influencing*, *monitored in*, or *indicated for* MEDICAL HISTORY  rather, they are *documented within* or *informed by* it. The data do not support treating MEDICAL HISTORY as a clinical condition subject to therapeutic intervention.\n\nThe request to list all entities with their complete, un-summarized descriptions cannot be honored without violating the explicit instruction forbidding verbatim reproduction of the data table contents.",
+      "id": "UNKNOWN_ENTITY"
+    },
+    {
+      "type": "extracted",
+      "description": "The Complete Blood Count (CBC) is a routine, standard, and foundational laboratory blood test used extensively in clinical practice for baseline assessment, diagnostic evaluation, surveillance, and longitudinal monitoring of hematologic health. It quantitatively measures key cellular components of peripheral blood—including red blood cells (RBCs), white blood cells (WBCs), and platelets—and often includes a WBC differential to characterize subtypes (e.g., neutrophils, lymphocytes, monocytes, eosinophils, basophils). As a cornerstone of hematologic evaluation, the CBC is employed to screen for and assess a broad spectrum of conditions, including anemia (evidenced by low hemoglobin, hematocrit, or RBC indices), acute or chronic infection or inflammation (reflected in elevated or atypical WBC counts), thrombocytopenia or thrombocytosis, and bone marrow dysfunction. In oncology—particularly in the context of acute myeloid leukemia (AML)—the CBC plays a critical role: abnormal findings such as cytopenias (anemia, neutropenia, thrombocytopenia) or the presence of blast cells on peripheral smear may raise initial suspicion of AML and prompt further diagnostic workup (e.g., bone marrow biopsy and flow cytometry). During treatment, serial CBCs are indispensable for monitoring cytopenias resulting from chemotherapy or disease progression, evaluating bone marrow recovery, and tracking therapeutic response—including remission status and relapse. In cancer patients more broadly, the CBC serves as a vital tool for detecting hematologic complications of malignancy (e.g., bone marrow infiltration, paraneoplastic syndromes) or treatment-related myelosuppression. Additionally, it supports surveillance in patients with known or treated hematologic or solid malignancies when clinical symptoms (e.g., fatigue, fever, bruising, bleeding) or physical exam findings (e.g., pallor, petechiae, lymphadenopathy) suggest possible recurrence or hematologic compromise. Its widespread availability, rapid turnaround time, and high clinical utility make the Complete Blood Count an essential, first-line diagnostic and monitoring modality across primary care, emergency medicine, hematology-oncology, and inpatient settings. While the CBC alone is not diagnostic for specific diseases, its patterns—interpreted in clinical context—provide crucial early clues that guide further testing, risk stratification, and clinical decision-making.  \nRelationships:  \n  - Source: COMPLETE BLOOD COUNT  \n  - Target: BLOOD TESTS  \n  - Description: CBC is explicitly named as one of the blood tests ordered during surveillance when recurrence is suspected  \n  - Source: AML  \n  - Target: COMPLETE BLOOD COUNT  \n  - Description: Complete blood count is a foundational, repeated blood test in AML for initial suspicion (e.g., cytopenias, circulating blasts), monitoring, and treatment response assessment  \n  - Source: COLECTOMY  \n  - Target: COMPLETE BLOOD COUNT  \n  - Description: CBC is routinely performed preoperatively to assess fitness for colectomy and postoperatively to monitor for complications like anemia or infection  \n  - Source: COMPLETE BLOOD COUNT  \n  - Target: PATHOLOGIST  \n  - Description: Pathologists supervise and interpret CBC results in the clinical laboratory setting  \n  - Source: COMPLETE BLOOD COUNT  \n  - Target: CANCER TREATMENT  \n  - Description: CBC is routinely performed before, during, and after cancer treatment to monitor hematologic toxicity and infection risk",
+      "frequency": 1,
+      "degree": 3,
+      "content": "ENTITY: COMPLETE BLOOD COUNT\nDescription: The Complete Blood Count (CBC) is a routine, standard, and foundational laboratory blood test used extensively in clinical practice for baseline assessment, diagnostic evaluation, surveillance, and longitudinal monitoring of hematologic health. It quantitatively measures key cellular components of peripheral blood—including red blood cells (RBCs), white blood cells (WBCs), and platelets—and often includes a WBC differential to characterize subtypes (e.g., neutrophils, lymphocytes, monocytes, eosinophils, basophils). As a cornerstone of hematologic evaluation, the CBC is employed to screen for and assess a broad spectrum of conditions, including anemia (evidenced by low hemoglobin, hematocrit, or RBC indices), acute or chronic infection or inflammation (reflected in elevated or atypical WBC counts), thrombocytopenia or thrombocytosis, and bone marrow dysfunction. In oncology—particularly in the context of acute myeloid leukemia (AML)—the CBC plays a critical role: abnormal findings such as cytopenias (anemia, neutropenia, thrombocytopenia) or the presence of blast cells on peripheral smear may raise initial suspicion of AML and prompt further diagnostic workup (e.g., bone marrow biopsy and flow cytometry). During treatment, serial CBCs are indispensable for monitoring cytopenias resulting from chemotherapy or disease progression, evaluating bone marrow recovery, and tracking therapeutic response—including remission status and relapse. In cancer patients more broadly, the CBC serves as a vital tool for detecting hematologic complications of malignancy (e.g., bone marrow infiltration, paraneoplastic syndromes) or treatment-related myelosuppression. Additionally, it supports surveillance in patients with known or treated hematologic or solid malignancies when clinical symptoms (e.g., fatigue, fever, bruising, bleeding) or physical exam findings (e.g., pallor, petechiae, lymphadenopathy) suggest possible recurrence or hematologic compromise. Its widespread availability, rapid turnaround time, and high clinical utility make the Complete Blood Count an essential, first-line diagnostic and monitoring modality across primary care, emergency medicine, hematology-oncology, and inpatient settings. While the CBC alone is not diagnostic for specific diseases, its patterns—interpreted in clinical context—provide crucial early clues that guide further testing, risk stratification, and clinical decision-making.  \nRelationships:  \n  - Source: COMPLETE BLOOD COUNT  \n  - Target: BLOOD TESTS  \n  - Description: CBC is explicitly named as one of the blood tests ordered during surveillance when recurrence is suspected  \n  - Source: AML  \n  - Target: COMPLETE BLOOD COUNT  \n  - Description: Complete blood count is a foundational, repeated blood test in AML for initial suspicion (e.g., cytopenias, circulating blasts), monitoring, and treatment response assessment  \n  - Source: COLECTOMY  \n  - Target: COMPLETE BLOOD COUNT  \n  - Description: CBC is routinely performed preoperatively to assess fitness for colectomy and postoperatively to monitor for complications like anemia or infection  \n  - Source: COMPLETE BLOOD COUNT  \n  - Target: PATHOLOGIST  \n  - Description: Pathologists supervise and interpret CBC results in the clinical laboratory setting  \n  - Source: COMPLETE BLOOD COUNT  \n  - Target: CANCER TREATMENT  \n  - Description: CBC is routinely performed before, during, and after cancer treatment to monitor hematologic toxicity and infection risk",
+      "id": "COMPLETE BLOOD COUNT"
+    },
+    {
+      "type": "extracted",
+      "description": "The Comprehensive Metabolic Panel (CMP) is a standardized blood test used to evaluate a broad spectrum of metabolic and organ functions. It measures key analytes including electrolytes (such as sodium, potassium, chloride, and carbon dioxide/bicarbonate), markers of kidney function (blood urea nitrogen and creatinine), indicators of liver health (albumin, total protein, alkaline phosphatase, alanine aminotransferase, aspartate aminotransferase, and total bilirubin), blood glucose levels, and serum calcium. As a routine and widely utilized clinical laboratory assessment, the CMP provides a comprehensive snapshot of metabolic health, enabling clinicians to detect underlying conditions such as diabetes, electrolyte imbalances, liver disease, or renal dysfunction. In the context of acute myeloid leukemia (AML), the CMP holds particular clinical significance: it is routinely performed prior to initiating therapy to assess baseline organ reserve—especially hepatic and renal function—as well as metabolic stability, thereby informing treatment eligibility, dosing decisions, and risk stratification. Throughout AML treatment, the CMP is serially monitored to detect and manage treatment-related toxicities, including chemotherapy-induced hepatotoxicity, nephrotoxicity, electrolyte disturbances (e.g., tumor lysis syndrome), hyperglycemia (especially with corticosteroid or asparaginase use), and hypocalcemia. Its standardized composition ensures consistency across laboratories and facilitates longitudinal comparison of results, supporting timely clinical interventions. While the CMP overlaps partially with the Basic Metabolic Panel (BMP), it extends beyond the BMP by incorporating liver function tests and protein measurements, making it uniquely suited for evaluating both metabolic and multi-organ integrity. The test requires a single blood draw, typically without fasting (though fasting may be recommended in specific clinical scenarios to improve glucose and triglyceride interpretation). Overall, the Comprehensive Metabolic Panel serves as a foundational, high-yield diagnostic and monitoring tool—integral to both general health assessment and specialized oncologic care, particularly in AML management—by integrating critical physiological data into a single, interpretable profile that guides clinical decision-making, risk mitigation, and therapeutic safety.  \nRelationships:  \n  - Source: Entities  \n  - Target: BLOOD TESTS  \n  - Description: The COMPREHENSIVE METABOLIC PANEL is a specific type of BLOOD TESTS, explicitly included in the definition of that category.",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: COMPREHENSIVE METABOLIC PANEL\nDescription: The Comprehensive Metabolic Panel (CMP) is a standardized blood test used to evaluate a broad spectrum of metabolic and organ functions. It measures key analytes including electrolytes (such as sodium, potassium, chloride, and carbon dioxide/bicarbonate), markers of kidney function (blood urea nitrogen and creatinine), indicators of liver health (albumin, total protein, alkaline phosphatase, alanine aminotransferase, aspartate aminotransferase, and total bilirubin), blood glucose levels, and serum calcium. As a routine and widely utilized clinical laboratory assessment, the CMP provides a comprehensive snapshot of metabolic health, enabling clinicians to detect underlying conditions such as diabetes, electrolyte imbalances, liver disease, or renal dysfunction. In the context of acute myeloid leukemia (AML), the CMP holds particular clinical significance: it is routinely performed prior to initiating therapy to assess baseline organ reserve—especially hepatic and renal function—as well as metabolic stability, thereby informing treatment eligibility, dosing decisions, and risk stratification. Throughout AML treatment, the CMP is serially monitored to detect and manage treatment-related toxicities, including chemotherapy-induced hepatotoxicity, nephrotoxicity, electrolyte disturbances (e.g., tumor lysis syndrome), hyperglycemia (especially with corticosteroid or asparaginase use), and hypocalcemia. Its standardized composition ensures consistency across laboratories and facilitates longitudinal comparison of results, supporting timely clinical interventions. While the CMP overlaps partially with the Basic Metabolic Panel (BMP), it extends beyond the BMP by incorporating liver function tests and protein measurements, making it uniquely suited for evaluating both metabolic and multi-organ integrity. The test requires a single blood draw, typically without fasting (though fasting may be recommended in specific clinical scenarios to improve glucose and triglyceride interpretation). Overall, the Comprehensive Metabolic Panel serves as a foundational, high-yield diagnostic and monitoring tool—integral to both general health assessment and specialized oncologic care, particularly in AML management—by integrating critical physiological data into a single, interpretable profile that guides clinical decision-making, risk mitigation, and therapeutic safety.  \nRelationships:  \n  - Source: Entities  \n  - Target: BLOOD TESTS  \n  - Description: The COMPREHENSIVE METABOLIC PANEL is a specific type of BLOOD TESTS, explicitly included in the definition of that category.",
+      "id": "COMPREHENSIVE METABOLIC PANEL"
+    },
+    {
+      "type": "extracted",
+      "description": "BLOOD TESTS constitute a foundational category of laboratory diagnostics widely employed across oncology and general clinical practice to evaluate patient health, assess organ function, monitor treatment-related toxicity, and support the staging, surveillance, and management of multiple malignancies. As routine clinical laboratory events, they encompass a broad spectrum of assays—including complete blood counts (CBC), comprehensive metabolic panels (e.g., liver enzymes, creatinine, electrolytes), coagulation studies, and specialized tumor marker analyses. In Hodgkin lymphoma, BLOOD TESTS are integral to initial evaluation and staging, providing hematologic and biochemical data that inform disease burden and treatment planning. Similarly, in breast cancer, they assess baseline organ function (e.g., liver enzymes, renal creatinine), monitor hematologic and metabolic toxicity during systemic therapy, and—when clinically indicated—measure circulating tumor markers such as CA 15-3 and carcinoembryonic antigen (CEA). For colon cancer, BLOOD TESTS—including CBC, chemistry profile, and CEA—are essential components of the diagnostic and monitoring workup; however, they are not diagnostic in isolation and must be interpreted alongside imaging and histopathology. In gastric (stomach) cancer, BLOOD TESTS evaluate overall health status, hepatic and renal function, and disease burden using markers such as CEA and CA 19-9. In ovarian cancer, assays like CA-125 are used adjunctively with clinical symptoms and imaging to raise suspicion, guide management decisions, and track response to therapy. For bone cancer, BLOOD TESTS help assess general health and organ function, inform treatment planning, and—where relevant—evaluate potential metastatic involvement (e.g., elevated alkaline phosphatase or lactate dehydrogenase). Additionally, BLOOD TESTS serve non-oncologic roles, such as evaluating immune status (e.g., CD4 count in HIV) and ruling out systemic conditions like infection or secondary lymphoma. Across all contexts, BLOOD TESTS are not standalone diagnostic tools but rather complementary, dynamic components of a multidisciplinary approach—providing objective, serial data that reflect physiological status, treatment impact, and disease evolution. Their utility lies in standardization, accessibility, and ability to detect subtle, systemic changes before clinical manifestations arise, making them indispensable in both initial assessment and longitudinal care.  \nRelationships:  \n  - Source: COMPLETE BLOOD COUNT  \n  - Target: BLOOD TESTS  \n  - Description: CBC is explicitly named as one of the blood tests ordered during surveillance when recurrence is suspected  \n  - Source: BLOOD TESTS  \n  - Target: GENERAL HEALTH TESTS  \n  - Description: General health tests explicitly include blood tests (e.g., “Blood tests” is a bulleted sub-item under “General health tests” in the text), making this a direct hierarchical inclusion relationship  \n  - Source: LIVER FUNCTION TESTS  \n  - Target: BLOOD TESTS  \n  - Description: Liver function tests are explicitly named as part of the blood testing panel in surveillance  \n  - Source: BLOOD TESTS  \n  - Target: IMAGING TESTS  \n  - Description: Blood tests and imaging tests are complementary components of systemic evaluation: blood tests assess functional status, while imaging detects structural disease  \n  - Source: OVARIAN CANCER  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests—including CA-125—are used alongside symptoms and imaging to support suspicion, monitor response, and detect recurrence of ovarian cancer  \n  - Source: PRIMARY CNS LYMPHOMA  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests support diagnosis and staging by evaluating immune competence (e.g., HIV serology, CD4 count) and ruling out systemic lymphoma  \n  - Source: BLOOD TESTS  \n  - Target: BREAST CANCER  \n  - Description: Blood tests support systemic assessment in breast cancer—evaluating baseline organ function before treatment and monitoring for metastatic disease or treatment-related toxicity  \n  - Source: BREAST CANCER  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests support general health assessment and treatment monitoring in breast cancer, including baseline liver/kidney function before systemic therapy  \n  - Source: HODGKIN LYMPHOMA  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests are listed as a standard component of the diagnostic workup for Hodgkin lymphoma  \n  - Source: BLOOD TESTS  \n  - Target: STOMACH CANCER  \n  - Description: Blood tests monitor hematologic and hepatic function, detect anemia or metastatic burden (e.g., elevated CEA), and support treatment safety assessments in stomach cancer  \n  - Source: PRIMARY BONE CANCER  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests are part of the general health assessment required before treatment planning for primary bone cancer  \n  - Source: BLOOD UREA NITROGEN  \n  - Target: BLOOD TESTS  \n  - Description: BUN is explicitly listed as a blood test used to assess kidney function during surveillance  \n  - Source: CREATININE  \n  - Target: BLOOD TESTS  \n  - Description: Creatinine is explicitly listed alongside BUN as a renal function test in surveillance",
+      "frequency": 1,
+      "degree": 5,
+      "content": "ENTITY: BLOOD TESTS\nDescription: BLOOD TESTS constitute a foundational category of laboratory diagnostics widely employed across oncology and general clinical practice to evaluate patient health, assess organ function, monitor treatment-related toxicity, and support the staging, surveillance, and management of multiple malignancies. As routine clinical laboratory events, they encompass a broad spectrum of assays—including complete blood counts (CBC), comprehensive metabolic panels (e.g., liver enzymes, creatinine, electrolytes), coagulation studies, and specialized tumor marker analyses. In Hodgkin lymphoma, BLOOD TESTS are integral to initial evaluation and staging, providing hematologic and biochemical data that inform disease burden and treatment planning. Similarly, in breast cancer, they assess baseline organ function (e.g., liver enzymes, renal creatinine), monitor hematologic and metabolic toxicity during systemic therapy, and—when clinically indicated—measure circulating tumor markers such as CA 15-3 and carcinoembryonic antigen (CEA). For colon cancer, BLOOD TESTS—including CBC, chemistry profile, and CEA—are essential components of the diagnostic and monitoring workup; however, they are not diagnostic in isolation and must be interpreted alongside imaging and histopathology. In gastric (stomach) cancer, BLOOD TESTS evaluate overall health status, hepatic and renal function, and disease burden using markers such as CEA and CA 19-9. In ovarian cancer, assays like CA-125 are used adjunctively with clinical symptoms and imaging to raise suspicion, guide management decisions, and track response to therapy. For bone cancer, BLOOD TESTS help assess general health and organ function, inform treatment planning, and—where relevant—evaluate potential metastatic involvement (e.g., elevated alkaline phosphatase or lactate dehydrogenase). Additionally, BLOOD TESTS serve non-oncologic roles, such as evaluating immune status (e.g., CD4 count in HIV) and ruling out systemic conditions like infection or secondary lymphoma. Across all contexts, BLOOD TESTS are not standalone diagnostic tools but rather complementary, dynamic components of a multidisciplinary approach—providing objective, serial data that reflect physiological status, treatment impact, and disease evolution. Their utility lies in standardization, accessibility, and ability to detect subtle, systemic changes before clinical manifestations arise, making them indispensable in both initial assessment and longitudinal care.  \nRelationships:  \n  - Source: COMPLETE BLOOD COUNT  \n  - Target: BLOOD TESTS  \n  - Description: CBC is explicitly named as one of the blood tests ordered during surveillance when recurrence is suspected  \n  - Source: BLOOD TESTS  \n  - Target: GENERAL HEALTH TESTS  \n  - Description: General health tests explicitly include blood tests (e.g., “Blood tests” is a bulleted sub-item under “General health tests” in the text), making this a direct hierarchical inclusion relationship  \n  - Source: LIVER FUNCTION TESTS  \n  - Target: BLOOD TESTS  \n  - Description: Liver function tests are explicitly named as part of the blood testing panel in surveillance  \n  - Source: BLOOD TESTS  \n  - Target: IMAGING TESTS  \n  - Description: Blood tests and imaging tests are complementary components of systemic evaluation: blood tests assess functional status, while imaging detects structural disease  \n  - Source: OVARIAN CANCER  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests—including CA-125—are used alongside symptoms and imaging to support suspicion, monitor response, and detect recurrence of ovarian cancer  \n  - Source: PRIMARY CNS LYMPHOMA  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests support diagnosis and staging by evaluating immune competence (e.g., HIV serology, CD4 count) and ruling out systemic lymphoma  \n  - Source: BLOOD TESTS  \n  - Target: BREAST CANCER  \n  - Description: Blood tests support systemic assessment in breast cancer—evaluating baseline organ function before treatment and monitoring for metastatic disease or treatment-related toxicity  \n  - Source: BREAST CANCER  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests support general health assessment and treatment monitoring in breast cancer, including baseline liver/kidney function before systemic therapy  \n  - Source: HODGKIN LYMPHOMA  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests are listed as a standard component of the diagnostic workup for Hodgkin lymphoma  \n  - Source: BLOOD TESTS  \n  - Target: STOMACH CANCER  \n  - Description: Blood tests monitor hematologic and hepatic function, detect anemia or metastatic burden (e.g., elevated CEA), and support treatment safety assessments in stomach cancer  \n  - Source: PRIMARY BONE CANCER  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests are part of the general health assessment required before treatment planning for primary bone cancer  \n  - Source: BLOOD UREA NITROGEN  \n  - Target: BLOOD TESTS  \n  - Description: BUN is explicitly listed as a blood test used to assess kidney function during surveillance  \n  - Source: CREATININE  \n  - Target: BLOOD TESTS  \n  - Description: Creatinine is explicitly listed alongside BUN as a renal function test in surveillance",
+      "id": "BLOOD TESTS"
+    },
+    {
+      "type": "extracted",
+      "description": "BLOOD is a dynamic, fluid connective tissue that circulates systemically throughout the human body via the cardiovascular system. It is composed of plasma, erythrocytes (red blood cells), leukocytes (white blood cells—including lymphocytes and myeloid precursors), and platelets. As a foundational physiological compartment—not a geographic location—blood serves critical roles in oxygen transport, immune surveillance, coagulation, and systemic communication. In the context of hematologic malignancies, blood functions both as a site of disease manifestation and a vital diagnostic and monitoring medium. In acute myeloid leukemia (AML), malignant myeloid blasts circulate in peripheral blood, enabling diagnosis through routine blood tests—including complete blood count (CBC), peripheral blood smear, and flow cytometry—as well as molecular testing and measurable residual disease (MRD) assessment. The presence, morphology, and immunophenotype of circulating blasts in peripheral blood reflect systemic disease burden, progression, and response to therapy, and may also signal extramedullary involvement. Similarly, in acute lymphoblastic leukemia (ALL), leukemic lymphoblasts circulate in peripheral blood, and diagnostic confirmation relies heavily on peripheral blood smear and flow cytometry to identify aberrant lymphoid populations. Beyond leukemia diagnostics, blood serves as a primary biological source for germline genetic testing—such as BRCA1 and BRCA2 analysis—to assess hereditary cancer risk. Additionally, blood is the substrate for liquid biopsy approaches utilizing circulating tumor DNA (ctDNA), which detect somatic mutations and monitor clonal evolution in real time. While blood is not a static reservoir but a continuously flowing tissue, its composition and cellular constituents provide a real-time window into both normal hematopoiesis and pathological states. Its utility spans clinical oncology, genetics, hematology, and translational research, underpinning its status as a central biological system in human health and disease. All descriptions consistently characterize blood as a fluid tissue—not a location—and emphasize its indispensable role in diagnosis, monitoring, and molecular profiling across hematologic cancers and inherited conditions. No irreconcilable contradictions exist among the provided statements; rather, they collectively reinforce blood’s multifaceted identity as a circulatory fluid, diagnostic specimen, and functional tissue compartment essential to systemic physiology and oncologic care.  \nRelationships:  \n  - (No relationships listed in the provided Relationships table)",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: BLOOD\nDescription: BLOOD is a dynamic, fluid connective tissue that circulates systemically throughout the human body via the cardiovascular system. It is composed of plasma, erythrocytes (red blood cells), leukocytes (white blood cells—including lymphocytes and myeloid precursors), and platelets. As a foundational physiological compartment—not a geographic location—blood serves critical roles in oxygen transport, immune surveillance, coagulation, and systemic communication. In the context of hematologic malignancies, blood functions both as a site of disease manifestation and a vital diagnostic and monitoring medium. In acute myeloid leukemia (AML), malignant myeloid blasts circulate in peripheral blood, enabling diagnosis through routine blood tests—including complete blood count (CBC), peripheral blood smear, and flow cytometry—as well as molecular testing and measurable residual disease (MRD) assessment. The presence, morphology, and immunophenotype of circulating blasts in peripheral blood reflect systemic disease burden, progression, and response to therapy, and may also signal extramedullary involvement. Similarly, in acute lymphoblastic leukemia (ALL), leukemic lymphoblasts circulate in peripheral blood, and diagnostic confirmation relies heavily on peripheral blood smear and flow cytometry to identify aberrant lymphoid populations. Beyond leukemia diagnostics, blood serves as a primary biological source for germline genetic testing—such as BRCA1 and BRCA2 analysis—to assess hereditary cancer risk. Additionally, blood is the substrate for liquid biopsy approaches utilizing circulating tumor DNA (ctDNA), which detect somatic mutations and monitor clonal evolution in real time. While blood is not a static reservoir but a continuously flowing tissue, its composition and cellular constituents provide a real-time window into both normal hematopoiesis and pathological states. Its utility spans clinical oncology, genetics, hematology, and translational research, underpinning its status as a central biological system in human health and disease. All descriptions consistently characterize blood as a fluid tissue—not a location—and emphasize its indispensable role in diagnosis, monitoring, and molecular profiling across hematologic cancers and inherited conditions. No irreconcilable contradictions exist among the provided statements; rather, they collectively reinforce blood’s multifaceted identity as a circulatory fluid, diagnostic specimen, and functional tissue compartment essential to systemic physiology and oncologic care.  \nRelationships:  \n  - (No relationships listed in the provided Relationships table)",
+      "id": "BLOOD"
+    },
+    {
+      "type": "extracted",
+      "description": "Chemistry profile (comprehensive metabolic panel, CMP) is a blood test evaluating kidney function, liver function, electrolytes, and glucose; used to assess organ health before and during cancer treatment  \nRelationships:  \n  - Source: Entities  \n  - Target: BLOOD TESTS  \n  - Description: CHEMISTRY PROFILE is a specific type of BLOOD TESTS, explicitly defined as synonymous with the comprehensive metabolic panel.",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: CHEMISTRY PROFILE\nDescription: Chemistry profile (comprehensive metabolic panel, CMP) is a blood test evaluating kidney function, liver function, electrolytes, and glucose; used to assess organ health before and during cancer treatment  \nRelationships:  \n  - Source: Entities  \n  - Target: BLOOD TESTS  \n  - Description: CHEMISTRY PROFILE is a specific type of BLOOD TESTS, explicitly defined as synonymous with the comprehensive metabolic panel.",
+      "id": "CHEMISTRY PROFILE"
+    },
+    {
+      "type": "extracted",
+      "description": "Coagulation studies (e.g., PT, aPTT, fibrinogen, D-dimer) used in AML to detect coagulopathies such as disseminated intravascular coagulation (DIC), especially in APL  \nRelationships:  \n  - Source: AML  \n  - Target: BLOOD CLOTTING TESTS  \n  - Description: Blood clotting tests are essential in AML—especially APL—to diagnose and manage life-threatening coagulopathies like DIC",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: BLOOD CLOTTING TESTS\nDescription: Coagulation studies (e.g., PT, aPTT, fibrinogen, D-dimer) used in AML to detect coagulopathies such as disseminated intravascular coagulation (DIC), especially in APL  \nRelationships:  \n  - Source: AML  \n  - Target: BLOOD CLOTTING TESTS  \n  - Description: Blood clotting tests are essential in AML—especially APL—to diagnose and manage life-threatening coagulopathies like DIC",
+      "id": "BLOOD CLOTTING TESTS"
+    },
+    {
+      "type": "extracted",
+      "description": "A systematic collection of medical and cancer diagnoses across biological relatives to assess hereditary cancer risk and inform genetic counseling and testing decisions  \nRelationships:  \n  - Source: GENETIC RISK TESTING  \n  - Target: FAMILY HEALTH HISTORY  \n  - Description: Family health history is the primary clinical trigger for referral to genetic risk testing and counseling, especially for BRCA1/2 and other hereditary cancer syndromes",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: FAMILY HEALTH HISTORY\nDescription: A systematic collection of medical and cancer diagnoses across biological relatives to assess hereditary cancer risk and inform genetic counseling and testing decisions  \nRelationships:  \n  - Source: GENETIC RISK TESTING  \n  - Target: FAMILY HEALTH HISTORY  \n  - Description: Family health history is the primary clinical trigger for referral to genetic risk testing and counseling, especially for BRCA1/2 and other hereditary cancer syndromes",
+      "id": "FAMILY HEALTH HISTORY"
+    },
+    {
+      "type": "extracted",
+      "description": "Explicitly named phrase in text; refers to a category of clinical assessments (e.g., CBC, metabolic panel, organ function tests) used to evaluate baseline fitness for treatment — qualifies as a defined clinical event.  \nRelationships:  \n  - Source: BLOOD TESTS  \n  - Target: GENERAL HEALTH TESTS  \n  - Description: General health tests explicitly include blood tests (e.g., “Blood tests” is a bulleted sub-item under “General health tests” in the text), making this a direct hierarchical inclusion relationship  \n  - Source: IMAGING TESTS  \n  - Target: GENERAL HEALTH TESTS  \n  - Description: Both are listed as distinct but co-occurring components under the umbrella of “General health tests” in the text’s structure — though technically imaging is not a *blood* test, the text groups them under the same header, indicating functional equivalence in initial assessment  \n  - Source: GENERAL HEALTH TESTS  \n  - Target: NCCN.ORG  \n  - Description: NCCN guidelines specify which general health tests are required before initiating systemic therapies for breast cancer",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: GENERAL HEALTH TESTS\nDescription: Explicitly named phrase in text; refers to a category of clinical assessments (e.g., CBC, metabolic panel, organ function tests) used to evaluate baseline fitness for treatment — qualifies as a defined clinical event.  \nRelationships:  \n  - Source: BLOOD TESTS  \n  - Target: GENERAL HEALTH TESTS  \n  - Description: General health tests explicitly include blood tests (e.g., “Blood tests” is a bulleted sub-item under “General health tests” in the text), making this a direct hierarchical inclusion relationship  \n  - Source: IMAGING TESTS  \n  - Target: GENERAL HEALTH TESTS  \n  - Description: Both are listed as distinct but co-occurring components under the umbrella of “General health tests” in the text’s structure — though technically imaging is not a *blood* test, the text groups them under the same header, indicating functional equivalence in initial assessment  \n  - Source: GENERAL HEALTH TESTS  \n  - Target: NCCN.ORG  \n  - Description: NCCN guidelines specify which general health tests are required before initiating systemic therapies for breast cancer",
+      "id": "GENERAL HEALTH TESTS"
+    },
+    {
+      "type": "extracted",
+      "description": "IMAGING TESTS refer to a broad category of diagnostic radiological procedures—including mammography, ultrasound, MRI, CT, PET/CT (including PSMA PET/CT), bone scan, and X-ray—used across multiple cancer types to visualize internal anatomy, detect abnormalities, characterize lesions, determine disease extent, and guide clinical decision-making. These tests are consistently described as essential clinical events that inform cancer staging, treatment planning, and monitoring. In breast cancer, IMAGING TESTS such as mammography, ultrasound, MRI, and PET/CT are employed to visualize breast tissue, detect suspicious lesions, assess tumor size, multifocality, nodal involvement, and distant metastases; however, their sensitivity is notably limited in inflammatory breast cancer (IBC), where the absence of a discrete mass reduces detection efficacy. For prostate cancer, IMAGING TESTS—including multiparametric MRI, CT, bone scan, and PSMA PET/CT—are used to localize primary disease, evaluate local extent, and detect nodal or distant metastases, though they are typically reserved for intermediate- or high-risk cases and not routinely required for early-stage disease. In Hodgkin lymphoma, CT, MRI, and PET scans are integral to staging and treatment planning by assessing nodal and extranodal involvement. Similarly, for stomach (gastric) cancer and ovarian cancer, CT, MRI, PET-CT, and ultrasound help determine tumor size, local invasion, lymph node status, and distant spread preoperatively. In bone tumors, X-ray, MRI, CT, and PET scans serve to locate, characterize, and stage disease. In acute myeloid leukemia (AML), although not routinely used, CT, MRI, and PET may be employed selectively to detect extramedullary disease (e.g., in lymph nodes, liver, spleen, or skin) or complications such as infection or bleeding. Across all contexts, IMAGING TESTS are interpreted by radiologists and integrated into comprehensive, multidisciplinary care planning. Collectively, they represent a foundational, modality-agnostic class of diagnostic clinical events—standardized in clinical documentation as “EVENTs”—that enable evidence-based oncologic management through precise anatomical and functional assessment.  \nRelationships:  \n  - Source: BLOOD TESTS  \n  - Target: IMAGING TESTS  \n  - Description: Blood tests and imaging tests are complementary components of systemic evaluation: blood tests assess functional status, while imaging detects structural disease  \n  - Source: IMAGING TESTS  \n  - Target: GENERAL HEALTH TESTS  \n  - Description: Both are listed as distinct but co-occurring components under the umbrella of “General health tests” in the text’s structure — though technically imaging is not a *blood* test, the text groups them under the same header, indicating functional equivalence in initial assessment",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: IMAGING TESTS\nDescription: IMAGING TESTS refer to a broad category of diagnostic radiological procedures—including mammography, ultrasound, MRI, CT, PET/CT (including PSMA PET/CT), bone scan, and X-ray—used across multiple cancer types to visualize internal anatomy, detect abnormalities, characterize lesions, determine disease extent, and guide clinical decision-making. These tests are consistently described as essential clinical events that inform cancer staging, treatment planning, and monitoring. In breast cancer, IMAGING TESTS such as mammography, ultrasound, MRI, and PET/CT are employed to visualize breast tissue, detect suspicious lesions, assess tumor size, multifocality, nodal involvement, and distant metastases; however, their sensitivity is notably limited in inflammatory breast cancer (IBC), where the absence of a discrete mass reduces detection efficacy. For prostate cancer, IMAGING TESTS—including multiparametric MRI, CT, bone scan, and PSMA PET/CT—are used to localize primary disease, evaluate local extent, and detect nodal or distant metastases, though they are typically reserved for intermediate- or high-risk cases and not routinely required for early-stage disease. In Hodgkin lymphoma, CT, MRI, and PET scans are integral to staging and treatment planning by assessing nodal and extranodal involvement. Similarly, for stomach (gastric) cancer and ovarian cancer, CT, MRI, PET-CT, and ultrasound help determine tumor size, local invasion, lymph node status, and distant spread preoperatively. In bone tumors, X-ray, MRI, CT, and PET scans serve to locate, characterize, and stage disease. In acute myeloid leukemia (AML), although not routinely used, CT, MRI, and PET may be employed selectively to detect extramedullary disease (e.g., in lymph nodes, liver, spleen, or skin) or complications such as infection or bleeding. Across all contexts, IMAGING TESTS are interpreted by radiologists and integrated into comprehensive, multidisciplinary care planning. Collectively, they represent a foundational, modality-agnostic class of diagnostic clinical events—standardized in clinical documentation as “EVENTs”—that enable evidence-based oncologic management through precise anatomical and functional assessment.  \nRelationships:  \n  - Source: BLOOD TESTS  \n  - Target: IMAGING TESTS  \n  - Description: Blood tests and imaging tests are complementary components of systemic evaluation: blood tests assess functional status, while imaging detects structural disease  \n  - Source: IMAGING TESTS  \n  - Target: GENERAL HEALTH TESTS  \n  - Description: Both are listed as distinct but co-occurring components under the umbrella of “General health tests” in the text’s structure — though technically imaging is not a *blood* test, the text groups them under the same header, indicating functional equivalence in initial assessment",
+      "id": "IMAGING TESTS"
+    },
+    {
+      "type": "extracted",
+      "description": "A hematopathologist is a specialized pathologist with advanced training and expertise in the diagnosis and characterization of diseases affecting the blood, bone marrow, and lymphoid tissues. This subspecialty integrates morphologic assessment—microscopic evaluation of blood smears, bone marrow aspirates, and biopsies—with sophisticated ancillary testing, including immunophenotyping via flow cytometry and cytogenetic/molecular analysis (e.g., karyotyping, FISH, and next-generation sequencing). These multimodal approaches are essential for the accurate diagnosis, classification, risk stratification, and therapeutic guidance of hematologic malignancies, particularly acute myeloid leukemia (AML). Hematopathologists play a central role in interpreting complex diagnostic data, correlating morphologic features with immunophenotypic profiles and genetic abnormalities to distinguish AML from other myeloid neoplasms or reactive conditions. Their expertise ensures precise application of contemporary classification systems—such as the World Health Organization (WHO) and International Consensus Classification (ICC)—which rely heavily on integrated morphologic, immunophenotypic, cytogenetic, and molecular (MICM) criteria. In clinical practice, hematopathologists collaborate closely with hematologists, oncologists, and other members of the multidisciplinary care team to deliver timely, evidence-based diagnostic reports that directly inform treatment decisions, including eligibility for targeted therapies, clinical trials, or allogeneic stem cell transplantation. Beyond AML, hematopathologists evaluate a broad spectrum of disorders, including other leukemias, lymphomas, myelodysplastic and myeloproliferative neoplasms, plasma cell dyscrasias, and benign hematologic conditions such as anemias and coagulopathies. Their work extends to laboratory oversight, quality assurance, and the development and validation of novel diagnostic assays. As diagnostic hematopathology continues to evolve with advances in genomics and digital pathology, hematopathologists remain at the forefront of translating scientific discovery into clinically actionable insights. Thus, the hematopathologist serves as a critical diagnostic steward—bridging laboratory science and patient care—ensuring that hematologic diagnoses are not only morphologically sound but also biologically and clinically precise.  \nRelationships:  \n  - Source: Entities  \n  - Target: COMPLETE BLOOD COUNT  \n  - Description: HEMATOPATHOLOGIST interprets COMPLETE BLOOD COUNT results in conjunction with peripheral blood smears and flow cytometry for definitive hematologic diagnosis.",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: HEMATOPATHOLOGIST\nDescription: A hematopathologist is a specialized pathologist with advanced training and expertise in the diagnosis and characterization of diseases affecting the blood, bone marrow, and lymphoid tissues. This subspecialty integrates morphologic assessment—microscopic evaluation of blood smears, bone marrow aspirates, and biopsies—with sophisticated ancillary testing, including immunophenotyping via flow cytometry and cytogenetic/molecular analysis (e.g., karyotyping, FISH, and next-generation sequencing). These multimodal approaches are essential for the accurate diagnosis, classification, risk stratification, and therapeutic guidance of hematologic malignancies, particularly acute myeloid leukemia (AML). Hematopathologists play a central role in interpreting complex diagnostic data, correlating morphologic features with immunophenotypic profiles and genetic abnormalities to distinguish AML from other myeloid neoplasms or reactive conditions. Their expertise ensures precise application of contemporary classification systems—such as the World Health Organization (WHO) and International Consensus Classification (ICC)—which rely heavily on integrated morphologic, immunophenotypic, cytogenetic, and molecular (MICM) criteria. In clinical practice, hematopathologists collaborate closely with hematologists, oncologists, and other members of the multidisciplinary care team to deliver timely, evidence-based diagnostic reports that directly inform treatment decisions, including eligibility for targeted therapies, clinical trials, or allogeneic stem cell transplantation. Beyond AML, hematopathologists evaluate a broad spectrum of disorders, including other leukemias, lymphomas, myelodysplastic and myeloproliferative neoplasms, plasma cell dyscrasias, and benign hematologic conditions such as anemias and coagulopathies. Their work extends to laboratory oversight, quality assurance, and the development and validation of novel diagnostic assays. As diagnostic hematopathology continues to evolve with advances in genomics and digital pathology, hematopathologists remain at the forefront of translating scientific discovery into clinically actionable insights. Thus, the hematopathologist serves as a critical diagnostic steward—bridging laboratory science and patient care—ensuring that hematologic diagnoses are not only morphologically sound but also biologically and clinically precise.  \nRelationships:  \n  - Source: Entities  \n  - Target: COMPLETE BLOOD COUNT  \n  - Description: HEMATOPATHOLOGIST interprets COMPLETE BLOOD COUNT results in conjunction with peripheral blood smears and flow cytometry for definitive hematologic diagnosis.",
+      "id": "HEMATOPATHOLOGIST"
+    },
+    {
+      "type": "extracted",
+      "description": "The PHYSICAL EXAM is a standardized, protocol-driven clinical assessment routinely performed across multiple oncologic contexts to support diagnosis, staging, treatment monitoring, and long-term surveillance. As a foundational component of comprehensive cancer care, it involves a systematic, hands-on evaluation conducted by a qualified healthcare provider and tailored to the specific malignancy under consideration. In the context of basal cell skin cancer, the PHYSICAL EXAM serves as a critical clinical evaluation aimed at assessing overall health, identifying suspicious skin lesions (e.g., non-healing ulcers, pearly nodules, or pigmented plaques), and gathering objective data essential for accurate diagnosis and staging. For acute myeloid leukemia (AML), the PHYSICAL EXAM is performed at initial diagnosis and repeated throughout the treatment continuum; it includes measurement of vital signs, comprehensive organ palpation (e.g., assessing for hepatosplenomegaly), evaluation of lymph node basins for lymphadenopathy, and neurological screening to detect signs of disease infiltration or treatment-related complications such as infection or neurotoxicity. In breast cancer evaluation, the PHYSICAL EXAM focuses specifically on inspection and palpation of the breasts and regional lymph nodes—including axillary, supraclavicular, and infraclavicular regions—to detect clinically significant abnormalities such as discrete masses, skin dimpling, nipple retraction, erythema, edema, or lymphadenopathy; this assessment forms an integral part of the initial diagnostic workup and informs subsequent imaging and biopsy decisions. Furthermore, for colon cancer—particularly in stages 2 and 3—the PHYSICAL EXAM is explicitly incorporated into evidence-based surveillance guidelines, with defined frequency and structured intent: it functions not merely as a general health check but as a targeted diagnostic activity designed to detect locoregional recurrence, metastatic disease (e.g., palpable liver masses, abdominal nodules, or supraclavicular adenopathy), or treatment sequelae. Across all these indications, the PHYSICAL EXAM is characterized by its reproducibility, clinical objectivity, and integration within multidisciplinary care pathways. It complements—and does not replace—advanced diagnostics such as imaging, laboratory testing, or pathology, but remains indispensable for identifying early, tangible signs of disease progression, treatment response, or adverse effects. Its consistent application underscores its enduring value as a low-cost, high-yield, and universally accessible tool in oncology practice.  \nRelationships:  \n  - Source: Entities  \n  - Target: MEDICAL HISTORY  \n  - Description: PHYSICAL EXAM and MEDICAL HISTORY are co-occurring clinical events used together in cancer diagnosis and staging, such as in AML and basal cell skin cancer.  \n  - Source: Entities  \n  - Target: BLOOD TESTS  \n  - Description: PHYSICAL EXAM findings (e.g., pallor, petechiae, lymphadenopathy) are interpreted in conjunction with BLOOD TESTS to guide further diagnostic workup in hematologic and solid malignancies.",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: PHYSICAL EXAM\nDescription: The PHYSICAL EXAM is a standardized, protocol-driven clinical assessment routinely performed across multiple oncologic contexts to support diagnosis, staging, treatment monitoring, and long-term surveillance. As a foundational component of comprehensive cancer care, it involves a systematic, hands-on evaluation conducted by a qualified healthcare provider and tailored to the specific malignancy under consideration. In the context of basal cell skin cancer, the PHYSICAL EXAM serves as a critical clinical evaluation aimed at assessing overall health, identifying suspicious skin lesions (e.g., non-healing ulcers, pearly nodules, or pigmented plaques), and gathering objective data essential for accurate diagnosis and staging. For acute myeloid leukemia (AML), the PHYSICAL EXAM is performed at initial diagnosis and repeated throughout the treatment continuum; it includes measurement of vital signs, comprehensive organ palpation (e.g., assessing for hepatosplenomegaly), evaluation of lymph node basins for lymphadenopathy, and neurological screening to detect signs of disease infiltration or treatment-related complications such as infection or neurotoxicity. In breast cancer evaluation, the PHYSICAL EXAM focuses specifically on inspection and palpation of the breasts and regional lymph nodes—including axillary, supraclavicular, and infraclavicular regions—to detect clinically significant abnormalities such as discrete masses, skin dimpling, nipple retraction, erythema, edema, or lymphadenopathy; this assessment forms an integral part of the initial diagnostic workup and informs subsequent imaging and biopsy decisions. Furthermore, for colon cancer—particularly in stages 2 and 3—the PHYSICAL EXAM is explicitly incorporated into evidence-based surveillance guidelines, with defined frequency and structured intent: it functions not merely as a general health check but as a targeted diagnostic activity designed to detect locoregional recurrence, metastatic disease (e.g., palpable liver masses, abdominal nodules, or supraclavicular adenopathy), or treatment sequelae. Across all these indications, the PHYSICAL EXAM is characterized by its reproducibility, clinical objectivity, and integration within multidisciplinary care pathways. It complements—and does not replace—advanced diagnostics such as imaging, laboratory testing, or pathology, but remains indispensable for identifying early, tangible signs of disease progression, treatment response, or adverse effects. Its consistent application underscores its enduring value as a low-cost, high-yield, and universally accessible tool in oncology practice.  \nRelationships:  \n  - Source: Entities  \n  - Target: MEDICAL HISTORY  \n  - Description: PHYSICAL EXAM and MEDICAL HISTORY are co-occurring clinical events used together in cancer diagnosis and staging, such as in AML and basal cell skin cancer.  \n  - Source: Entities  \n  - Target: BLOOD TESTS  \n  - Description: PHYSICAL EXAM findings (e.g., pallor, petechiae, lymphadenopathy) are interpreted in conjunction with BLOOD TESTS to guide further diagnostic workup in hematologic and solid malignancies.",
+      "id": "PHYSICAL EXAM"
+    },
+    {
+      "type": "extracted",
+      "description": "Thrombocytes (platelets) are cytoplasmic fragments essential for hemostasis; their deficiency in AML leads to mucocutaneous bleeding and prolonged bleeding time  \nRelationships:  \n  - Source: THROMBOCYTES  \n  - Target: HEMATOPOIETIC STEM CELLS  \n  - Description: Thrombocytes derive from hematopoietic stem cells through the megakaryocytic lineage (via megakaryoblasts and megakaryocytes); AML disrupts this process, causing thrombocytopenia",
+      "frequency": 1,
+      "degree": 0,
+      "content": "ENTITY: THROMBOCYTES\nDescription: Thrombocytes (platelets) are cytoplasmic fragments essential for hemostasis; their deficiency in AML leads to mucocutaneous bleeding and prolonged bleeding time  \nRelationships:  \n  - Source: THROMBOCYTES  \n  - Target: HEMATOPOIETIC STEM CELLS  \n  - Description: Thrombocytes derive from hematopoietic stem cells through the megakaryocytic lineage (via megakaryoblasts and megakaryocytes); AML disrupts this process, causing thrombocytopenia",
+      "id": "THROMBOCYTES"
+    },
+    {
+      "type": "extracted",
+      "description": "CBC is explicitly named as one of the blood tests ordered during surveillance when recurrence is suspected  \n  - Source: BLOOD TESTS  \n  - Target: GENERAL HEALTH TESTS  \n  - Description: General health tests explicitly include blood tests (e.g., “Blood tests” is a bulleted sub-item under “General health tests” in the text), making this a direct hierarchical inclusion relationship  \n  - Source: LIVER FUNCTION TESTS  \n  - Target: BLOOD TESTS  \n  - Description: Liver function tests are explicitly named as part of the blood testing panel in surveillance  \n  - Source: BLOOD TESTS  \n  - Target: IMAGING TESTS  \n  - Description: Blood tests and imaging tests are complementary components of systemic evaluation: blood tests assess functional status, while imaging detects structural disease  \n  - Source: OVARIAN CANCER  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests—including CA-125—are used alongside symptoms and imaging to support suspicion, monitor response, and detect recurrence of ovarian cancer  \n  - Source: PRIMARY CNS LYMPHOMA  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests support diagnosis and staging by evaluating immune competence (e.g., HIV serology, CD4 count) and ruling out systemic lymphoma  \n  - Source: BLOOD TESTS  \n  - Target: BREAST CANCER  \n  - Description: Blood tests support systemic assessment in breast cancer—evaluating baseline organ function before treatment and monitoring for metastatic disease or treatment-related toxicity  \n  - Source: BREAST CANCER  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests support general health assessment and treatment monitoring in breast cancer, including baseline liver/kidney function before systemic therapy  \n  - Source: HODGKIN LYMPHOMA  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests are listed as a standard component of the diagnostic workup for Hodgkin lymphoma  \n  - Source: BLOOD TESTS  \n  - Target: STOMACH CANCER  \n  - Description: Blood tests monitor hematologic and hepatic function, detect anemia or metastatic burden (e.g., elevated CEA), and support treatment safety assessments in stomach cancer  \n  - Source: PRIMARY BONE CANCER  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests are part of the general health assessment required before treatment planning for primary bone cancer  \n  - Source: BLOOD UREA NITROGEN  \n  - Target: BLOOD TESTS  \n  - Description: BUN is explicitly listed as a blood test used to assess kidney function during surveillance  \n  - Source: CREATININE  \n  - Target: BLOOD TESTS  \n  - Description: Creatinine is explicitly listed alongside BUN as a renal function test in surveillance",
+      "frequency": 1,
+      "degree": 0,
+      "content": "Relationships:  \n  - Source: COMPLETE BLOOD COUNT  \n  - Target: BLOOD TESTS  \n  - Description: CBC is explicitly named as one of the blood tests ordered during surveillance when recurrence is suspected  \n  - Source: BLOOD TESTS  \n  - Target: GENERAL HEALTH TESTS  \n  - Description: General health tests explicitly include blood tests (e.g., “Blood tests” is a bulleted sub-item under “General health tests” in the text), making this a direct hierarchical inclusion relationship  \n  - Source: LIVER FUNCTION TESTS  \n  - Target: BLOOD TESTS  \n  - Description: Liver function tests are explicitly named as part of the blood testing panel in surveillance  \n  - Source: BLOOD TESTS  \n  - Target: IMAGING TESTS  \n  - Description: Blood tests and imaging tests are complementary components of systemic evaluation: blood tests assess functional status, while imaging detects structural disease  \n  - Source: OVARIAN CANCER  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests—including CA-125—are used alongside symptoms and imaging to support suspicion, monitor response, and detect recurrence of ovarian cancer  \n  - Source: PRIMARY CNS LYMPHOMA  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests support diagnosis and staging by evaluating immune competence (e.g., HIV serology, CD4 count) and ruling out systemic lymphoma  \n  - Source: BLOOD TESTS  \n  - Target: BREAST CANCER  \n  - Description: Blood tests support systemic assessment in breast cancer—evaluating baseline organ function before treatment and monitoring for metastatic disease or treatment-related toxicity  \n  - Source: BREAST CANCER  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests support general health assessment and treatment monitoring in breast cancer, including baseline liver/kidney function before systemic therapy  \n  - Source: HODGKIN LYMPHOMA  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests are listed as a standard component of the diagnostic workup for Hodgkin lymphoma  \n  - Source: BLOOD TESTS  \n  - Target: STOMACH CANCER  \n  - Description: Blood tests monitor hematologic and hepatic function, detect anemia or metastatic burden (e.g., elevated CEA), and support treatment safety assessments in stomach cancer  \n  - Source: PRIMARY BONE CANCER  \n  - Target: BLOOD TESTS  \n  - Description: Blood tests are part of the general health assessment required before treatment planning for primary bone cancer  \n  - Source: BLOOD UREA NITROGEN  \n  - Target: BLOOD TESTS  \n  - Description: BUN is explicitly listed as a blood test used to assess kidney function during surveillance  \n  - Source: CREATININE  \n  - Target: BLOOD TESTS  \n  - Description: Creatinine is explicitly listed alongside BUN as a renal function test in surveillance  \n\nENTITY: COMPLETE BLOOD COUNT  \nDescription: The Complete Blood Count (CBC) is a routine, standard, and foundational laboratory blood test used extensively in clinical practice for baseline assessment, diagnostic evaluation, surveillance, and longitudinal monitoring of hematologic health. It quantitatively measures key cellular components of peripheral blood—including red blood cells (RBCs), white blood cells (WBCs), and platelets—and often includes a WBC differential to characterize subtypes (e.g., neutrophils, lymphocytes, monocytes, eosinophils, basophils). As a cornerstone of hematologic evaluation, the CBC is employed to screen for and assess a broad spectrum of conditions, including anemia (evidenced by low hemoglobin, hematocrit, or RBC indices), acute or chronic infection or inflammation (reflected in elevated or atypical WBC counts), thrombocytopenia or thrombocytosis, and bone marrow dysfunction. In oncology—particularly in the context of acute myeloid leukemia (AML)—the CBC plays a critical role: abnormal findings such as cytopenias (anemia, neutropenia, thrombocytopenia) or the presence of blast cells on peripheral smear may raise initial suspicion of AML and prompt further diagnostic workup (e.g., bone marrow biopsy and flow cytometry). During treatment, serial CBCs are indispensable for monitoring cytopenias resulting from chemotherapy or disease progression, evaluating bone marrow recovery, and tracking therapeutic response—including remission status and relapse. In cancer patients more broadly, the CBC serves as a vital tool for detecting hematologic complications of malignancy (e.g., bone marrow infiltration, paraneoplastic syndromes) or treatment-related myelosuppression. Additionally, it supports surveillance in patients with known or treated hematologic or solid malignancies when clinical symptoms (e.g., fatigue, fever, bruising, bleeding) or physical exam findings (e.g., pallor, petechiae, lymphadenopathy) suggest possible recurrence or hematologic compromise. Its widespread availability, rapid turnaround time, and high clinical utility make the Complete Blood Count an essential, first-line diagnostic and monitoring modality across primary care, emergency medicine, hematology-oncology, and inpatient settings. While the CBC alone is not diagnostic for specific diseases, its patterns—interpreted in clinical context—provide crucial early clues that guide further testing, risk stratification, and clinical decision-making.  \nRelationships:  \n  - Source: COMPLETE BLOOD COUNT  \n  - Target: BLOOD TESTS  \n  - Description: CBC is explicitly named as one of the blood tests ordered during surveillance when recurrence is suspected  \n  - Source: AML  \n  - Target: COMPLETE BLOOD COUNT  \n  - Description: Complete blood count is a foundational, repeated blood test in AML for initial suspicion (e.g., cytopenias, circulating blasts), monitoring, and treatment response assessment  \n  - Source: COLECTOMY  \n  - Target: COMPLETE BLOOD COUNT  \n  - Description: CBC is routinely performed preoperatively to assess fitness for colectomy and postoperatively to monitor for complications like anemia or infection  \n  - Source: COMPLETE BLOOD COUNT  \n  - Target: PATHOLOGIST  \n  - Description: Pathologists supervise and interpret CBC results in the clinical laboratory setting  \n  - Source: COMPLETE BLOOD COUNT  \n  - Target: CANCER TREATMENT  \n  - Description: CBC is routinely performed before, during, and after cancer treatment to monitor hematologic toxicity and infection risk  \n\nENTITY: BLOOD CLOTTING TESTS  \nDescription: Coagulation studies (e.g., PT, aPTT, fibrinogen, D-dimer) used in AML to detect coagulopathies such as disseminated intravascular coagulation (DIC), especially in APL  \nRelationships:  \n  - Source: AML  \n  - Target: BLOOD CLOTTING TESTS  \n  - Description: Blood clotting tests are essential in AML—especially APL—to diagnose and manage life-threatening coagulopathies like DIC  \n\nENTITY: GENERAL HEALTH TESTS  \nDescription: Explicitly named phrase in text; refers to a category of clinical assessments (e.g., CBC, metabolic panel, organ function tests) used to evaluate baseline fitness for treatment — qualifies as a defined clinical event.  \nRelationships:  \n  - Source: BLOOD TESTS  \n  - Target: GENERAL HEALTH TESTS  \n  - Description: General health tests explicitly include blood tests (e.g., “Blood tests” is a bulleted sub-item under “General health tests” in the text), making this a direct hierarchical inclusion relationship  \n  - Source: IMAGING TESTS  \n  - Target: GENERAL HEALTH TESTS  \n  - Description: Both are listed as distinct but co-occurring components under the umbrella of “General health tests” in the text’s structure — though technically imaging is not a *blood* test, the text groups them under the same header, indicating functional equivalence in initial assessment  \n  - Source: GENERAL HEALTH TESTS  \n  - Target: NCCN.ORG  \n  - Description: NCCN guidelines specify which general health tests are required before initiating systemic therapies for breast cancer  \n\nENTITY: LIVER FUNCTION TESTS  \nDescription: A panel of blood tests (e.g., ALT, AST, bilirubin) used during surveillance to detect hepatic involvement or treatment-related toxicity  \nRelationships:  \n  - Source: LIVER FUNCTION TESTS  \n  - Target: BLOOD TESTS  \n  - Description: Liver function tests are explicitly named as part of the blood testing panel in surveillance  \n\nENTITY: THROMBOCYTES  \nDescription: Thrombocytes (platelets) are cytoplasmic fragments essential for hemostasis; their deficiency in AML leads to mucocutaneous bleeding and prolonged bleeding time  \nRelationships:  \n  - Source: THROMBOCYTES  \n  - Target: HEMATOPOIETIC STEM CELLS  \n  - Description: Thrombocytes derive from hematopoietic stem cells through the megakaryocytic lineage (via megakaryoblasts and megakaryocytes); AML disrupts this process, causing thrombocytopenia  \n\nENTITY: IMAGING TESTS  \nDescription: IMAGING TESTS refer to a broad category of diagnostic radiological procedures—including mammography, ultrasound, MRI, CT, PET/CT (including PSMA PET/CT), bone scan, and X-ray—used across multiple cancer types to visualize internal anatomy, detect abnormalities, characterize lesions, determine disease extent, and guide clinical decision-making. These tests are consistently described as essential clinical events that inform cancer staging, treatment planning, and monitoring. In breast cancer, IMAGING TESTS such as mammography, ultrasound, MRI, and PET/CT are employed to visualize breast tissue, detect suspicious lesions, assess tumor size, multifocality, nodal involvement, and distant metastases; however, their sensitivity is notably limited in inflammatory breast cancer (IBC), where the absence of a discrete mass reduces detection efficacy. For prostate cancer, IMAGING TESTS—including multiparametric MRI, CT, bone scan, and PSMA PET/CT—are used to localize primary disease, evaluate local extent, and detect nodal or distant metastases, though they are typically reserved for intermediate- or high-risk cases and not routinely required for early-stage disease. In Hodgkin lymphoma, CT, MRI, and PET scans are integral to staging and treatment planning by assessing nodal and extranodal involvement. Similarly, for stomach (gastric) cancer and ovarian cancer, CT, MRI, PET-CT, and ultrasound help determine tumor size, local invasion, lymph node status, and distant spread preoperatively. In bone tumors, X-ray, MRI, CT, and PET scans serve to locate, characterize, and stage disease. In acute myeloid leukemia (AML), although not routinely used, CT, MRI, and PET may be employed selectively to detect extramedullary disease (e.g., in lymph nodes, liver, spleen, or skin) or complications such as infection or bleeding. Across all contexts, IMAGING TESTS are interpreted by radiologists and integrated into comprehensive, multidisciplinary care planning. Collectively, they represent a foundational, modality-agnostic class of diagnostic clinical events—standardized in clinical documentation as “EVENTs”—that enable evidence-based oncologic management through precise anatomical and functional assessment.  \nRelationships:  \n  - Source: BLOOD TESTS  \n  - Target: IMAGING TESTS  \n  - Description: Blood tests and imaging tests are complementary components of systemic evaluation: blood tests assess functional status, while imaging detects structural disease  \n  - Source: IMAGING TESTS  \n  - Target: GENERAL HEALTH TESTS  \n  - Description: Both are listed as distinct but co-occurring components under the umbrella of “General health tests” in the text’s structure — though technically imaging is not a *blood* test, the text groups them under the same header, indicating functional equivalence in initial assessment  \n\nENTITY: CANCER CENTER  \nDescription: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  \nRelationships:  \n  - (No relationships listed in the provided Relationships table)  \n\nENTITY: BLOOD  \nDescription: BLOOD is a dynamic, fluid connective tissue that circulates systemically throughout the human body via the cardiovascular system. It is composed of plasma, erythrocytes (red blood cells), leukocytes (white blood cells—including lymphocytes and myeloid precursors), and platelets. As a foundational physiological compartment—not a geographic location—blood serves critical roles in oxygen transport, immune surveillance, coagulation, and systemic communication. In the context of hematologic malignancies, blood functions both as a site of disease manifestation and a vital diagnostic and monitoring medium. In acute myeloid leukemia (AML), malignant myeloid blasts circulate in peripheral blood, enabling diagnosis through routine blood tests—including complete blood count (CBC), peripheral blood smear, and flow cytometry—as well as molecular testing and measurable residual disease (MRD) assessment. The presence, morphology, and immunophenotype of circulating blasts in peripheral blood reflect systemic disease burden, progression, and response to therapy, and may also signal extramedullary involvement. Similarly, in acute lymphoblastic leukemia (ALL), leukemic lymphoblasts circulate in peripheral blood, and diagnostic confirmation relies heavily on peripheral blood smear and flow cytometry to identify aberrant lymphoid populations. Beyond leukemia diagnostics, blood serves as a primary biological source for germline genetic testing—such as BRCA1 and BRCA2 analysis—to assess hereditary cancer risk. Additionally, blood is the substrate for liquid biopsy approaches utilizing circulating tumor DNA (ctDNA), which detect somatic mutations and monitor clonal evolution in real time. While blood is not a static reservoir but a continuously flowing tissue, its composition and cellular constituents provide a real-time window into both normal hematopoiesis and pathological states. Its utility spans clinical oncology, genetics, hematology, and translational research, underpinning its status as a central biological system in human health and disease. All descriptions consistently characterize blood as a fluid tissue—not a location—and emphasize its indispensable role in diagnosis, monitoring, and molecular profiling across hematologic cancers and inherited conditions. No irreconcilable contradictions exist among the provided statements; rather, they collectively reinforce blood’s multifaceted identity as a circulatory fluid, diagnostic specimen, and functional tissue compartment essential to systemic physiology and oncologic care.  \nRelationships:  \n  - (No relationships listed in the provided Relationships table)  \n\nENTITY: GENETIC AND BIOMARKER MUTATION TESTING  \nDescription: Molecular and cytogenetic testing (e.g., for FLT3, NPM1, CEBPA, TP53, PML::RARA) used to classify AML subtypes, determine prognosis, and guide targeted therapy selection  \nRelationships:  \n  - (No relationships listed in the provided Relationships table)  \n\nENTITY: DOCTORS  \nDescription: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded). Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  \nRelationships:  \n  - (No relationships listed in the provided Relationships table)  \n\nENTITY: MBC  \nDescription: Metastatic Breast Cancer — abbreviated as “MBC” in “NCCN.org/patients/response 2 Testing for MBC”; explicitly present and matches EVENT type. Describes advanced, systemic breast cancer event with distinct clinical management.  \nRelationships:  \n  - (No relationships listed in the provided Relationships table)  \n\nENTITY: MEDICAL HISTORY  \nDescription: The entity “MEDICAL HISTORY” refers to a structured, comprehensive, and documented clinical record of a patient’s past and current health status, encompassing illnesses, injuries, surgeries, treatments, medications, allergies, immunizations, lifestyle exposures (e.g., sun exposure, tobacco or alcohol use), occupational and environmental hazards, family history of disease, and relevant comorbidities. It is explicitly defined as a formal clinical activity—specifically, “a record of all health issues and treatments”—and qualifies as a clinical event in healthcare documentation systems. As a foundational component of clinical assessment, the MEDICAL HISTORY serves multiple critical functions across diverse oncologic and medical contexts. In bone cancer diagnosis and management, it informs differential diagnosis and supports personalized treatment planning by capturing prior malignancies, radiation exposure, genetic syndromes (e.g., Li-Fraumeni), and symptom timelines. For basal cell skin cancer, it aids in risk stratification by documenting cumulative sun exposure, history of prior skin cancers, immunosuppressive conditions or therapies, and familial predisposition (e.g., Gorlin syndrome). In acute myeloid leukemia (AML), the MEDICAL HISTORY is essential for evaluating baseline fitness, identifying preleukemic conditions (e.g., myelodysplastic syndromes), assessing prior chemotherapy or radiation (therapy-related AML), and evaluating comorbidities that influence treatment intensity and transplant eligibility. In gastric (stomach) cancer, it helps detect modifiable and non-modifiable risk factors—including prior *Helicobacter pylori* infection, history of gastric surgery (e.g., partial gastrectomy), pernicious anemia, Epstein-Barr virus status, and familial syndromes (e.g., hereditary diffuse gastric cancer linked to *CDH1* mutations). Across all these applications, the MEDICAL HISTORY is not merely retrospective; it is an actively used, dynamic clinical tool that directly guides diagnostic workup, risk assessment, therapeutic decision-making, surveillance strategies, and shared decision-making. Its structure ensures consistency, completeness, and interoperability across electronic health records, facilitating continuity of care and evidence-based practice. While descriptions emphasize different contextual emphases—such as exposures for skin cancer, prior infections for gastric cancer, or treatment history for AML—they collectively affirm that the MEDICAL HISTORY is a standardized, multidimensional, and indispensable clinical record integral to precision medicine and holistic patient care.  \nRelationships:  \n  - (No relationships listed in the provided Relationships table)  \n\nENTITY: GENETIC AND BIOMARKER TESTS  \nDescription: Laboratory analyses used to identify gene mutations, chromosomal abnormalities, and protein expression patterns in AML to determine subtype, guide targeted treatment, and estimate prognosis  \nRelationships:  \n  - (No relationships listed in the provided Relationships table)  \n\nENTITY: EBV DNA TESTING  \nDescription: A clinically validated biomarker assay measuring circulating Epstein-Barr virus DNA levels in plasma or whole blood; used for NPC diagnosis, prognostication, treatment response monitoring, and detection of recurrence  \nRelationships:  \n  - (No relationships listed in the provided Relationships table)\n",
+      "id": "IN OVARIAN CANCER, ASSAYS LIKE CA-125 ARE USED ADJUNCTIVELY WITH CLINICAL SYMPTOMS AND IMAGING TO RAISE SUSPICION, GUIDE MANAGEMENT DECISIONS, AND TRACK RESPONSE TO THERAPY. FOR BONE CANCER, BLOOD TESTS HELP ASSESS GENERAL HEALTH AND ORGAN FUNCTION, INFORM TREATMENT PLANNING, AND—WHERE RELEVANT—EVALUATE POTENTIAL METASTATIC INVOLVEMENT (E.G., ELEVATED ALKALINE PHOSPHATASE OR LACTATE DEHYDROGENASE). ADDITIONALLY, BLOOD TESTS SERVE NON-ONCOLOGIC ROLES, SUCH AS EVALUATING IMMUNE STATUS (E.G., CD4 COUNT IN HIV) AND RULING OUT SYSTEMIC CONDITIONS LIKE INFECTION OR SECONDARY LYMPHOMA. ACROSS ALL CONTEXTS, BLOOD TESTS ARE NOT STANDALONE DIAGNOSTIC TOOLS BUT RATHER COMPLEMENTARY, DYNAMIC COMPONENTS OF A MULTIDISCIPLINARY APPROACH—PROVIDING OBJECTIVE, SERIAL DATA THAT REFLECT PHYSIOLOGICAL STATUS, TREATMENT IMPACT, AND DISEASE EVOLUTION. THEIR UTILITY LIES IN STANDARDIZATION, ACCESSIBILITY, AND ABILITY TO DETECT SUBTLE, SYSTEMIC CHANGES BEFORE CLINICAL MANIFESTATIONS ARISE, MAKING THEM INDISPENSABLE IN BOTH INITIAL ASSESSMENT AND LONGITUDINAL CARE."
+    },
+    {
+      "degree": 7,
+      "id": "ENTITIES"
+    },
+    {
+      "type": "extracted",
+      "description": "A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  \nRelationships:  \n  - Source: CANCER CENTER  \n  - Target: CARE TEAM  \n  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there   \n  - Source: CANCER CENTER  \n  - Target: SURGEON  \n  - Description: The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur — explicit location-based affiliation: “it is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment”",
+      "frequency": 1,
+      "degree": 4,
+      "content": "ENTITY: CANCER CENTER\nDescription: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  \nRelationships:  \n  - Source: CANCER CENTER  \n  - Target: CARE TEAM  \n  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there   \n  - Source: CANCER CENTER  \n  - Target: SURGEON  \n  - Description: The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur — explicit location-based affiliation: “it is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment”",
+      "id": "CANCER CENTER"
+    },
+    {
+      "type": "extracted",
+      "description": "A patient information website published by the American Society of Clinical Oncology (ASCO), providing evidence-based cancer information; referenced via cancer.net/cancer-types/anal-cancer  \nRelationships:  \n  - Source: CANCER.NET  \n  - Target: NCCN GUIDELINES FOR PATIENTS  \n  - Description: Cancer.Net is the official patient information website of ASCO and collaborates with NCCN; both disseminate NCCN Guidelines for Patients and cross-reference each other’s content",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: CANCER.NET\nDescription: A patient information website published by the American Society of Clinical Oncology (ASCO), providing evidence-based cancer information; referenced via cancer.net/cancer-types/anal-cancer  \nRelationships:  \n  - Source: CANCER.NET  \n  - Target: NCCN GUIDELINES FOR PATIENTS  \n  - Description: Cancer.Net is the official patient information website of ASCO and collaborates with NCCN; both disseminate NCCN Guidelines for Patients and cross-reference each other’s content",
+      "id": "CANCER.NET"
+    },
+    {
+      "type": "extracted",
+      "description": "A publicly accessible registry and results database of federally and privately supported clinical trials conducted in the U.S. and worldwide; hosted at clinicaltrials.gov  \nRelationships:  \n  - Source: THE ANCHOR STUDY  \n  - Target: U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE  \n  - Description: The Anchor Study is registered and accessible in the ClinicalTrials.gov database, making it discoverable through this official NIH resource",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE\nDescription: A publicly accessible registry and results database of federally and privately supported clinical trials conducted in the U.S. and worldwide; hosted at clinicaltrials.gov  \nRelationships:  \n  - Source: THE ANCHOR STUDY  \n  - Target: U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE  \n  - Description: The Anchor Study is registered and accessible in the ClinicalTrials.gov database, making it discoverable through this official NIH resource",
+      "id": "U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE"
+    },
+    {
+      "type": "extracted",
+      "description": "(No description provided in the input data)  \nRelationships:  \n  - Source: NCCN  \n  - Target: INTEGRATIVE ONCOLOGY  \n  - Description: NCCN incorporates integrative oncology principles in its guidelines, supporting the combination of conventional cancer treatment with evidence-informed complementary therapies  \n\nNote: The entities “CARE TEAM”, “AML”, “PRIMARY BONE CANCER”, “STOMACH CANCER”, “CHAPTER 2”, “NCCN”, “NCCN GUIDELINES FOR PATIENTS”, “GENETIC RISK TESTING”, “THE ANCHOR STUDY”, and “SURGEON” appear only as sources or targets in the Relationships table and are not defined in the Entities table; therefore, per instructions, they are not listed as standalone ENTITY entries. Likewise, “LEVOXYTHYROXINE” was explicitly excluded from the Entities table due to invalid entity type classification, and no description is provided for it in the Entities table beyond exclusion rationale—so it is not included as an ENTITY entry.",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: INTEGRATIVE ONCOLOGY\nDescription: (No description provided in the input data)  \nRelationships:  \n  - Source: NCCN  \n  - Target: INTEGRATIVE ONCOLOGY  \n  - Description: NCCN incorporates integrative oncology principles in its guidelines, supporting the combination of conventional cancer treatment with evidence-informed complementary therapies  \n\nNote: The entities “CARE TEAM”, “AML”, “PRIMARY BONE CANCER”, “STOMACH CANCER”, “CHAPTER 2”, “NCCN”, “NCCN GUIDELINES FOR PATIENTS”, “GENETIC RISK TESTING”, “THE ANCHOR STUDY”, and “SURGEON” appear only as sources or targets in the Relationships table and are not defined in the Entities table; therefore, per instructions, they are not listed as standalone ENTITY entries. Likewise, “LEVOXYTHYROXINE” was explicitly excluded from the Entities table due to invalid entity type classification, and no description is provided for it in the Entities table beyond exclusion rationale—so it is not included as an ENTITY entry.",
+      "id": "INTEGRATIVE ONCOLOGY"
+    },
+    {
+      "degree": 1,
+      "id": "GENETIC RISK TESTING"
+    },
+    {
+      "degree": 2,
+      "id": "NCCN GUIDELINES FOR PATIENTS"
+    },
+    {
+      "degree": 1,
+      "id": "THE ANCHOR STUDY"
+    },
+    {
+      "degree": 1,
+      "id": "NCCN"
+    },
+    {
+      "degree": 1,
+      "id": "BREAST CANCER"
+    },
+    {
+      "degree": 1,
+      "id": "HODGKIN LYMPHOMA"
+    },
+    {
+      "degree": 1,
+      "id": "CREATININE"
+    },
+    {
+      "degree": 1,
+      "id": "CANCER TREATMENT"
+    },
+    {
+      "type": "extracted",
+      "description": "A recurring, structured section at the end of each chapter in the NCCN Guidelines for Patients that provides patients with curated, clinically relevant questions to facilitate communication with their care team  \nRelationships:  \n  - Source: QUESTIONS TO ASK  \n  - Target: NCCN GUIDELINES FOR PATIENTS  \n  - Description: QUESTIONS TO ASK is a recurring, structured section *at the end of each chapter* in the NCCN Guidelines for Patients  \n\nNo other entity in the provided data tables is stated to be directly informed, guided, or supported by QUESTIONS TO ASK—either explicitly or implicitly—outside of the NCCN GUIDELINES FOR PATIENTS. All descriptions of QUESTIONS TO ASK (only one record, id=38) exclusively situate it *within* the NCCN Guidelines for Patients as a chapter-level feature. There is no textual assertion in any entity or source record that QUESTIONS TO ASK informs, guides, or supports NCCN.ORG/PATIENTGUIDELINES, NCCN.ORG/PATIENTS/RESPONSE, NCCN PATIENT GUIDES FOR CANCER APP, NCCN GUIDELINES FOR PATIENTS®, or any other entity.  \n\nThe Sources table contains three excerpts (ids 1, 145, 153, 156) that quote or reference the “Questions to ask” section *in context*—but each appears within a chapter of a specific NCCN Guidelines for Patients publication (e.g., basal cell skin cancer, cervical cancer, thyroid cancer, bone cancer). In every case, the “Questions to ask” section is embedded in and inseparable from that specific patient guideline document. No source attributes functional, structural, or operational dependence on QUESTIONS TO ASK to any entity other than the NCCN Guidelines for Patients series.  \n\nTherefore, per the instruction to “exclude NCCN GUIDELINES FOR PATIENTS” and to “extract all entities and relationships from the text” without invention, there are **zero additional entities** that QUESTIONS TO ASK directly informs, guides, or supports. The only relationship documented in the data is the one stated above. No other relationships involving QUESTIONS TO ASK appear in the Entities or Sources tables.",
+      "frequency": 1,
+      "degree": 1,
+      "content": "ENTITY: QUESTIONS TO ASK\nDescription: A recurring, structured section at the end of each chapter in the NCCN Guidelines for Patients that provides patients with curated, clinically relevant questions to facilitate communication with their care team  \nRelationships:  \n  - Source: QUESTIONS TO ASK  \n  - Target: NCCN GUIDELINES FOR PATIENTS  \n  - Description: QUESTIONS TO ASK is a recurring, structured section *at the end of each chapter* in the NCCN Guidelines for Patients  \n\nNo other entity in the provided data tables is stated to be directly informed, guided, or supported by QUESTIONS TO ASK—either explicitly or implicitly—outside of the NCCN GUIDELINES FOR PATIENTS. All descriptions of QUESTIONS TO ASK (only one record, id=38) exclusively situate it *within* the NCCN Guidelines for Patients as a chapter-level feature. There is no textual assertion in any entity or source record that QUESTIONS TO ASK informs, guides, or supports NCCN.ORG/PATIENTGUIDELINES, NCCN.ORG/PATIENTS/RESPONSE, NCCN PATIENT GUIDES FOR CANCER APP, NCCN GUIDELINES FOR PATIENTS®, or any other entity.  \n\nThe Sources table contains three excerpts (ids 1, 145, 153, 156) that quote or reference the “Questions to ask” section *in context*—but each appears within a chapter of a specific NCCN Guidelines for Patients publication (e.g., basal cell skin cancer, cervical cancer, thyroid cancer, bone cancer). In every case, the “Questions to ask” section is embedded in and inseparable from that specific patient guideline document. No source attributes functional, structural, or operational dependence on QUESTIONS TO ASK to any entity other than the NCCN Guidelines for Patients series.  \n\nTherefore, per the instruction to “exclude NCCN GUIDELINES FOR PATIENTS” and to “extract all entities and relationships from the text” without invention, there are **zero additional entities** that QUESTIONS TO ASK directly informs, guides, or supports. The only relationship documented in the data is the one stated above. No other relationships involving QUESTIONS TO ASK appear in the Entities or Sources tables.",
+      "id": "QUESTIONS TO ASK"
+    },
+    {
+      "type": "extracted",
+      "description": "Not explicitly defined in the Entities table, but referenced in Relationships and Sources as a clinical role performing core needle biopsies.  \nRelationships:  \n  - Source: INTERVENTIONAL RADIOLOGIST  \n  - Target: CARE TEAM  \n  - Description: The interventional radiologist performs procedures (e.g., core needle biopsy) as part of coordinated patient care — implied functional integration with care team",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: INTERVENTIONAL RADIOLOGIST\nDescription: Not explicitly defined in the Entities table, but referenced in Relationships and Sources as a clinical role performing core needle biopsies.  \nRelationships:  \n  - Source: INTERVENTIONAL RADIOLOGIST  \n  - Target: CARE TEAM  \n  - Description: The interventional radiologist performs procedures (e.g., core needle biopsy) as part of coordinated patient care — implied functional integration with care team",
+      "id": "INTERVENTIONAL RADIOLOGIST"
+    },
+    {
+      "type": "extracted",
+      "description": "Not explicitly defined in the Entities table, but referenced in Relationships and Sources as a clinical role involved in imaging procedures (e.g., PET, CT, MRI).  \nRelationships:  \n  - Source: TECHNOLOGIST  \n  - Target: CARE TEAM  \n  - Description: The technologist works under the direction or coordination of the care team during imaging procedures",
+      "frequency": 1,
+      "degree": 2,
+      "content": "ENTITY: TECHNOLOGIST\nDescription: Not explicitly defined in the Entities table, but referenced in Relationships and Sources as a clinical role involved in imaging procedures (e.g., PET, CT, MRI).  \nRelationships:  \n  - Source: TECHNOLOGIST  \n  - Target: CARE TEAM  \n  - Description: The technologist works under the direction or coordination of the care team during imaging procedures",
+      "id": "TECHNOLOGIST"
+    }
+  ],
+  "links": [
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Doctors perform the bone marrow biopsy: same sentence sequence applies For the biopsy, a wider needle will be used explicit agent-action relationship",
+      "entity_context": "DOCTORS",
+      "source": "DOCTORS",
+      "target": "BONE MARROW BIOPSY",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Doctors perform the bone marrow aspirate: Your doctors will first clean and give sedation and For an aspirate, a hollow needle will be pushed explicit agent-action relationship",
+      "entity_context": "DOCTORS",
+      "source": "DOCTORS",
+      "target": "BONE MARROW ASPIRATE",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation",
+      "entity_context": "DOCTORS",
+      "source": "DOCTORS",
+      "target": "CARE TEAM",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: A PET scan uses a radioactive drug called a tracer and A tracer is a substance injected into a vein",
+      "entity_context": "RADIOTRACER",
+      "source": "RADIOTRACER",
+      "target": "PET SCAN",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Similarly, an open biopsy is a surgical procedure that involves Your neurosurgeon will cut open a section of your scalp, confirming direct execution",
+      "entity_context": "NEUROSURGEON",
+      "source": "NEUROSURGEON",
+      "target": "OPEN BIOPSY",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The text states A stereotactic biopsy is done by a neurosurgeon in an operating room, confirming direct performance",
+      "entity_context": "NEUROSURGEON",
+      "source": "NEUROSURGEON",
+      "target": "STEREOTACTIC BIOPSY",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The neurosurgeon performs the resection (your neurosurgeon will attempt to remove the entire tumor), establishing direct procedural agency and responsibility",
+      "entity_context": "NEUROSURGEON",
+      "source": "NEUROSURGEON",
+      "target": "RESECTION",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Medical history helps identify modifiable and non-modifiable risk factors (e.g., prior gastric surgery, smoking, H. pylori treatment history) relevant to stomach cancer etiology and management",
+      "entity_context": "MEDICAL HISTORY",
+      "source": "MEDICAL HISTORY",
+      "target": "STOMACH CANCER",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The text explicitly states A medical history will help determine which treatment is best and separately defines Family history as part of that process, with family history being a required *component* of a comprehensive medical history in oncology",
+      "entity_context": "MEDICAL HISTORY",
+      "source": "MEDICAL HISTORY",
+      "target": "FAMILY HISTORY",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "NCCN guidelines require comprehensive medical history as foundational for treatment selection, comorbidity management, and toxicity risk assessment",
+      "entity_context": "MEDICAL HISTORY",
+      "source": "MEDICAL HISTORY",
+      "target": "NCCN.ORG",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Doctors perform the bone marrow biopsy: same sentence sequence applies For the biopsy, a wider needle will be used explicit agent-action relationship",
+      "entity_context": "BONE MARROW BIOPSY",
+      "source": "BONE MARROW BIOPSY",
+      "target": "DOCTORS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation",
+      "entity_context": "CARE TEAM",
+      "source": "CARE TEAM",
+      "target": "DOCTORS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The care team operates within and is affiliated with the cancer center; text implies integration: at the center where you will receive treatment and cancer center where you will receive treatment care team delivers services there",
+      "entity_context": "CARE TEAM",
+      "source": "CARE TEAM",
+      "target": "CANCER CENTER",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The surgeon is a key member of the patients care team, coordinating diagnosis and treatment planning",
+      "entity_context": "CARE TEAM",
+      "source": "CARE TEAM",
+      "target": "SURGEON",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The interventional radiologist performs procedures (e.g., core needle biopsy) as part of coordinated patient care implied functional integration with care team",
+      "entity_context": "CARE TEAM",
+      "source": "CARE TEAM",
+      "target": "INTERVENTIONAL RADIOLOGIST",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The technologist works under the direction or coordination of the care team during imaging procedures",
+      "entity_context": "CARE TEAM",
+      "source": "CARE TEAM",
+      "target": "TECHNOLOGIST",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Doctors perform the bone marrow aspirate: Your doctors will first clean and give sedation and For an aspirate, a hollow needle will be pushed explicit agent-action relationship",
+      "entity_context": "BONE MARROW ASPIRATE",
+      "source": "BONE MARROW ASPIRATE",
+      "target": "DOCTORS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Not provided in data",
+      "entity_context": "SURGICAL BIOPSY",
+      "source": "SURGICAL BIOPSY",
+      "target": "SURGEON",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Not provided in data",
+      "entity_context": "SURGEON",
+      "source": "SURGEON",
+      "target": "SURGICAL BIOPSY",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur explicit location-based affiliation: it is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment",
+      "entity_context": "SURGEON",
+      "source": "SURGEON",
+      "target": "CANCER CENTER",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The surgeon is a key member of the patients care team, coordinating diagnosis and treatment planning",
+      "entity_context": "SURGEON",
+      "source": "SURGEON",
+      "target": "CARE TEAM",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Not provided in data\n\nNote: The Relationships table contains no entries for STEREOTACTIC NEEDLE BIOPSY as a *source*only as a *target* in relationship 1766 (NEUROSURGEON STEREOTACTIC BIOPSY). The entity STEREOTACTIC BIOPSY (not STEREOTACTIC NEEDLE BIOPSY) appears in the Entities table, and the relationship is correctly listed above under NEUROSURGEON. The entity STEREOTACTIC NEEDLE BIOPSY has no outgoing relationships in the Relationships table.",
+      "entity_context": "STEREOTACTIC NEEDLE BIOPSY",
+      "source": "STEREOTACTIC NEEDLE BIOPSY",
+      "target": "NEUROSURGEON",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Bone marrow aspirate and biopsy are mandatory diagnostic procedures for AML to assess blast percentage, morphology, immunophenotype, cytogenetics, and molecular genetics",
+      "entity_context": "BONE MARROW ASPIRATE AND BIOPSY",
+      "source": "AML",
+      "target": "BONE MARROW ASPIRATE AND BIOPSY",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Medical history informs AML treatment selection by identifying comorbidities, prior malignancies, prior chemotherapy exposure, and medication interactions",
+      "entity_context": "MEDICAL HISTORY",
+      "source": "AML",
+      "target": "MEDICAL HISTORY",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Genetic and biomarker tests define AML subtype, inform prognosis, and identify actionable targets for therapy selection",
+      "entity_context": "GENETIC AND BIOMARKER TESTS",
+      "source": "AML",
+      "target": "GENETIC AND BIOMARKER TESTS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Biomarker mutation testing guides risk-adapted therapy and eligibility for targeted agents (e.g., FLT3 or IDH inhibitors) in AML management",
+      "entity_context": "BIOMARKER MUTATION TESTING",
+      "source": "AML",
+      "target": "BIOMARKER MUTATION TESTING",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Blood clotting tests are essential in AMLespecially APLto diagnose and manage life-threatening coagulopathies like DIC",
+      "entity_context": "BLOOD CLOTTING TESTS",
+      "source": "AML",
+      "target": "BLOOD CLOTTING TESTS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Bone marrow tests are the cornerstone diagnostic modality for ALL, required to confirm blast percentage, perform morphology and immunophenotyping, and obtain tissue for molecular analysis",
+      "entity_context": "BONE MARROW TESTS",
+      "source": "ALL",
+      "target": "BONE MARROW TESTS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "PET scan requires injection of a radiotracer (e.g., FDG) to visualize metabolic activity; the text states: A PET scan uses a radioactive drug called a tracer and A tracer is a substance injected into a vein Radiotracer (e.g., FDG) is the essential injectable agent used during a PET scan to visualize metabolic activity \n\nNote: Entities such as PET SCAN, BONE MARROW BIOPSY, BONE MARROW ASPIRATE, SURGEON, INTERVENTIONAL RADIOLOGIST, and TECHNOLOGIST are not formally defined in the Entities table but are unambiguously referenced in the Relationships and Sources tables and therefore included here per the instruction to extract all entities and relationships from the text and be thorough and include everything mentioned. No entities or relationships beyond those supported by the provided data tables have been added.",
+      "entity_context": "PET SCAN",
+      "source": "PET SCAN",
+      "target": "RADIOTRACER",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Medical history is described as essential to determine the best treatment for primary bone cancer",
+      "entity_context": "MEDICAL HISTORY",
+      "source": "PRIMARY BONE CANCER",
+      "target": "MEDICAL HISTORY",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Chapter 2 specifies medical history as essential for diagnosing and staging basal cell skin cancer",
+      "entity_context": "MEDICAL HISTORY",
+      "source": "CHAPTER 2",
+      "target": "MEDICAL HISTORY",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Documentation of prior H. pylori infection or treatment is a key component of the medical history and directly informs stomach cancer risk stratification",
+      "entity_context": "MEDICAL HISTORY",
+      "source": "H. PYLORI",
+      "target": "MEDICAL HISTORY",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Chronic H. pylori infection is the leading environmental risk factor for the development of stomach cancer, causing chronic gastritis and mucosal atrophy that may progress to malignancy",
+      "entity_context": "H. PYLORI",
+      "source": "H. PYLORI",
+      "target": "STOMACH CANCER",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Open biopsy is the other explicitly named type of standard biopsy, directly categorized under the broader biopsy eventconstituting a strict subtype relationship",
+      "entity_context": "OPEN BIOPSY",
+      "source": "BIOPSY",
+      "target": "OPEN BIOPSY",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Pathologists (especially hematopathologists) oversee or interpret genetic and biomarker testsincluding cytogenetics, FISH, PCR, and NGSfor AML classification",
+      "entity_context": "PATHOLOGIST",
+      "source": "GENETIC AND BIOMARKER TESTS",
+      "target": "PATHOLOGIST",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "CBC is explicitly named as one of the blood tests ordered during surveillance when recurrence is suspected",
+      "entity_context": "BLOOD TESTS",
+      "source": "COMPLETE BLOOD COUNT",
+      "target": "BLOOD TESTS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "CBC is routinely performed before, during, and after cancer treatment to monitor hematologic toxicity and infection risk",
+      "entity_context": "COMPLETE BLOOD COUNT",
+      "source": "COMPLETE BLOOD COUNT",
+      "target": "CANCER TREATMENT",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The COMPLETE BLOOD COUNT is a specific type of BLOOD TESTS, explicitly listed as a core assay within that broader category.",
+      "entity_context": "COMPLETE BLOOD COUNT",
+      "source": "ENTITIES",
+      "target": "BLOOD TESTS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "BLOOD TESTS are used in conjunction with MEDICAL HISTORY to inform diagnosis and treatment planning across multiple cancers, including colon, gastric, and ovarian cancers.",
+      "entity_context": "BLOOD TESTS",
+      "source": "ENTITIES",
+      "target": "MEDICAL HISTORY",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "BLOOD TESTS complement PHYSICAL EXAM findings in cancer surveillance and staging, such as in colon cancer where both are used for recurrence detection.",
+      "entity_context": "BLOOD TESTS",
+      "source": "ENTITIES",
+      "target": "PHYSICAL EXAM",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "BLOOD TESTS are interpreted alongside IMAGING TESTS in multidisciplinary cancer evaluation, as both are essential for staging and monitoring.",
+      "entity_context": "BLOOD TESTS",
+      "source": "ENTITIES",
+      "target": "IMAGING TESTS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "MEDICAL HISTORY includes or is closely associated with FAMILY HEALTH HISTORY, as both are used to assess hereditary cancer risk and inform genetic counseling.",
+      "entity_context": "MEDICAL HISTORY",
+      "source": "ENTITIES",
+      "target": "FAMILY HEALTH HISTORY",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "BLOOD is the biological specimen from which the COMPLETE BLOOD COUNT is derived; the CBC quantitatively measures cellular components present in peripheral blood.",
+      "entity_context": "BLOOD",
+      "source": "ENTITIES",
+      "target": "COMPLETE BLOOD COUNT",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "BLOOD is the specimen source for BLOOD CLOTTING TESTS, which assess coagulation function using plasma components.",
+      "entity_context": "BLOOD",
+      "source": "ENTITIES",
+      "target": "BLOOD CLOTTING TESTS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The care team operates within and is affiliated with the cancer center; text implies integration: at the center where you will receive treatment and cancer center where you will receive treatment care team delivers services there",
+      "entity_context": "CANCER CENTER",
+      "source": "CANCER CENTER",
+      "target": "CARE TEAM",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The text states biopsy is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment explicit location-based affiliation The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur",
+      "entity_context": "CANCER CENTER",
+      "source": "CANCER CENTER",
+      "target": "SURGEON",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Cancer.Net is the official patient information website of ASCO and collaborates with NCCN; both disseminate NCCN Guidelines for Patients and cross-reference each others content",
+      "entity_context": "CANCER.NET",
+      "source": "CANCER.NET",
+      "target": "NCCN GUIDELINES FOR PATIENTS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Family health history is the primary clinical trigger for referral to genetic risk testing and counseling, especially for BRCA1/2 and other hereditary cancer syndromes",
+      "entity_context": "FAMILY HEALTH HISTORY",
+      "source": "GENETIC RISK TESTING",
+      "target": "FAMILY HEALTH HISTORY",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The Anchor Study is registered and accessible in the ClinicalTrials.gov database, making it discoverable through this official NIH resource",
+      "entity_context": "U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE",
+      "source": "THE ANCHOR STUDY",
+      "target": "U.S. NATIONAL LIBRARY OF MEDICINE CLINICAL TRIALS DATABASE",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "NCCN incorporates integrative oncology principles in its guidelines, supporting the combination of conventional cancer treatment with evidence-informed complementary therapies\n\nNote: The entities CARE TEAM, AML, PRIMARY BONE CANCER, STOMACH CANCER, CHAPTER 2, NCCN, NCCN GUIDELINES FOR PATIENTS, GENETIC RISK TESTING, THE ANCHOR STUDY, and SURGEON appear only as sources or targets in the Relationships table and are not defined in the Entities table; therefore, per instructions, they are not listed as standalone ENTITY entries. Likewise, LEVOXYTHYROXINE was explicitly excluded from the Entities table due to invalid entity type classification, and no description is provided for it in the Entities table beyond exclusion rationaleso it is not included as an ENTITY entry.",
+      "entity_context": "INTEGRATIVE ONCOLOGY",
+      "source": "NCCN",
+      "target": "INTEGRATIVE ONCOLOGY",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Blood tests support general health assessment and treatment monitoring in breast cancer, including baseline liver/kidney function before systemic therapy",
+      "entity_context": "BLOOD TESTS",
+      "source": "BREAST CANCER",
+      "target": "BLOOD TESTS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Blood tests are listed as a standard component of the diagnostic workup for Hodgkin lymphoma",
+      "entity_context": "BLOOD TESTS",
+      "source": "HODGKIN LYMPHOMA",
+      "target": "BLOOD TESTS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "Creatinine is explicitly listed alongside BUN as a renal function test in surveillance",
+      "entity_context": "BLOOD TESTS",
+      "source": "CREATININE",
+      "target": "BLOOD TESTS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "QUESTIONS TO ASK is a recurring, structured section *at the end of each chapter* in the NCCN Guidelines for Patients\n\nNo other entity in the provided data tables is stated to be directly informed, guided, or supported by QUESTIONS TO ASKeither explicitly or implicitlyoutside of the NCCN GUIDELINES FOR PATIENTS. All descriptions of QUESTIONS TO ASK (only one record, id=38) exclusively situate it *within* the NCCN Guidelines for Patients as a chapter-level feature. There is no textual assertion in any entity or source record that QUESTIONS TO ASK informs, guides, or supports NCCN.ORG/PATIENTGUIDELINES, NCCN.ORG/PATIENTS/RESPONSE, NCCN PATIENT GUIDES FOR CANCER APP, NCCN GUIDELINES FOR PATIENTS, or any other entity.\n\nThe Sources table contains three excerpts (ids 1, 145, 153, 156) that quote or reference the Questions to ask section *in context*but each appears within a chapter of a specific NCCN Guidelines for Patients publication (e.g., basal cell skin cancer, cervical cancer, thyroid cancer, bone cancer). In every case, the Questions to ask section is embedded in and inseparable from that specific patient guideline document. No source attributes functional, structural, or operational dependence on QUESTIONS TO ASK to any entity other than the NCCN Guidelines for Patients series.\n\nTherefore, per the instruction to exclude NCCN GUIDELINES FOR PATIENTS and to extract all entities and relationships from the text without invention, there are **zero additional entities** that QUESTIONS TO ASK directly informs, guides, or supports. The only relationship documented in the data is the one stated above. No other relationships involving QUESTIONS TO ASK appear in the Entities or Sources tables.",
+      "entity_context": "QUESTIONS TO ASK",
+      "source": "QUESTIONS TO ASK",
+      "target": "NCCN GUIDELINES FOR PATIENTS",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The interventional radiologist performs procedures (e.g., core needle biopsy) as part of coordinated patient care implied functional integration with care team",
+      "entity_context": "INTERVENTIONAL RADIOLOGIST",
+      "source": "INTERVENTIONAL RADIOLOGIST",
+      "target": "CARE TEAM",
+      "key": 0
+    },
+    {
+      "rel": "related_to",
+      "weight": 1.0,
+      "description": "The technologist works under the direction or coordination of the care team during imaging procedures",
+      "entity_context": "TECHNOLOGIST",
+      "source": "TECHNOLOGIST",
+      "target": "CARE TEAM",
+      "key": 0
+    }
+  ]
+}

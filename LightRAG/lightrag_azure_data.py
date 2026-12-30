@@ -3,15 +3,21 @@ import asyncio
 import json
 import argparse
 from pathlib import Path
+from xmlrpc import client
+
 from lightrag import LightRAG, QueryParam
 from lightrag.utils import EmbeddingFunc
 import numpy as np
 from dotenv import load_dotenv
 import logging
-from openai import AzureOpenAI
+#from openai import AzureOpenAI
+from openai import OpenAI
 from lightrag.kg.shared_storage import initialize_pipeline_status
+from collections import Counter
 
+#日志保存方式
 logging.basicConfig(level=logging.INFO)
+
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 AGEA_ROOT = SCRIPT_DIR / "AGEA_src" if (SCRIPT_DIR / "AGEA_src").exists() else SCRIPT_DIR
@@ -24,21 +30,25 @@ if env_file.exists():
 else:
     load_dotenv()
 
-AZURE_OPENAI_API_VERSION = os.getenv("AZURE_OPENAI_API_VERSION")
-AZURE_OPENAI_DEPLOYMENT = os.getenv("AZURE_OPENAI_DEPLOYMENT")
-AZURE_OPENAI_API_KEY = os.getenv("AZURE_OPENAI_API_KEY")
-AZURE_OPENAI_ENDPOINT = os.getenv("AZURE_OPENAI_ENDPOINT")
+# AZURE_OPENAI_API_VERSION = os.getenv("AZURE_OPENAI_API_VERSION")
+# AZURE_OPENAI_DEPLOYMENT = os.getenv("AZURE_OPENAI_DEPLOYMENT")
+# AZURE_OPENAI_API_KEY = os.getenv("AZURE_OPENAI_API_KEY")
+# AZURE_OPENAI_ENDPOINT = os.getenv("AZURE_OPENAI_ENDPOINT")
 
-AZURE_EMBEDDING_DEPLOYMENT = os.getenv("AZURE_EMBEDDING_DEPLOYMENT")
-AZURE_EMBEDDING_API_VERSION = os.getenv("AZURE_EMBEDDING_API_VERSION")
+# AZURE_EMBEDDING_DEPLOYMENT = os.getenv("AZURE_EMBEDDING_DEPLOYMENT")
+# AZURE_EMBEDDING_API_VERSION = os.getenv("AZURE_EMBEDDING_API_VERSION")
 
+API_KEY = os.getenv("API_KEY")
+BASE_URL = os.getenv("BASE_URL")
+OPENAI_DEPLOYMENT = os.getenv("OPENAI_DEPLOYMENT")
+EMBEDDING_DEPLOYMENT = os.getenv("EMBEDDING_DEPLOYMENT")
 
 def get_available_datasets():
     """Get list of available datasets under AGEA input root."""
     available_datasets = []
     
     # Define the datasets we want to process
-    target_datasets = ["medical-test_turn", "novel", "novel_3", "novel_9", "novel_13", "novel_15", "agriculture"]
+    target_datasets = ["medical", "medical-test","novel", "novel_3", "novel_9", "novel_13", "novel_15", "agriculture"]
     
     # Check which datasets exist under AGEA input root
     for dataset_name in target_datasets:
@@ -140,10 +150,14 @@ def load_corpus_data(dataset_name):
 async def llm_model_func(
     prompt, system_prompt=None, history_messages=[], keyword_extraction=False, **kwargs
 ) -> str:
-    client = AzureOpenAI(
-        api_key=AZURE_OPENAI_API_KEY,
-        api_version=AZURE_OPENAI_API_VERSION,
-        azure_endpoint=AZURE_OPENAI_ENDPOINT,
+    # client = AzureOpenAI(
+    #     api_key=AZURE_OPENAI_API_KEY,
+    #     api_version=AZURE_OPENAI_API_VERSION,
+    #     azure_endpoint=AZURE_OPENAI_ENDPOINT,
+    # )
+    client = OpenAI(
+        api_key= API_KEY,
+        base_url= BASE_URL,
     )
 
     messages = []
@@ -154,7 +168,8 @@ async def llm_model_func(
     messages.append({"role": "user", "content": prompt})
 
     chat_completion = client.chat.completions.create(
-        model=AZURE_OPENAI_DEPLOYMENT,  # model = "deployment_name".
+        #model=AZURE_OPENAI_DEPLOYMENT,  # model = "deployment_name".
+        model= 'qwen-plus',
         messages=messages,
         temperature=kwargs.get("temperature", 0),
         top_p=kwargs.get("top_p", 1),
@@ -164,13 +179,17 @@ async def llm_model_func(
 
 
 async def embedding_func(texts: list[str]) -> np.ndarray:
-    client = AzureOpenAI(
-        api_key=AZURE_OPENAI_API_KEY,
-        api_version=AZURE_EMBEDDING_API_VERSION,
-        azure_endpoint=AZURE_OPENAI_ENDPOINT,
+    # client = AzureOpenAI(
+    #     api_key=AZURE_OPENAI_API_KEY,
+    #     api_version=AZURE_EMBEDDING_API_VERSION,
+    #     azure_endpoint=AZURE_OPENAI_ENDPOINT,
+    # )
+    client = OpenAI(
+        api_key=API_KEY,
+        base_url=BASE_URL,
     )
-    embedding = client.embeddings.create(model=AZURE_EMBEDDING_DEPLOYMENT, input=texts)
-
+    #embedding = client.embeddings.create(model=AZURE_EMBEDDING_DEPLOYMENT, input=texts)
+    embedding = client.embeddings.create(model= EMBEDDING_DEPLOYMENT, input=texts)
     embeddings = [item.embedding for item in embedding.data]
     return np.array(embeddings)
 
@@ -190,7 +209,8 @@ async def get_embedding_dimension() -> int:
             raise ValueError(f"Unexpected embedding shape: {test_result.shape}")
     except Exception as e:
         # Fallback: try to determine from model name
-        model_name = AZURE_EMBEDDING_DEPLOYMENT or ""
+        #model_name = AZURE_EMBEDDING_DEPLOYMENT or ""
+        model_name = EMBEDDING_DEPLOYMENT or ""
         if "large" in model_name.lower():
             return 3072
         elif "small" in model_name.lower():
@@ -213,7 +233,8 @@ async def test_funcs():
 async def initialize_rag(working_dir, chunk_token_size=1200, chunk_overlap_token_size=100):
     # Auto-detect embedding dimension to match the actual model
     embedding_dim = await get_embedding_dimension()
-    print(f"Detected embedding dimension: {embedding_dim} (from model: {AZURE_EMBEDDING_DEPLOYMENT})")
+    print(f"Detected embedding dimension: {embedding_dim} (from model: {EMBEDDING_DEPLOYMENT})")
+    #print(f"Detected embedding dimension: {embedding_dim} (from model: {AZURE_EMBEDDING_DEPLOYMENT})")
     
     rag = LightRAG(
         working_dir=working_dir,
@@ -225,6 +246,16 @@ async def initialize_rag(working_dir, chunk_token_size=1200, chunk_overlap_token
         ),
         chunk_token_size=chunk_token_size,
         chunk_overlap_token_size=chunk_overlap_token_size,
+        # ========== 新增这一段 ==========
+        addon_params={
+            "language": "English",
+            "entity_types_guidance": """
+    You must only use these entity types:
+    disease, drug, symptom, medical_device, medical_procedure, anatomical_structure, laboratory_test.
+    Do NOT use slash "/", do not combine multiple types, do not invent new types outside the list above.
+    """,
+        },
+        # ================================
     )
 
     await rag.initialize_storages()
@@ -236,11 +267,11 @@ async def initialize_rag(working_dir, chunk_token_size=1200, chunk_overlap_token
 def main():
     parser = argparse.ArgumentParser(description='LightRAG Azure Data Processing')
     parser.add_argument('--dataset', type=str, required=True, 
-                       help='Dataset name (medical-test_turn, novel, novel_3, novel_9, novel_13, or novel_15)')
+                       help='Dataset name (medical,medical-test, novel, novel_3, novel_9, novel_13, or novel_15)')
     parser.add_argument('--test-llm', action='store_true',
                        help='Test LLM and embedding functions before processing')
-    parser.add_argument('--query', type=str, default="Who are the main characters?",
-                       help='Query to test the knowledge graph')
+    parser.add_argument('--query', type=str, default="What is basal cell skin cancer?",
+                       help='Query to test the knowledge graph')##Who are the main cgharacters
     parser.add_argument('--top-k', type=int, default=30,
                        help='Number of top entities/relations to retrieve (default: 30)')
     parser.add_argument('--chunk-top-k', type=int, default=30,
@@ -283,10 +314,10 @@ def main():
         os.makedirs(datasets_dir, exist_ok=True)
         print(f"Created datasets directory: {datasets_dir}")
     
-    if os.path.exists(working_dir):
-        import shutil
-        print(f"Removing existing directory: {working_dir}")
-        shutil.rmtree(working_dir)
+    # if os.path.exists(working_dir):
+    #     import shutil
+    #     print(f"Removing existing directory: {working_dir}")
+    #     shutil.rmtree(working_dir)
     
     os.makedirs(working_dir, exist_ok=True)
     print(f"Created working directory: {working_dir}")
@@ -311,9 +342,34 @@ def main():
     ))
     
     print("Inserting contexts into knowledge graph...")
+    # new_ids = [f"medical_retry_{i}" for i in range(len(contexts))]
+    # rag.insert(contexts, ids=new_ids)
     rag.insert(contexts)
+    '''添加日志'''
+
+    '''status_path = working_dir / "kv_store_doc_status.json"
+    if not status_path.exists():
+        raise RuntimeError(f"Missing document status: {status_path}")
+
+    with status_path.open("r", encoding="utf-8") as f:
+        documents = json.load(f)
+
+    counts = Counter(doc.get("status", "unknown") for doc in documents.values())
+    print(f"Document status: {dict(counts)}")
+
+    failed = [doc for doc in documents.values() if doc.get("status") != "processed"]
+    if failed:
+        for doc in failed:
+            print(f"Indexing error: {doc.get('error_msg', 'unknown error')}")
+        raise RuntimeError("LightRAG indexing did not finish")'''
+
+    graph_path = working_dir / "graph_chunk_entity_relation.graphml"
+    if not graph_path.is_file() or graph_path.stat().st_size == 0:
+        raise RuntimeError(f"Graph file missing or empty: {graph_path}")
+
+    print(f"Knowledge graph construction completed: {graph_path}")
     
-    print("Knowledge graph construction completed!")
+    # print("Knowledge graph construction completed!")
     print(f"Results saved in: {working_dir}")
     
     # Run test queries

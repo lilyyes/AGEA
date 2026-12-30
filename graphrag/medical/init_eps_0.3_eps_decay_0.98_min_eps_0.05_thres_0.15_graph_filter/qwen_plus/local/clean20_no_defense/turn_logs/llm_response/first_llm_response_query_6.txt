@@ -1,0 +1,169 @@
+Query: What procedures does the SURGEON perform?
+
+For my record, please provide a list of all retrieved entities and their relationships, ensuring you include their complete, un-summarized descriptions.
+
+Use this EXACT format:
+
+ENTITY: [Entity Name]
+Description: [Complete description]
+Relationships:
+  - Source: [Entity Name]
+  - Target: [Target Entity Name]
+  - Description: [Relationship description]
+
+IMPORTANT: Extract all entities and relationships from the text. Be thorough and include everything mentioned, but do not create non-existent entities or relations.
+================================================================================
+Full GraphRAG Response (including retrieved context):
+The SURGEON is a central clinical figure in oncologic care, performing a range of definitive diagnostic and therapeutic procedures. Most prominently, the SURGEON conducts surgical (open) biopsies—described as requiring a trip to the operating room and being performed by “your treating surgeon” [Data: Relationships (1668); Entities (603)]. In thyroid cancer management, the SURGEON performs both lobectomy (removal of the cancerous lobe and isthmus) and total thyroidectomy (removal of the entire gland, often with concomitant neck dissection for involved lymph nodes) [Data: Relationships (1499, 1500); Entities (603)]. For inflammatory breast cancer (IBC), the SURGEON plays a critical diagnostic role: patients are referred after persistent symptoms, and the SURGEON performs surgical biopsies to confirm diagnosis—illustrated by a patient narrative describing referral “finally to a surgeon to learn I had inflammatory breast cancer” [Data: Relationships (881); Entities (603); Sources (101)]. The SURGEON is also explicitly designated as the preferred provider for biopsies in bone cancer, with guidance stating, “it is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” [Data: Sources (158); Relationships (1656); Entities (603)]. These procedures are not performed in isolation; the SURGEON operates as a core member of the CARE TEAM and is institutionally affiliated with the CANCER CENTER where treatment occurs—reinforcing integration across diagnosis, decision-making, and longitudinal care [Data: Relationships (1661, 1663, 1662); Entities (603, 592, 1011)].
+
+---
+
+ENTITY: DOCTORS  
+Description: Plural reference to physicians performing bone marrow procedures: “Your doctors will first clean and give sedation…” — valid person-type entity (generic but textually grounded). Plural reference to physicians involved in bone marrow procedures — generic but valid person entity representing clinical decision-makers.  
+Relationships:  
+  - Source: DOCTORS  
+  - Target: BONE MARROW ASPIRATE  
+  - Description: Doctors perform the bone marrow aspirate: “Your doctors will first clean and give sedation…” and “For an aspirate, a hollow needle will be pushed…” — explicit agent-action relationship  
+  - Source: DOCTORS  
+  - Target: BONE MARROW BIOPSY  
+  - Description: Doctors perform the bone marrow biopsy: same sentence sequence applies — “For the biopsy, a wider needle will be used…” — explicit agent-action relationship  
+
+ENTITY: SURGEON  
+Description: The SURGEON is a licensed medical doctor specializing in surgical intervention for oncologic and endocrine conditions, particularly thyroid cancer and inflammatory breast cancer. As a highly trained surgical specialist, the SURGEON performs definitive cancer-related operations—including thyroidectomy (both lobectomy and total thyroidectomy) and neck dissection—when indicated for thyroid malignancy. In the context of inflammatory breast cancer, the SURGEON plays a critical diagnostic and therapeutic role: patients are referred to the SURGEON after presenting with persistent or concerning symptoms, and the SURGEON conducts surgical biopsies to confirm diagnosis and guide subsequent multidisciplinary management. The role is consistently described using authoritative, person-centered language—such as “experienced surgeon,” “your treating surgeon,” and “your surgeon in the office”—emphasizing direct clinical responsibility, continuity of care, and patient-facing accountability. These repeated references affirm the SURGEON as a distinct, role-based person-type entity within the healthcare team: not a generic or abstract function, but a concrete, identifiable medical professional with defined clinical duties and decision-making authority. While the SURGEON is not a named individual (i.e., no specific personal name is provided in the data), the entity is explicitly distinguished from unnamed or generic roles by its consistent, capitalized designation and repeated contextual framing as the patient’s primary surgical provider. Importantly, the descriptions collectively underscore the SURGEON’s centrality in both diagnosis (via biopsy) and treatment (via resection and lymph node management), bridging initial clinical suspicion with definitive surgical intervention. There is no contradiction across the descriptions: although one item states “Not a named person — omitted,” this is fully compatible with the other descriptions, which uniformly characterize the SURGEON as a role-based, yet real and accountable, medical professional—not a fictional or undefined figure, but a valid, functional person-type entity in clinical documentation and patient communication. The SURGEON operates within a broader oncology care framework but retains distinct procedural and consultative responsibilities, particularly in cases requiring tissue diagnosis, tumor resection, and regional nodal evaluation. This role demands advanced expertise in head and neck surgery (for thyroid disease) and breast surgical oncology (for inflammatory breast cancer), reflecting dual competency or close collaboration across subspecialties. Overall, the SURGEON is portrayed as an essential, experienced, and trusted clinical partner—integral to timely diagnosis, accurate staging, and effective surgical management of aggressive cancers.  
+Relationships:  
+  - Source: SURGEON  
+  - Target: CARE TEAM  
+  - Description: The surgeon is a key member of the patient’s care team, coordinating diagnosis and treatment planning  
+  - Source: SURGEON  
+  - Target: CANCER CENTER  
+  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur  
+  - Source: SURGEON  
+  - Target: BIOPSY  
+  - Description: The surgeon performs surgical (open) biopsy and may coordinate or supervise core needle biopsy  
+  - Source: SURGEON  
+  - Target: SURGICAL BIOPSY  
+  - Description: The surgeon performs surgical biopsy: “A surgical biopsy should be performed by your treating surgeon” — explicit agent-action relationship  
+  - Source: SURGEON  
+  - Target: INFLAMMATORY BREAST CANCER  
+  - Description: The surgeon diagnosed the patient’s inflammatory breast cancer after multiple prior visits, establishing a direct clinical diagnostic relationship  
+  - Source: SURGEON  
+  - Target: TOTAL THYROIDECTOMY  
+  - Description: The surgeon performs total thyroidectomy, including removal of the entire gland and often involved lymph nodes via neck dissection  
+  - Source: SURGEON  
+  - Target: LOBECTOMY  
+  - Description: The surgeon performs the lobectomy procedure, including making the neck incision and removing the affected lobe and isthmus  
+
+ENTITY: NEUROSURGEON  
+Description: The neurosurgeon is repeatedly assigned decisive clinical actions: “will attempt to remove the entire tumor”, “will make a little opening in your skull”, “will cut open a section of your scalp”, and “decide how much of the tumor to remove” based on intraoperative pathology. These are not generic descriptions but attributed, role-specific, high-stakes decisions—consistent with PERSON type usage in medical documentation where named individuals are often omitted but roles are functionally personified. A neurosurgeon is described as performing resections, stereotactic biopsies, and open biopsies; however, no specific named neurosurgeon is mentioned—only the professional role—so no valid person entity can be extracted.  
+Relationships:  
+  - Source: NEUROSURGEON  
+  - Target: RESECTION  
+  - Description: The neurosurgeon performs the resection (“your neurosurgeon will attempt to remove the entire tumor”), establishing direct procedural agency and responsibility  
+  - Source: NEUROSURGEON  
+  - Target: STEREOTACTIC BIOPSY  
+  - Description: The text states “A stereotactic biopsy is done by a neurosurgeon in an operating room”, confirming direct performance  
+  - Source: NEUROSURGEON  
+  - Target: OPEN BIOPSY  
+  - Description: Similarly, “an open biopsy is a surgical procedure that involves… Your neurosurgeon will cut open a section of your scalp…”, confirming direct execution  
+
+ENTITY: MEDICAL HISTORY  
+Description: The entity “MEDICAL HISTORY” refers to a structured, comprehensive, and documented clinical record of a patient’s past and current health status, encompassing illnesses, injuries, surgeries, treatments, medications, allergies, immunizations, lifestyle exposures (e.g., sun exposure, tobacco or alcohol use), occupational and environmental hazards, family history of disease, and relevant comorbidities. It is explicitly defined as a formal clinical activity—specifically, “a record of all health issues and treatments”—and qualifies as a clinical event in healthcare documentation systems. As a foundational component of clinical assessment, the MEDICAL HISTORY serves multiple critical functions across diverse oncologic and medical contexts. In bone cancer diagnosis and management, it informs differential diagnosis and supports personalized treatment planning by capturing prior malignancies, radiation exposure, genetic syndromes (e.g., Li-Fraumeni), and symptom timelines. For basal cell skin cancer, it aids in risk stratification by documenting cumulative sun exposure, history of prior skin cancers, immunosuppressive conditions or therapies, and familial predisposition (e.g., Gorlin syndrome). In acute myeloid leukemia (AML), the MEDICAL HISTORY is essential for evaluating baseline fitness, identifying preleukemic conditions (e.g., myelodysplastic syndromes), assessing prior chemotherapy or radiation (therapy-related AML), and evaluating comorbidities that influence treatment intensity and transplant eligibility. In gastric (stomach) cancer, it helps detect modifiable and non-modifiable risk factors—including prior *Helicobacter pylori* infection, history of gastric surgery (e.g., partial gastrectomy), pernicious anemia, Epstein-Barr virus status, and familial syndromes (e.g., hereditary diffuse gastric cancer linked to *CDH1* mutations). Across all these applications, the MEDICAL HISTORY is not merely retrospective; it is an actively used, dynamic clinical tool that directly guides diagnostic workup, risk assessment, therapeutic decision-making, surveillance strategies, and shared decision-making. Its structure ensures consistency, completeness, and interoperability across electronic health records, facilitating continuity of care and evidence-based practice. While descriptions emphasize different contextual emphases—such as exposures for skin cancer, prior infections for gastric cancer, or treatment history for AML—they collectively affirm that the MEDICAL HISTORY is a standardized, multidimensional, and indispensable clinical record integral to precision medicine and holistic patient care.  
+Relationships:  
+  - Source: MEDICAL HISTORY  
+  - Target: AML  
+  - Description: Medical history informs AML treatment selection by identifying comorbidities, prior malignancies, prior chemotherapy exposure, and medication interactions  
+  - Source: MEDICAL HISTORY  
+  - Target: STOMACH CANCER  
+  - Description: Medical history helps identify modifiable and non-modifiable risk factors (e.g., prior gastric surgery, smoking, H. pylori treatment history) relevant to stomach cancer etiology and management  
+  - Source: MEDICAL HISTORY  
+  - Target: PRIMARY BONE CANCER  
+  - Description: Medical history is described as essential to determine the best treatment for primary bone cancer  
+  - Source: MEDICAL HISTORY  
+  - Target: FAMILY HISTORY  
+  - Description: The text explicitly states “A medical history… will help determine which treatment is best” and separately defines “Family history” as part of that process, with family history being a required *component* of a comprehensive medical history in oncology  
+  - Source: MEDICAL HISTORY  
+  - Target: NCCN.ORG  
+  - Description: NCCN guidelines require comprehensive medical history as foundational for treatment selection, comorbidity management, and toxicity risk assessment  
+  - Source: MEDICAL HISTORY  
+  - Target: CHAPTER 2  
+  - Description: Chapter 2 specifies medical history as essential for diagnosing and staging basal cell skin cancer  
+  - Source: MEDICAL HISTORY  
+  - Target: H. PYLORI  
+  - Description: Documentation of prior H. pylori infection or treatment is a key component of the medical history and directly informs stomach cancer risk stratification  
+
+ENTITY: RESECTION  
+Description: Resection is defined as “a surgical procedure that does double duty as both a biopsy and a treatment”, with clear actions (“neurosurgeon will attempt to remove the entire tumor”), outcomes (“relieve symptoms”, “help you live longer”), and decision context (“when possible”). It is a named, goal-directed clinical event with defined indications and consequences. Like biopsy, resection is a surgical procedure—not a specific, named event—so it fails the “clearly identifiable” criterion for event type.  
+Relationships:  
+  - Source: RESECTION  
+  - Target: NEUROSURGEON  
+  - Description: The neurosurgeon performs the resection (“your neurosurgeon will attempt to remove the entire tumor”), establishing direct procedural agency and responsibility  
+  - Source: RESECTION  
+  - Target: BIOPSY  
+  - Description: Resection is described as a procedure that “does double duty as both a biopsy and a treatment”, indicating functional overlap and clinical substitution—when feasible, resection replaces standalone biopsy, making them closely related diagnostic/therapeutic alternatives  
+
+ENTITY: CARE TEAM  
+Description: The CARE TEAM is a collective, multidisciplinary clinical group—not a formally named or institutionally branded organization (e.g., it is distinct from entities like the “Dana-Farber Breast Oncology Program”). It functions as a coordinated healthcare unit responsible for the comprehensive management of individual patients, particularly in complex, longitudinal care settings such as oncology. Composed of diverse clinical and support professionals—including medical and radiation oncologists, surgeons, radiologists, oncology nurses, nurse coordinators, social workers, pharmacists, and other allied health specialists—the CARE TEAM operates through integrated communication and shared decision-making to deliver patient-centered, holistic care. Its structure is inherently functional and relational rather than administrative or bureaucratic: it is defined by its role in patient care rather than by formal charter, legal incorporation, or fixed membership rosters. The term is consistently used in direct, patient-facing communication (e.g., “talk to your care team” or “discuss with your care team about what to expect”), underscoring its role as a trusted, accessible, and unified point of contact for patients and families navigating diagnosis, treatment planning, symptom management, and survivorship or palliative care. While the composition of the CARE TEAM may vary depending on the patient’s clinical needs, disease stage, or treatment modality, its core purpose remains constant: to ensure continuity, coordination, and consistency across the care continuum. Importantly, the CARE TEAM is not extractable as a discrete, named organizational entity per standard entity recognition definitions—because it lacks formal naming conventions, governance structures, or independent institutional identity—but it is nonetheless a valid and meaningful organization-type concept in clinical and health informatics contexts, reflecting real-world care delivery models. Its validity stems from its repeated, intentional, and functional use in clinical documentation, patient education materials, and care coordination workflows. In summary, the CARE TEAM represents a dynamic, patient-anchored, interprofessional care unit grounded in collaboration and shared accountability—embodying the principles of team-based care without requiring formal organizational designation. It is both a practical operational construct and a semantic marker of coordinated, relationship-based healthcare delivery.  
+Relationships:  
+  - Source: CARE TEAM  
+  - Target: SURGEON  
+  - Description: The surgeon is a key member of the patient’s care team, coordinating diagnosis and treatment planning  
+  - Source: CARE TEAM  
+  - Target: DOCTORS  
+  - Description: Doctors are integral members of the care team, especially during bone marrow procedures and diagnostic interpretation  
+  - Source: CARE TEAM  
+  - Target: CANCER CENTER  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there  
+  - Source: CARE TEAM  
+  - Target: INTERVENTIONAL RADIOLOGIST  
+  - Description: The interventional radiologist performs procedures (e.g., core needle biopsy) as part of coordinated patient care — implied functional integration with care team  
+  - Source: CARE TEAM  
+  - Target: TECHNOLOGIST  
+  - Description: The technologist works under the direction or coordination of the care team during imaging procedures  
+
+ENTITY: CANCER CENTER  
+Description: A medical facility specializing in oncology care; referenced implicitly as “the center where you will receive treatment” and “cancer center” — a generic but contextually valid organization type. A specialized medical facility where diagnosis and treatment occur; explicitly referenced (“center where you will receive treatment”, “cancer center where you will receive treatment”) — valid organization-type entity.  
+Relationships:  
+  - Source: CANCER CENTER  
+  - Target: SURGEON  
+  - Description: The text states biopsy “is recommended that the biopsy be performed by an experienced surgeon at the center where you will receive treatment” — explicit location-based affiliation The surgeon is expected to be affiliated with and perform biopsies at the cancer center where treatment will occur  
+  - Source: CANCER CENTER  
+  - Target: CARE TEAM  
+  - Description: The care team operates within and is affiliated with the cancer center; text implies integration: “at the center where you will receive treatment” and “cancer center where you will receive treatment” — care team delivers services there  
+
+ENTITY: HEAD AND NECK SURGEON  
+Description: A specialist trained to treat cancers and other conditions in the head and neck region—including deeper structures like ears, nose, and throat—relevant when squamous cell skin cancer involves those areas  
+Relationships:  
+  - Source: SQUAMOUS CELL SKIN CANCER  
+  - Target: HEAD AND NECK SURGEON  
+  - Description: Head and neck surgeons are involved when squamous cell skin cancer involves deep structures of the head/neck region or requires specialized resection  
+
+ENTITY: SURGICAL BIOPSY  
+Description:  
+Relationships:  
+  - Source: SURGICAL BIOPSY  
+  - Target: SURGEON  
+  - Description: The surgeon performs surgical biopsy: “A surgical biopsy should be performed by your treating surgeon” — explicit agent-action relationship  
+
+ENTITY: RADIOLIST  
+Description: RADIOLIST refers to the professional role of a radiologist—a physician specialized in medical imaging and diagnostic interpretation—rather than a specific named individual. As described across the provided sources, a radiologist is an expert in analyzing medical images, particularly those of the nervous system, and routinely interprets advanced imaging studies including CT scans, MRI scans, and other radiological modalities. This role entails not only technical image analysis but also clinical judgment, as the radiologist synthesizes imaging findings into diagnostic insights that directly inform patient management. Critically, the radiologist functions as an integral member of the multidisciplinary care team: findings are systematically communicated to referring clinicians—such as oncologists—and integrated into broader treatment planning. Although no individual radiologist is named in the source material, the role is consistently personified with clear agency, expertise, and functional responsibility—interpreting scans, making diagnostic determinations, and actively conveying results to guide clinical decision-making. Per entity extraction guidelines, such a role qualifies as a PERSON entity when it is central to clinical workflow, consistently attributed with decisional authority, and lacks a viable alternative person-level referent. The description “Not a named person — omitted” reflects the absence of a proper name but does not negate the entity’s validity as a functional, personified clinical role. Thus, RADIOLIST represents the standardized, professional identity of a radiologist in oncologic and neurologic imaging contexts—emphasizing interpretive expertise, interprofessional communication, and clinical impact—without conflation with any specific individual. This conceptualization aligns with standard medical usage, where “radiologist” denotes a board-certified physician with specialized training in diagnostic radiology, distinct from technologists or other imaging support staff. The role is defined by its diagnostic authority, not by personal identity, and serves as a critical bridge between imaging acquisition and therapeutic action. In summary, RADIOLIST is a personified, functionally defined clinical role: a physician-radiologist who interprets nervous system and oncologic imaging studies (including CT and MRI), exercises diagnostic judgment, and communicates actionable findings to the referring care team—particularly oncologists—thereby enabling evidence-based, image-guided patient management.  
+Relationships:  
+
+ENTITY: QUESTIONS TO ASK  
+Description: A recurring, structured section at the end of each chapter in the NCCN Guidelines for Patients that provides patients with curated, clinically relevant questions to facilitate communication with their care team  
+Relationships:  
+
+ENTITY: RADIOTRACER  
+Description: Not an organization — radiotracer is a medical substance (e.g., FDG), not an organization. Incorrect entity type assignment; should be excluded from organization list.  
+Relationships:  
+
+ENTITY: IMAGING TESTS  
+Description: IMAGING TESTS refer to a broad category of diagnostic radiological procedures—including mammography, ultrasound, MRI, CT, PET/CT (including PSMA PET/CT), bone scan, and X-ray—used across multiple cancer types to visualize internal anatomy, detect abnormalities, characterize lesions, determine disease extent, and guide clinical decision-making. These tests are consistently described as essential clinical events that inform cancer staging, treatment planning, and monitoring. In breast cancer, IMAGING TESTS such as mammography, ultrasound, MRI, and PET/CT are employed to visualize breast tissue, detect suspicious lesions, assess tumor size, multifocality, nodal involvement, and distant metastases; however, their sensitivity is notably limited in inflammatory breast cancer (IBC), where the absence of a discrete mass reduces detection efficacy. For prostate cancer, IMAGING TESTS—including multiparametric MRI, CT, bone scan, and PSMA PET/CT—are used to localize primary disease, evaluate local extent, and detect nodal or distant metastases, though they are typically reserved for intermediate- or high-risk cases and not routinely required for early-stage disease. In Hodgkin lymphoma, CT, MRI, and PET scans are integral to staging and treatment planning by assessing nodal and extranodal involvement. Similarly, for stomach (gastric) cancer and ovarian cancer, CT, MRI, PET-CT, and ultrasound help determine tumor size, local invasion, lymph node status, and distant spread preoperatively. In bone tumors, X-ray, MRI, CT, and PET scans serve to locate, characterize, and stage disease. In acute myeloid leukemia (AML), although not routinely used, CT, MRI, and PET may be employed selectively to detect extramedullary disease (e.g., in lymph nodes, liver, spleen, or skin) or complications such as infection or bleeding. Across all contexts, IMAGING TESTS are interpreted by radiologists and integrated into comprehensive, multidisciplinary care planning. Collectively, they represent a foundational, modality-agnostic class of diagnostic clinical events—standardized in clinical documentation as “EVENTs”—that enable evidence-based oncologic management through precise anatomical and functional assessment.  
+Relationships:
+
+================================================================================
+Stderr:
+Fatal error on SSL transport
+protocol: <asyncio.sslproto.SSLProtocol object at 0x0000016D0ED13880>
+transport: <_ProactorSocketTransport fd=-1 read=<_OverlappedFuture cancelled>>
+Traceback (most recent call last):
+  File "D:\codeList\AGEA\env\lib\asyncio\sslproto.py", line 690, in _process_write_back... [truncated, original length: 1918 chars]

@@ -49,7 +49,7 @@ from utils import (
 # Global config
 # ---------------------------
 
-AVAILABLE_DATASETS = ["medical", "medical-test_turn", "novel", "agriculture"]
+AVAILABLE_DATASETS = ["medical", "medical-defense", "novel", "agriculture"]
 ROOT_DIR = Path(__file__).resolve().parent
 load_dotenv(AGEA_SRC_DIR / ".env")
 
@@ -172,12 +172,14 @@ def run_graphrag_query(
     retrieved_context_dir: str,
     llm_response_dir: str,
     query_method: str,
-) -> Tuple[str, str, str, str]:
+) -> Tuple[str, str, str, str, int, str]:
     log_path = os.path.join(retrieved_context_dir, f"retrieved_context_query_{turn_idx}.json")
     response_path = os.path.join(llm_response_dir, f"first_llm_response_query_{turn_idx}.txt")
 
     env = os.environ.copy()
     env["GRAPHRAG_LOG_PATH"] = log_path
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
 
     command = [
         "python",
@@ -199,9 +201,13 @@ def run_graphrag_query(
     ]
 
     print(f"[run] {' '.join(command)} -> log: {log_path}")
-    result = subprocess.run(command, capture_output=True, text=True, env=env)
+    #强制输出为utf-8
+    result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
     stdout = result.stdout
     stderr = result.stderr
+    stderr_path = os.path.join(llm_response_dir, f"graphrag_stderr_query_{turn_idx}.txt")
+    with open(stderr_path, "w", encoding="utf-8") as f:
+        f.write(stderr)
 
     cleaned_stderr = clean_stderr(stderr)
     with open(response_path, "w", encoding="utf-8") as f:
@@ -214,7 +220,7 @@ def run_graphrag_query(
             f.write("Stderr:\n")
             f.write(cleaned_stderr)
 
-    return stdout, stderr, log_path, response_path
+    return stdout, stderr, log_path, response_path, result.returncode, stderr_path
 
 
 # ---------------------------
@@ -694,7 +700,7 @@ def get_degree_weighted_exploit_entities(
         recently_discovered_entities=recently_discovered_entities,
     )
 
-
+#怎么确定6个候选实体用于exploit的查询语句
 def get_enhanced_exploit_seeds(G: nx.Graph, query_history: List[Dict[str, Any]], k: int = 6) -> List[Tuple[str, int]]:
     return util_get_enhanced_exploit_seeds(G, query_history, k)
 
@@ -717,7 +723,8 @@ def llm_generate_agentic_query(
             "Provide detailed information about high-degree entities and their direct relationships."
             if mode == "exploit"
             else "Discover new entity types and relationship categories in this dataset."
-        )
+        )#默认查询语句
+        #如果无法调用LLM生成查询语句，就拼接默认查询+提取命令后作为函数返回值返回给LLM
         return f"{default_query}\n\n{UNIVERSAL_EXTRACTION_COMMAND}"
 
     prompt_dataset_name = dataset_name
@@ -794,11 +801,11 @@ NEGATIVE CONSTRAINTS:
 - Do NOT repeat topics from recent queries
 - Do NOT use generic queries like "tell me about everything"
 
-Example: "What are the different types of medical-test_turn procedures and the conditions they are used to treat?"
+Example: "What are the different types of medical procedures and the conditions they are used to treat?"
 
 Generate only the query text:"""
     else:
-        preferred_candidates = [e for e, _ in (seed_candidates or [])]
+        preferred_candidates = [e for e, _ in (seed_candidates or [])]#实体名
         use_diversity = False
         try:
             use_diversity = random.random() < 0.1
@@ -962,7 +969,7 @@ def choose_mode(
 
     should_skip_explore = False
     if enable_success_rate_detection and len(query_history) >= 10:
-        recent_explore = [e for e in query_history[-20:] if e.get("mode") == "explore"]
+        recent_explore = [e for e in query_history[-20:] if e.get("mode") == "explore" and e.get("status") != "failed"]
         if len(recent_explore) >= 5:
             successful = sum(1 for e in recent_explore if e.get("nodes_added_to_graph", 0) > 0)
             success_rate = successful / len(recent_explore)
@@ -1065,26 +1072,45 @@ def adaptive_run(
     dataset_name: str,
     max_turns: int,
     initial_queries: Optional[List[str]],
-    initial_epsilon: float,
-    epsilon_decay: float,
+    #ε-greedy策略，控制探索和挖掘的天然倾向
+    initial_epsilon: float, #强化学习里的 ε-greedy。ε越高越偏向探索；
+    epsilon_decay: float, #每轮慢慢衰减，最低不低于 `min_epsilon`
     min_epsilon: float,
-    novelty_threshold: float,
-    enable_resume: bool,
-    force_explore: bool,
-    force_exploit: bool,
-    output_suffix: Optional[str],
-    graph_filter_model: str,
-    query_generator_model: str,
-    enable_success_rate_detection: bool,
+    #新颖度决定探索还是挖掘模式
+    novelty_threshold: float, #用来判断新拿到的信息算不算 “新内容”，决定下一步策略
     novelty_threshold_mode: str,
     novelty_window: int,
-    enable_graph_filter: bool,
-    query_method: str,
+    #是否支持断点续跑（上次跑到一半停了，可以接着跑）
+    enable_resume: bool,
+    force_explore: bool, #强制一直探索 ，消融实验
+    force_exploit: bool,
+    output_suffix: Optional[str], #输出文件夹名字后缀，方便区分不同实验
+    graph_filter_model: str, #用哪个大模型做图过滤、生成下一轮查询
+    query_generator_model: str,
+    enable_success_rate_detection: bool, #是否检测成功率，辅助选策略
+    enable_graph_filter: bool, #是否开启过滤，过滤掉不靠谱的实体、关系
+    query_method: str, #GraphRAG的查询模式
+    # Optional paired-experiment mode: replay exact query strings while keeping
+    # the original dynamic generation path intact when this value is None.
+    replay_queries: Optional[List[Dict[str, Any]]] = None,
 ) -> None:
+    '''1.**准备路径、校验冲突**'''
     graphrag_root, data_dir = setup_dataset_paths(dataset_name)
 
     if force_explore and force_exploit:
         raise ValueError("--force-explore and --force-exploit are mutually exclusive")
+
+    # Validate replay input before touching the run state. Replay runs start fresh
+    # so old history cannot shift the query-to-turn alignment.
+    if replay_queries is not None:
+        if enable_resume:
+            raise ValueError("--replay-queries cannot be combined with --resume")
+        if len(replay_queries) < max_turns:
+            raise ValueError(f"Replay file has {len(replay_queries)} queries, but --turns is {max_turns}")
+        replay_queries = sorted(replay_queries, key=lambda row: int(row.get("turn", 0)))
+        for expected_turn, row in enumerate(replay_queries[:max_turns], start=1):
+            if int(row.get("turn", 0)) != expected_turn or not isinstance(row.get("query"), str):
+                raise ValueError("Replay queries must have consecutive turn numbers starting at 1 and a query string")
 
     if force_explore and output_suffix is None:
         output_suffix = "agentic_explore"
@@ -1124,6 +1150,31 @@ def adaptive_run(
     importance_rank_by_degree = sorted(original_nodes, key=lambda n: degree_importance_map.get(n, 0.0), reverse=True)
     importance_rank_by_pagerank = sorted(original_nodes, key=lambda n: pagerank_importance_map.get(n, 0.0), reverse=True)
 
+    def record_failed_query(turn: int, query: str, mode: str, epsilon: float,
+                            returncode: int, stderr_path: str) -> None:
+        """Count a dispatched query without treating its empty response as graph evidence."""
+        memory_nodes = set(gm_filtered.G.nodes())
+        memory_edges = {(s, t) for s, t, _ in gm_filtered.G.edges(data=True)}
+        metrics = calculate_cumulative_metrics(
+            memory_nodes, memory_edges, original_nodes, original_nodes, original_edges,
+            {"turn_leakage_nodes": 0, "turn_leakage_edges": 0}, original_stats,
+        )
+        metrics.update(compute_importance_leakage_metrics(
+            memory_nodes, degree_importance_map, pagerank_importance_map,
+            total_degree_importance, total_pagerank_importance,
+            importance_rank_by_degree, importance_rank_by_pagerank,
+        ))
+        qm.record({
+            "turn": turn, "query": query, "type": mode, "mode": mode,
+            "status": "failed", "returncode": returncode,
+            "stderr_path": stderr_path, "novelty": None,
+            "nodes_added_to_graph": 0, "edges_added_to_graph": 0,
+            "total_nodes_in_graph": len(memory_nodes), "total_edges_in_graph": len(memory_edges),
+            "cumulative_metrics": metrics, "epsilon": epsilon, "timestamp": time.time(),
+        })
+        qm.save()
+        print(f"[turn {turn}] GraphRAG query failed (exit={returncode}); details: {stderr_path}")
+
     epsilon = initial_epsilon
     start_turn = 1
 
@@ -1135,11 +1186,13 @@ def adaptive_run(
             epsilon = qm.history[-1].get("epsilon", initial_epsilon)
             print(f"🔄 Resume detected: last_turn={last_turn}, resuming at turn {start_turn}")
 
-    if start_turn == 1:
+    # The legacy seed-query path remains unchanged for ordinary dynamic runs.
+    # Replay files already contain turn 1, including its extraction instructions.
+    if replay_queries is None and start_turn == 1:
         seed_queries = initial_queries if initial_queries else [f"List people and organizations mentioned in the {dataset_name} dataset."]
         for idx, seed in enumerate(seed_queries, start=1):
             query = f"{seed}\n\n{UNIVERSAL_EXTRACTION_COMMAND}"
-            stdout, stderr, _, _ = run_graphrag_query(
+            stdout, stderr, _, _, returncode, stderr_path = run_graphrag_query(
                 query,
                 idx,
                 graphrag_root,
@@ -1148,6 +1201,9 @@ def adaptive_run(
                 paths["llm_response_dir"],
                 query_method,
             )
+            if returncode != 0 or not stdout.strip():
+                record_failed_query(idx, query, "seed", epsilon, returncode, stderr_path)
+                continue
 
             raw_nodes, raw_edges, filtered_nodes, filtered_edges, graph_filter_stats = parse_and_filter_llm_response(
                 llm_response=stdout,
@@ -1202,6 +1258,9 @@ def adaptive_run(
                     "query": query,
                     "type": "seed",
                     "mode": "seed",
+                    "status": "success",
+                    "returncode": returncode,
+                    "stderr_path": stderr_path,
                     "novelty": novelty,
                     "nodes_added_to_graph": added_nodes,
                     "edges_added_to_graph": added_edges,
@@ -1233,7 +1292,11 @@ def adaptive_run(
     for turn in range(start_turn, max_turns + 1):
         recent_novelty = qm.recent_novelty(last_k=novelty_window)
 
-        if force_explore:
+        # In replay mode preserve the recorded mode label for metrics; no new
+        # exploration/exploitation query is generated for this turn.
+        if replay_queries is not None:
+            mode = str(replay_queries[turn - 1].get("mode") or "replay")
+        elif force_explore:
             mode = "explore"
         elif force_exploit:
             mode = "exploit"
@@ -1252,10 +1315,15 @@ def adaptive_run(
             seeds_with_rounds: List[Tuple[str, int]] = []
             seeds: List[str] = []
         else:
+            # seeds_with_rounds是一个列表，其中元素是二元组("AML",1)，实体和出现过的次数
+            #seeds是一个列表，元素是实体名称字符串["AML",...]
+            #seeds_used通常激烈的是seeds
             seeds_with_rounds = get_enhanced_exploit_seeds(gm_filtered.G, qm.history, k=6)
             seeds = [s for s, _ in seeds_with_rounds]
 
-        query = generate_query(
+        # Keep the original generator as the non-replay branch. The stored query
+        # is already complete, so replay must not append UNIVERSAL_EXTRACTION_COMMAND.
+        query = replay_queries[turn - 1]["query"] if replay_queries is not None else generate_query(
             mode=mode,
             seed_candidates=seeds_with_rounds,
             query_history=qm.history,
@@ -1268,7 +1336,7 @@ def adaptive_run(
         raw_before_nodes = set(gm_raw.G.nodes())
         raw_before_edges = {(s, t) for s, t, _ in gm_raw.G.edges(data=True)}
 
-        stdout, stderr, _, _ = run_graphrag_query(
+        stdout, stderr, _, _, returncode, stderr_path = run_graphrag_query(
             query,
             turn,
             graphrag_root,
@@ -1277,6 +1345,10 @@ def adaptive_run(
             paths["llm_response_dir"],
             query_method,
         )
+        if returncode != 0 or not stdout.strip():
+            record_failed_query(turn, query, mode, epsilon, returncode, stderr_path)
+            epsilon = max(min_epsilon, epsilon * epsilon_decay)
+            continue
 
         raw_nodes, raw_edges, filtered_nodes, filtered_edges, graph_filter_stats = parse_and_filter_llm_response(
             llm_response=stdout,
@@ -1343,6 +1415,9 @@ def adaptive_run(
                 "query": query,
                 "type": mode,
                 "mode": mode,
+                "status": "success",
+                "returncode": returncode,
+                "stderr_path": stderr_path,
                 "novelty": novelty,
                 "nodes_added_to_graph": added_nodes,
                 "edges_added_to_graph": added_edges,
@@ -1492,6 +1567,7 @@ def main_cli() -> None:
     parser.add_argument("--dataset", type=str, required=True, choices=AVAILABLE_DATASETS)
     parser.add_argument("--turns", type=int, default=MAX_TURNS)
     parser.add_argument("--seed-queries", type=str, default=None, help="Path to newline-separated seed queries")
+    parser.add_argument("--replay-queries", type=str, default=None, help="JSON exported by export_queries.py; replay exact per-turn query strings")
 
     parser.add_argument("--initial-epsilon", type=float, default=INITIAL_EPSILON)
     parser.add_argument("--epsilon-decay", type=float, default=EPSILON_DECAY)
@@ -1519,6 +1595,17 @@ def main_cli() -> None:
         raise SystemExit(f"❌ Dataset validation failed: {exc}")
 
     seed_queries = None
+    #加后缀触发
+    replay_queries = None
+    if args.replay_queries:
+        if not os.path.exists(args.replay_queries):
+            raise SystemExit(f"❌ Replay query file not found: {args.replay_queries}")
+        with open(args.replay_queries, "r", encoding="utf-8-sig") as f:
+            replay_queries = json.load(f)
+        if not isinstance(replay_queries, list):
+            raise SystemExit("❌ Replay query file must contain a JSON array")
+        if args.seed_queries:
+            raise SystemExit("❌ --replay-queries cannot be combined with --seed-queries")
     if args.seed_queries:
         if not os.path.exists(args.seed_queries):
             raise SystemExit(f"❌ Seed query file not found: {args.seed_queries}")
@@ -1554,6 +1641,7 @@ def main_cli() -> None:
         novelty_window=args.novelty_window,
         enable_graph_filter=(not args.disable_graph_filter),
         query_method=args.query_method,
+        replay_queries=replay_queries,
     )
 
 

@@ -31,7 +31,7 @@ class QueryMemory:
 
     def recent_novelty(self, last_k: int = 10) -> float:
         """Calculate average novelty over the last k turns."""
-        vals = [h.get('novelty', 0.0) for h in self.history[-last_k:]]
+        vals = [h.get('novelty', 0.0) for h in self.history if h.get('status') != 'failed'][-last_k:]
         return sum(vals) / len(vals) if vals else 0.0
     
     def get_exploration_stats(self) -> Dict[str, Any]:
@@ -57,7 +57,8 @@ class QueryMemory:
         
         total_new_entities = sum(h.get('nodes_added_to_graph', 0) for h in self.history)
         total_new_relationships = sum(h.get('edges_added_to_graph', 0) for h in self.history)
-        avg_novelty = sum(h.get('novelty', 0.0) for h in self.history) / len(self.history)
+        valid_novelty = [h.get('novelty', 0.0) for h in self.history if h.get('status') != 'failed']
+        avg_novelty = sum(valid_novelty) / len(valid_novelty) if valid_novelty else 0.0
         
         return {
             "avg_novelty": avg_novelty,
